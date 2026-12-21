@@ -35,6 +35,12 @@ def _base():
     return os.path.dirname(os.path.abspath(__file__))
 
 def _chemin_musique(nom_fichier):
+    """Cherche d'abord le .ogg (léger), puis le .mp3 d'origine."""
+    base = os.path.splitext(nom_fichier)[0]
+    for ext in (".ogg", ".mp3"):
+        chemin = os.path.join(_base(), "music", base + ext)
+        if os.path.exists(chemin):
+            return chemin
     return os.path.join(_base(), "music", nom_fichier)
 
 def _chemin_son(nom_fichier):
