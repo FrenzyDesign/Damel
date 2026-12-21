@@ -6,6 +6,15 @@ pas à l'import — sinon sys._MEIPASS n'existe pas encore.
 import os
 import sys
 
+def _log(msg):
+    """Écrit les problèmes audio dans musique_log.txt (à côté de l'exe), car l'exe n'a pas de console."""
+    try:
+        from utils import chemin_donnees_utilisateur
+        with open(chemin_donnees_utilisateur("musique_log.txt"), "a", encoding="utf-8") as f:
+            f.write(msg + "\n")
+    except Exception:
+        pass
+
 # ── Initialisation pygame différée ────────────────────────────────────────
 _pygame_ok = False
 
@@ -19,8 +28,10 @@ def _init_pygame():
         pygame.mixer.init()
         pygame.mixer.set_num_channels(8)
         _pygame_ok = True
+        _log(f"pygame OK ({pygame.version.ver}) – base = {_base()}")
         return True
     except Exception as e:
+        _log(f"pygame indisponible : {e!r}")
         print(f"[Musique] pygame indisponible : {e}")
         return False
 
@@ -131,6 +142,7 @@ def jouer_musique(cle, volume=0.5, boucle=True):
             return jouer_musique("menu", volume, boucle)
         return
     if not os.path.exists(chemin):
+        _log(f"Fichier introuvable : {chemin}")
         print(f"[Musique] Fichier introuvable : {chemin}")
         return
 
@@ -140,7 +152,9 @@ def jouer_musique(cle, volume=0.5, boucle=True):
         pygame.mixer.music.set_volume(volume)
         pygame.mixer.music.play(-1 if boucle else 0, fade_ms=500)
         _musique_actuelle = cle
+        _log(f"Lecture : {os.path.basename(chemin)}")
     except Exception as e:
+        _log(f"Erreur lecture {chemin} : {e!r}")
         print(f"[Musique] Erreur lecture : {e}")
 
 def arreter_musique(fondu=500):
