@@ -1,0 +1,185 @@
+import json
+import random
+from ui import afficher_zone as ui_afficher_zone, afficher_message
+from colorama import Fore
+from utils import chemin_ressource
+
+
+class Monde:
+    def __init__(self):
+        with open(chemin_ressource("data/zones.json"), encoding="utf-8") as f:
+            self.zones = json.load(f)
+        self.session = None   # renseigné par jeu.lier_session (inventaire, journal, gq, gpnj)
+
+    def obtenir_zone(self, cle):
+        return self.zones.get(cle, None)
+
+    def afficher_zone(self, cle):
+        zone = self.obtenir_zone(cle)
+        if zone is None:
+            afficher_message(f"Zone '{cle}' introuvable.", Fore.RED)
+            return
+        from inventaire import Inventaire
+        try:
+            import json as _json
+            from utils import chemin_ressource as _cr
+            with open(_cr("data/objets.json"), encoding="utf-8") as f:
+                catalogue_data = _json.load(f)
+            noms_objets = [
+                catalogue_data[cle_obj]["nom"] if cle_obj in catalogue_data else cle_obj
+                for cle_obj in zone["objets"]
+            ]
+        except Exception:
+            noms_objets = zone["objets"]
+
+        ui_afficher_zone(
+            nom_zone=zone["nom"],
+            description=zone["description"],
+            sorties=zone["sorties"],
+            presents=self.presents_de(cle),
+            objets=noms_objets,
+        )
+
+    def presents_de(self, cle):
+        """Présents d'une zone d'après la position réelle des PNJ (Baye Ibou qui escorte,
+        Birane arrêté...). Les noms qui ne sont pas des PNJ (Sokhna Diaw) sont conservés."""
+        zone = self.zones[cle]
+        gpnj = (self.session or {}).get("gpnj")
+        if not gpnj:
+            return list(zone["presents"])
+        noms_pnj = {p.nom: p for p in gpnj.pnj.values()}
+        res = [n for n in zone["presents"] if n not in noms_pnj or noms_pnj[n].zone == cle]
+        res += [p.nom for p in gpnj.pnj.values() if p.zone == cle and p.nom not in res]
+        return res
+
+    def se_deplacer(self, personnage, direction, inventaire=None):
+        zone = self.obtenir_zone(personnage.zone_actuelle)
+        if zone is None:
+            afficher_message("Zone actuelle introuvable.", Fore.RED)
+            return False
+        if direction not in zone["sorties"]:
+            afficher_message("Vous ne pouvez pas aller dans cette direction.", Fore.RED)
+            return False
+
+        cle_destination = zone["sorties"][direction]
+        destination = self.obtenir_zone(cle_destination)
+        if destination is None:
+            afficher_message("Destination introuvable.", Fore.RED)
+            return False
+        if destination["acte_requis"] > personnage.acte:
+            afficher_message("Cette zone n'est pas encore accessible.", Fore.RED)
+            return False
+        if destination["faction_requise"] not in (None, personnage.faction):
+            afficher_message("On vous barre le passage.", Fore.RED)
+            return False
+
+        try:
+            from music import jouer_son
+            jouer_son("pas")
+        except Exception:
+            pass
+        personnage.zone_actuelle = cle_destination
+        # Escorte : Baye Ibou suit le joueur
+        if getattr(personnage, "_escorte_active", False) and self.session:
+            baye = self.session["gpnj"].pnj.get("baye_ibou")
+            if baye:
+                baye.zone = cle_destination
+        try:
+            from music import musique_de_zone
+            musique_de_zone(cle_destination)
+        except Exception:
+            pass
+        self.afficher_zone(cle_destination)
+        self._maj_fenetre(personnage, inventaire)
+
+        # ── Ennemis fixes (première visite) ────────────────────────────────
+        ennemis = destination.get("ennemis", [])
+        ennemis_actifs = destination.get("ennemis_actifs", True)
+        if ennemis and ennemis_actifs:
+            from combat import combat as lancer_combat
+            for cle_monstre in ennemis:
+                resultat = lancer_combat(personnage, cle_monstre, inventaire)
+                if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
+                    self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
+                    return False
+            self.zones[cle_destination]["ennemis_actifs"] = False
+
+        # ── Spawn aléatoire selon difficulté ───────────────────────────────
+        spawns = destination.get("ennemis_aleatoires", {})
+        diff = getattr(personnage, 'difficulte', 'Guerrier')
+        liste_spawns = spawns.get(diff, [])
+        if liste_spawns:
+            # Tenter chaque ennemi avec sa probabilité
+            for cle_m, proba in liste_spawns:
+                if random.random() < proba:
+                    from ui import afficher_lent
+                    afficher_lent(f"\n  ⚠  Un ennemi surgit !", Fore.RED, delai=0.03)
+                    from combat import combat as lancer_combat
+                    resultat = lancer_combat(personnage, cle_m, inventaire)
+                    if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
+                        self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
+                        return False
+                    break  # Un seul combat aléatoire par déplacement
+
+        # ── Cocher objectif accès appartements ─────────────────────────────
+        if cle_destination == "appartements_damel":
+            try:
+                # Passer gq est difficile ici — on le gère dans jeu.py via traiter_commande
+                pass
+            except Exception:
+                pass
+        self.marquer_visitee(cle_destination)
+        return True
+
+    def _gerer_defaite_deplacement(self, personnage, zone_precedente, direction, resultat):
+        """Compatibilité : défaite pendant un déplacement."""
+        self.gerer_defaite(personnage, resultat)
+
+    def gerer_defaite(self, personnage, resultat):
+        """
+        Suite d'une défaite, selon la difficulté :
+          evanoui         (Initié)   → réveil à l'Auberge, PV réduits
+          sauvegarde      (Guerrier) → rechargement de la dernière sauvegarde
+          mort_permanente (Damel)    → fin de partie
+        """
+        from ui import afficher_lent
+        from utils import FinDePartie
+        if resultat == "mort_permanente":
+            raise FinDePartie("mort")
+        if resultat == "sauvegarde" and self.session:
+            from sauvegarde import recharger_en_place, sauvegarde_existe
+            if sauvegarde_existe():
+                s = self.session
+                if recharger_en_place(personnage, self, s["inventaire"], s["journal"], s["gq"], s["gpnj"]):
+                    afficher_lent("  Dernière sauvegarde chargée.", Fore.YELLOW, delai=0.03)
+                    self.afficher_zone(personnage.zone_actuelle)
+                    return
+            afficher_lent("  Aucune sauvegarde trouvée : tu te réveilles à l'Auberge.", Fore.YELLOW, delai=0.03)
+            personnage.pv = max(personnage.pv, max(1, personnage.pv_max // 2))
+        # Évanoui (ou repli faute de sauvegarde) : réveil à l'Auberge de Mbacké
+        personnage.zone_actuelle = "auberge"
+        try:
+            from music import musique_de_zone
+            musique_de_zone("auberge")
+        except Exception:
+            pass
+        afficher_lent("  Tu te réveilles à l'Auberge de Mbacké. Mariama t'a recueilli.", Fore.YELLOW, delai=0.03)
+        self.afficher_zone("auberge")
+
+    def _maj_fenetre(self, personnage, inventaire):
+        """Barre joueur et mini-carte (aussi dans le tutoriel, qui se déplace sans passer par jeu.py)."""
+        try:
+            from ui import get_interface
+            itf = get_interface()
+            if itf is None:
+                return
+            self.zones[personnage.zone_actuelle]["visite"] = True
+            if hasattr(itf, "mettre_a_jour_joueur"):
+                itf.mettre_a_jour_joueur(personnage, inventaire, self)
+            if hasattr(itf, "rafraichir_carte"):
+                itf.rafraichir_carte(self, personnage)
+        except Exception:
+            pass
+
+    def marquer_visitee(self, cle):
+        self.zones[cle]["visite"] = True

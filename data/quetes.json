@@ -1,0 +1,480 @@
+{
+  "enquete_meurtre": {
+    "nom": "Enquêter sur le meurtre du Damel",
+    "description": "Le Damel Lat Soukabé est mort. Trouve le vrai coupable avant le couronnement.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Interroger le Commandant Ibrahima",
+        "complete": false
+      },
+      {
+        "texte": "Interroger la Servante Rokhaya",
+        "complete": false
+      },
+      {
+        "texte": "Examiner la scène de crime",
+        "complete": false
+      },
+      {
+        "texte": "Parler à Samba Laobé",
+        "complete": false
+      },
+      {
+        "texte": "Donner à manger à Ibou et obtenir son témoignage",
+        "complete": false
+      },
+      {
+        "texte": "Identifier le suspect principal",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 200,
+    "recompense_or": 0
+  },
+  "trouver_document": {
+    "nom": "Trouver le document scellé",
+    "description": "Ndéye Fatou affirme que le Damel l'avait reconnue dans un document. Retrouve-le.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Accéder aux appartements du Damel",
+        "complete": false
+      },
+      {
+        "texte": "Fouiller les appartements",
+        "complete": false
+      },
+      {
+        "texte": "Trouver la lettre scellée",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 300,
+    "recompense_or": 0
+  },
+  "trouver_gris_gris": {
+    "nom": "Récupérer les trois gris-gris",
+    "description": "Sokhna Diaw a caché trois gris-gris dans le royaume. Récupère-les tous.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Trouver le premier gris-gris (Appartements du Damel)",
+        "complete": false
+      },
+      {
+        "texte": "Trouver le second gris-gris (Forêt de Thiès)",
+        "complete": false
+      },
+      {
+        "texte": "Trouver le troisième gris-gris (Bords du fleuve — un Rab le garde)",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 500,
+    "recompense_or": 50
+  },
+  "choisir_faction": {
+    "nom": "Choisir ton camp",
+    "description": "Trois factions se disputent le trône. À toi de décider.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Rencontrer Demba Watt",
+        "complete": false
+      },
+      {
+        "texte": "Rencontrer Thierno Kounta",
+        "complete": false
+      },
+      {
+        "texte": "Rencontrer Ndéye Fatou",
+        "complete": false
+      },
+      {
+        "texte": "Choisir une faction",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 100,
+    "recompense_or": 0
+  },
+  "acte3_ceddo": {
+    "nom": "Marche des Ceddos",
+    "description": "Avec Demba Watt, marche sur le sanctuaire de Sokhna Diaw.",
+    "acte": 3,
+    "objectifs": [
+      {
+        "texte": "Atteindre les Falaises de Dakar",
+        "complete": false
+      },
+      {
+        "texte": "Entrer dans le sanctuaire",
+        "complete": false
+      },
+      {
+        "texte": "Vaincre Sokhna Diaw",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 1000,
+    "recompense_or": 100
+  },
+  "acte3_marabout": {
+    "nom": "La Voie de la Foi",
+    "description": "Avec Thierno Kounta, use de la foi pour briser le pacte de Sokhna Diaw.",
+    "acte": 3,
+    "objectifs": [
+      {
+        "texte": "Atteindre les Falaises de Dakar",
+        "complete": false
+      },
+      {
+        "texte": "Entrer dans le sanctuaire",
+        "complete": false
+      },
+      {
+        "texte": "Briser le pacte par la prière",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 1000,
+    "recompense_or": 100
+  },
+  "acte3_samba": {
+    "nom": "La Parole du Griot",
+    "description": "Avec Samba Laobé, sa parole peut dissoudre les enchantements de Sokhna Diaw.",
+    "acte": 3,
+    "objectifs": [
+      {
+        "texte": "Atteindre les Falaises de Dakar",
+        "complete": false
+      },
+      {
+        "texte": "Entrer dans le sanctuaire",
+        "complete": false
+      },
+      {
+        "texte": "Laisser Samba Laobé parler",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 1000,
+    "recompense_or": 100
+  },
+  "acte3_reconciliation": {
+    "nom": "Le Règne de Ndéye Fatou",
+    "description": "Avec le document scellé et les trois gris-gris, Ndéye Fatou prend sa place.",
+    "acte": 3,
+    "objectifs": [
+      {
+        "texte": "Avoir le document scellé",
+        "complete": false
+      },
+      {
+        "texte": "Avoir les trois gris-gris",
+        "complete": false
+      },
+      {
+        "texte": "Atteindre le sanctuaire",
+        "complete": false
+      },
+      {
+        "texte": "Négocier avec Sokhna Diaw",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 1500,
+    "recompense_or": 200
+  },
+  "nourrir_ibou": {
+    "nom": "Un prisonnier affamé",
+    "description": "Ibou refuse de parler sans manger. L'Aubergiste Mariama peut préparer quelque chose si tu trouves les ingrédients chez la Marchande Fatou.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Parler à l'Aubergiste Mariama pour un repas",
+        "complete": false
+      },
+      {
+        "texte": "Acheter les ingrédients chez la Marchande Mame Diarra (15 or)",
+        "complete": false
+      },
+      {
+        "texte": "Récupérer le repas auprès de Mariama",
+        "complete": false
+      },
+      {
+        "texte": "Donner le repas à Ibou",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 100,
+    "recompense_or": 0
+  },
+  "liberer_ibou": {
+    "nom": "La liberté d'Ibou",
+    "description": "Ibou a été emprisonné injustement. Parler à Ibrahima pourrait révéler les raisons de cet emprisonnement et peut-être la façon de le libérer.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Questionner Ibrahima sur l'emprisonnement d'Ibou",
+        "complete": false
+      },
+      {
+        "texte": "Accomplir la mission d'Ibrahima (quête : Appréhender le suspect)",
+        "complete": false
+      },
+      {
+        "texte": "Annoncer la bonne nouvelle à Ibou",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 150,
+    "recompense_or": 0
+  },
+  "forger_arme_rab": {
+    "nom": "Le Glaive sacré",
+    "description": "Les armes ordinaires ne blessent pas les Rab. Ibou connaît le secret d'un glaive béni : réunis les matériaux et fais-le forger.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Obtenir les instructions d'Ibou",
+        "complete": false
+      },
+      {
+        "texte": "Trouver un fragment de fer sacré dans les Hautes Terres",
+        "complete": false
+      },
+      {
+        "texte": "Puiser de l'eau sacrée au bord du fleuve",
+        "complete": false
+      },
+      {
+        "texte": "Faire forger le Glaive sacré par Tëgg Moussa (commande FORGER)",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 300,
+    "recompense_or": 0
+  },
+  "forger_lame_ancetre": {
+    "nom": "La Lame de l'Ancêtre",
+    "description": "Seule la Lame de l'Ancêtre blesse vraiment Sokhna Diaw. Trempe le Glaive sacré dans les plumes d'un Rab vaincu.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Recevoir les instructions secrètes d'Ibou",
+        "complete": false
+      },
+      {
+        "texte": "Obtenir les plumes d'un Rab vaincu (le Rab du fleuve en laisse)",
+        "complete": false
+      },
+      {
+        "texte": "Faire forger la Lame de l'Ancêtre par Tëgg Moussa (commande FORGER)",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 400,
+    "recompense_or": 0
+  },
+  "contrats_marche": {
+    "nom": "Menus services",
+    "description": "La Marchande Fatou cherche quelqu'un pour des petites commissions rémunérées.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Livrer un colis au Quartier des Nobles",
+        "complete": false
+      },
+      {
+        "texte": "Rapporter la confirmation à Fatou",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 80,
+    "recompense_or": 30
+  },
+  "lore_cayor_1": {
+    "nom": "La mémoire du Cayor — I",
+    "description": "Samba Laobé accepte de te raconter l'histoire du Cayor, mais d'abord il te demande un service.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Rapporter un tissu de la Marchande Mame Diarra à Samba Laobé (5 or)",
+        "complete": false
+      },
+      {
+        "texte": "Écouter le récit de Samba Laobé sur le Cayor, Détié Fou Ndiogou et Lat Soukabé",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 80,
+    "recompense_or": 0
+  },
+  "lore_cayor_2": {
+    "nom": "La mémoire du Cayor — II",
+    "description": "Maintenant que tu connais le meurtre sous tous ses angles, Samba Laobé accepte de te parler de Sokhna Diaw.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Interroger au moins un témoin sur le meurtre",
+        "complete": false
+      },
+      {
+        "texte": "Demander à Samba Laobé l'histoire de Sokhna Diaw",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 100,
+    "recompense_or": 0
+  },
+  "lore_cayor_3": {
+    "nom": "La mémoire du Cayor — III",
+    "description": "Avant la confrontation finale, Samba Laobé veut t'expliquer les vraies motivations de Sokhna Diaw.",
+    "acte": 3,
+    "objectifs": [
+      {
+        "texte": "Atteindre l'Acte 3",
+        "complete": false
+      },
+      {
+        "texte": "Écouter Samba Laobé sur les motivations de Sokhna Diaw",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 120,
+    "recompense_or": 0
+  },
+  "apprehender_suspect": {
+    "nom": "Appréhender le suspect",
+    "description": "Ibrahima a entendu parler d'un homme qui sème la discorde au Quartier des Forgerons. Il faut l'identifier et l'arrêter.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Se rendre au Quartier des Forgerons",
+        "complete": false
+      },
+      {
+        "texte": "Interroger les personnes présentes pour identifier le suspect",
+        "complete": false
+      },
+      {
+        "texte": "Démasquer et vaincre Birane",
+        "complete": false
+      },
+      {
+        "texte": "Annoncer l'arrestation au Commandant Ibrahima",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 150,
+    "recompense_or": 20
+  },
+  "courses_marche": {
+    "nom": "Les courses de Kofi",
+    "description": "Mame Diarra a besoin de petits services. Simple et rapide.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Accepter la course de Kofi (un message pour le Gardien Oumar)",
+        "complete": false
+      },
+      {
+        "texte": "Livrer un message au Gardien Oumar à la prison",
+        "complete": false
+      },
+      {
+        "texte": "Retourner voir Kofi pour être payé",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 50,
+    "recompense_or": 20
+  },
+  "escorte_baye_ibou": {
+    "nom": "Escorte du marchand Baye Ibou",
+    "description": "Un marchand cherche une escorte armée pour livrer sa cargaison aux bords du fleuve Sénégal.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Accepter la mission du marchand Baye Ibou",
+        "complete": false
+      },
+      {
+        "texte": "Escorter Baye Ibou jusqu'aux bords du fleuve sans embûches",
+        "complete": false
+      },
+      {
+        "texte": "Retourner voir Baye Ibou pour la récompense",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 180,
+    "recompense_or": 60
+  },
+  "objets_perdus": {
+    "nom": "Objets perdus",
+    "description": "L'Aubergiste Mariama a perdu son carnet de comptes quelque part dans la salle.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Accepter d'aider Mariama",
+        "complete": false
+      },
+      {
+        "texte": "Trouver le carnet de comptes dans l'auberge",
+        "complete": false
+      },
+      {
+        "texte": "Remettre le carnet à Mariama",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 60,
+    "recompense_or": 25
+  },
+  "relique_forgeron": {
+    "nom": "La relique du forgeron",
+    "description": "Moussa cherche un fragment de minerai rare dans les hautes terres.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Accepter la mission de Tëgg Moussa",
+        "complete": false
+      },
+      {
+        "texte": "Trouver le fragment de minerai dans les Hautes Terres",
+        "complete": false
+      },
+      {
+        "texte": "Rapporter le fragment à Moussa",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 150,
+    "recompense_or": 45
+  },
+  "rumeurs_port": {
+    "nom": "Rumeurs au port",
+    "description": "Le Pêcheur Alioune paiera pour confirmation d'une rumeur.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Parler à Alioune au bord du fleuve",
+        "complete": false
+      },
+      {
+        "texte": "Confirmer la rumeur au Village Lébou",
+        "complete": false
+      },
+      {
+        "texte": "Retourner voir Alioune",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 100,
+    "recompense_or": 35
+  }
+}

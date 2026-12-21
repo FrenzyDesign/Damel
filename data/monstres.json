@@ -1,0 +1,232 @@
+{
+  "sbire_guilde": {
+    "nom": "Sbire de la Guilde",
+    "type": "humain",
+    "pv": 12,
+    "pv_max": 12,
+    "defense": 10,
+    "attaque": 4,
+    "degats": 3,
+    "xp": 50,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_5"
+    ]
+  },
+  "executeur_guilde": {
+    "nom": "Exécuteur de la Guilde",
+    "type": "humain",
+    "pv": 20,
+    "pv_max": 20,
+    "defense": 13,
+    "attaque": 6,
+    "degats": 5,
+    "xp": 100,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_15",
+      "couteau_jet"
+    ]
+  },
+  "garde_palais": {
+    "nom": "Garde du Palais",
+    "type": "humain",
+    "pv": 15,
+    "pv_max": 15,
+    "defense": 12,
+    "attaque": 5,
+    "degats": 4,
+    "xp": 60,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_8"
+    ]
+  },
+  "rab_mauvais": {
+    "nom": "Rab Mauvais",
+    "type": "rab",
+    "pv": 18,
+    "pv_max": 18,
+    "defense": 12,
+    "attaque": 5,
+    "degats": 6,
+    "xp": 150,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [
+      "armes_normales"
+    ],
+    "butin": [
+      "plumes_rab"
+    ]
+  },
+  "rab_fleuve": {
+    "nom": "Rab du Fleuve",
+    "type": "rab",
+    "pv": 22,
+    "pv_max": 22,
+    "defense": 14,
+    "attaque": 7,
+    "degats": 7,
+    "xp": 200,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [
+      "armes_normales",
+      "armes_anti_rab"
+    ],
+    "butin": [
+      "plumes_rab"
+    ],
+    "fuite_impossible": true,
+    "note": "Gardien du troisième gris-gris. Seul l'arme de l'Ancêtre ou Safara Marabout sont efficaces."
+  },
+  "loup_garou": {
+    "nom": "Loup-Garou des Hautes Terres",
+    "type": "esprit",
+    "pv": 25,
+    "pv_max": 25,
+    "defense": 14,
+    "attaque": 7,
+    "degats": 7,
+    "xp": 200,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [
+      "armes_normales"
+    ],
+    "butin": [
+      "or_10"
+    ]
+  },
+  "cultiste": {
+    "nom": "Cultiste de Sokhna",
+    "type": "humain",
+    "pv": 14,
+    "pv_max": 14,
+    "defense": 10,
+    "attaque": 5,
+    "degats": 4,
+    "xp": 80,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_6"
+    ]
+  },
+  "homme_main_guilde": {
+    "nom": "Homme de main de la Guilde",
+    "type": "humain",
+    "pv": 16,
+    "pv_max": 16,
+    "defense": 11,
+    "attaque": 5,
+    "degats": 4,
+    "xp": 70,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_8"
+    ]
+  },
+  "gardien_coffre": {
+    "nom": "Gardien du gris-gris",
+    "type": "humain",
+    "pv": 22,
+    "pv_max": 22,
+    "defense": 14,
+    "attaque": 6,
+    "degats": 5,
+    "xp": 120,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_12"
+    ]
+  },
+  "lion_foret": {
+    "nom": "Lion de la Forêt",
+    "type": "animal",
+    "pv": 20,
+    "pv_max": 20,
+    "defense": 12,
+    "attaque": 7,
+    "degats": 6,
+    "xp": 90,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_5"
+    ]
+  },
+  "serpent_venimeux": {
+    "nom": "Serpent venimeux",
+    "type": "animal",
+    "pv": 10,
+    "pv_max": 10,
+    "defense": 13,
+    "attaque": 8,
+    "degats": 4,
+    "xp": 60,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": []
+  },
+  "aigle_falaise": {
+    "nom": "Aigle des Falaises",
+    "type": "animal",
+    "pv": 14,
+    "pv_max": 14,
+    "defense": 14,
+    "attaque": 7,
+    "degats": 5,
+    "xp": 70,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": []
+  },
+  "singe_agressif": {
+    "nom": "Singe agressif",
+    "type": "animal",
+    "pv": 8,
+    "pv_max": 8,
+    "defense": 11,
+    "attaque": 6,
+    "degats": 3,
+    "xp": 40,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": []
+  },
+  "sokhna_diaw_boss": {
+    "nom": "Sokhna Diaw",
+    "type": "sokhna",
+    "pv": 70,
+    "pv_max": 70,
+    "defense": 16,
+    "attaque": 10,
+    "degats": 9,
+    "xp": 1000,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [
+      "armes_normales",
+      "armes_anti_rab"
+    ],
+    "butin": [],
+    "fuite_impossible": true
+  }
+}

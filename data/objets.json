@@ -1,0 +1,278 @@
+{
+  "potion_soin": {
+    "nom": "Potion de soin",
+    "type": "consommable",
+    "effet": "soin",
+    "valeur_effet": 8,
+    "poids": 1,
+    "valeur_or": 10,
+    "objet_quete": false,
+    "description": "Une fiole d'eau bénite mêlée de plantes médicinales. Restaure 8 PV."
+  },
+  "potion_grands_soins": {
+    "nom": "Potion de Grands Soins",
+    "type": "consommable",
+    "effet": "soin",
+    "valeur_effet": 20,
+    "poids": 1,
+    "valeur_or": 30,
+    "objet_quete": false,
+    "description": "Une potion puissante préparée par un Marabout. Restaure 20 PV."
+  },
+  "sabre_garde": {
+    "nom": "Sabre de garde",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 8,
+    "stat": "FOR",
+    "poids": 2,
+    "valeur_or": 25,
+    "objet_quete": false,
+    "description": "Le sabre standard de la garde royale. Solide et fiable."
+  },
+  "lance_ceddo": {
+    "nom": "Lance Ceddo",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 10,
+    "stat": "FOR",
+    "poids": 3,
+    "valeur_or": 40,
+    "objet_quete": false,
+    "description": "Une lance de guerre forgée par un Tëgg. Arme noble des guerriers Ceddos."
+  },
+  "arc_peul": {
+    "nom": "Arc Peul",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 6,
+    "stat": "DEX",
+    "poids": 2,
+    "valeur_or": 20,
+    "objet_quete": false,
+    "description": "Un arc léger taillé dans le bois de vène. Efficace à distance."
+  },
+  "glaive_rab": {
+    "nom": "Glaive sacré",
+    "type": "arme",
+    "sous_type": "anti_rab",
+    "degats_min": 1,
+    "degats_max": 10,
+    "stat": "FOR",
+    "poids": 2,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Une lame forgée selon les secrets d'Ibou. Incandescente d'une lueur dorée. Efficace contre les Rab et les esprits, mais sans effet sur les humains."
+  },
+  "lame_ibou": {
+    "nom": "Lame de l'Ancêtre",
+    "type": "arme",
+    "sous_type": "anti_sokhna",
+    "degats_min": 3,
+    "degats_max": 15,
+    "stat": "FOR",
+    "poids": 2,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "L'arme ultime forgée selon les instructions secrètes d'Ibou. Imprégnée des Pangool. Seule arme vraiment efficace contre Sokhna Diaw."
+  },
+  "fragment_fer_sacre": {
+    "nom": "Fragment de fer sacré",
+    "type": "materiau",
+    "poids": 1,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un fragment de métal extrait des hautes terres. Ibou dit qu'il vibre au contact des Rab."
+  },
+  "plumes_rab": {
+    "nom": "Plumes de Rab vaincu",
+    "type": "materiau",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Des plumes laissées par un Rab terrassé. Ibou en a besoin pour forger la lame."
+  },
+  "eau_fleuve_sacree": {
+    "nom": "Eau du fleuve sacrée",
+    "type": "materiau",
+    "poids": 1,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "De l'eau puisée au fond du fleuve Sénégal, là où les Pangool dorment. Nécessaire pour tremper la lame."
+  },
+  "cuir_renforce": {
+    "nom": "Cuir renforcé",
+    "type": "armure",
+    "defense": 3,
+    "poids": 3,
+    "valeur_or": 20,
+    "objet_quete": false,
+    "description": "Une armure de cuir durci. Légère et efficace."
+  },
+  "armure_lourde": {
+    "nom": "Armure de plates Ceddo",
+    "type": "armure",
+    "defense": 6,
+    "poids": 5,
+    "valeur_or": 60,
+    "objet_quete": false,
+    "description": "Une armure complète de plates portée par les guerriers d'élite. Lourde mais très protectrice."
+  },
+  "boubou_protege": {
+    "nom": "Boubou protégé",
+    "type": "armure",
+    "defense": 1,
+    "poids": 1,
+    "valeur_or": 10,
+    "objet_quete": false,
+    "description": "Un boubou tissé avec des fils de protection. Discret mais utile."
+  },
+  "cle_fer": {
+    "nom": "Clé de fer",
+    "type": "cle",
+    "ouvre": "appartements_damel",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Une vieille clé de fer forgé. Ouvre les appartements privés du Damel."
+  },
+  "lettre_scellee": {
+    "nom": "Lettre scellée",
+    "type": "document",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Une lettre portant le sceau du Damel. Elle reconnaît Ndéye Fatou comme héritière légitime."
+  },
+  "gris_gris_1": {
+    "nom": "Gris-gris de Sokhna — Premier",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Une amulette d'os et de cuir. Elle pulse d'une énergie sombre. Premier des trois gris-gris de Sokhna Diaw."
+  },
+  "gris_gris_2": {
+    "nom": "Gris-gris de Sokhna — Deuxième",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Une petite statuette en bois noirci. Deuxième des trois gris-gris de Sokhna Diaw."
+  },
+  "gris_gris_3": {
+    "nom": "Gris-gris de Sokhna — Troisième",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un collier de coquillages et de plumes — tiré des profondeurs du fleuve. Troisième des trois gris-gris de Sokhna Diaw."
+  },
+  "repas_ibou": {
+    "nom": "Repas chaud",
+    "type": "objet_quete",
+    "poids": 1,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un bol de thiéboudienne préparé par l'Aubergiste Mariama. Encore chaud."
+  },
+  "caillou_marche": {
+    "nom": "Caillou poli",
+    "type": "ressource",
+    "poids": 1,
+    "valeur_or": 0,
+    "objet_quete": false,
+    "description": "Un caillou lisse trouvé sur la Place du Marché. Sans utilité apparente, mais on ne sait jamais."
+  },
+  "couteau_jet": {
+    "nom": "Couteau de jet",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 4,
+    "stat": "DEX",
+    "poids": 1,
+    "valeur_or": 8,
+    "objet_quete": false,
+    "description": "Un couteau léger équilibré pour être lancé. Efficace à courte distance."
+  },
+  "amulette_coran": {
+    "nom": "Amulette coranique",
+    "type": "consommable",
+    "effet": "protection",
+    "valeur_effet": 5,
+    "poids": 0,
+    "valeur_or": 15,
+    "objet_quete": false,
+    "description": "Un verset du Coran enfermé dans du cuir. Réduit les dégâts du prochain coup reçu de 5."
+  },
+  "amulette_protection_forte": {
+    "nom": "Amulette de protection renforcée",
+    "type": "consommable",
+    "effet": "protection",
+    "valeur_effet": 10,
+    "poids": 0,
+    "valeur_or": 35,
+    "objet_quete": false,
+    "description": "Une amulette puissante bénie par Thierno Kounta lui-même. Réduit les dégâts du prochain coup de 10."
+  },
+  "bougie_renversee": {
+    "nom": "Bougie renversée",
+    "type": "indice",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Une bougie encore chaude, renversée près de la fenêtre. Quelqu'un est passé par ici cette nuit."
+  },
+  "chandelier": {
+    "nom": "Chandelier",
+    "type": "indice",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": false,
+    "description": "Un grand chandelier de bronze. Trois bougies sont renversées. Une empreinte de petite taille est imprimée dans la cire au sol."
+  },
+  "panneau_affichage": {
+    "nom": "Panneau d'affichage",
+    "type": "indice",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": false,
+    "description": "Un panneau couvert d'avis royaux. Une annonce récente : le couronnement aura lieu dans sept jours."
+  },
+  "or_ramasse": {
+    "nom": "Pièces d'or perdues",
+    "type": "ressource",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": false,
+    "description": "Des pièces d'or trouvées au sol."
+  },
+  "enclume": {
+    "nom": "Enclume de forge",
+    "type": "indice",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": false,
+    "description": "Une enclume massive usée par des années de travail. Sur le métal refroidi, on distingue des traces récentes — quelque chose de spécial a été forgé ici."
+  },
+  "carnet_comptes": {
+    "nom": "Carnet de comptes de Mariama",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un petit carnet couvert de chiffres et de noms. Il appartient à Mariama."
+  },
+  "minerai_hautes_terres": {
+    "nom": "Minerai des Hautes Terres",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un éclat de minerai sombre qui chante quand on le frappe. Tëgg Moussa en parle depuis longtemps."
+  }
+}

@@ -1,0 +1,757 @@
+from colorama import Fore
+from ui import (afficher_lent, afficher_message, afficher_separateur,
+                afficher_titre, effacer_ecran, demander_commande, afficher_aide, pause)
+from personnage import Personnage
+from monde import Monde
+from inventaire import Inventaire
+from journal import Journal
+from quetes import GestionnaireQuetes
+from pnj import GestionnairePNJ
+from combat import combat
+from sauvegarde import sauvegarder, charger, sauvegarde_existe
+from utils import FinDePartie
+
+NOMS_FACTIONS = {
+    "ceddos":    "Les Ceddos de Watt",
+    "marabouts": "L'Ordre de Thierno Kounta",
+    "sans_nom":  "Les Sans-nom de Ndéye Fatou",
+    "rab":       "Les Rab",
+}
+
+COMMANDES = {
+    "n": "nord", "nord": "nord",
+    "s": "sud", "sud": "sud",
+    "e": "est", "est": "est",
+    "o": "ouest", "ouest": "ouest",
+    "regarder": "regarder",
+    "r": "regarder",
+    "x": "examiner", "examiner": "examiner",
+    "i": "inventaire", "inventaire": "inventaire",
+    "j": "journal", "journal": "journal",
+    "stats": "stats",
+    "parler": "parler",
+    "lexique": "lexique", "l": "lexique",
+    "carte": "carte", "m": "carte",
+    "vitesse": "vitesse",
+    "repos": "repos", "dormir": "repos",
+    "forger": "forger",
+    "copier": "copier",
+    "aide": "aide", "a": "aide",
+    "sauvegarder": "sauvegarder",
+    "quitter": "quitter", "q": "quitter",
+}
+
+def resume_etat(personnage, monde, inventaire, journal, gq, gpnj):
+    """Résumé lisible de l'état du jeu (outil de développement : copié avec la partie)."""
+    L = ["════════ ÉTAT DU JEU ════════",
+         f"Personnage : {personnage.nom} — {personnage.genre} {personnage.race} {personnage.classe}, difficulté {personnage.difficulte}",
+         f"Niv. {personnage.niveau} · PV {personnage.pv}/{personnage.pv_max} · Or {personnage.or_pieces} · XP {personnage.xp} · Acte {personnage.acte}",
+         f"Zone : {personnage.zone_actuelle} · Faction : {personnage.faction}",
+         f"Stats : {personnage.stats}",
+         f"Arme : {inventaire.arme_equipee} · Armure : {inventaire.armure_equipee}",
+         "Inventaire : " + ", ".join(o["nom"] for o in inventaire.objets),
+         "Escorte active : " + str(getattr(personnage, "_escorte_active", False)),
+         "Zones visitées : " + ", ".join(k for k, z in monde.zones.items() if z.get("visite")),
+         "Relations : " + ", ".join(f"{p.nom}={p.relation}" for p in gpnj.pnj.values()),
+         "Quêtes :"]
+    for cle, d in gq.quetes_actives.items():
+        marques = "".join("●" if o.get("complete") else "○" for o in d["quete"]["objectifs"])
+        L.append(f"  - {cle} [{d['statut']}] {marques}")
+    L.append(f"Indices du journal : {len(journal.indices)}")
+    for i in journal.indices:
+        L.append(f"  · [{i['zone']}] {i['texte']}")
+    return "\n".join(L)
+
+def lier_session(personnage, monde, inventaire, journal, gq, gpnj):
+    """Relie tous les gestionnaires entre eux (nouvelle partie ET partie chargée)."""
+    gq._personnage = personnage
+    gq._gpnj = gpnj
+    gq._inventaire = inventaire
+    gq._monde = monde
+    gq._journal = journal
+    gpnj._monde = monde
+    journal.set_gestionnaire_quetes(gq)
+
+    def _echec_escorte():
+        """Fuite ou défaite pendant une escorte : Baye Ibou repart, la quête est à refaire."""
+        personnage._escorte_active = False
+        baye = gpnj.pnj.get("baye_ibou")
+        if baye:
+            baye.zone = "place_marche"
+            baye.options_utilisees.pop("Neutre", None)
+        gq.quetes_actives.pop("escorte_baye_ibou", None)
+        afficher_lent("  Baye Ibou : \"Je ne paie pas pour me faire abandonner ! Reviens me voir quand tu seras prêt.\"",
+                      Fore.RED, delai=0.03)
+        afficher_message("  [ Escorte échouée — tu peux la reprendre auprès de Baye Ibou, au Marché ]", Fore.RED)
+    personnage._echec_escorte = _echec_escorte
+    try:
+        from ui import get_interface
+        itf = get_interface()
+        if itf is not None and hasattr(itf, "etat_dev"):
+            itf.etat_dev = lambda: resume_etat(personnage, monde, inventaire, journal, gq, gpnj)
+    except Exception:
+        pass
+    monde.session = {"inventaire": inventaire, "journal": journal, "gq": gq, "gpnj": gpnj}
+
+def initialiser_jeu(personnage, silencieux=False):
+    """silencieux=True : utilisé par le tutoriel (ni quêtes, ni bannière, ni équipement)."""
+    monde = Monde()
+    inventaire = Inventaire()
+    journal = Journal()
+    gq = GestionnaireQuetes()
+    gpnj = GestionnairePNJ()
+    lier_session(personnage, monde, inventaire, journal, gq, gpnj)
+    if silencieux:
+        gq._mode_tutoriel = True
+        return (monde, inventaire, journal, gq, gpnj)
+
+    # Équipement de départ : le sabre de garde et une potion (le joueur était de garde)
+    _msg = afficher_message
+    inventaire.ajouter("sabre_garde")
+    inventaire.equiper("sabre_garde")
+    inventaire.ajouter("potion_soin")
+
+    gq.activer_quete("enquete_meurtre", silencieux=True)
+    gq.activer_quete("choisir_faction", silencieux=True)
+    gq.activer_quete("lore_cayor_1", silencieux=True)
+    afficher_message("", Fore.WHITE)
+    afficher_separateur()
+    try:
+        from music import jouer_son
+        jouer_son("act")
+    except Exception:
+        pass
+    afficher_lent("  ══ ACTE 1 — L'ENQUÊTE ══", Fore.YELLOW, delai=0.04)
+    afficher_lent("  Tu as sept jours pour trouver le vrai coupable.", Fore.WHITE, delai=0.03)
+    afficher_separateur()
+    for cle in ("enquete_meurtre", "choisir_faction", "lore_cayor_1"):
+        afficher_message(f"[ Nouvelle quête : {gq.quetes_actives[cle]['quete']['nom']} ]", Fore.YELLOW)
+    afficher_message("  (Tape J pour ton journal, AIDE pour les commandes, CARTE pour la carte.)", Fore.WHITE)
+    afficher_message("", Fore.WHITE)
+    return (monde, inventaire, journal, gq, gpnj)
+
+
+# ══════════════════════════════════════════════════════════════════════════
+#  OUTILS
+# ══════════════════════════════════════════════════════════════════════════
+import unicodedata
+
+def _norm(texte):
+    return unicodedata.normalize('NFD', texte).encode('ascii', 'ignore').decode('ascii').lower()
+
+def _trouver_objet_zone(terme, zone, inventaire):
+    """Cherche un objet de la zone par clé exacte, puis par morceau de clé ou de nom."""
+    objets_zone = zone.get("objets", []) if zone else []
+    terme = _norm(terme)
+    if terme in objets_zone:
+        return terme
+    for cle in objets_zone:
+        objet = inventaire.obtenir_objet(cle)
+        nom_objet = _norm(objet["nom"]) if objet else cle.lower()
+        if terme and (terme in _norm(cle) or terme in nom_objet):
+            return cle
+    return None
+
+def _gerer_issue_combat(resultat, personnage, monde):
+    """Défaite / mort selon la difficulté. Retourne True si le joueur a été déplacé."""
+    if resultat in ("evanoui", "sauvegarde", "mort_permanente"):
+        monde.gerer_defaite(personnage, resultat)
+        return True
+    return False
+
+
+# ══════════════════════════════════════════════════════════════════════════
+#  GRIS-GRIS 2 (forêt, gardien) ET 3 (fleuve, plongée + Rab)
+# ══════════════════════════════════════════════════════════════════════════
+def _recuperer_gris_gris_2(personnage, monde, zone, inventaire, journal, gq):
+    from combat import combat as lancer_combat
+    if not zone.get("gardien_vaincu"):
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Une énergie sombre émane de la statuette. Une silhouette se lève dans l'ombre.", Fore.RED, delai=0.03)
+        afficher_lent("  Le gardien du gris-gris te fait face. Voulez-vous l'affronter ? (O/N)", Fore.YELLOW, delai=0.03)
+        if demander_commande() not in ("o", "oui"):
+            afficher_lent("  Tu recules. Le gris-gris attend.", Fore.YELLOW, delai=0.03)
+            return
+        resultat = lancer_combat(personnage, "gardien_coffre", inventaire)
+        if resultat != "victoire":
+            if resultat == "fuite":
+                afficher_lent("  Le gardien reste devant le gris-gris. Reviendras-tu ?", Fore.YELLOW, delai=0.03)
+            else:
+                _gerer_issue_combat(resultat, personnage, monde)
+            return
+        zone["gardien_vaincu"] = True
+        afficher_lent("  Le gardien tombe. Le gris-gris est à toi.", Fore.GREEN, delai=0.03)
+    if inventaire.ajouter("gris_gris_2") and "gris_gris_2" in zone["objets"]:
+        zone["objets"].remove("gris_gris_2")
+
+def _recuperer_gris_gris_3(personnage, monde, zone, inventaire, journal, gq):
+    from combat import combat as lancer_combat, get_sous_type_arme
+    indice_peche = any("brille au fond" in i["texte"].lower() or "entre deux rochers" in i["texte"].lower()
+                       for i in journal.indices)
+    if not indice_peche:
+        afficher_message("  L'eau est trop profonde. Tu ne sais pas où chercher.", Fore.RED)
+        afficher_message("  (Demande au Pêcheur Alioune s'il y a quelque chose d'étrange dans le fleuve.)", Fore.YELLOW)
+        return
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Au fond, entre deux rochers noirs, tu vois scintiller le gris-gris.", Fore.WHITE, 0.03)
+    arme_ok = (personnage.classe == "Marabout"
+               or get_sous_type_arme(inventaire) in ("anti_rab", "anti_sokhna"))
+    if not arme_ok:
+        afficher_lent("  ⚠  Un Rab du fleuve garde cet endroit. Les armes ordinaires ne peuvent rien contre lui.", Fore.RED, 0.03)
+        afficher_lent("  Il te faut une arme sacrée équipée (le Glaive sacré de Tëgg Moussa — demande conseil à Ibou).", Fore.RED, 0.03)
+    if personnage.pv < personnage.pv_max * 0.6:
+        afficher_lent(f"  ⚠  Tu es blessé ({personnage.pv}/{personnage.pv_max} PV). Le Rab du fleuve est redoutable : repose-toi d'abord à l'Auberge (REPOS).", Fore.RED, 0.03)
+    afficher_lent("  Veux-tu plonger pour le récupérer ? (O/N)", Fore.YELLOW, 0.03)
+    if demander_commande() not in ("o", "oui"):
+        afficher_lent("  Tu hésites. Le gris-gris attend dans les profondeurs.", Fore.YELLOW, 0.03)
+        return
+    afficher_lent("  Tu inspires profondément et tu plonges dans les eaux sombres.", Fore.WHITE, 0.03)
+    pause(1)
+    afficher_lent("  L'eau est froide et noire. Tes poumons brûlent.", Fore.WHITE, 0.03)
+    pause(0.5)
+    afficher_lent("  Tes doigts se referment sur le collier de coquillages.", Fore.GREEN, 0.03)
+    pause(0.5)
+    afficher_lent("  Tu remontes à la surface, haletant.", Fore.WHITE, 0.03)
+    if not inventaire.ajouter("gris_gris_3"):
+        return
+    if "gris_gris_3" in zone["objets"]:
+        zone["objets"].remove("gris_gris_3")
+    gq.synchroniser()
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Une masse sombre surgit du fleuve !", Fore.RED, delai=0.04)
+    afficher_lent("  ⚠  Un Rab du Fleuve vous attaque ! La fuite est impossible !", Fore.RED, delai=0.04)
+    resultat = lancer_combat(personnage, "rab_fleuve", inventaire, forcer_fuite_impossible=True)
+    if resultat != "victoire":
+        # Le gris-gris retombe à l'eau et l'objectif est décoché
+        if inventaire.possede("gris_gris_3"):
+            inventaire.retirer("gris_gris_3")
+            zone["objets"].append("gris_gris_3")
+            if gq.est_active("trouver_gris_gris"):
+                obj = gq.quetes_actives["trouver_gris_gris"]["quete"]["objectifs"]
+                if len(obj) > 2:
+                    obj[2]["complete"] = False
+        afficher_lent("  Le gris-gris glisse de tes doigts et retombe dans le fleuve...", Fore.RED, 0.03)
+        _gerer_issue_combat(resultat, personnage, monde)
+
+
+# ══════════════════════════════════════════════════════════════════════════
+#  FORGE (Tëgg Moussa) : Glaive sacré, puis Lame de l'Ancêtre
+# ══════════════════════════════════════════════════════════════════════════
+def _forger(personnage, monde, inventaire, journal, gq):
+    if personnage.zone_actuelle != "quartier_forgerons":
+        afficher_message("  Tu dois être au Quartier des Forgerons, auprès de Tëgg Moussa.", Fore.RED)
+        return
+    a = inventaire.possede
+    if a("fragment_fer_sacre") and a("eau_fleuve_sacree") and not a("glaive_rab") and not a("lame_ibou"):
+        afficher_lent("  Tëgg Moussa examine le fer sacré et l'eau du fleuve avec soin.", Fore.WHITE, 0.03)
+        pause(1)
+        afficher_lent("  Il forge jusqu'à l'aube. Le Glaive sacré luit d'une lueur dorée.", Fore.YELLOW, 0.04)
+        inventaire.retirer("fragment_fer_sacre")
+        inventaire.retirer("eau_fleuve_sacree")
+        inventaire.ajouter("glaive_rab")
+        afficher_message("  (Équipe-le avec EQUIPER GLAIVE contre les Rab — il est presque inutile contre les humains.)", Fore.YELLOW)
+    elif a("glaive_rab") and a("plumes_rab"):
+        afficher_lent("  Tëgg Moussa plonge le Glaive sacré dans les plumes de Rab en fusion.", Fore.WHITE, 0.03)
+        pause(1)
+        afficher_lent("  La lame se couvre de signes des Pangool. La Lame de l'Ancêtre est née.", Fore.YELLOW, 0.04)
+        inventaire.retirer("glaive_rab")
+        inventaire.retirer("plumes_rab")
+        inventaire.ajouter("lame_ibou")
+        afficher_message("  (Équipe-la avec EQUIPER LAME : c'est la seule arme qui blesse vraiment Sokhna Diaw.)", Fore.YELLOW)
+    elif a("lame_ibou"):
+        afficher_message("  Tëgg Moussa : \"Tu as déjà la Lame de l'Ancêtre. Va finir ce que tu as commencé.\"", Fore.WHITE)
+    else:
+        afficher_message("  Tëgg Moussa : \"Rien à forger avec ça.\"", Fore.WHITE)
+        afficher_message("  • Glaive sacré  : Fragment de fer sacré (Hautes Terres) + Eau du fleuve sacrée (Bords du fleuve)", Fore.YELLOW)
+        afficher_message("  • Lame de l'Ancêtre : Glaive sacré + Plumes de Rab vaincu", Fore.YELLOW)
+    gq.synchroniser()
+
+
+# ══════════════════════════════════════════════════════════════════════════
+#  SANCTUAIRE : SCÈNE FINALE (4 dénouements)
+# ══════════════════════════════════════════════════════════════════════════
+FINS = {
+    "armes": (
+        "LA LAME DE L'ANCÊTRE",
+        ["  Sokhna Diaw s'effondre. Les bougies s'éteignent une à une et les symboles Rab s'effacent des murs.",
+         "  Les Rab enchaînés se dispersent comme une brume. Le Cayor est délivré de son pacte.",
+         "  Mais en regardant son visage apaisé, tu te demandes si la justice qu'elle réclamait avait vraiment besoin de sang."]),
+    "parole": (
+        "LA PAROLE DU GRIOT",
+        ["  Samba Laobé raconte l'histoire du clan Diaw. Chaque mot dissout un enchantement.",
+         "  Sokhna Diaw s'agenouille. Les Rab quittent le sanctuaire en silence.",
+         "  Le Cayor retiendra ce jour : la mémoire a vaincu ce que le fer n'aurait pu abattre."]),
+    "priere": (
+        "LA VOIE DE LA FOI",
+        ["  La voix de Thierno Kounta s'élève dans la grotte. Les versets résonnent contre la roche noire.",
+         "  Le pacte se brise comme une corde trop tendue. Sokhna Diaw s'écroule, libérée et vide.",
+         "  L'Ordre veillera sur elle. Le Cayor est en paix — pour un temps."]),
+    "reconciliation": (
+        "LE RÈGNE DE NDÉYE FATOU",
+        ["  Tu poses la lettre scellée et les trois gris-gris aux pieds de Sokhna Diaw.",
+         "  Ndéye Fatou promet de rendre au clan Diaw les terres confisquées. Sokhna Diaw baisse enfin les mains.",
+         "  Le pacte est défait sans qu'une goutte de sang ne coule. Ndéye Fatou monte sur le trône de son père."]),
+}
+
+def _terminer_aventure(personnage, monde, cle_fin):
+    titre, lignes = FINS[cle_fin]
+    personnage._fin = cle_fin
+    zone = monde.obtenir_zone("sanctuaire_sokhna")
+    if zone:
+        zone["presents"] = []
+    afficher_message("", Fore.WHITE)
+    afficher_separateur()
+    afficher_lent(f"  ✦ FIN — {titre} ✦", Fore.YELLOW, delai=0.05)
+    afficher_separateur()
+    for l in lignes:
+        afficher_lent(l, Fore.WHITE, delai=0.03)
+        pause(0.5)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
+    afficher_message("  (Tu peux continuer à explorer, ou taper QUITTER pour fermer le jeu.)", Fore.GREEN)
+    afficher_separateur()
+
+def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
+    from combat import combat as lancer_combat
+    if getattr(personnage, "_fin", None):
+        afficher_message("  Le sanctuaire est silencieux. Sokhna Diaw n'est plus là.", Fore.WHITE)
+        return
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux.", Fore.WHITE, 0.03)
+    afficher_lent("  Sokhna Diaw : \"Tu es venu jusqu'ici. Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?\"", Fore.RED, 0.03)
+
+    while True:
+        options = [("armes", "Affronter Sokhna Diaw par les armes.")]
+        if gq.est_active("acte3_samba"):
+            options.append(("parole", "Laisser Samba Laobé parler. (La Parole du Griot)"))
+        if gq.est_active("acte3_marabout"):
+            options.append(("priere", "Briser le pacte par la prière. (La Voie de la Foi)"))
+        if gq.est_active("acte3_reconciliation"):
+            options.append(("reconciliation", "Négocier avec le document scellé et les trois gris-gris."))
+        options.append(("partir", "Quitter le sanctuaire pour l'instant."))
+        afficher_message("", Fore.WHITE)
+        for i, (_, txt) in enumerate(options, 1):
+            afficher_lent(f"  {i}. {txt}", Fore.GREEN, delai=0.02)
+        choix = demander_commande()
+        cle = None
+        if choix.isdigit() and 1 <= int(choix) <= len(options):
+            cle = options[int(choix) - 1][0]
+        else:
+            for k, txt in options:
+                if choix and choix in txt.lower():
+                    cle = k
+                    break
+        if cle is None:
+            afficher_message("  Choix invalide.", Fore.RED)
+            continue
+
+        if cle == "partir":
+            afficher_lent("  Tu recules. Sokhna Diaw te regarde partir sans bouger.", Fore.WHITE, 0.03)
+            return
+
+        if cle == "armes":
+            from combat import get_sous_type_arme
+            if get_sous_type_arme(inventaire) != "anti_sokhna":
+                afficher_lent("  ⚠  Ton arme ne peut pas blesser Sokhna Diaw : seule la Lame de l'Ancêtre le peut", Fore.RED, 0.03)
+                afficher_lent("  (Glaive sacré + plumes de Rab, à forger chez Tëgg Moussa). Combattre quand même ? (O/N)", Fore.RED, 0.03)
+                if demander_commande() not in ("o", "oui"):
+                    continue
+            decalage = 0
+            ibou = gpnj.pnj.get("prisonnier_ibou")
+            if ibou and ibou.relation == "Allié":
+                afficher_lent("  Ibou surgit de l'ombre et frappe Sokhna Diaw avant même que tu ne bouges !", Fore.GREEN, 0.03)
+                decalage = 12
+            afficher_lent("  Sokhna Diaw : \"Alors meurs, soldat.\"", Fore.RED, 0.03)
+            resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire,
+                                     degats_initiaux=decalage)
+            if resultat == "victoire":
+                gq.completer_objectif("acte3_ceddo", 2) if gq.est_active("acte3_ceddo") else None
+                _terminer_aventure(personnage, monde, "armes")
+                return
+            if _gerer_issue_combat(resultat, personnage, monde):
+                return
+            continue
+
+        if cle == "parole":
+            afficher_lent("  Samba Laobé s'avance, pose son tambour et commence à conter...", Fore.WHITE, 0.03)
+            gq.completer_objectif("acte3_samba", 2)
+            _terminer_aventure(personnage, monde, "parole")
+            return
+
+        if cle == "priere":
+            afficher_lent("  Thierno Kounta lève les mains. \"Au nom d'Allah, que ce pacte soit brisé.\"", Fore.WHITE, 0.03)
+            gq.completer_objectif("acte3_marabout", 2)
+            _terminer_aventure(personnage, monde, "priere")
+            return
+
+        if cle == "reconciliation":
+            manque = []
+            if not inventaire.possede("lettre_scellee"):
+                manque.append("la lettre scellée du Damel")
+            for n, c in enumerate(("gris_gris_1", "gris_gris_2", "gris_gris_3"), 1):
+                if not inventaire.possede(c):
+                    manque.append(f"le gris-gris n°{n}")
+            if manque:
+                afficher_lent("  Sokhna Diaw : \"Des mots ? Sans preuve ? Il te manque " + ", ".join(manque) + ".\"", Fore.RED, 0.03)
+                continue
+            gq.completer_objectif("acte3_reconciliation", 3)
+            _terminer_aventure(personnage, monde, "reconciliation")
+            return
+
+
+# ══════════════════════════════════════════════════════════════════════════
+#  TRAITEMENT DES COMMANDES
+# ══════════════════════════════════════════════════════════════════════════
+def traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj):
+    commande = commande.strip().lower()
+    if commande in ("se reposer", "reposer", "se reposer."):
+        commande = "repos"
+    try:
+        return _executer(commande, personnage, monde, inventaire, journal, gq, gpnj)
+    finally:
+        # Après chaque commande : objectifs rattrapés, passages d'acte, carte à jour
+        gq.synchroniser()
+        try:
+            from ui import get_interface
+            itf = get_interface()
+            if itf is not None and hasattr(itf, "rafraichir_carte"):
+                itf.rafraichir_carte(monde, personnage)
+            if itf is not None and hasattr(itf, "mettre_a_jour_joueur"):
+                itf.mettre_a_jour_joueur(personnage, inventaire, monde)
+        except Exception:
+            pass
+
+
+def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
+    action = COMMANDES.get(commande, None)
+
+    if action is None:
+        # ── PARLER ─────────────────────────────────────────────────────────
+        if commande.startswith("parler "):
+            nom_saisi = _norm(commande[7:].strip())
+            pnj_trouve = None
+            for cle, pnj in gpnj.pnj.items():
+                if pnj.zone == personnage.zone_actuelle and nom_saisi and nom_saisi in _norm(pnj.nom):
+                    pnj_trouve = cle
+                    break
+
+            if pnj_trouve is None and personnage.zone_actuelle == "sanctuaire_sokhna" and "sokhna" in nom_saisi:
+                scene_finale(personnage, monde, inventaire, journal, gq, gpnj)
+                return "ok"
+
+            if pnj_trouve:
+                _avant_dialogue(pnj_trouve, personnage, gq, gpnj)
+                gpnj.parler_a(pnj_trouve, personnage, inventaire, journal, gq)
+                _apres_dialogue(pnj_trouve, personnage, gq, gpnj)
+            else:
+                afficher_message("  Cette personne n'est pas ici.", Fore.RED)
+            return "ok"
+
+        # ── EXAMINER ───────────────────────────────────────────────────────
+        if commande.startswith("examiner ") or commande.startswith("x "):
+            terme = commande.split(" ", 1)[1].strip()
+            zone = monde.obtenir_zone(personnage.zone_actuelle)
+            cle_trouvee = _trouver_objet_zone(terme, zone, inventaire)
+            if not cle_trouvee:
+                afficher_message(f"  Vous ne voyez pas '{terme}' ici.", Fore.RED)
+                return "ok"
+            objet = inventaire.obtenir_objet(cle_trouvee)
+            if not objet:
+                afficher_message(f"  Vous examinez {cle_trouvee}.", Fore.WHITE)
+                return "ok"
+            afficher_message(f"  {objet['description']}", Fore.WHITE)
+            journal.ajouter_indice(objet['description'], zone['nom'])
+
+            if personnage.zone_actuelle == "appartements_damel":
+                if gq.est_active("enquete_meurtre"):
+                    gq.completer_objectif("enquete_meurtre", 2)
+                if gq.est_active("trouver_document"):
+                    gq.completer_objectif("trouver_document", 0)
+                    gq.completer_objectif("trouver_document", 1)
+
+            if cle_trouvee == "gris_gris_2" and personnage.zone_actuelle == "foret_thies":
+                _recuperer_gris_gris_2(personnage, monde, zone, inventaire, journal, gq)
+            elif cle_trouvee == "gris_gris_3" and personnage.zone_actuelle == "bords_fleuve":
+                _recuperer_gris_gris_3(personnage, monde, zone, inventaire, journal, gq)
+            elif cle_trouvee == "gris_gris_1":
+                afficher_message("  (Tape PRENDRE GRIS-GRIS pour le ramasser.)", Fore.YELLOW)
+            return "ok"
+
+        # ── UTILISER / ÉQUIPER ────────────────────────────────────────────
+        if commande.startswith("utiliser ") or commande.startswith("equiper "):
+            verbe, nom_saisi = commande.split(" ", 1)
+            nom_saisi = _norm(nom_saisi.strip())
+            objet_trouve = None
+            for cle, objet in inventaire.catalogue.items():
+                if nom_saisi in _norm(objet["nom"]) or nom_saisi in cle.lower():
+                    if inventaire.possede(cle):
+                        objet_trouve = cle
+                        break
+            if not objet_trouve:
+                afficher_message(f"  Vous ne possédez pas '{nom_saisi}'.", Fore.RED)
+            elif verbe == "utiliser":
+                inventaire.utiliser(objet_trouve, personnage)
+            else:
+                inventaire.equiper(objet_trouve)
+            return "ok"
+
+        # ── PRENDRE ────────────────────────────────────────────────────────
+        if commande.startswith("prendre "):
+            terme = commande[8:].strip()
+            zone = monde.obtenir_zone(personnage.zone_actuelle)
+            cle_trouvee = _trouver_objet_zone(terme, zone, inventaire)
+            if not cle_trouvee:
+                afficher_message(f"  Vous ne voyez pas '{terme}' ici.", Fore.RED)
+                return "ok"
+            objet = inventaire.obtenir_objet(cle_trouvee)
+            if not objet or objet.get("type") == "indice":
+                afficher_message("  Cet objet ne peut pas être pris.", Fore.RED)
+                return "ok"
+            if cle_trouvee in ("gris_gris_2", "gris_gris_3"):
+                afficher_message("  Utilise EXAMINER pour interagir avec cet objet.", Fore.YELLOW)
+                return "ok"
+            if cle_trouvee == "lettre_scellee" and not (gq.est_active("trouver_document") or gq.est_terminee("trouver_document")):
+                afficher_message("  Tu examines la lettre mais tu ne sais pas encore ce que tu cherches.", Fore.YELLOW)
+                afficher_message("  (Ndéye Fatou, au palais, pourrait t'en dire plus.)", Fore.YELLOW)
+                return "ok"
+            if inventaire.ajouter(cle_trouvee):
+                zone["objets"].remove(cle_trouvee)
+                afficher_message(f"  Vous ramassez : {objet['nom']}.", Fore.GREEN)
+            return "ok"
+
+        # ── LAISSER ────────────────────────────────────────────────────────
+        if commande.startswith("laisser "):
+            terme = _norm(commande[8:].strip())
+            objet_trouve = None
+            for cle, objet in inventaire.catalogue.items():
+                if terme in _norm(objet["nom"]) or terme in cle.lower():
+                    if inventaire.possede(cle):
+                        objet_trouve = (cle, objet)
+                        break
+            if objet_trouve:
+                cle_obj, objet = objet_trouve
+                if objet.get("objet_quete"):
+                    afficher_message("  Les objets de quête ne peuvent pas être abandonnés.", Fore.RED)
+                else:
+                    afficher_lent(f"  Abandonner {objet['nom']} définitivement ? Il disparaîtra. (O/N)",
+                                  Fore.YELLOW, delai=0.03)
+                    if demander_commande() in ("o", "oui"):
+                        inventaire.retirer(cle_obj)
+                        afficher_message(f"  Vous abandonnez {objet['nom']}.", Fore.WHITE)
+                    else:
+                        afficher_message("  Vous le gardez.", Fore.WHITE)
+            else:
+                afficher_message(f"  Vous ne portez pas '{terme}'.", Fore.RED)
+            return "ok"
+
+        afficher_message("Commande inconnue. Tapez AIDE.", Fore.RED)
+        return "ok"
+
+    match action:
+        case "nord" | "sud" | "est" | "ouest":
+            zone_actuelle = monde.obtenir_zone(personnage.zone_actuelle)
+            dest_cle = zone_actuelle.get("sorties", {}).get(action) if zone_actuelle else None
+            if not dest_cle:
+                monde.se_deplacer(personnage, action, inventaire)
+                return "ok"
+            dest = monde.obtenir_zone(dest_cle)
+            cle_requise = dest.get("cle_requise") if dest else None
+            if cle_requise and not inventaire.possede(cle_requise):
+                afficher_message("  Cette porte est verrouillée. Il te faut la clé de fer.", Fore.RED)
+                afficher_message("  (Le Commandant Ibrahima pourrait te la confier s'il te fait confiance.)", Fore.YELLOW)
+                return "ok"
+            if dest["acte_requis"] <= personnage.acte and dest_cle == "sanctuaire_sokhna" \
+               and not getattr(personnage, "_fin", None):
+                afficher_lent("  ⚠  Le sanctuaire de Sokhna Diaw. Face à elle, la fuite sera impossible : il faudra l'affronter ou la convaincre.", Fore.RED, delai=0.04)
+                afficher_lent("  Es-tu prêt (PV au maximum, arme sacrée, alliés) ? Entrer ? (O/N)", Fore.YELLOW, delai=0.03)
+                if demander_commande() not in ("o", "oui"):
+                    afficher_lent("  Tu t'arrêtes devant l'entrée.", Fore.WHITE)
+                    return "ok"
+            deplace = monde.se_deplacer(personnage, action, inventaire)
+            if deplace:
+                if personnage.zone_actuelle == "quartier_forgerons" and gq.est_active("apprehender_suspect"):
+                    gq.completer_objectif("apprehender_suspect", 0)
+                if personnage.zone_actuelle == "prison_royale":
+                    if not gq.est_active("nourrir_ibou") and not gq.est_terminee("nourrir_ibou"):
+                        gq.activer_quete("nourrir_ibou")
+                if personnage.zone_actuelle == "appartements_damel" and gq.est_active("trouver_document"):
+                    gq.completer_objectif("trouver_document", 0)
+                if personnage.zone_actuelle == "sanctuaire_sokhna":
+                    gq.synchroniser()
+                    scene_finale(personnage, monde, inventaire, journal, gq, gpnj)
+
+        case "regarder":
+            monde.afficher_zone(personnage.zone_actuelle)
+
+        case "inventaire":
+            inventaire.afficher(personnage.nom, personnage.or_pieces)
+
+        case "journal":
+            journal.afficher_indices()
+            gq.afficher_quetes_actives()
+
+        case "stats":
+            personnage.afficher_stats()
+
+        case "lexique":
+            journal.afficher_lexique()
+
+        case "carte":
+            from carte import afficher_carte
+            afficher_carte(monde, personnage)
+
+        case "vitesse":
+            import ui
+            niveau = ui.basculer_vitesse()
+            afficher_message(f"  Vitesse du texte : {niveau}. (VITESSE pour changer ; taper une touche affiche le texte d'un coup.)", Fore.GREEN)
+
+        case "repos":
+            if personnage.zone_actuelle != "auberge":
+                afficher_message("  Tu ne peux te reposer qu'à l'Auberge de Mbacké.", Fore.RED)
+            elif personnage.pv >= personnage.pv_max:
+                afficher_message("  Mariama : \"Tu as bonne mine, soldat. Pas besoin de repos.\"", Fore.WHITE)
+            else:
+                afficher_lent("  Mariama t'installe près du feu avec un bol de thé brûlant.", Fore.WHITE, 0.03)
+                pause(1)
+                personnage.pv = personnage.pv_max
+                afficher_lent(f"  Tu te réveilles reposé. PV : {personnage.pv}/{personnage.pv_max}.", Fore.GREEN, 0.03)
+                afficher_message("  (N'oublie pas SAUVEGARDER.)", Fore.YELLOW)
+
+        case "forger":
+            _forger(personnage, monde, inventaire, journal, gq)
+
+        case "copier":
+            from ui import get_interface, MODE_DEV
+            itf = get_interface()
+            if MODE_DEV and itf is not None and hasattr(itf, "copier_session"):
+                itf.copier_session()
+            else:
+                afficher_message("  Commande inconnue. Tapez AIDE.", Fore.RED)
+
+        case "aide":
+            afficher_aide()
+
+        case "parler":
+            afficher_message("  Parler à qui ? Exemple : PARLER SAMBA", Fore.YELLOW)
+
+        case "examiner":
+            afficher_message("  Examiner quoi ? Exemple : EXAMINER PANNEAU", Fore.YELLOW)
+
+        case "sauvegarder":
+            sauvegarder(personnage, inventaire, journal, gq, gpnj, monde)
+            try:
+                from music import jouer_son
+                jouer_son("save")
+            except Exception:
+                pass
+            afficher_lent("Partie sauvegardée.", Fore.GREEN)
+
+        case "quitter":
+            afficher_message("", Fore.WHITE)
+            afficher_lent("  Voulez-vous sauvegarder avant de quitter ? (O/N)", Fore.YELLOW, delai=0.03)
+            rep = demander_commande().lower()
+            if rep in ("o", "oui"):
+                sauvegarder(personnage, inventaire, journal, gq, gpnj, monde)
+                afficher_lent("  Partie sauvegardée.", Fore.GREEN)
+            afficher_lent("  À bientôt dans le Cayor.", Fore.YELLOW)
+            return "quitter"
+
+    return "ok"
+
+
+# ══════════════════════════════════════════════════════════════════════════
+#  EFFETS AVANT / APRÈS UN DIALOGUE
+# ══════════════════════════════════════════════════════════════════════════
+def _avant_dialogue(cle_pnj, personnage, gq, gpnj):
+    """Ibou apprend sa libération avant que le dialogue ne s'ouvre."""
+    if cle_pnj == "prisonnier_ibou" and gq.est_terminee("apprehender_suspect") and gq.est_active("liberer_ibou"):
+        ibou = gpnj.pnj["prisonnier_ibou"]
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Le Gardien Oumar ouvre la cellule : l'ordre de libération est tombé.", Fore.WHITE, 0.03)
+        afficher_lent("  Ibou ferme les yeux un instant. \"Libre... Xam nga, je n'y croyais plus. Merci, soldat. Tu as ma parole — je témoignerai.\"", Fore.WHITE, 0.03)
+        gq.completer_objectif("liberer_ibou", 2)
+        if ibou.relation == "Neutre":
+            ibou.ameliorer_relation()
+
+def _apres_dialogue(cle_pnj, personnage, gq, gpnj):
+    # Rencontre des chefs de faction (quête « Choisir ton camp »)
+    _cocher_faction_rencontree(cle_pnj, gq)
+
+    # Annonce de l'arrestation au Commandant (apprehender_suspect, objectif 3)
+    if cle_pnj == "commandant_ibrahima" and gq.est_active("apprehender_suspect"):
+        objs = gq.quetes_actives["apprehender_suspect"]["quete"]["objectifs"]
+        if objs[2].get("complete") and not objs[3].get("complete"):
+            afficher_lent("  Ibrahima : \"Birane est arrêté ? Bien. Je lève l'ordre de détention d'Ibou. Il est libre.\"", Fore.WHITE, 0.03)
+            journal_ = getattr(gq, "_journal", None)
+            if journal_:
+                journal_.ajouter_indice("Ibrahima a levé l'ordre de détention d'Ibou — Ibou est libre", "palais_royal")
+            gq.completer_objectif("apprehender_suspect", 3)
+
+    # Interroger Moussa (apprehender_suspect, objectif 1)
+    if cle_pnj == "tegg_moussa" and gq.est_active("apprehender_suspect"):
+        gq.completer_objectif("apprehender_suspect", 1)
+
+
+def _cocher_faction_rencontree(cle_pnj, gq):
+    mapping = {
+        "demba_watt":     0,
+        "thierno_kounta": 1,
+        "ndeye_fatou":    2,
+    }
+    if cle_pnj in mapping and gq.est_active("choisir_faction"):
+        gq.completer_objectif("choisir_faction", mapping[cle_pnj])
+
+
+def afficher_commandes_bas():
+    afficher_message(
+        "aide | n s e o | regarder | examiner | prendre | parler [nom] | inventaire | journal | carte | quitter",
+        Fore.YELLOW
+    )
+
+def boucle_jeu(personnage, monde, inventaire, journal, gq, gpnj):
+    monde.afficher_zone(personnage.zone_actuelle)
+    monde.zones[personnage.zone_actuelle]["visite"] = True
+    gq.synchroniser()
+    try:
+        from ui import get_interface
+        itf0 = get_interface()
+        if itf0 is not None and hasattr(itf0, "mettre_a_jour_joueur"):
+            itf0.mettre_a_jour_joueur(personnage, inventaire, monde)
+        if itf0 is not None and hasattr(itf0, "rafraichir_carte"):
+            itf0.rafraichir_carte(monde, personnage)
+    except Exception:
+        pass
+    try:
+        while True:
+            # La barre de commandes est déjà affichée en bas de la fenêtre
+            from ui import get_interface as _gi
+            if not _gi():
+                afficher_commandes_bas()
+            commande = demander_commande()
+            resultat = traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
+            if resultat == "quitter":
+                break
+    except FinDePartie as fin:
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  ✦ FIN DE LA PARTIE ✦", Fore.RED, delai=0.05)
+        if fin.raison == "mort":
+            afficher_lent("  Le Cayor n'aura pas son héros.", Fore.RED, delai=0.04)
+        afficher_lent("  [ Tape Entrée pour fermer le jeu ]", Fore.GREEN, delai=0.03)
+        try:
+            demander_commande()
+        except Exception:
+            pass
+    try:
+        from ui import get_interface
+        interface = get_interface()
+        if interface and hasattr(interface, "root") and interface.root is not None:
+            interface.root.after(0, interface.root.destroy)
+    except Exception:
+        pass
+
+if __name__ == "__main__":
+    from creation import creer_personnage, afficher_prologue
+    p = creer_personnage()
+    afficher_prologue(p)
+    monde, inv, j, gq, gpnj = initialiser_jeu(p)
+    boucle_jeu(p, monde, inv, j, gq, gpnj)

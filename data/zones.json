@@ -1,0 +1,524 @@
+{
+  "palais_royal": {
+    "nom": "Palais Royal de Mbacké",
+    "description": "Les murs de banco ocre brillent sous le soleil matinal. Des gardes en armure te regardent avec méfiance depuis que la nouvelle de la mort du Damel s'est répandue.",
+    "sorties": {
+      "nord": "appartements_damel",
+      "sud": "prison_royale",
+      "ouest": "quartier_nobles"
+    },
+    "presents": [
+      "Commandant Ibrahima",
+      "Servante Rokhaya",
+      "Ndéye Fatou"
+    ],
+    "objets": [],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false
+  },
+  "appartements_damel": {
+    "nom": "Appartements Privés du Damel",
+    "description": "La chambre du Damel assassiné. Les bougies sont encore allumées. Une odeur de sang et d'encens mêlés. La scène de crime est intacte. Cherche bien — les indices sont ici.",
+    "sorties": {
+      "sud": "palais_royal"
+    },
+    "presents": [],
+    "objets": [
+      "lettre_scellee",
+      "bougie_renversee",
+      "gris_gris_1"
+    ],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": "cle_fer",
+    "visite": false
+  },
+  "mosquee": {
+    "nom": "La Mosquée",
+    "description": "Une mosquée en banco, simple et solennelle. Thierno Kounta y enseigne chaque matin. L'odeur d'encens flotte dans l'air.",
+    "sorties": {
+      "nord": "route_thies",
+      "sud": "place_marche"
+    },
+    "presents": [
+      "Thierno Kounta",
+      "Mourtada"
+    ],
+    "objets": [],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false
+  },
+  "quartier_nobles": {
+    "nom": "Quartier des Nobles",
+    "description": "De grandes demeures en banco blanc bordent la rue. Des hommes en boubou brodé te regardent passer avec méfiance. Demba Watt réside ici.",
+    "sorties": {
+      "ouest": "place_marche",
+      "est": "palais_royal"
+    },
+    "presents": [
+      "Demba Watt",
+      "Noble Amadou"
+    ],
+    "objets": [],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "garde_palais",
+          0.05
+        ]
+      ],
+      "guerrier": [
+        [
+          "garde_palais",
+          0.15
+        ]
+      ],
+      "damel": [
+        [
+          "garde_palais",
+          0.25
+        ]
+      ]
+    }
+  },
+  "quartier_forgerons": {
+    "nom": "Quartier des Forgerons",
+    "description": "Le bruit des enclumes résonne dans la rue étroite. La chaleur des forges est étouffante. Le Tëgg local travaille sans relâche.",
+    "sorties": {
+      "nord": "place_marche",
+      "sud": "port_dakar"
+    },
+    "presents": [
+      "Tëgg Moussa",
+      "Birane"
+    ],
+    "objets": [
+      "enclume"
+    ],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false
+  },
+  "place_marche": {
+    "nom": "Place du Marché",
+    "description": "Le brouhaha des marchands couvre les rumeurs sur la mort du Damel. Tout le monde chuchote. Samba Laobé est assis près d'un étal de tissus.",
+    "sorties": {
+      "nord": "mosquee",
+      "ouest": "auberge",
+      "est": "quartier_nobles",
+      "sud": "quartier_forgerons"
+    },
+    "presents": [
+      "Samba Laobé",
+      "Marchande Mame Diarra",
+      "Marchand Baye Ibou",
+      "Marchand Kofi"
+    ],
+    "objets": [
+      "panneau_affichage",
+      "caillou_marche"
+    ],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false
+  },
+  "auberge": {
+    "nom": "Auberge de Mbacké",
+    "description": "Une salle basse et enfumée. Mariama sert du thé chaud. C'est ici que tu peux te reposer et sauvegarder ta progression. Tape SAUVEGARDER.",
+    "sorties": {
+      "est": "place_marche"
+    },
+    "presents": [
+      "Aubergiste Mariama"
+    ],
+    "objets": [
+      "carnet_comptes"
+    ],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false
+  },
+  "prison_royale": {
+    "nom": "Prison Royale",
+    "description": "Des cellules sombres taillées dans la latérite. Un gardien somnole près de l'entrée. Un témoin clé y est enfermé.",
+    "sorties": {
+      "nord": "palais_royal"
+    },
+    "presents": [
+      "Gardien Oumar",
+      "Prisonnier Ibou"
+    ],
+    "objets": [],
+    "ennemis": [],
+    "acte_requis": 1,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "sbire_guilde",
+          0.0
+        ]
+      ],
+      "guerrier": [
+        [
+          "sbire_guilde",
+          0.1
+        ]
+      ],
+      "damel": [
+        [
+          "sbire_guilde",
+          0.2
+        ]
+      ]
+    }
+  },
+  "route_thies": {
+    "nom": "Route de Thiès",
+    "description": "Une piste de latérite rouge qui serpente entre les baobabs. Le vent du Sahel soulève la poussière. Des sbires de la Guilde patrouillent — méfie-toi.",
+    "sorties": {
+      "nord": "foret_thies",
+      "sud": "mosquee"
+    },
+    "presents": [],
+    "objets": [],
+    "ennemis": [
+      "sbire_guilde"
+    ],
+    "acte_requis": 2,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "sbire_guilde",
+          0.1
+        ],
+        [
+          "homme_main_guilde",
+          0.1
+        ]
+      ],
+      "guerrier": [
+        [
+          "sbire_guilde",
+          0.2
+        ],
+        [
+          "homme_main_guilde",
+          0.15
+        ]
+      ],
+      "damel": [
+        [
+          "sbire_guilde",
+          0.3
+        ],
+        [
+          "homme_main_guilde",
+          0.25
+        ]
+      ]
+    }
+  },
+  "foret_thies": {
+    "nom": "Forêt de Thiès",
+    "description": "Une forêt dense et silencieuse. Les arbres filtrent la lumière en faisceaux dorés. Quelque chose brille entre les racines d'un vieux fromager.",
+    "sorties": {
+      "nord": "hautes_terres",
+      "sud": "route_thies"
+    },
+    "presents": [],
+    "objets": [
+      "gris_gris_2"
+    ],
+    "ennemis": [],
+    "acte_requis": 2,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "lion_foret",
+          0.1
+        ],
+        [
+          "serpent_venimeux",
+          0.2
+        ],
+        [
+          "singe_agressif",
+          0.3
+        ]
+      ],
+      "guerrier": [
+        [
+          "lion_foret",
+          0.2
+        ],
+        [
+          "serpent_venimeux",
+          0.3
+        ],
+        [
+          "singe_agressif",
+          0.4
+        ]
+      ],
+      "damel": [
+        [
+          "lion_foret",
+          0.35
+        ],
+        [
+          "serpent_venimeux",
+          0.4
+        ],
+        [
+          "singe_agressif",
+          0.5
+        ]
+      ]
+    }
+  },
+  "hautes_terres": {
+    "nom": "Hautes Terres",
+    "description": "Un plateau balayé par le vent. La végétation se raréfie. La nuit, des Rab errants attaquent sans prévenir. Sois prêt.",
+    "sorties": {
+      "sud": "foret_thies",
+      "ouest": "bords_fleuve"
+    },
+    "presents": [],
+    "objets": [
+      "fragment_fer_sacre",
+      "minerai_hautes_terres"
+    ],
+    "ennemis": [
+      "rab_mauvais"
+    ],
+    "acte_requis": 2,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "loup_garou",
+          0.1
+        ],
+        [
+          "rab_mauvais",
+          0.1
+        ]
+      ],
+      "guerrier": [
+        [
+          "loup_garou",
+          0.2
+        ],
+        [
+          "rab_mauvais",
+          0.2
+        ]
+      ],
+      "damel": [
+        [
+          "loup_garou",
+          0.3
+        ],
+        [
+          "rab_mauvais",
+          0.35
+        ]
+      ]
+    }
+  },
+  "bords_fleuve": {
+    "nom": "Bords du Fleuve Sénégal",
+    "description": "Le fleuve coule lentement sous le soleil de plomb. Des pêcheurs Peuls remontent leurs filets. Le troisième gris-gris est quelque part sous les eaux.",
+    "sorties": {
+      "est": "hautes_terres"
+    },
+    "presents": [
+      "Pêcheur Alioune"
+    ],
+    "objets": [
+      "gris_gris_3",
+      "eau_fleuve_sacree"
+    ],
+    "ennemis": [],
+    "acte_requis": 2,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false
+  },
+  "port_dakar": {
+    "nom": "Port de Dakar",
+    "description": "L'air sent le sel et le poisson séché. Des pirogues colorées se balancent sur l'eau. Le clan Diaw vit ici depuis des générations.",
+    "sorties": {
+      "nord": "quartier_forgerons",
+      "ouest": "village_lebou",
+      "sud": "falaises_dakar"
+    },
+    "presents": [
+      "Vieux Témoin Abdou"
+    ],
+    "objets": [],
+    "ennemis": [],
+    "acte_requis": 2,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "sbire_guilde",
+          0.1
+        ]
+      ],
+      "guerrier": [
+        [
+          "sbire_guilde",
+          0.2
+        ],
+        [
+          "cultiste",
+          0.1
+        ]
+      ],
+      "damel": [
+        [
+          "sbire_guilde",
+          0.3
+        ],
+        [
+          "cultiste",
+          0.2
+        ]
+      ]
+    }
+  },
+  "village_lebou": {
+    "nom": "Village Lébou",
+    "description": "Un village de pêcheurs sur la presqu'île. Les habitants te regardent avec méfiance. La guérisseuse connaît le passé de Sokhna Diaw.",
+    "sorties": {
+      "est": "port_dakar"
+    },
+    "presents": [
+      "Guérisseuse Ndèye"
+    ],
+    "objets": [],
+    "ennemis": [],
+    "acte_requis": 2,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "cultiste",
+          0.05
+        ]
+      ],
+      "guerrier": [
+        [
+          "cultiste",
+          0.15
+        ]
+      ],
+      "damel": [
+        [
+          "cultiste",
+          0.25
+        ]
+      ]
+    }
+  },
+  "falaises_dakar": {
+    "nom": "Falaises de Dakar",
+    "description": "Des falaises de basalte noir plongent dans l'océan. Le vent hurle. Un exécuteur de la Guilde garde le passage vers le sanctuaire.",
+    "sorties": {
+      "nord": "port_dakar",
+      "sud": "sanctuaire_sokhna"
+    },
+    "presents": [],
+    "objets": [],
+    "ennemis": [
+      "executeur_guilde"
+    ],
+    "acte_requis": 3,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false,
+    "ennemis_aleatoires": {
+      "initie": [
+        [
+          "aigle_falaise",
+          0.15
+        ],
+        [
+          "serpent_venimeux",
+          0.2
+        ]
+      ],
+      "guerrier": [
+        [
+          "aigle_falaise",
+          0.25
+        ],
+        [
+          "serpent_venimeux",
+          0.3
+        ]
+      ],
+      "damel": [
+        [
+          "aigle_falaise",
+          0.4
+        ],
+        [
+          "serpent_venimeux",
+          0.45
+        ]
+      ]
+    }
+  },
+  "sanctuaire_sokhna": {
+    "nom": "Sanctuaire de Sokhna Diaw",
+    "description": "Une grotte immense sous les falaises. Des centaines de bougies éclairent les murs couverts de symboles Rab. Sokhna Diaw t'attend au centre.",
+    "sorties": {
+      "nord": "falaises_dakar"
+    },
+    "presents": [
+      "Sokhna Diaw"
+    ],
+    "objets": [],
+    "ennemis": [],
+    "acte_requis": 3,
+    "faction_requise": null,
+    "cle_requise": null,
+    "visite": false
+  }
+}

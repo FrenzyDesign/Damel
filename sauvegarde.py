@@ -1,0 +1,223 @@
+import json
+import os
+import sys
+
+from colorama import Fore
+
+from inventaire import Inventaire
+from journal import Journal
+from monde import Monde
+from personnage import Personnage
+from pnj import GestionnairePNJ
+from quetes import GestionnaireQuetes
+from ui import afficher_lent, afficher_message
+from utils import chemin_ressource
+
+
+def _chemin_sauvegarde():
+    """
+    Chemin du fichier sauvegarde.
+    Dans l'exe, on écrit à côté de l'exe (pas dans _MEIPASS qui est temporaire).
+    En développement, dans le dossier du projet.
+    """
+    if hasattr(sys, '_MEIPASS'):
+        # Dossier de l'exe lui-même
+        return os.path.join(os.path.dirname(sys.executable), "sauvegarde.json")
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "sauvegarde.json")
+
+
+def _cle_objet(inventaire, objet):
+    for cle, o in inventaire.catalogue.items():
+        if o is objet or o["nom"] == objet["nom"]:
+            return cle
+    return None
+
+
+def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, monde):
+    data = {
+        "version": 5,
+        "personnage": {
+            "nom":          personnage.nom,
+            "genre":        personnage.genre,
+            "race":         personnage.race,
+            "classe":       personnage.classe,
+            "difficulte":   personnage.difficulte,
+            "niveau":       personnage.niveau,
+            "xp":           personnage.xp,
+            "pv":           personnage.pv,
+            "pv_max":       personnage.pv_max,
+            "or_pieces":    personnage.or_pieces,
+            "faction":      personnage.faction,
+            "relations_trahies": sorted(getattr(personnage, '_relations_trahies', set())),
+            "achats_gratuits_thierno": getattr(personnage, '_achats_gratuits_thierno', 0),
+            "ingredients_achetes": getattr(personnage, '_ingredients_achetes', False),
+            "tissu_samba_achete": getattr(personnage, '_tissu_samba_achete', False),
+            "tissu_demande": getattr(personnage, '_tissu_demande', False),
+            "bouclier": getattr(personnage, '_bouclier', 0),
+            "fin": getattr(personnage, '_fin', None),
+            "escorte_active": getattr(personnage, '_escorte_active', False),
+            "acte":         personnage.acte,
+            "zone_actuelle":personnage.zone_actuelle,
+            "stats":        personnage.stats,
+        },
+        "inventaire": {
+            "objets":       [o["nom"] for o in inventaire.objets],
+            "cles":         [_cle_objet(inventaire, o) for o in inventaire.objets],
+            "arme_equipee": inventaire.arme_equipee,
+            "armure_equipee": inventaire.armure_equipee,
+        },
+        "journal": {
+            "indices": journal.indices,
+            "quetes":  journal.quetes,
+            "lexique": journal.lexique,
+        },
+        "quetes_actives": gestionnaire_quetes.quetes_actives,
+        "zone_visitees": {
+            cle: zone.get("visite", False)
+            for cle, zone in monde.zones.items()
+        },
+        "pnj_etat": {
+            cle: {
+                "relation": pnj.relation,
+                "zone": pnj.zone,
+                "options_utilisees": {
+                    rel: sorted(opts)
+                    for rel, opts in pnj.options_utilisees.items()
+                }
+            }
+            for cle, pnj in gpnj.pnj.items()
+        },
+        "zones_etat": {
+            cle: {
+                "ennemis_actifs": zone.get("ennemis_actifs", True),
+                "objets": list(zone.get("objets", [])),
+                "presents": list(zone.get("presents", [])),
+                "gardien_vaincu": zone.get("gardien_vaincu", False),
+            }
+            for cle, zone in monde.zones.items()
+        }
+    }
+    chemin = _chemin_sauvegarde()
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def _lire():
+    with open(_chemin_sauvegarde(), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj):
+    """Applique une sauvegarde sur des objets existants (chargement ET rechargement après défaite)."""
+    p = save["personnage"]
+    for champ in ("niveau", "xp", "pv", "pv_max", "or_pieces", "faction", "acte", "zone_actuelle", "stats"):
+        setattr(personnage, champ, p[champ])
+    personnage._relations_trahies = set(p.get("relations_trahies", []))
+    personnage._achats_gratuits_thierno = p.get("achats_gratuits_thierno", 0)
+    personnage._ingredients_achetes = p.get("ingredients_achetes", False)
+    personnage._tissu_samba_achete = p.get("tissu_samba_achete", False)
+    personnage._tissu_demande = p.get("tissu_demande", False)
+    personnage._bouclier = p.get("bouclier", 0)
+    personnage._fin = p.get("fin")
+    personnage._escorte_active = p.get("escorte_active", False)
+
+    inventaire.objets = []
+    inventaire.poids_actuel = 0
+    cles = save["inventaire"].get("cles")
+    if cles:                         # sauvegardes récentes : par clé (fiable)
+        for cle in cles:
+            objet = inventaire.catalogue.get(cle)
+            if objet:
+                inventaire.objets.append(objet)
+                inventaire.poids_actuel += objet["poids"]
+    else:                            # anciennes sauvegardes : par nom
+        for nom_objet in save["inventaire"]["objets"]:
+            for cle, objet in inventaire.catalogue.items():
+                if objet["nom"] == nom_objet:
+                    inventaire.objets.append(objet)
+                    inventaire.poids_actuel += objet["poids"]
+                    break
+    inventaire.arme_equipee   = save["inventaire"]["arme_equipee"]
+    inventaire.armure_equipee = save["inventaire"]["armure_equipee"]
+
+    journal.indices = save["journal"]["indices"]
+    journal.quetes  = save["journal"]["quetes"]
+    journal.lexique = save["journal"]["lexique"]
+
+    gq.quetes_actives = save["quetes_actives"]
+
+    for cle, etat in save.get("pnj_etat", {}).items():
+        pnj = gpnj.pnj.get(cle)
+        if pnj:
+            pnj.relation = etat["relation"]
+            pnj.zone = etat.get("zone", pnj.zone)
+            pnj.options_utilisees = {rel: set(opts) for rel, opts in etat.get("options_utilisees", {}).items()}
+
+    for cle, visite in save.get("zone_visitees", {}).items():
+        if cle in monde.zones:
+            monde.zones[cle]["visite"] = visite
+    for cle, etat in save.get("zones_etat", {}).items():
+        z = monde.zones.get(cle)
+        if z is None:
+            continue
+        z["ennemis_actifs"] = etat.get("ennemis_actifs", True)
+        if "objets" in etat:
+            z["objets"] = list(etat["objets"])
+        if "presents" in etat:
+            z["presents"] = list(etat["presents"])
+        if etat.get("gardien_vaincu"):
+            z["gardien_vaincu"] = True
+
+
+def charger(monde: Monde):
+    if not sauvegarde_existe():
+        return None
+    save = _lire()
+    p = save["personnage"]
+    personnage = Personnage(p["nom"], p["genre"], p["race"], p["classe"], p["difficulte"])
+    inventaire = Inventaire()
+    journal = Journal()
+    gq = GestionnaireQuetes()
+    gpnj = GestionnairePNJ()
+    appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
+    from jeu import lier_session
+    lier_session(personnage, monde, inventaire, journal, gq, gpnj)
+    return (personnage, inventaire, journal, gq, gpnj)
+
+
+def recharger_en_place(personnage, monde, inventaire, journal, gq, gpnj):
+    """Défaite en mode Guerrier : recharge la sauvegarde dans les objets déjà en jeu."""
+    try:
+        appliquer_sauvegarde(_lire(), personnage, monde, inventaire, journal, gq, gpnj)
+        return True
+    except Exception:
+        return False
+
+
+def sauvegarde_existe():
+    return os.path.exists(_chemin_sauvegarde())
+
+
+def afficher_resume_sauvegarde():
+    if not sauvegarde_existe():
+        afficher_message("Aucune sauvegarde trouvée.", Fore.RED)
+        return
+    with open(_chemin_sauvegarde(), encoding="utf-8") as f:
+        save = json.load(f)
+    p = save["personnage"]
+    afficher_lent("Une aventure sauvegardée a été trouvée :", Fore.YELLOW)
+    afficher_lent(f"{p['nom']} — {p['classe']} {p['race']}, Niveau {p['niveau']}", Fore.GREEN)
+    afficher_lent(f"PV {p['pv']}/{p['pv_max']} | {p['or_pieces']} pièces d'or | Acte {p['acte']}", Fore.GREEN)
+    try:
+        with open(chemin_ressource("data/zones.json"), encoding="utf-8") as fz:
+            nom_zone = json.load(fz).get(p['zone_actuelle'], {}).get("nom", p['zone_actuelle'])
+    except Exception:
+        nom_zone = p['zone_actuelle']
+    afficher_lent(f"Dernière zone : {nom_zone}", Fore.GREEN)
+    afficher_lent("[C] Continuer   [N] Nouveau personnage", Fore.YELLOW)
+
+
+def supprimer_sauvegarde():
+    chemin = _chemin_sauvegarde()
+    if os.path.exists(chemin):
+        os.remove(chemin)

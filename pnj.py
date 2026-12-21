@@ -1,0 +1,1269 @@
+import json
+import time
+from colorama import Fore
+from ui import afficher_lent, afficher_message, afficher_separateur, demander_commande, pause
+from utils import chemin_ressource
+from music import jouer_musique, reprendre_musique_zone
+
+NOMS_FACTIONS = {
+    "ceddos":    "Les Ceddos de Watt",
+    "marabouts": "L'Ordre de Thierno Kounta",
+    "sans_nom":  "Les Sans-nom de Ndéye Fatou",
+    "rab":       "Les Rab",
+}
+
+OBJECTIFS_ENQUETE_AUTO = {
+    "commandant_ibrahima": 0,
+    "servante_rokhaya":    1,
+    "samba_laobe":         3,
+}
+
+RESTRICTIONS_FACTION = {
+    "ceddos":    ["Marabout"],
+    "marabouts": ["Ceddo"],
+    "sans_nom":  [],
+    "rab":       [],
+}
+
+
+class PNJ:
+    def __init__(self, cle, data):
+        self.cle = cle
+        self.nom = data["nom"]
+        self.zone = data["zone"]
+        self.relation = data["relation"]
+        self.faction = data["faction"]
+        self.dialogues = data["dialogues"]
+        self.options_utilisees = {}
+        self.restriction_classe = data.get("restriction_classe", [])
+        self.dialogue_classe_hostile = data.get("dialogue_classe_hostile", {})
+
+    def est_hostile_a_classe(self, personnage):
+        return personnage.classe in self.restriction_classe
+
+    def obtenir_dialogue_actuel(self):
+        return self.dialogues.get(self.relation, {})
+
+    def _evaluer_condition(self, option, personnage, gq, monde, inventaire=None):
+        """Retourne True si l'option doit être affichée selon sa condition."""
+        cond = option.get("condition")
+        if not cond:
+            return True
+        if "&" in cond:    # plusieurs conditions : toutes doivent être vraies
+            return all(self._evaluer_condition({"condition": c}, personnage, gq, monde, inventaire)
+                       for c in cond.split("&"))
+        if cond.startswith("indice:") or cond.startswith("sans_indice:"):
+            mot = cond.split(":", 1)[1].lower()
+            journal = getattr(gq, "_journal", None)
+            present = any(mot in i["texte"].lower() for i in journal.indices) if journal else False
+            return present if cond.startswith("indice:") else not present
+        if cond == "histoire_a_ecouter":
+            # Récit du Cayor : une fois seulement ; la demande de tissu n'est dite qu'une fois
+            if gq and (gq.est_terminee("lore_cayor_1")):
+                return False
+            if gq and "lore_cayor_1" in gq.quetes_actives:
+                objs = gq.quetes_actives["lore_cayor_1"]["quete"]["objectifs"]
+                if len(objs) > 1 and objs[1].get("complete"):
+                    return False
+            return getattr(personnage, "_tissu_samba_achete", False) or not getattr(personnage, "_tissu_demande", False)
+        if cond.startswith("avant_acte:"):
+            return getattr(personnage, "acte", 1) < int(cond[len("avant_acte:"):])
+        if cond.startswith("possede:"):
+            return bool(inventaire and inventaire.possede(cond[len("possede:"):]))
+        if cond == "escorte_au_fleuve":
+            return bool(getattr(personnage, "_escorte_active", False)
+                        and personnage.zone_actuelle == "bords_fleuve")
+        if cond.startswith("quete_active:"):
+            cle_q = cond[len("quete_active:"):]
+            return gq.est_active(cle_q) if gq else False
+        if cond.startswith("quete_absente:"):
+            cle_q = cond[len("quete_absente:"):]
+            return not (gq.est_active(cle_q) or gq.est_terminee(cle_q)) if gq else True
+        if cond.startswith("quete_terminee:"):
+            cle_q = cond[len("quete_terminee:"):]
+            return gq.est_terminee(cle_q) if gq else False
+        if cond.startswith("faction:"):
+            return getattr(personnage, "faction", None) == cond[len("faction:"):]
+        if cond.startswith("acte:"):
+            return getattr(personnage, "acte", 1) >= int(cond[len("acte:"):])
+        if cond.startswith("objectif_complete:"):
+            parts = cond.split(":")
+            if len(parts) == 3:
+                cle_q, idx_str = parts[1], parts[2]
+                if gq and cle_q in gq.quetes_actives:
+                    obj = gq.quetes_actives[cle_q]["quete"]["objectifs"]
+                    return int(idx_str) < len(obj) and obj[int(idx_str)].get("complete", False)
+            return False
+        if cond == "prison_visitee":
+            return monde.zones.get("prison_royale", {}).get("visite", False) if monde else False
+        if cond == "ingredients_achetes":
+            return getattr(personnage, "_ingredients_achetes", False)
+        return True
+
+    def _options_quete(self, personnage, gq, monde, inventaire=None):
+        """Retourne les options de la relation Quête filtrées par condition."""
+        quete_bloc = self.dialogues.get("Quête", {})
+        if not quete_bloc:
+            return []
+        toutes = quete_bloc.get("options", [])
+        utilisees = self.options_utilisees.get("Quête", set())
+        resultat = []
+        for o in toutes:
+            if not self._evaluer_condition(o, personnage, gq, monde, inventaire):
+                continue
+            est_permanent = o.get("permanent") or o.get("exclusif_permanent")
+            est_boutique = o.get("effet") in (
+                "boutique", "vendre", "boutique_thierno", "boutique_thierno_gratuit",
+                "donner_repas", "acheter_ingredient", "acheter_tissu_samba"
+            )
+            if not est_permanent and not est_boutique:
+                if o["texte"] in utilisees:
+                    continue
+            resultat.append(o)
+        return resultat
+
+    def obtenir_options(self, personnage, gq=None, monde=None, inventaire=None):
+        """Options du dialogue normal + options Quête insérées avant Mangi dem."""
+        dialogue = self.obtenir_dialogue_actuel()
+        if not dialogue:
+            return []
+        toutes = list(dialogue.get("options", []))
+        exclusives = dialogue.get("options_exclusives", {})
+        # Options exclusives : classe, RACE ou genre du personnage (clés insensibles à la casse)
+        profil = {str(personnage.classe).lower(), str(personnage.race).lower(), str(personnage.genre).lower()}
+        for cle_excl, opt_excl in exclusives.items():
+            if cle_excl.lower() in profil:
+                toutes.append(opt_excl)
+
+        utilisees = self.options_utilisees.get(self.relation, set())
+        normales = []
+        quitter_opt = None
+        for o in toutes:
+            if o.get("effet") == "quitter":
+                quitter_opt = o
+                continue
+            if not self._evaluer_condition(o, personnage, gq, monde, inventaire):
+                continue
+            est_permanent = o.get("permanent") or o.get("exclusif_permanent")
+            est_boutique = o.get("effet") in (
+                "boutique", "vendre", "boutique_thierno", "boutique_thierno_gratuit",
+                "donner_repas", "acheter_ingredient"
+            )
+            if not est_permanent and not est_boutique:
+                if o["texte"] in utilisees:
+                    continue
+            normales.append(o)
+
+        # Insérer les options Quête avant Mangi dem
+        options_quete = self._options_quete(personnage, gq, monde, inventaire)
+
+        resultat = normales + options_quete
+        if quitter_opt:
+            resultat.append(quitter_opt)
+        return resultat
+
+    def marquer_option_utilisee(self, option, depuis_quete=False):
+        bucket = "Quête" if depuis_quete else self.relation
+        if option.get("exclusif_permanent") or option.get("permanent"):
+            return
+        if option.get("effet") in (
+            "boutique", "vendre", "boutique_thierno", "boutique_thierno_gratuit",
+            "quitter", "donner_repas", "acheter_ingredient", "acheter_tissu_samba"
+        ):
+            return
+        if bucket not in self.options_utilisees:
+            self.options_utilisees[bucket] = set()
+        self.options_utilisees[bucket].add(option["texte"])
+
+    def ameliorer_relation(self):
+        ordre = ["Inconnu", "Méfiant", "Neutre", "Confiant", "Allié"]
+        if self.relation in ordre:
+            idx = ordre.index(self.relation)
+            if idx < len(ordre) - 1:
+                ancienne = self.relation
+                self.relation = ordre[idx + 1]
+                try:
+                    from music import jouer_son; jouer_son("up")
+                except Exception:
+                    pass
+                afficher_lent(
+                    f"  → Relation avec {self.nom} : {ancienne} → {self.relation}",
+                    Fore.YELLOW
+                )
+
+    def degrader_relation_trahison(self, personnage):
+        self.relation = "Méfiant"
+        personnage._relations_trahies = getattr(personnage, "_relations_trahies", set())
+        personnage._relations_trahies.add(self.cle)
+        afficher_lent(
+            f"  → {self.nom} sait que tu l'as trahi. Sa confiance est perdue à jamais.",
+            Fore.RED, delai=0.03
+        )
+
+    def appliquer_effet(self, option, personnage, inventaire, journal, gq, monde=None):
+        effet = option["effet"]
+        depuis_quete = option in self._options_quete(personnage, gq, monde, inventaire)
+
+        match effet:
+            case "relation+":
+                self.ameliorer_relation()
+
+            case "relation++":
+                # Double progression, mais JAMAIS au-delà de « Confiant » : l'alliance
+                # (Allié) se gagne par des étapes d'histoire, et le niveau Confiant
+                # porte les choix de faction.
+                self.ameliorer_relation()
+                if self.relation != "Confiant":
+                    self.ameliorer_relation()
+
+            case "info":
+                info = option.get("info", "")
+                note = option.get("note")
+                afficher_lent(f"  {self.nom} : \"{info}\"", Fore.WHITE, 0.03)
+                if note and journal:
+                    pause(0.8)
+                    journal.ajouter_indice(note, self.zone)
+                if gq:
+                    co = option.get("coche_objectif")
+                    if co:
+                        gq.completer_objectif(co["quete"], co["index"])
+                    if self.cle in OBJECTIFS_ENQUETE_AUTO and gq.est_active("enquete_meurtre"):
+                        idx = OBJECTIFS_ENQUETE_AUTO[self.cle]
+                        data = gq.quetes_actives["enquete_meurtre"]
+                        objs = data["quete"]["objectifs"]
+                        if idx < len(objs) and not objs[idx].get("complete"):
+                            gq.completer_objectif("enquete_meurtre", idx)
+                    if note and "sokhna" in (note or "").lower() and self.cle == "prisonnier_ibou":
+                        _cocher_ibou_enquete(gq)
+                        _verifier_identification(journal, gq)
+                    if gq.est_active("lore_cayor_2"):
+                        data_l2 = gq.quetes_actives["lore_cayor_2"]
+                        obj_l2 = data_l2["quete"]["objectifs"]
+                        if not obj_l2[0].get("complete") and self.cle in OBJECTIFS_ENQUETE_AUTO:
+                            gq.completer_objectif("lore_cayor_2", 0)
+
+            case "objet":
+                cle_objet = option.get("objet")
+                if cle_objet and inventaire:
+                    inventaire.ajouter(cle_objet)
+
+            case "faction":
+                _gerer_choix_faction(option, personnage, inventaire, journal, gq)
+
+            case "quete":
+                cle_quete = option.get("quete")
+                if cle_quete and gq:
+                    info = option.get("info")
+                    if info:
+                        afficher_lent(f"  {self.nom} : \"{info}\"", Fore.WHITE, 0.03)
+                    note = option.get("note")
+                    if note and journal:
+                        journal.ajouter_indice(note, self.zone)
+                    gq.activer_quete(cle_quete)
+                    if cle_quete == "escorte_baye_ibou":
+                        personnage._escorte_active = True       # Baye Ibou te suit
+
+            case "boutique":
+                _ouvrir_boutique(option, personnage, inventaire)
+
+            case "boutique_thierno_gratuit":
+                _ouvrir_boutique_thierno_gratuit(option, personnage, inventaire)
+
+            case "vendre":
+                _ouvrir_vente(personnage, inventaire)
+
+            case "acheter_ingredient":
+                _acheter_ingredient(option, personnage, inventaire, gq)
+
+            case "acheter_tissu_samba":
+                _acheter_tissu_samba(personnage, inventaire, gq, self)
+
+            case "mariama_info_repas":
+                if gq and gq.est_active("nourrir_ibou"):
+                    gq.completer_objectif("nourrir_ibou", 0)
+                afficher_lent(
+                    f"  Mariama : \"Un prisonnier ? Le pauvre... Apporte-moi les ingrédients "
+                    f"de chez Mame Diarra (15 or) et je prépare un repas chaud.\"",
+                    Fore.WHITE, 0.03
+                )
+
+            case "donner_repas_mariama":
+                _donner_repas_mariama(personnage, inventaire, gq)
+
+            case "donner_repas":
+                _donner_repas_ibou(personnage, inventaire, gq, self)
+
+            case "ibrahima_ibou_sequence":
+                _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, self)
+
+            case "colis_livre":
+                info = option.get("info", "")
+                afficher_lent(f"  {self.nom} : \"{info}\"", Fore.WHITE, 0.03)
+                if gq and gq.est_active("contrats_marche"):
+                    gq.completer_objectif("contrats_marche", 0)
+
+            case "colis_confirme":
+                afficher_lent(
+                    f"  {self.nom} : \"Excellent ! Voilà ta récompense.\"",
+                    Fore.WHITE, 0.03
+                )
+                if gq and gq.est_active("contrats_marche"):
+                    gq.completer_objectif("contrats_marche", 1)
+
+            case "samba_lore_1":
+                _samba_lore_1(personnage, inventaire, journal, gq, self)
+
+            case "samba_lore_2":
+                _samba_lore_2(personnage, journal, gq, self)
+
+            case "samba_lore_3":
+                _samba_lore_3(personnage, journal, gq, self)
+
+            case "birane_combat":
+                _birane_combat(personnage, inventaire, journal, gq, self)
+                return "fin"   # le dialogue se termine avec le combat
+
+            case "escorte_terminer":
+                afficher_lent(
+                    "  Baye Ibou sort sa bourse avec un large sourire. \"Waaw ! On est arrivés. "
+                    "Tu mérites chaque pièce.\"", Fore.WHITE, 0.03)
+                personnage._escorte_active = False
+                if gq and gq.est_active("escorte_baye_ibou"):
+                    gq.completer_objectif("escorte_baye_ibou", 1)
+                    gq.completer_objectif("escorte_baye_ibou", 2)   # la récompense vient de la quête
+                self.zone = "place_marche"                           # Baye repart au Marché
+
+            case "message_kofi":
+                afficher_lent(f"  {self.nom} : \"Un message de Kofi ? Donne. Merci, soldat.\"", Fore.WHITE, 0.03)
+                if gq and gq.est_active("courses_marche"):
+                    gq.completer_objectif("courses_marche", 1)
+
+            case "courses_confirme":
+                afficher_lent("  Kofi : \"Parfait ! Voilà ta paie. Reviens me voir si tu veux d'autre travail.\"",
+                              Fore.WHITE, 0.03)
+                if gq and gq.est_active("courses_marche"):
+                    gq.completer_objectif("courses_marche", 2)
+
+            case "carnet_rendu":
+                afficher_lent("  Mariama : \"Mon carnet ! Ah merci, tu me sauves la mise. Tiens, prends ça.\"",
+                              Fore.WHITE, 0.03)
+                inventaire.retirer("carnet_comptes")
+                if gq and gq.est_active("objets_perdus"):
+                    gq.completer_objectif("objets_perdus", 2)
+
+            case "rendre_objet":
+                info = option.get("info")
+                if info:
+                    afficher_lent(f"  {self.nom} : \"{info}\"", Fore.WHITE, 0.03)
+                if option.get("note") and journal:
+                    journal.ajouter_indice(option["note"], self.zone)
+                inventaire.retirer(option["objet"])
+                if gq and gq.est_active(option["quete"]):
+                    gq.completer_objectif(option["quete"], option["index"])
+
+            case "quitter":
+                return "quitter"
+
+        return "ok"
+
+    def parler(self, personnage, inventaire, journal, gq, monde=None):
+        afficher_separateur()
+        afficher_lent(f"  Discussion avec {self.nom}", Fore.YELLOW, delai=0.04)
+        afficher_separateur()
+
+        if self.est_hostile_a_classe(personnage):
+            dialogue_hostile = self.dialogue_classe_hostile.get(personnage.classe, "")
+            if dialogue_hostile:
+                afficher_lent(f"  {dialogue_hostile}", Fore.RED, delai=0.03)
+            if gq and self.cle == "thierno_kounta":
+                if gq.est_active("choisir_faction"):
+                    data = gq.quetes_actives["choisir_faction"]
+                    objs = data["quete"]["objectifs"]
+                    if len(objs) > 1 and not objs[1].get("complete"):
+                        gq.completer_objectif("choisir_faction", 1)
+            afficher_separateur()
+            return
+
+        # Vérifier trahison
+        relations_trahies = getattr(personnage, "_relations_trahies", set())
+        if self.cle in relations_trahies and self.relation != "Méfiant":
+            self.relation = "Méfiant"
+
+        relation_affichee = None
+        while True:
+            dialogue = self.obtenir_dialogue_actuel()
+            if not dialogue:
+                afficher_lent("Ce personnage n'a rien à dire.", Fore.WHITE)
+                break
+
+            if self.relation != relation_affichee:
+                afficher_lent(dialogue["texte"], Fore.WHITE, 0.03)
+                afficher_message("", Fore.WHITE)
+                relation_affichee = self.relation
+
+            options = self.obtenir_options(personnage, gq, monde, inventaire)
+            if not options:
+                afficher_lent(f"  {self.nom} n'a plus rien à dire.", Fore.WHITE)
+                break
+
+            for i, o in enumerate(options, 1):
+                afficher_lent(f"  {i}. {o['texte']}", Fore.GREEN, delai=0.02)
+
+            choix = demander_commande()
+            option_choisie = None
+            if choix.isdigit():
+                idx = int(choix) - 1
+                if 0 <= idx < len(options):
+                    option_choisie = options[idx]
+            else:
+                # Texte libre : au moins 3 lettres (évite qu'un « n » ou un « o » tapé par
+                # erreur choisisse la première réplique contenant cette lettre)
+                if len(choix.strip()) >= 3:
+                    for o in options:
+                        if choix.lower() in o["texte"].lower():
+                            option_choisie = o
+                            break
+
+            if option_choisie is None:
+                afficher_message("Choix invalide.", Fore.RED)
+                continue
+
+            afficher_message("", Fore.WHITE)
+            afficher_lent(f"  {personnage.nom} : {option_choisie['texte']}", Fore.GREEN, delai=0.02)
+            afficher_message("", Fore.WHITE)
+
+            # Déterminer si c'est une option Quête
+            depuis_quete = option_choisie in self._options_quete(personnage, gq, monde, inventaire)
+
+            resultat = self.appliquer_effet(option_choisie, personnage, inventaire, journal, gq, monde)
+            self.marquer_option_utilisee(option_choisie, depuis_quete=depuis_quete)
+
+            if resultat == "fin":
+                break
+            if resultat == "quitter":
+                afficher_message("", Fore.WHITE)
+                afficher_lent(f"  {self.nom} tourne le regard.", Fore.WHITE, delai=0.03)
+                break
+
+        afficher_separateur()
+
+
+# ══════════════════════════════════════════════════════════════════
+# ── Fonctions d'effets spéciaux ───────────────────────────────────
+# ══════════════════════════════════════════════════════════════════
+
+def _acheter_tissu_samba(personnage, inventaire, gq, pnj_mame):
+    """Achat du tissu pour Samba Laobé — dans la conversation."""
+    if getattr(personnage, "_tissu_samba_achete", False):
+        afficher_lent(
+            f"  {pnj_mame.nom} : \"Tu as déjà pris le tissu pour Samba.\"",
+            Fore.WHITE, 0.03
+        )
+        return
+    cout = 5
+    afficher_lent(
+        f"  {pnj_mame.nom} : \"Du tissu pour Samba Laobé ? "
+        f"J'en ai de beau. {cout} pièces d'or.\"",
+        Fore.WHITE, 0.03
+    )
+    afficher_lent(f"  Cela coûte {cout} or. Accepter ? (O/N)", Fore.YELLOW, delai=0.02)
+    rep = demander_commande()
+    if rep in ("o", "oui"):
+        if personnage.or_pieces < cout:
+            afficher_lent("  Tu n'as pas assez d'or.", Fore.RED)
+            return
+        personnage.or_pieces -= cout
+        personnage._tissu_samba_achete = True
+        afficher_lent("  Tu reçois le tissu. Retourne voir Samba Laobé.", Fore.GREEN, delai=0.02)
+        if gq and gq.est_active("lore_cayor_1"):
+            gq.completer_objectif("lore_cayor_1", 0)
+    else:
+        afficher_lent("  Tu repars sans le tissu.", Fore.WHITE)
+
+def _acheter_ingredient(option, personnage, inventaire, gq):
+    cout = option.get("cout", 15)
+    info = option.get("info", "")
+    if getattr(personnage, "_ingredients_achetes", False):
+        afficher_lent("  Tu as déjà acheté les ingrédients.", Fore.YELLOW)
+        return
+    afficher_lent(f"  Marchande Mame Diarra : \"{info}\"", Fore.WHITE, 0.03)
+    afficher_lent(f"  Cela coûte {cout} or. Accepter ? (O/N)", Fore.YELLOW)
+    rep = demander_commande()
+    if rep in ("o", "oui"):
+        if personnage.or_pieces < cout:
+            afficher_lent(f"  Tu n'as pas assez d'or ({personnage.or_pieces}/{cout}).", Fore.RED)
+            afficher_lent("  (Mame Diarra a peut-être un petit service rémunéré à te confier. Tu peux aussi vendre un objet à Tëgg Moussa.)", Fore.YELLOW)
+            return
+        personnage.or_pieces -= cout
+        afficher_lent("  Tu paies et reçois les ingrédients.", Fore.GREEN)
+        personnage._ingredients_achetes = True
+        if gq and gq.est_active("nourrir_ibou"):
+            gq.completer_objectif("nourrir_ibou", 1)
+    else:
+        afficher_lent("  Tu repars sans les ingrédients.", Fore.WHITE)
+
+def _donner_repas_mariama(personnage, inventaire, gq):
+    """Mariama remet le repas si les ingrédients ont été achetés."""
+    if not getattr(personnage, "_ingredients_achetes", False):
+        afficher_lent(
+            "  Mariama : \"Apporte d'abord les ingrédients de chez Mame Diarra.\"",
+            Fore.WHITE, 0.03
+        )
+        return
+    if inventaire.possede("repas_ibou"):
+        afficher_lent(
+            "  Mariama : \"Tu as déjà le repas. Va le donner à Ibou.\"",
+            Fore.WHITE, 0.03
+        )
+        return
+    afficher_lent(
+        "  Mariama : \"Ah, tu es revenu ! Voilà le repas chaud pour le prisonnier.\"",
+        Fore.WHITE, 0.03
+    )
+    inventaire.ajouter("repas_ibou")
+    if gq and gq.est_active("nourrir_ibou"):
+        gq.completer_objectif("nourrir_ibou", 2)
+
+def _donner_repas_ibou(personnage, inventaire, gq, pnj_ibou):
+    if inventaire.possede("repas_ibou"):
+        inventaire.retirer("repas_ibou")
+        afficher_lent("  Tu glisses le bol chaud à travers les barreaux.", Fore.WHITE, 0.03)
+        afficher_lent("  Ibou mange en silence puis lève les yeux.", Fore.WHITE, 0.03)
+        pause(1)
+        pnj_ibou.ameliorer_relation()
+        if gq:
+            if gq.est_active("nourrir_ibou"):
+                gq.completer_objectif("nourrir_ibou", 3)
+            if gq.est_active("enquete_meurtre"):
+                gq.completer_objectif("enquete_meurtre", 4)
+    else:
+        afficher_lent(
+            "  Ibou : \"Je n'ai rien à te dire sans manger d'abord.\"",
+            Fore.WHITE, 0.03
+        )
+        if getattr(personnage, "_ingredients_achetes", False):
+            afficher_lent(
+                "  Retourne à l'auberge récupérer le repas auprès de Mariama.",
+                Fore.YELLOW
+            )
+        else:
+            afficher_lent(
+                "  Il faut obtenir un repas. Parle à l'Aubergiste Mariama.",
+                Fore.YELLOW
+            )
+
+def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
+    nom = personnage.nom
+    afficher_lent(
+        f"  {pnj_ibrahima.nom} : \"Il colportait des rumeurs. En temps de crise, les rumeurs "
+        f"tuent. C'était pour le protéger autant que pour maintenir l'ordre.\"",
+        Fore.WHITE, 0.03
+    )
+    if journal:
+        journal.ajouter_indice(
+            "Ibrahima dit avoir emprisonné Ibou 'pour le protéger' — version officielle douteuse",
+            pnj_ibrahima.zone
+        )
+    if gq and gq.est_active("liberer_ibou"):
+        gq.completer_objectif("liberer_ibou", 0)
+    pause(0.8)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  1. (Lui expliquer la situation)", Fore.GREEN, delai=0.02)
+    afficher_lent("  2. Mangi dem.", Fore.GREEN, delai=0.02)
+    if demander_commande() not in ("1", "expliquer"):
+        return
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent(f"  {nom} : (Lui expliquer la situation)", Fore.GREEN, delai=0.02)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        f"  {pnj_ibrahima.nom} : \"Ibou ? S'il a coopéré avec ton enquête... soit. Je lèverai "
+        f"l'ordre de détention, mais avant, j'aimerais que tu fasses quelque chose pour moi.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(0.8)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  1. \"Quoi exactement ?\"", Fore.GREEN, delai=0.02)
+    afficher_lent("  2. Mangi dem.", Fore.GREEN, delai=0.02)
+    if demander_commande() not in ("1", "quoi"):
+        return
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent(f"  {nom} : \"Quoi exactement ?\"", Fore.GREEN, delai=0.02)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        f"  {pnj_ibrahima.nom} : \"J'ai eu vent d'une autre personne suspecte qui répand des "
+        f"rumeurs et sème le désordre dans le royaume.\"",
+        Fore.WHITE, 0.03
+    )
+    if journal:
+        journal.ajouter_indice(
+            "Ibrahima a vent d'un agitateur qui sème le désordre — lié à la Guilde",
+            pnj_ibrahima.zone
+        )
+    pause(0.8)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  1. \"As-tu une idée de l'endroit où il peut se trouver ?\"", Fore.GREEN, delai=0.02)
+    afficher_lent("  2. Mangi dem.", Fore.GREEN, delai=0.02)
+    if demander_commande() not in ("1", "où", "ou"):
+        return
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        f"  {nom} : \"As-tu une idée de l'endroit où il peut se trouver ?\"",
+        Fore.GREEN, delai=0.02
+    )
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        f"  {pnj_ibrahima.nom} : \"D'après mes sources, les rumeurs auraient commencé à se "
+        f"propager au Quartier des Forgerons. Tu devrais commencer par là-bas.\"",
+        Fore.WHITE, 0.03
+    )
+    if journal:
+        journal.ajouter_indice(
+            "Suspect sème le désordre au Quartier des Forgerons — piste d'Ibrahima",
+            pnj_ibrahima.zone
+        )
+    pause(0.8)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  1. \"Baxna, je vais voir ce que je peux faire.\"", Fore.GREEN, delai=0.02)
+    afficher_lent("  2. Mangi dem.", Fore.GREEN, delai=0.02)
+    if demander_commande() not in ("1", "baxna", "ok"):
+        return
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent(f"  {nom} : \"Baxna, je vais voir ce que je peux faire.\"", Fore.GREEN, delai=0.02)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        f"  {pnj_ibrahima.nom} : \"Démal. Si tu l'arrêtes, à ton retour, je libérerai Ibou.\"",
+        Fore.WHITE, 0.03
+    )
+    if gq:
+        gq.activer_quete("apprehender_suspect")
+
+def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
+    if gq and not gq.est_active("lore_cayor_1") and not gq.est_terminee("lore_cayor_1"):
+        gq.activer_quete("lore_cayor_1")
+    if not getattr(personnage, "_tissu_samba_achete", False):
+        afficher_lent(
+            f"  {pnj_samba.nom} : \"Tu veux connaître le Cayor ? C'est rare chez un soldat. "
+            f"Mais d'abord... rends-moi un service. Va chercher un bout de tissu chez Mame Diarra. "
+            f"5 pièces d'or. C'est tout ce que je demande.\"",
+            Fore.WHITE, 0.03
+        )
+        afficher_lent(
+            "  ➜ Achète un tissu chez la Marchande Mame Diarra (5 or) puis reviens.",
+            Fore.YELLOW, delai=0.03
+        )
+        personnage._tissu_demande = True
+        return
+
+    afficher_lent(f"  {pnj_samba.nom} : \"Merci. Assieds-toi.\"", Fore.WHITE, 0.03)
+    pause(3)
+    try:
+        jouer_musique("histoire")
+    except Exception:
+        pass
+    afficher_lent("  Samba Laobé ferme les yeux. Le brouhaha du marché semble s'éloigner.", Fore.WHITE, 0.03)
+    pause(2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  \"Le Cayor...\"", Fore.WHITE, 0.03)
+    pause(2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  \"Ce nom vient de loin. Plus loin que la mémoire des hommes ordinaires.\"", Fore.WHITE, 0.03)
+    pause(2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Au XVe siècle, les Lébou et les Wolof partageaient ces terres. "
+        "Il n'y avait pas de roi — seulement des familles, des clans, des puits.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(6)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Puis vint le premier Damel. Un homme de guerre, pas de palabres. "
+        "Il a unifié par le sabre ce que personne n'avait pu unifier par la parole.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(6)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Le Cayor est né dans le sang. Et le sang n'oublie pas.\"",
+        Fore.WHITE, 0.05
+    )
+    pause(2)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Samba marque une pause. Il boit une gorgée de thé.", Fore.YELLOW, 0.03)
+    pause(6)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Lat Dior Diop... voilà un nom qui mérite qu'on se lève.\"",
+        Fore.WHITE, 0.04
+    )
+    pause(3)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Le plus grand des Damels. Pas parce qu'il a gagné toutes ses batailles — "
+        "il en a perdu. Mais parce qu'il n'a jamais plié.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(6)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Les Français voulaient construire un chemin de fer à travers le Cayor. "
+        "Lat Dior a dit non. Pas par ignorance — il savait ce qu'était le fer. "
+        "Il a dit non par dignité.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(8)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Le 27 octobre 1886, à Dékhélé, il est mort les armes à la main "
+        "plutôt que de voir les rails traverser sa terre.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(7)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  \"Un roi ne meurt pas couché.\"", Fore.WHITE, 0.05)
+    pause(2)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Le vieil homme ouvre les yeux et te regarde.", Fore.YELLOW, 0.03)
+    pause(5)
+
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Lat Soukabé, lui, était différent. Plus prudent. Plus politique.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(3)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Il a gouverné dans l'équilibre — les Ceddos d'un côté, "
+        "les Marabouts de l'autre. Chacun content. Chacun à sa place.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(3.5)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Mais l'équilibre a un prix. Des terres confisquées pour financer les alliances. "
+        "Des clans déplacés pour calmer des querelles. Des injustices oubliées "
+        "parce qu'elles dérangeaient l'ordre établi.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(8)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Ces injustices... elles ne meurent pas. Elles attendent.\"",
+        Fore.WHITE, 0.05
+    )
+    pause(3)
+    afficher_message("", Fore.WHITE)
+    try:
+        reprendre_musique_zone()
+    except Exception:
+        pass
+
+    if gq and gq.est_active("enquete_meurtre"):
+        data = gq.quetes_actives["enquete_meurtre"]
+        objs = data["quete"]["objectifs"]
+        if len(objs) > 3 and not objs[3].get("complete"):
+            gq.completer_objectif("enquete_meurtre", 3)
+    if journal:
+        journal.ajouter_indice(
+            "Lat Soukabé gouvernait dans l'équilibre — terres confisquées — injustices oubliées qui attendent",
+            pnj_samba.zone
+        )
+    if gq:
+        if gq.est_active("lore_cayor_1"):
+            gq.completer_objectif("lore_cayor_1", 1)
+        if not gq.est_active("lore_cayor_2") and not gq.est_terminee("lore_cayor_2"):
+            gq.activer_quete("lore_cayor_2")
+            
+
+
+def _samba_lore_2(personnage, journal, gq, pnj_samba):
+    # Vérifier que le suspect est identifié avant de raconter
+    suspect_identifie = False
+    if gq and "enquete_meurtre" in gq.quetes_actives:
+        objs = gq.quetes_actives["enquete_meurtre"]["quete"]["objectifs"]
+        if len(objs) > 5 and objs[5].get("complete"):
+            suspect_identifie = True
+
+    if not suspect_identifie:
+        afficher_lent(
+            f"  {pnj_samba.nom} : \"Tu n'as pas encore identifié le coupable. "
+            f"Continue ton enquête. Reviens me voir quand tu sauras.\"",
+            Fore.WHITE, 0.03
+        )
+        return
+
+    if gq and gq.est_active("lore_cayor_2"):
+        gq.completer_objectif("lore_cayor_2", 0)
+
+    afficher_lent(
+        f"  {pnj_samba.nom} : \"Sokhna Diaw...\"",
+        Fore.WHITE, 0.04
+    )
+    try:
+        jouer_musique("histoire")
+    except Exception:
+        pass
+    pause(1.2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  \"Ce nom, je l'ai dans la tête depuis quinze ans.\"", Fore.WHITE, 0.03)
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Son clan — les Diaw — était établi sur les bords du fleuve "
+        "depuis trois générations. Pêcheurs, guérisseurs, gardiens des Rab du fleuve.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  \"Des gens de paix. Des gens du fleuve.\"", Fore.WHITE, 0.04)
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Il y a quinze ans, le Damel a voulu construire une route de commerce "
+        "vers le port. La route passait par les terres des Diaw.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Personne ne leur a demandé leur avis. "
+        "Un matin, les gardes sont venus. Et le lendemain, les Diaw n'avaient plus rien.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Le père de Sokhna — Diouma Diaw — était un homme fier. "
+        "Il a protesté. On l'a ignoré. Il a supplié. On l'a chassé.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  \"Il est mort de chagrin l'année suivante.\"", Fore.WHITE, 0.04)
+    pause(1.2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Samba Laobé s'arrête. Il regarde au loin.", Fore.WHITE, 0.03)
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Sokhna n'avait pas vingt ans. Elle n'a pas pleuré à l'enterrement. "
+        "Elle regardait le fleuve.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Trois jours après, elle a disparu dans la forêt de Thiès. "
+        "Personne ne l'a revue pendant dix ans.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Quand elle est revenue... elle n'était plus la même. "
+        "Elle avait appris à parler aux Rab. À les lier. À les commander.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Ce qu'elle a fait à Lat Soukabé — ce n'est pas de la folie. "
+        "C'est un calcul froid, préparé depuis des années.\"",
+        Fore.WHITE, 0.04
+    )
+    pause(1.0)
+    try:
+        reprendre_musique_zone()
+    except Exception:
+        pass
+
+    if journal:
+        journal.ajouter_indice(
+            "Sokhna Diaw — clan Diaw expulsé par le Damel il y a 15 ans — père Diouma mort de chagrin "
+            "— 10 ans dans la forêt — revenue avec le pouvoir sur les Rab",
+            pnj_samba.zone
+        )
+    if gq:
+        if gq.est_active("lore_cayor_2"):
+            gq.completer_objectif("lore_cayor_2", 1)
+        if not gq.est_active("lore_cayor_3") and not gq.est_terminee("lore_cayor_3"):
+            gq.activer_quete("lore_cayor_3")
+
+
+def _samba_lore_3(personnage, journal, gq, pnj_samba):
+    afficher_lent(
+        f"  {pnj_samba.nom} : \"Tu vas l'affronter. Alors écoute bien.\"",
+        Fore.WHITE, 0.04
+    )
+    try:
+        jouer_musique("histoire")
+    except Exception:
+        pass
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Sokhna Diaw ne veut pas détruire le Cayor. "
+        "Elle veut qu'il souffre comme elle a souffert.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Les Rab qu'elle commande — elle les a enchaînés contre leur nature. "
+        "Un Rab n'est pas mauvais par essence. C'est un esprit ancestral. "
+        "Elle les a corrompus avec sa douleur.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Si tu arrives devant elle avec les armes, elle gagnera. "
+        "Les Rab la protègeront jusqu'à la mort.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Mais si tu arrives avec les trois gris-gris — ses propres gris-gris — "
+        "et que tu lui montres que tu comprends son histoire...\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"Tu pourras lui offrir un choix. La vengeance ou la justice. "
+        "Ce n'est pas la même chose.\"",
+        Fore.WHITE, 0.05
+    )
+    pause(1.2)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"La vengeance prend. La justice répare. "
+        "Elle a commencé avec la vengeance. Peut-être qu'elle a oublié qu'il y avait autre chose.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Samba Laobé pose sa main sur ton épaule.", Fore.WHITE, 0.03)
+    pause(0.8)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(
+        "  \"C'est pour ça que je t'ai raconté tout ça. "
+        "Pas pour te faire peur. Pour que tu y ailles avec les yeux ouverts.\"",
+        Fore.WHITE, 0.03
+    )
+    pause(1.0)
+    try:
+        reprendre_musique_zone()
+    except Exception:
+        pass
+
+    if journal:
+        journal.ajouter_indice(
+            "Sokhna Diaw veut la souffrance du Cayor, pas sa destruction — "
+            "Rab corrompus par sa douleur — les 3 gris-gris permettent de lui offrir le choix entre vengeance et justice",
+            pnj_samba.zone
+        )
+    if gq:
+        if gq.est_active("lore_cayor_3"):
+            gq.completer_objectif("lore_cayor_3", 1)
+
+def _birane_combat(personnage, inventaire, journal, gq, pnj_birane):
+    afficher_lent(
+        f"  {personnage.nom} : \"Je sais qui tu es, Birane. Tes rumeurs s'arrêtent ici.\"",
+        Fore.GREEN, delai=0.03
+    )
+    pause(0.5)
+    afficher_lent(
+        "  Birane se redresse. Son regard change. \"Tu n'aurais pas dû creuser.\"",
+        Fore.RED, delai=0.03
+    )
+    pause(0.3)
+    afficher_lent("  Il attrape un couteau caché sous sa veste.", Fore.RED, delai=0.03)
+    pause(0.5)
+    from combat import combat as lancer_combat
+    resultat = lancer_combat(personnage, "sbire_guilde", inventaire)
+    if resultat == "victoire":
+        afficher_lent(
+            "  Birane s'effondre. \"La Guilde... ne te laissera pas...\"",
+            Fore.YELLOW, 0.03
+        )
+        afficher_lent("  Les gardes arrivent. Birane est arrêté et conduit à la Prison Royale.", Fore.GREEN, delai=0.03)
+        # Birane quitte le Quartier des Forgerons pour la prison
+        monde = getattr(gq, "_monde", None)
+        if monde is not None:
+            ancienne = monde.zones.get(pnj_birane.zone, {})
+            if pnj_birane.nom in ancienne.get("presents", []):
+                ancienne["presents"].remove(pnj_birane.nom)
+            monde.zones["prison_royale"]["presents"].append(pnj_birane.nom)
+        pnj_birane.zone = "prison_royale"
+        if journal:
+            journal.ajouter_indice(
+                "Birane — sbire de la Guilde — arrêté au Quartier des Forgerons",
+                pnj_birane.zone
+            )
+        if gq:
+            if gq.est_active("apprehender_suspect"):
+                gq.completer_objectif("apprehender_suspect", 1)
+                gq.completer_objectif("apprehender_suspect", 2)
+            if gq.est_active("liberer_ibou"):
+                data_li = gq.quetes_actives.get("liberer_ibou", {})
+                obj_li = data_li.get("quete", {}).get("objectifs", [])
+                if len(obj_li) > 1 and not obj_li[1].get("complete"):
+                    gq.completer_objectif("liberer_ibou", 1)
+
+def _cocher_ibou_enquete(gq):
+    if gq and gq.est_active("enquete_meurtre"):
+        data = gq.quetes_actives["enquete_meurtre"]
+        objs = data["quete"]["objectifs"]
+        if len(objs) > 4 and not objs[4].get("complete"):
+            gq.completer_objectif("enquete_meurtre", 4)
+
+def _verifier_identification(journal, gq):
+    if gq and gq.est_active("enquete_meurtre"):
+        data = gq.quetes_actives["enquete_meurtre"]
+        objs = data["quete"]["objectifs"]
+        if len(objs) > 5 and not objs[5].get("complete"):
+            gq.completer_objectif("enquete_meurtre", 5)
+
+def _gerer_choix_faction(option, personnage, inventaire, journal, gq):
+    nouvelle_faction = option.get("faction")
+    if not nouvelle_faction:
+        return
+    classes_interdites = RESTRICTIONS_FACTION.get(nouvelle_faction, [])
+    if personnage.classe in classes_interdites:
+        nom_faction = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
+        afficher_lent(
+            f"  Ta classe te ferme les portes de {nom_faction}. Nos valeurs sont incompatibles.",
+            Fore.RED, delai=0.03
+        )
+        return
+    if personnage.faction and personnage.faction != nouvelle_faction:
+        nom_actuelle = NOMS_FACTIONS.get(personnage.faction, personnage.faction)
+        nom_nouvelle  = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
+        afficher_lent(f"  Vous êtes déjà membre de {nom_actuelle}.", Fore.YELLOW)
+        afficher_lent(f"  Trahir votre faction pour rejoindre {nom_nouvelle} ? (O/N)", Fore.RED)
+        if demander_commande() != "o":
+            afficher_lent("  Vous restez fidèle à votre faction.", Fore.YELLOW)
+            return
+        _appliquer_penalite_trahison(personnage.faction, personnage, gq)
+    elif personnage.faction == nouvelle_faction:
+        afficher_lent(
+            f"  Vous faites déjà partie de {NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)}.",
+            Fore.YELLOW
+        )
+        return
+    else:
+        afficher_lent(
+            f"  Rejoindre {NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)} ? "
+            f"Ce choix est IRRÉVERSIBLE. (O/N)",
+            Fore.YELLOW
+        )
+        if demander_commande() != "o":
+            afficher_lent("  Vous hésitez et reculez.", Fore.WHITE)
+            return
+    personnage.faction = nouvelle_faction
+    nom_affiche = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
+    afficher_lent(f"  ✦ Vous rejoignez {nom_affiche}.", Fore.YELLOW)
+    lignes = {
+        "ceddos":    "  Demba Watt pose la main sur ton épaule. \"Le sang des Ceddos coule en toi.\"",
+        "marabouts": "  Thierno Kounta lève les mains. \"Allah guidera tes pas.\"",
+        "sans_nom":  "  Ndéye Fatou : \"Je savais que tu choisirais la vérité. Merci.\"",
+        "rab":       "  Une voix sans corps murmure : \"Tu es l'un des nôtres maintenant.\"",
+    }
+    ligne = lignes.get(nouvelle_faction)
+    if ligne:
+        afficher_lent(ligne, Fore.YELLOW, delai=0.03)
+    if gq and gq.est_active("choisir_faction"):
+        gq.completer_objectif("choisir_faction", 3)
+
+def _appliquer_penalite_trahison(faction_trahie, personnage, gq):
+    chefs = {"ceddos": "demba_watt", "marabouts": "thierno_kounta", "sans_nom": "ndeye_fatou"}
+    chef_cle = chefs.get(faction_trahie)
+    if chef_cle and gq and hasattr(gq, "_gpnj") and gq._gpnj:
+        chef = gq._gpnj.pnj.get(chef_cle)
+        if chef:
+            chef.degrader_relation_trahison(personnage)
+            afficher_lent(
+                f"  En rejoignant une autre faction, tu as trahi {chef.nom}.",
+                Fore.RED, delai=0.03
+            )
+
+def _ouvrir_boutique(option, personnage, inventaire):
+    catalogue_cles = option.get("catalogue", [])
+    prix = option.get("prix", {})
+    with open(chemin_ressource("data/objets.json"), encoding="utf-8") as f:
+        cat = json.load(f)
+    afficher_separateur()
+    afficher_lent("  ── BOUTIQUE ──", Fore.YELLOW, delai=0.04)
+    afficher_lent(f"  Or disponible : {personnage.or_pieces} pièces", Fore.YELLOW)
+    afficher_message("", Fore.WHITE)
+    disponibles = []
+    for i, cle in enumerate(catalogue_cles, 1):
+        obj = cat.get(cle)
+        if obj:
+            p = prix.get(cle, obj.get("valeur_or", "?"))
+            afficher_lent(f"  {i}. {obj['nom']:<30} {p} or", Fore.GREEN, delai=0.02)
+            disponibles.append((cle, obj, p))
+    afficher_lent(f"  {len(disponibles)+1}. Quitter la boutique", Fore.WHITE, delai=0.02)
+    afficher_message("", Fore.WHITE)
+    while True:
+        choix = demander_commande("Achat > ")
+        if choix.isdigit():
+            idx = int(choix) - 1
+            if idx == len(disponibles):
+                break
+            if 0 <= idx < len(disponibles):
+                cle_a, obj, px = disponibles[idx]
+                if personnage.or_pieces < px:
+                    afficher_lent("  Pas assez d'or.", Fore.RED)
+                else:
+                    personnage.or_pieces -= px
+                    if inventaire.ajouter(cle_a):
+                        afficher_lent(f"  Acheté : {obj['nom']} ({px} or).", Fore.GREEN)
+                    else:
+                        personnage.or_pieces += px
+            else:
+                afficher_message("  Choix invalide.", Fore.RED)
+        else:
+            trouve = False
+            for cle_a, obj, px in disponibles:
+                if choix.lower() in obj["nom"].lower():
+                    if personnage.or_pieces < px:
+                        afficher_lent("  Pas assez d'or.", Fore.RED)
+                    else:
+                        personnage.or_pieces -= px
+                        if inventaire.ajouter(cle_a):
+                            afficher_lent(f"  Acheté : {obj['nom']} ({px} or).", Fore.GREEN)
+                        else:
+                            personnage.or_pieces += px
+                    trouve = True
+                    break
+            if not trouve:
+                if choix in ("q", "quitter", "sortir"):
+                    break
+                afficher_message("  Article introuvable.", Fore.RED)
+    afficher_separateur()
+
+def _ouvrir_boutique_thierno_gratuit(option, personnage, inventaire):
+    limite = option.get("limite_gratuite", 2)
+    achats_gratuits = getattr(personnage, "_achats_gratuits_thierno", 0)
+    restants = limite - achats_gratuits
+    catalogue_cles = option.get("catalogue", [])
+    with open(chemin_ressource("data/objets.json"), encoding="utf-8") as f:
+        cat = json.load(f)
+    afficher_separateur()
+    afficher_lent("  ── DON DE THIERNO KOUNTA ──", Fore.YELLOW, delai=0.04)
+    if restants <= 0:
+        afficher_lent("  Tu as déjà reçu tous les dons auxquels tu avais droit.", Fore.RED)
+        afficher_separateur()
+        return
+    afficher_lent(f"  {restants} don(s) gratuit(s) restant(s).", Fore.GREEN)
+    afficher_message("", Fore.WHITE)
+    disponibles = []
+    for i, cle in enumerate(catalogue_cles, 1):
+        obj = cat.get(cle)
+        if obj:
+            afficher_lent(f"  {i}. {obj['nom']}", Fore.GREEN, delai=0.02)
+            disponibles.append((cle, obj))
+    afficher_lent(f"  {len(disponibles)+1}. Quitter", Fore.WHITE, delai=0.02)
+    while restants > 0:
+        choix = demander_commande("Choisir > ")
+        if choix.isdigit():
+            idx = int(choix) - 1
+            if idx == len(disponibles):
+                break
+            if 0 <= idx < len(disponibles):
+                cle_d, obj = disponibles[idx]
+                if inventaire.ajouter(cle_d):
+                    achats_gratuits += 1
+                    restants -= 1
+                    personnage._achats_gratuits_thierno = achats_gratuits
+                    afficher_lent(f"  {obj['nom']} reçu en don.", Fore.GREEN)
+                    if restants <= 0:
+                        afficher_lent("  Tu as reçu tous tes dons.", Fore.YELLOW)
+                        break
+            else:
+                afficher_message("  Choix invalide.", Fore.RED)
+        else:
+            if choix in ("q", "quitter"):
+                break
+    afficher_separateur()
+
+def _ouvrir_vente(personnage, inventaire):
+    with open(chemin_ressource("data/objets.json"), encoding="utf-8") as f:
+        cat = json.load(f)
+    afficher_separateur()
+    afficher_lent("  ── VENTE ──", Fore.YELLOW, delai=0.04)
+    afficher_lent("  Objets vendables (50% de la valeur) :", Fore.WHITE)
+    afficher_message("", Fore.WHITE)
+    vendables = []
+    affiche_deja = set()
+    for obj in inventaire.objets:
+        cle = next((c for c, o in cat.items() if o["nom"] == obj["nom"]), None)
+        if cle and not obj.get("objet_quete") and cle not in affiche_deja:
+            val = max(1, obj.get("valeur_or", 0) // 2)
+            vendables.append((cle, obj, val))
+            affiche_deja.add(cle)
+    if not vendables:
+        afficher_lent("  Rien à vendre.", Fore.WHITE)
+        afficher_separateur()
+        return
+    for i, (cle, obj, val) in enumerate(vendables, 1):
+        afficher_lent(f"  {i}. {obj['nom']:<30} → {val} or", Fore.GREEN, delai=0.02)
+    afficher_lent(f"  {len(vendables)+1}. Quitter", Fore.WHITE, delai=0.02)
+    while True:
+        choix = demander_commande("Vendre > ")
+        if choix.isdigit():
+            idx = int(choix) - 1
+            if idx == len(vendables):
+                break
+            if 0 <= idx < len(vendables):
+                cle_v, obj, val = vendables[idx]
+                if inventaire.retirer(cle_v):
+                    personnage.or_pieces += val
+                    afficher_lent(f"  Vendu : {obj['nom']} (+{val} or).", Fore.YELLOW)
+                    vendables.pop(idx)
+                    if not vendables:
+                        afficher_lent("  Plus rien à vendre.", Fore.WHITE)
+                        break
+            else:
+                afficher_message("  Choix invalide.", Fore.RED)
+        else:
+            if choix in ("q", "quitter"):
+                break
+            afficher_message("  Choix invalide.", Fore.RED)
+    afficher_separateur()
+
+
+class GestionnairePNJ:
+    def __init__(self):
+        with open(chemin_ressource("data/pnj.json"), encoding="utf-8") as f:
+            data = json.load(f)
+        self.pnj = {cle: PNJ(cle, info) for cle, info in data.items()}
+        self._monde = None
+
+    def obtenir_pnj(self, cle):
+        return self.pnj.get(cle, None)
+
+    def pnj_dans_zone(self, cle_zone):
+        return [p for p in self.pnj.values() if p.zone == cle_zone]
+
+    def parler_a(self, cle_pnj, personnage, inventaire, journal, gq):
+        pnj = self.obtenir_pnj(cle_pnj)
+        if pnj is None:
+            afficher_message("Personne ne répond à ce nom.", Fore.RED)
+            return
+        pnj.parler(personnage, inventaire, journal, gq, self._monde)

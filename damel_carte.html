@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAMEL — Carte du Cayor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Share+Tech+Mono&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocre: #C8860A; --ocre-light: #E8A020; --ocre-pale: #F5C842;
+    --rouge: #8B2500; --rouge-brique: #B83A1A; --rouge-vif: #D44020;
+    --vert: #2A5C2A; --vert-savane: #3D7A3D; --vert-clair: #5CA05C;
+    --bg-dark: #0A0800; --bg-mid: #110E00; --bg-panel: #1A1400;
+    --bg-card: #1E1800; --text-main: #D4A843; --text-dim: #8A6820;
+    --border: #3A2A00; --border-bright: #6A4A10;
+    --purple: #6B00B8; --purple-light: #C080FF;
+    --terminal-green: #00FF41;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background:var(--bg-dark); color:var(--text-main);
+    font-family:'IM Fell English',Georgia,serif;
+    min-height:100vh; overflow-x:hidden;
+  }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:0.25;
+  }
+
+  header {
+    text-align:center; padding:40px 20px 28px;
+    background:radial-gradient(ellipse at 50% 0%,#2A1A00 0%,#0A0800 70%);
+    border-bottom:1px solid var(--border-bright);
+  }
+  .h-sub { font-family:'Share Tech Mono',monospace; font-size:10px; color:var(--text-dim); letter-spacing:6px; text-transform:uppercase; margin-bottom:12px; }
+  h1 { font-family:'Cinzel Decorative',serif; font-size:clamp(20px,4vw,36px); color:var(--ocre-pale); letter-spacing:6px; text-shadow:0 0 40px rgba(200,134,10,0.4); margin-bottom:6px; }
+  .h-desc { font-family:'IM Fell English',serif; font-style:italic; color:var(--text-dim); font-size:14px; margin-top:6px; }
+
+  .page { display:grid; grid-template-columns:1fr 320px; gap:20px; max-width:1400px; margin:24px auto; padding:0 20px; }
+  @media(max-width:1000px){ .page{grid-template-columns:1fr;} }
+
+  /* ── FILTER BAR ── */
+  .filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .filter-btn {
+    font-family:'Share Tech Mono',monospace; font-size:10px; padding:5px 12px;
+    background:var(--bg-panel); border:1px solid var(--border); color:var(--text-dim);
+    cursor:pointer; letter-spacing:1px; text-transform:uppercase; transition:all 0.2s;
+  }
+  .filter-btn:hover,.filter-btn.active { background:rgba(200,134,10,0.15); border-color:var(--ocre); color:var(--ocre-light); }
+
+  /* ── MAP GRID ── */
+  .map-outer {
+    background:#080600; border:2px solid var(--border-bright);
+    border-radius:4px; padding:14px; overflow-x:auto;
+  }
+
+  /* Grille fixe : 6 colonnes (label + A B C D E) × 9 rangées */
+  .map-grid {
+    display:grid;
+    grid-template-columns: 30px repeat(4,minmax(120px,1fr));
+    grid-template-rows: 28px repeat(8,minmax(86px,auto));
+    gap:5px;
+    min-width:700px;
+  }
+
+  .col-hdr {
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel Decorative',serif; font-size:13px;
+    color:var(--ocre); opacity:0.5;
+  }
+  .row-hdr {
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel Decorative',serif; font-size:12px;
+    color:var(--ocre); opacity:0.5;
+  }
+
+  /* ── ZONE CELL ── */
+  .zone {
+    position:relative; border:1px solid var(--border);
+    background:var(--bg-panel); cursor:pointer;
+    transition:border-color 0.2s, background 0.2s, transform 0.15s;
+    padding:7px; display:flex; flex-direction:column;
+    justify-content:space-between; border-radius:2px;
+  }
+  .zone.empty { background:transparent; border-color:rgba(58,42,0,0.2); cursor:default; }
+  .zone:not(.empty):hover { border-color:var(--ocre-light); background:#2A1E00; transform:scale(1.04); z-index:10; }
+  .zone.active { border-color:var(--ocre-pale); background:#2A1E00; box-shadow:0 0 14px rgba(200,134,10,0.35); }
+
+  /* Left-border type indicator */
+  .zone.type-combat  { border-left:3px solid var(--rouge-brique); }
+  .zone.type-quest   { border-left:3px solid var(--ocre-light); }
+  .zone.type-social  { border-left:3px solid var(--vert-savane); }
+  .zone.type-hidden  { border-left:3px solid var(--purple); }
+  .zone.type-final   { border-left:3px solid var(--ocre-pale); box-shadow:0 0 10px rgba(245,200,66,0.15); }
+  .zone.type-scene   { border-left:3px solid var(--rouge-vif); }  /* scène de crime */
+
+  .zone-coord { font-family:'Share Tech Mono',monospace; font-size:8px; color:var(--text-dim); opacity:0.65; margin-bottom:3px; }
+  .zone-icon  { font-size:17px; line-height:1; margin-bottom:3px; }
+  .zone-name  { font-family:'Cinzel',serif; font-size:9px; color:var(--text-main); line-height:1.3; letter-spacing:0.2px; }
+
+  .badges { display:flex; flex-wrap:wrap; gap:3px; margin-top:4px; }
+  .badge {
+    font-family:'Share Tech Mono',monospace; font-size:7px;
+    padding:1px 4px; letter-spacing:0.8px; border-radius:1px;
+  }
+  .b-key     { background:rgba(200,134,10,0.2);  border:1px solid var(--ocre);        color:var(--ocre-light); }
+  .b-act2    { background:rgba(139,37,0,0.2);     border:1px solid var(--rouge-brique);color:var(--rouge-vif); }
+  .b-act3    { background:rgba(139,37,0,0.35);    border:1px solid var(--rouge-vif);   color:#FF8060; }
+  .b-gris    { background:rgba(42,92,42,0.25);    border:1px solid var(--vert-savane); color:var(--vert-clair); }
+  .b-hidden  { background:rgba(107,0,184,0.2);    border:1px solid var(--purple);      color:var(--purple-light); }
+  .b-final   { background:rgba(200,134,10,0.3);   border:1px solid var(--ocre-pale);   color:var(--ocre-pale); }
+  .b-ennemi  { background:rgba(139,37,0,0.15);    border:1px solid #6A1A00;            color:#E06040; }
+  .b-scene   { background:rgba(212,64,32,0.2);    border:1px solid var(--rouge-vif);   color:var(--rouge-vif); }
+
+  .zone-lock { position:absolute; top:4px; right:5px; font-size:9px; opacity:0.45; }
+
+  /* ── CONNECTION LINES via SVG overlay ── */
+  .map-wrapper { position:relative; }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display:flex; flex-direction:column; gap:14px; }
+
+  .info-panel {
+    background:var(--bg-card); border:1px solid var(--border);
+    border-top:3px solid var(--ocre); padding:18px; min-height:180px;
+  }
+  .info-panel h2 { font-family:'Cinzel',serif; font-size:15px; color:var(--ocre-pale); letter-spacing:2px; text-transform:uppercase; margin-bottom:3px; }
+  .info-coord { font-family:'Share Tech Mono',monospace; font-size:10px; color:var(--text-dim); letter-spacing:2px; margin-bottom:12px; }
+  .info-icon  { font-size:28px; margin-bottom:10px; display:block; }
+  .info-desc  { font-size:13px; color:var(--text-dim); font-style:italic; line-height:1.6; margin-bottom:10px; }
+
+  .info-details { list-style:none; margin-top:8px; }
+  .info-details li { padding:5px 0; border-bottom:1px solid var(--border); font-size:11px; display:flex; gap:8px; }
+  .info-details li:last-child { border-bottom:none; }
+  .detail-label { font-family:'Share Tech Mono',monospace; font-size:8px; color:var(--text-dim); letter-spacing:2px; text-transform:uppercase; min-width:64px; padding-top:2px; }
+  .detail-val   { color:var(--text-main); font-size:12px; line-height:1.4; }
+  .dv-warn    { color:var(--rouge-vif); }
+  .dv-ok      { color:var(--vert-clair); }
+  .dv-special { color:var(--ocre-pale); }
+  .dv-hidden  { color:var(--purple-light); }
+  .dv-ennemi  { color:#E06040; }
+
+  .info-default { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:160px; text-align:center; opacity:0.4; }
+  .info-default span { font-size:32px; margin-bottom:10px; }
+  .info-default p { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--text-dim); }
+
+  /* Route rapide */
+  .route-section { background:var(--bg-card); border:1px solid var(--border); padding:14px; }
+  .sec-title { font-family:'Cinzel',serif; font-size:11px; color:var(--ocre); letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+  .route-label { font-family:'Share Tech Mono',monospace; font-size:8px; color:var(--text-dim); letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; margin-top:10px; }
+  .route-label:first-of-type { margin-top:0; }
+  .route-path { display:flex; align-items:center; flex-wrap:wrap; gap:3px; margin-bottom:6px; }
+  .rz { font-family:'Share Tech Mono',monospace; font-size:9px; padding:2px 6px; background:rgba(200,134,10,0.1); border:1px solid var(--border); color:var(--ocre-light); }
+  .ra { color:var(--text-dim); font-size:9px; }
+
+  /* Quick ref */
+  .quick-ref { background:var(--bg-card); border:1px solid var(--border); padding:14px; }
+  .qr-item { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--border); font-size:11px; }
+  .qr-item:last-child { border-bottom:none; }
+  .qr-key { font-family:'Share Tech Mono',monospace; color:var(--ocre-light); font-size:10px; }
+  .qr-val { color:var(--text-dim); font-style:italic; font-size:11px; }
+
+  /* Legend */
+  .legend-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-family:'Share Tech Mono',monospace; font-size:9px; }
+  .leg { display:flex; align-items:center; gap:4px; color:var(--text-dim); }
+  .leg-bar { width:3px; height:14px; border-radius:1px; }
+
+  ::-webkit-scrollbar { width:5px; height:5px; }
+  ::-webkit-scrollbar-track { background:var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background:var(--border-bright); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-sub">❖ — Guide de Navigation — ❖</div>
+  <h1>Carte du Cayor</h1>
+  <div class="h-desc">Le Cayor, 1670 — Clique sur une zone pour en savoir plus · Données issues de zones.json</div>
+</header>
+
+<div class="page">
+<div class="map-wrapper">
+
+  <div class="legend-row">
+    <div class="leg"><div class="leg-bar" style="background:var(--ocre-light)"></div>Quête</div>
+    <div class="leg"><div class="leg-bar" style="background:var(--rouge-brique)"></div>Combat</div>
+    <div class="leg"><div class="leg-bar" style="background:var(--vert-savane)"></div>Social</div>
+    <div class="leg"><div class="leg-bar" style="background:var(--rouge-vif)"></div>Scène crime</div>
+    <div class="leg"><div class="leg-bar" style="background:var(--purple)"></div>Secret/Rab</div>
+    <div class="leg"><div class="leg-bar" style="background:var(--ocre-pale)"></div>Final</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('all',this)">Tout</button>
+    <button class="filter-btn" onclick="setFilter('acte1',this)">Acte 1</button>
+    <button class="filter-btn" onclick="setFilter('acte2',this)">Acte 2</button>
+    <button class="filter-btn" onclick="setFilter('acte3',this)">Acte 3</button>
+    <button class="filter-btn" onclick="setFilter('gris',this)">Gris-gris</button>
+    <button class="filter-btn" onclick="setFilter('combat',this)">Ennemis</button>
+  </div>
+
+  <div class="map-outer">
+    <div class="map-grid" id="grid">
+
+      <!-- ── ROW 0 : headers ── -->
+      <div></div>
+      <div class="col-hdr">A</div>
+      <div class="col-hdr">B</div>
+      <div class="col-hdr">C</div>
+      <div class="col-hdr">D</div>
+
+      <!-- ── ROW 1 ── -->
+      <div class="row-hdr">1</div>
+      <!-- A1 : Bords du Fleuve -->
+      <div class="zone type-quest" id="z-bords_fleuve"
+        data-key="bords_fleuve" data-acte="2"
+        data-name="Bords du Fleuve Sénégal"
+        data-icon="🌊"
+        data-desc="Le fleuve coule lentement sous le soleil de plomb. Des pêcheurs Peuls remontent leurs filets. Le troisième gris-gris est quelque part sous les eaux."
+        data-acces="Débloqué en Acte 2" data-pnj="Pêcheur Alioune"
+        data-objets="gris_gris_3 ★ · eau_fleuve_sacree ★" data-ennemis="—"
+        data-sorties="→ E : Hautes Terres"
+        data-special="GRIS-GRIS ③"
+        onclick="showZone(this)">
+        <div class="zone-coord">A1</div>
+        <div class="zone-icon">🌊</div>
+        <div class="zone-name">Bords du Fleuve</div>
+        <div class="badges">
+          <span class="badge b-gris">GRIS-GRIS ③</span>
+          <span class="badge b-act2">ACTE 2</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <!-- B1 : Hautes Terres -->
+      <div class="zone type-combat" id="z-hautes_terres"
+        data-key="hautes_terres" data-acte="2"
+        data-name="Hautes Terres"
+        data-icon="⛰"
+        data-desc="Un plateau balayé par le vent. La végétation se raréfie. La nuit, des Rab errants attaquent sans prévenir. Sois prêt."
+        data-acces="Débloqué en Acte 2" data-pnj="—"
+        data-objets="fragment_fer_sacre ★ · minerai_hautes_terres ★" data-ennemis="Rab Mauvais (fuite possible)"
+        data-sorties="→ S : Forêt de Thiès · → O : Bords du Fleuve"
+        onclick="showZone(this)">
+        <div class="zone-coord">B1</div>
+        <div class="zone-icon">⛰</div>
+        <div class="zone-name">Hautes Terres</div>
+        <div class="badges">
+          <span class="badge b-ennemi">⚔ RAB MAUVAIS</span>
+          <span class="badge b-act2">ACTE 2</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <!-- A1 -->
+      <div class="zone empty"></div>
+      <div class="zone empty"></div>
+
+
+      <!-- ── ROW 2 ── -->
+      <div class="row-hdr">2</div>
+      <div class="zone empty"></div>
+      <!-- B2 : Forêt de Thiès -->
+      <div class="zone type-quest" id="z-foret_thies"
+        data-key="foret_thies" data-acte="2"
+        data-name="Forêt de Thiès"
+        data-icon="🌳"
+        data-desc="Une forêt dense et silencieuse. Les arbres filtrent la lumière en faisceaux dorés. Quelque chose brille entre les racines d'un vieux fromager — le deuxième gris-gris."
+        data-acces="Débloqué en Acte 2" data-pnj="—"
+        data-objets="gris_gris_2 ★" data-ennemis="—"
+        data-sorties="→ S : Route de Thiès · → N : Hautes Terres"
+        data-special="GRIS-GRIS ②"
+        onclick="showZone(this)">
+        <div class="zone-coord">B2</div>
+        <div class="zone-icon">🌳</div>
+        <div class="zone-name">Forêt de Thiès</div>
+        <div class="badges">
+          <span class="badge b-gris">GRIS-GRIS ②</span>
+          <span class="badge b-act2">ACTE 2</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <div class="zone empty"></div>
+      <div class="zone empty"></div>
+
+
+      <!-- ── ROW 3 ── -->
+      <div class="row-hdr">3</div>
+      <div class="zone empty"></div>
+      <!-- B3 : Route de Thiès -->
+      <div class="zone type-combat" id="z-route_thies"
+        data-key="route_thies" data-acte="2"
+        data-name="Route de Thiès"
+        data-icon="🛤"
+        data-desc="Une piste de latérite rouge qui serpente entre les baobabs. Le vent du Sahel soulève la poussière. Des sbires de la Guilde patrouillent — méfie-toi."
+        data-acces="Débloqué en Acte 2" data-pnj="—"
+        data-objets="—" data-ennemis="Sbire de la Guilde"
+        data-sorties="→ N : Forêt de Thiès · → S : Mosquée"
+        onclick="showZone(this)">
+        <div class="zone-coord">B3</div>
+        <div class="zone-icon">🛤</div>
+        <div class="zone-name">Route de Thiès</div>
+        <div class="badges">
+          <span class="badge b-ennemi">⚔ SBIRES</span>
+          <span class="badge b-act2">ACTE 2</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <div class="zone empty"></div>
+      <div class="zone empty"></div>
+
+
+      <!-- ── ROW 4 ── -->
+      <div class="row-hdr">4</div>
+      <div class="zone empty"></div>
+      <!-- B4 : Mosquée -->
+      <div class="zone type-social" id="z-mosquee"
+        data-key="mosquee" data-acte="1"
+        data-name="La Mosquée"
+        data-icon="🕌"
+        data-desc="Une mosquée en banco, simple et solennelle. Thierno Kounta y enseigne chaque matin. L'odeur d'encens flotte dans l'air. Rejoindre l'Ordre mène à la Fin Marabout."
+        data-acces="Libre dès l'Acte 1"
+        data-pnj="Thierno Kounta, Mourtada"
+        data-objets="—" data-ennemis="—"
+        data-sorties="→ N : Route de Thiès · → S : Place du Marché"
+        data-special="Faction MARABOUT → Fin Marabout"
+        onclick="showZone(this)">
+        <div class="zone-coord">B4</div>
+        <div class="zone-icon">🕌</div>
+        <div class="zone-name">La Mosquée</div>
+        <div class="badges">
+          <span class="badge b-key">MARABOUT</span>
+        </div>
+      </div>
+      <div class="zone empty"></div>
+      <!-- D4 : Appartements du Damel -->
+      <div class="zone type-scene" id="z-appartements_damel"
+        data-key="appartements_damel" data-acte="1"
+        data-name="Appartements du Damel"
+        data-icon="🗡"
+        data-desc="La chambre du Damel assassiné. Les bougies sont encore allumées. Une odeur de sang et d'encens mêlés. La scène de crime est intacte. Le premier gris-gris et la lettre scellée s'y trouvent."
+        data-acces="Acte 1 — Clé de fer requise"
+        data-pnj="—"
+        data-objets="lettre_scellee ★ · bougie_renversee ★ · gris_gris_1 ★"
+        data-ennemis="—"
+        data-sorties="→ S : Palais Royal"
+        data-special="GRIS-GRIS ① · CLÉ DE FER"
+        onclick="showZone(this)">
+        <div class="zone-coord">D4</div>
+        <div class="zone-icon">🗡</div>
+        <div class="zone-name">Appartements du Damel</div>
+        <div class="badges">
+          <span class="badge b-gris">GRIS-GRIS ①</span>
+          <span class="badge b-scene">SCÈNE CRIME</span>
+          <span class="badge b-key">CLÉ FER</span>
+        </div>
+      </div>
+
+
+      <!-- ── ROW 5 ── -->
+      <div class="row-hdr">5</div>     
+      <!-- A5 : Auberge -->
+      <div class="zone type-social" id="z-auberge"
+        data-key="auberge" data-acte="1"
+        data-name="Auberge de Mbacké"
+        data-icon="🍺"
+        data-desc="Une salle basse et enfumée. Mariama sert du thé chaud. C'est ici que tu peux te reposer et sauvegarder ta progression. Tape SAUVEGARDER."
+        data-acces="Libre dès l'Acte 1"
+        data-pnj="Aubergiste Mariama"
+        data-objets="carnet_comptes ★" data-ennemis="—"
+        data-sorties="→ E : Place du Marché"
+        data-special="SAUVEGARDE disponible ici"
+        onclick="showZone(this)">
+        <div class="zone-coord">A5</div>
+        <div class="zone-icon">🍺</div>
+        <div class="zone-name">Auberge de Mbacké</div>
+        <div class="badges">
+          <span class="badge b-key">REPOS · SAVE</span>
+        </div>
+      </div>
+      <!-- B5 : Place du Marché -->
+      <div class="zone type-social" id="z-place_marche"
+        data-key="place_marche" data-acte="1"
+        data-name="Place du Marché"
+        data-icon="🏪"
+        data-desc="Le brouhaha des marchands couvre les rumeurs sur la mort du Damel. Tout le monde chuchote. Samba Laobé est assis près d'un étal de tissus. Carrefour de l'enquête."
+        data-acces="Libre dès l'Acte 1"
+        data-pnj="Samba Laobé, Marchande Mame Diarra, Marchand Baye Ibou, Marchand Kofi"
+        data-objets="panneau_affichage · caillou_marche" data-ennemis="—"
+        data-sorties="→ N : Mosquée · → O : Auberge · → E : Quartier des Nobles · → S : Quartier des Forgerons"
+        onclick="showZone(this)">
+        <div class="zone-coord">B5</div>
+        <div class="zone-icon">🏪</div>
+        <div class="zone-name">Place du Marché</div>
+        <div class="badges">
+          <span class="badge b-key">HUB CENTRAL</span>
+        </div>
+      </div>
+      <!-- C5 : Quartier Nobles -->
+      <div class="zone type-social" id="z-quartier_nobles"
+        data-key="quartier_nobles" data-acte="1"
+        data-name="Quartier des Nobles"
+        data-icon="🏛"
+        data-desc="De grandes demeures en banco blanc bordent la rue. Des hommes en boubou brodé te regardent passer avec méfiance. Demba Watt réside ici. Rejoindre les Ceddos mène à la Fin Ceddo."
+        data-acces="Libre dès l'Acte 1 (introducteur conseillé)"
+        data-pnj="Demba Watt, Noble Amadou"
+        data-objets="—" data-ennemis="—"
+        data-sorties="→ O : Place du Marché · → E : Palais Royal"
+        data-special="Faction CEDDO → Fin Ceddo"
+        onclick="showZone(this)">
+        <div class="zone-coord">C5</div>
+        <div class="zone-icon">🏛</div>
+        <div class="zone-name">Quartier des Nobles</div>
+        <div class="badges">
+          <span class="badge b-key">CEDDO</span>
+        </div>
+      </div>    
+      <!-- D5 : Palais Royal -->
+      <div class="zone type-quest" id="z-palais_royal"
+        data-key="palais_royal" data-acte="1"
+        data-name="Palais Royal de Mbacké"
+        data-icon="👑"
+        data-desc="Les murs de banco ocre brillent sous le soleil matinal. Des gardes en armure te regardent avec méfiance depuis la mort du Damel. Carrefour central de l'enquête."
+        data-acces="Libre dès l'Acte 1"
+        data-pnj="Commandant Ibrahima, Servante Rokhaya, Ndéye Fatou"
+        data-objets="—" data-ennemis="—"
+        data-sorties="→ N : Appartements du Damel (clé de fer) · → S : Prison Royale · → O : Quartier des Nobles"
+        onclick="showZone(this)">
+        <div class="zone-coord">D5</div>
+        <div class="zone-icon">👑</div>
+        <div class="zone-name">Palais Royal</div>
+        <div class="badges">
+          <span class="badge b-key">ENQUÊTE</span>
+        </div>
+      </div>
+
+      
+      <!-- ── ROW 6 ── -->
+      <div class="row-hdr">6</div>
+      <div class="zone empty"></div>
+      <!-- B6 : Quartier Forgerons -->
+      <div class="zone type-social" id="z-quartier_forgerons"
+        data-key="quartier_forgerons" data-acte="1"
+        data-name="Quartier des Forgerons"
+        data-icon="🔨"
+        data-desc="Le bruit des enclumes résonne dans la rue étroite. La chaleur des forges est étouffante. Le Tëgg local travaille sans relâche. Tape FORGER ici : Glaive sacré (fer sacré + eau du fleuve), puis Lame de l\'Ancêtre (glaive + plumes de Rab)."
+        data-acces="Libre dès l'Acte 1" data-pnj="Tëgg Moussa, Birane"
+        data-objets="enclume" data-ennemis="—"
+        data-sorties= "→ N : Place du Marché · → S : Port de Dakar"
+        onclick="showZone(this)">
+        <div class="zone-coord">B6</div>
+        <div class="zone-icon">🔨</div>
+        <div class="zone-name">Quartier des Forgerons</div>
+        <div class="badges">
+          <span class="badge b-key">FORGE ANTI-RAB</span>
+        </div>
+      </div>
+      <div class="zone empty"></div>
+      <!-- D6 : Prison Royale -->
+      <div class="zone type-quest" id="z-prison_royale"
+        data-key="prison_royale" data-acte="1"
+        data-name="Prison Royale"
+        data-icon="⛓"
+        data-desc="Des cellules sombres taillées dans la latérite. Un gardien somnole près de l'entrée. Un témoin clé y est enfermé — Prisonnier Ibou a tout vu la nuit du meurtre."
+        data-acces="Acte 1 — Autorisation ou corruption"
+        data-pnj="Gardien Oumar, Prisonnier Ibou"
+        data-objets="—" data-ennemis="—"
+        data-sorties="→ N : Palais Royal"
+        onclick="showZone(this)">
+        <div class="zone-coord">D6</div>
+        <div class="zone-icon">⛓</div>
+        <div class="zone-name">Prison Royale</div>
+        <div class="badges">
+          <span class="badge b-key">TÉMOIN CLÉ</span>
+        </div>
+      </div>
+
+
+      <!-- ── ROW 7 ── -->
+      <div class="row-hdr">7</div>
+      <!-- A7 : Village Lébou -->
+      <div class="zone type-hidden" id="z-village_lebou"
+        data-key="village_lebou" data-acte="2"
+        data-name="Village Lébou"
+        data-icon="🏘"
+        data-desc="Un village de pêcheurs sur la presqu'île. Les habitants te regardent avec méfiance. La guérisseuse connaît le passé de Sokhna Diaw — comprendre l'antagoniste se joue ici."
+        data-acces="Débloqué en Acte 2"
+        data-pnj="Guérisseuse Ndèye"
+        data-objets="—" data-ennemis="—"
+        data-sorties="→ E : Port de Dakar"
+        onclick="showZone(this)">
+        <div class="zone-coord">A7</div>
+        <div class="zone-icon">🏘</div>
+        <div class="zone-name">Village Lébou</div>
+        <div class="badges">
+          <span class="badge b-hidden">FERMÉ CEDDO</span>
+          <span class="badge b-act2">ACTE 2</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <!-- B7 : Port de Dakar -->
+      <div class="zone type-social" id="z-port_dakar"
+        data-key="port_dakar" data-acte="2"
+        data-name="Port de Dakar"
+        data-icon="⚓"
+        data-desc="L'air sent le sel et le poisson séché. Des pirogues colorées se balancent sur l'eau. Le clan Diaw vit ici depuis des générations. Un vieux témoin crucial s'y cache."
+        data-acces="Acte 2"
+        data-pnj="Vieux Témoin Abdou"
+        data-objets="—" data-ennemis="—"
+        data-sorties="→ N : Quartier des Forgerons · → O : Village Lébou · → S : Falaises de Dakar"
+        onclick="showZone(this)">
+        <div class="zone-coord">B7</div>
+        <div class="zone-icon">⚓</div>
+        <div class="zone-name">Port de Dakar</div>
+        <div class="badges">
+          <span class="badge b-act2">ACTE 2</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <div class="zone empty"></div>
+      <div class="zone empty"></div>
+
+
+      <!-- ── ROW 8 ── -->
+      <div class="row-hdr">8</div>
+      <div class="zone empty"></div>
+      <!-- B8 : Falaises de Dakar -->
+      <div class="zone type-combat" id="z-falaises_dakar"
+        data-key="falaises_dakar" data-acte="3"
+        data-name="Falaises de Dakar"
+        data-icon="🌅"
+        data-desc="Des falaises de basalte noir plongent dans l'océan. Le vent hurle. Un exécuteur de la Guilde garde le passage vers le sanctuaire. Dernier verrou avant le boss final."
+        data-acces="Acte 3"
+        data-pnj="—"
+        data-objets="—"
+        data-ennemis="Exécuteur de la Guilde"
+        data-sorties="→ N : Port de Dakar · → S : Sanctuaire"
+        data-special="ACTE 3 requis"
+        onclick="showZone(this)">
+        <div class="zone-coord">B8</div>
+        <div class="zone-icon">🌅</div>
+        <div class="zone-name">Falaises de Dakar</div>
+        <div class="badges">
+          <span class="badge b-ennemi">⚔ EXÉCUTEUR</span>
+          <span class="badge b-act3">ACTE 3</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <div class="zone empty"></div>
+      <div class="zone empty"></div>
+
+
+      <!-- ── ROW 9 (bonus row pour Sanctuaire) ── -->
+      <div class="row-hdr" style="font-size:10px">★</div>
+      <div class="zone empty"></div>
+      <!-- B9 : Sanctuaire -->
+      <div class="zone type-final" id="z-sanctuaire_sokhna"
+        data-key="sanctuaire_sokhna" data-acte="3"
+        data-name="Sanctuaire de Sokhna Diaw"
+        data-icon="🔮"
+        data-desc="Une grotte immense sous les falaises. Des centaines de bougies éclairent les murs couverts de symboles Rab. Sokhna Diaw t'attend au centre. La stratégie dépend de ton allié et de ta classe."
+        data-acces="Acte 3 (gris-gris + document terminés)"
+        data-pnj="Sokhna Diaw"
+        data-objets="—"
+        data-ennemis="Sokhna Diaw (Boss) — seule la Lame de l\'Ancêtre la blesse"
+        data-sorties="→ N : Falaises de Dakar"
+        data-special="4 FINS possibles ici"
+        onclick="showZone(this)">
+        <div class="zone-coord">B★</div>
+        <div class="zone-icon">🔮</div>
+        <div class="zone-name">Sanctuaire Sokhna</div>
+        <div class="badges">
+          <span class="badge b-final">★ BOSS FINAL</span>
+          <span class="badge b-act3">ACTE 3</span>
+        </div>
+        <div class="zone-lock">🔒</div>
+      </div>
+      <div class="zone empty"></div>
+      <div class="zone empty"></div>
+
+
+    </div><!-- /.map-grid -->
+  </div><!-- /.map-outer -->
+
+</div><!-- /.map-wrapper -->
+
+<!-- ── SIDEBAR ── -->
+<div class="sidebar">
+
+  <div class="info-panel" id="zone-info">
+    <div class="info-default" id="info-default">
+      <span>🗺</span>
+      <p>Clique sur une zone<br>pour en savoir plus</p>
+    </div>
+    <div id="info-content" style="display:none">
+      <span class="info-icon" id="i-icon"></span>
+      <h2 id="i-name"></h2>
+      <div class="info-coord" id="i-coord"></div>
+      <p class="info-desc" id="i-desc"></p>
+      <ul class="info-details" id="i-details"></ul>
+    </div>
+  </div>
+
+  <div class="route-section">
+    <div class="sec-title">📍 Routes essentielles</div>
+
+    <div class="route-label">Acte 1 — Enquête</div>
+    <div class="route-path">
+      <span class="rz">Auberge</span><span class="ra">→</span>
+      <span class="rz">Marché</span><span class="ra">→</span>
+      <span class="rz">Palais</span><span class="ra">→</span>
+      <span class="rz">Appart.★</span>
+    </div>
+    <div class="route-path">
+      <span class="rz">Palais</span><span class="ra">→</span>
+      <span class="rz">Prison</span><span class="ra">+</span>
+      <span class="rz">Nobles (O)</span><span class="ra">+</span>
+      <span class="rz">Mosquée (Marché N)</span>
+    </div>
+
+    <div class="route-label">Acte 2 — Gris-gris</div>
+    <div class="route-path">
+      <span class="rz">Appart. ①</span><span class="ra">→</span>
+      <span class="rz">Forêt ②</span><span class="ra">→</span>
+      <span class="rz">Fleuve ③</span>
+    </div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text-dim);margin-bottom:4px;">
+      Route vers Forêt : Marché → Mosquée → Route de Thiès → Forêt<br>
+      Route vers Fleuve : … → Forêt → Hautes Terres → (Ouest) Fleuve<br>
+      Forge : Marché → (Sud) Forgerons — commande FORGER
+    </div>
+
+    <div class="route-label">Acte 3 — Boss</div>
+    <div class="route-path">
+      <span class="rz">Marché</span><span class="ra">→</span>
+      <span class="rz">Port</span><span class="ra">→</span>
+      <span class="rz">Falaises</span><span class="ra">→</span>
+      <span class="rz">★ Boss</span>
+    </div>
+  </div>
+
+  <div class="quick-ref">
+    <div class="sec-title">⌨ Déplacement</div>
+    <div class="qr-item"><span class="qr-key">N / S / E / O</span><span class="qr-val">CARTE = carte intégrée</span></div>
+    <div class="qr-item"><span class="qr-key">REGARDER</span><span class="qr-val">Description zone</span></div>
+    <div class="qr-item"><span class="qr-key">EXAMINER [nom]</span><span class="qr-val">Inspecter objet</span></div>
+    <div class="qr-item"><span class="qr-key">PARLER [nom]</span><span class="qr-val">Dialogue PNJ</span></div>
+    <div class="qr-item"><span class="qr-key">JOURNAL</span><span class="qr-val">Indices + quêtes</span></div>
+    <div class="qr-item"><span class="qr-key">SAUVEGARDER</span><span class="qr-val">Sauvegarder</span></div>
+  </div>
+
+  <div class="quick-ref">
+    <div class="sec-title">🎯 Objets de quête</div>
+    <div class="qr-item"><span class="qr-key">gris_gris_1</span><span class="qr-val">Appartements (D4)</span></div>
+    <div class="qr-item"><span class="qr-key">gris_gris_2</span><span class="qr-val">Forêt de Thiès (B2)</span></div>
+    <div class="qr-item"><span class="qr-key">gris_gris_3</span><span class="qr-val">Bords du Fleuve (A1)</span></div>
+    <div class="qr-item"><span class="qr-key">lettre_scellee</span><span class="qr-val">Appartements (D4)</span></div>
+    <div class="qr-item"><span class="qr-key">cle_fer</span><span class="qr-val">Ibrahima (relation Allié)</span></div>
+  </div>
+
+</div>
+</div><!-- /.page -->
+
+<script>
+let activeZone = null;
+
+function showZone(el) {
+  if (activeZone) activeZone.classList.remove('active');
+  el.classList.add('active');
+  activeZone = el;
+
+  const d = el.dataset;
+  document.getElementById('info-default').style.display = 'none';
+  const content = document.getElementById('info-content');
+  content.style.display = 'block';
+
+  document.getElementById('i-icon').textContent = d.icon || '📍';
+  document.getElementById('i-name').textContent = d.name || '';
+
+  const acteLabel = { '1':'Acte 1', '2':'Acte 2', '3':'Acte 3' }[d.acte] || '';
+  document.getElementById('i-coord').textContent = d.key + ' — ' + acteLabel;
+  document.getElementById('i-desc').textContent = d.desc || '';
+
+  const ul = document.getElementById('i-details');
+  ul.innerHTML = '';
+
+  function row(label, val, cls) {
+    if (!val || val === '—') return;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="detail-label">${label}</span><span class="detail-val ${cls||''}">${val}</span>`;
+    ul.appendChild(li);
+  }
+
+  const acteClass = d.acte === '1' ? 'dv-ok' : d.acte === '3' ? 'dv-warn' : 'dv-warn';
+  row('Accès', d.acces, acteClass);
+  row('PNJ', d.pnj, '');
+  row('Objets', d.objets, 'dv-special');
+  row('Ennemis', d.ennemis, 'dv-ennemi');
+  row('Sorties', d.sorties, '');
+  if (d.special) row('⚠ Note', d.special, 'dv-special');
+}
+
+function setFilter(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.zone:not(.empty)').forEach(z => {
+    const a = z.dataset.acte;
+    const hasgris = z.querySelector('.b-gris');
+    const hasennemi = z.querySelector('.b-ennemi');
+
+    let show = true;
+    if (type === 'acte1')  show = a === '1';
+    else if (type === 'acte2') show = a === '2';
+    else if (type === 'acte3') show = a === '3';
+    else if (type === 'gris')  show = !!hasgris;
+    else if (type === 'combat') show = !!hasennemi;
+
+    z.style.opacity = show ? '1' : '0.18';
+    z.style.pointerEvents = show ? 'auto' : 'none';
+  });
+}
+</script>
+</body>
+</html>

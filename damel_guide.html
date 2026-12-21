@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAMEL — Guide du Joueur</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocre: #C8860A;
+    --ocre-light: #E8A020;
+    --ocre-pale: #F5C842;
+    --rouge: #8B2500;
+    --rouge-brique: #B83A1A;
+    --rouge-vif: #D44020;
+    --vert: #2A5C2A;
+    --vert-savane: #3D7A3D;
+    --vert-clair: #5CA05C;
+    --bg-dark: #0A0800;
+    --bg-mid: #110E00;
+    --bg-panel: #1A1400;
+    --bg-card: #1E1800;
+    --text-main: #D4A843;
+    --text-dim: #8A6820;
+    --text-bright: #F0C860;
+    --border: #3A2A00;
+    --border-bright: #6A4A10;
+    --terminal-green: #00FF41;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+  }
+
+  /* ========================= HEADER ========================= */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+    background: radial-gradient(ellipse at 50% 0%, #2A1A00 0%, #0A0800 70%);
+    border-bottom: 1px solid var(--border-bright);
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(200, 134, 10, 0.03) 2px, rgba(200, 134, 10, 0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  .header-ornament {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--ocre);
+    font-size: 11px;
+    letter-spacing: 6px;
+    opacity: 0.6;
+    margin-bottom: 24px;
+    animation: fadeIn 1s ease 0.2s both;
+  }
+
+  .ascii-title {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--vert-clair);
+    font-size: clamp(20px, 4vw, 36px);
+    letter-spacing: 16px;
+    text-shadow: 0 0 20px rgba(92, 160, 92, 0.5), 0 0 60px rgba(92, 160, 92, 0.2);
+    margin-bottom: 8px;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 20px rgba(92, 160, 92, 0.5), 0 0 60px rgba(92, 160, 92, 0.2); }
+    50% { text-shadow: 0 0 30px rgba(92, 160, 92, 0.8), 0 0 80px rgba(92, 160, 92, 0.4); }
+  }
+
+  .title-sub {
+    font-family: 'Cinzel', serif;
+    color: var(--ocre);
+    font-size: clamp(11px, 1.5vw, 14px);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 40px;
+    animation: fadeIn 1s ease 0.6s both;
+  }
+
+  .header-tagline {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    animation: fadeIn 1s ease 0.8s both;
+  }
+
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    animation: fadeIn 1s ease 1s both;
+  }
+
+  .hstat {
+    text-align: center;
+  }
+
+  .hstat-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 28px;
+    color: var(--ocre-pale);
+    display: block;
+  }
+
+  .hstat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========================= NAV ========================= */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 8, 0, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 20px;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  nav a {
+    display: block;
+    padding: 14px 16px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--ocre-light);
+    border-bottom-color: var(--ocre-light);
+  }
+
+  /* ========================= MAIN LAYOUT ========================= */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 11px;
+    color: var(--rouge-brique);
+    opacity: 0.7;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--ocre-pale);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: var(--ocre-light);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border-bright), transparent);
+  }
+
+  p { margin-bottom: 16px; color: var(--text-main); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ========================= TERMINAL BLOCK ========================= */
+  .terminal {
+    background: #050400;
+    border: 1px solid var(--vert);
+    border-radius: 4px;
+    padding: 20px 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--terminal-green);
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .terminal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 22px,
+      rgba(0, 255, 65, 0.02) 22px, rgba(0, 255, 65, 0.02) 24px
+    );
+    pointer-events: none;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+  }
+
+  .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .t-red { background: #FF5F56; }
+  .t-yellow { background: #FFBD2E; }
+  .t-green { background: #27C93F; }
+
+  .terminal-title {
+    font-size: 11px;
+    color: rgba(0, 255, 65, 0.4);
+    margin-left: auto;
+    letter-spacing: 2px;
+  }
+
+  .t-cmd { color: var(--ocre-light); }
+  .t-result { color: var(--terminal-green); }
+  .t-comment { color: rgba(0, 255, 65, 0.4); font-style: italic; }
+  .t-warn { color: var(--rouge-vif); }
+  .t-success { color: var(--vert-clair); }
+  .t-prompt { color: var(--ocre-pale); }
+
+  /* ========================= CARDS GRID ========================= */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--ocre);
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top right, rgba(200, 134, 10, 0.08), transparent 70%);
+  }
+
+  .card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-2px);
+  }
+
+  .card.danger { border-top-color: var(--rouge-brique); }
+  .card.success { border-top-color: var(--vert-savane); }
+  .card.special { border-top-color: var(--ocre-pale); }
+
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card h3 { margin-bottom: 8px; font-size: 13px; }
+
+  .card p { font-size: 14px; color: var(--text-dim); margin-bottom: 8px; }
+
+  .card-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    background: rgba(200, 134, 10, 0.15);
+    border: 1px solid var(--ocre);
+    color: var(--ocre-light);
+    letter-spacing: 1px;
+    margin-top: 8px;
+  }
+
+  .card-badge.danger { background: rgba(139, 37, 0, 0.15); border-color: var(--rouge-brique); color: var(--rouge-vif); }
+  .card-badge.success { background: rgba(42, 92, 42, 0.15); border-color: var(--vert-savane); color: var(--vert-clair); }
+
+  /* ========================= STAT BLOCK ========================= */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .stat-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-abbr {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    color: var(--ocre-pale);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .stat-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .stat-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* ========================= RACE / CLASS TABLE ========================= */
+  .race-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .race-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+  }
+
+  .race-card::after {
+    content: attr(data-people);
+    position: absolute;
+    top: 12px; right: 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .race-name {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--ocre-pale);
+    margin-bottom: 6px;
+  }
+
+  .race-bonuses {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--vert-clair);
+    margin-bottom: 10px;
+  }
+
+  .race-ability {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--ocre);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .race-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ========================= CLASS BLOCK ========================= */
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .class-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+  }
+
+  .class-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  .class-name {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--ocre-pale);
+  }
+
+  .class-die {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--rouge-vif);
+    background: rgba(139, 37, 0, 0.2);
+    border: 1px solid var(--rouge-brique);
+    padding: 4px 10px;
+  }
+
+  .ability-list {
+    list-style: none;
+    margin: 12px 0;
+  }
+
+  .ability-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .ability-list li:last-child { border-bottom: none; }
+
+  .ability-name {
+    font-family: 'Cinzel', serif;
+    color: var(--ocre);
+    font-size: 12px;
+    min-width: 90px;
+  }
+
+  .ability-desc {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .class-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  .tag-easy { background: rgba(42, 92, 42, 0.2); border: 1px solid var(--vert-savane); color: var(--vert-clair); }
+  .tag-hard { background: rgba(139, 37, 0, 0.2); border: 1px solid var(--rouge-brique); color: var(--rouge-vif); }
+
+  /* ========================= FACTION BLOCK ========================= */
+  .faction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .faction-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .faction-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .faction-ceddo::before { background: var(--rouge-brique); }
+  .faction-marabout::before { background: var(--ocre-light); }
+  .faction-sans-nom::before { background: var(--vert-savane); }
+  .faction-rab::before { background: #6B00B8; }
+
+  .faction-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .faction-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--ocre-pale);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .faction-values {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .faction-perk { font-size: 13px; color: var(--text-dim); font-style: italic; margin-bottom: 8px; }
+
+  .faction-end {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--ocre);
+    letter-spacing: 1px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  .faction-hidden { background: rgba(107, 0, 184, 0.08); border-color: #3D0070; }
+  .faction-hidden .faction-name { color: #C080FF; }
+  .faction-hidden .faction-values { color: #6B00B8; }
+
+  /* ========================= ACT TIMELINE ========================= */
+  .timeline {
+    position: relative;
+    margin: 32px 0;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ocre), var(--rouge-brique), var(--vert-savane));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    animation: fadeIn 0.6s ease both;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -34px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 2px solid var(--ocre);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .timeline-dot.act1 { border-color: var(--ocre); }
+  .timeline-dot.act2 { border-color: var(--rouge-brique); }
+  .timeline-dot.act3 { border-color: var(--vert-savane); }
+
+  .timeline-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .timeline-dot.act1::after { background: var(--ocre); }
+  .timeline-dot.act2::after { background: var(--rouge-brique); }
+  .timeline-dot.act3::after { background: var(--vert-savane); }
+
+  .timeline-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--ocre-pale);
+    margin-bottom: 8px;
+  }
+
+  /* ========================= COMMANDS REFERENCE ========================= */
+  .cmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+  }
+
+  .cmd-table th {
+    text-align: left;
+    padding: 10px 16px;
+    background: var(--bg-panel);
+    color: var(--text-dim);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border-bright);
+  }
+
+  .cmd-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .cmd-table tr:last-child td { border-bottom: none; }
+
+  .cmd-key {
+    color: var(--ocre-light);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .cmd-alt {
+    color: var(--text-dim);
+    font-size: 11px;
+  }
+
+  .cmd-desc {
+    color: var(--text-main);
+    font-family: 'IM Fell English', serif;
+    font-size: 14px;
+  }
+
+  /* ========================= TIPS BOX ========================= */
+  .tip-box {
+    background: rgba(42, 92, 42, 0.1);
+    border-left: 4px solid var(--vert-savane);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .tip-box strong {
+    font-family: 'Cinzel', serif;
+    color: var(--vert-clair);
+    font-style: normal;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .warn-box {
+    background: rgba(139, 37, 0, 0.1);
+    border-left: 4px solid var(--rouge-brique);
+  }
+
+  .warn-box strong { color: var(--rouge-vif); }
+
+  /* ========================= LEXICON ========================= */
+  .lexicon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .lex-item {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+
+  .lex-word {
+    font-family: 'Cinzel', serif;
+    color: var(--ocre-light);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .lex-trans {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ========================= PNJ BLOCK ========================= */
+  .pnj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .pnj-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+  }
+
+  .pnj-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--border-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: var(--bg-panel);
+  }
+
+  .pnj-info { flex: 1; }
+
+  .pnj-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--ocre-pale);
+    margin-bottom: 2px;
+  }
+
+  .pnj-role {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .pnj-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .pnj-relation {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    background: rgba(200, 134, 10, 0.1);
+    border: 1px solid var(--border);
+    color: var(--ocre);
+    margin-top: 6px;
+  }
+
+  /* ========================= FOOTER ========================= */
+  footer {
+    background: var(--bg-mid);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  footer p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+
+  .footer-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 18px;
+    color: var(--ocre);
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+  }
+
+  /* ========================= TWO-COL ========================= */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin: 24px 0;
+  }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .race-grid { grid-template-columns: 1fr; }
+    .class-grid { grid-template-columns: 1fr; }
+    .faction-grid { grid-template-columns: 1fr; }
+    .pnj-grid { grid-template-columns: 1fr; }
+    .header-stats { gap: 24px; }
+  }
+
+  /* ========================= SCROLLBAR ========================= */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ocre); }
+
+  /* ========================= DIFFICULTY ========================= */
+  .diff-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .diff-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .diff-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .diff-easy .diff-name { color: var(--vert-clair); }
+  .diff-med .diff-name { color: var(--ocre-pale); }
+  .diff-hard .diff-name { color: var(--rouge-vif); }
+
+  .diff-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 600px) {
+    .diff-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-ornament">❖ — LE CAYOR, 1670 — ❖</div>
+  <div class="ascii-title">✦ D A M E L ✦</div>
+  <div class="title-sub">Un Jeu de Texte RPG du Cayor</div>
+  <p class="header-tagline">Une nuit. Un roi mort. Sept jours pour trouver le coupable.<br>Derrière la politique des hommes, la guerre des esprits commence.</p>
+  <div class="header-stats">
+    <div class="hstat"><span class="hstat-num">7</span><span class="hstat-label">Races</span></div>
+    <div class="hstat"><span class="hstat-num">6</span><span class="hstat-label">Classes</span></div>
+    <div class="hstat"><span class="hstat-num">3</span><span class="hstat-label">Actes</span></div>
+    <div class="hstat"><span class="hstat-num">4</span><span class="hstat-label">Fins</span></div>
+    <div class="hstat"><span class="hstat-num">4</span><span class="hstat-label">Factions</span></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#debut">Débuter</a></li>
+    <li><a href="#races">Races</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#gameplay">Gameplay</a></li>
+    <li><a href="#factions">Factions</a></li>
+    <li><a href="#actes">Actes</a></li>
+    <li><a href="#pnj">Personnages</a></li>
+    <li><a href="#fins">Fins</a></li>
+    <li><a href="#lexique">Lexique</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- ===================== DÉBUTER ===================== -->
+  <section id="debut">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Débuter dans le Cayor</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Tu incarnes un soldat de la garde royale du Cayor, accusé du meurtre du <strong style="color:var(--ocre-pale)">Damel Lat Soukabé</strong>. Tu as sept jours avant le couronnement du nouveau roi pour prouver ton innocence et trouver le vrai coupable. Au lancement, cinq étapes de création de personnage te sont proposées.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="t-dot t-red"></div><div class="t-dot t-yellow"></div><div class="t-dot t-green"></div>
+        <span class="terminal-title">DAMEL — ÉCRAN TITRE</span>
+      </div>
+      <span class="t-result">    ✦ D A M E L ✦</span><br>
+      <span class="t-comment">    Le Cayor, 1670</span><br>
+      <span class="t-comment">    Une nuit. Un roi mort. Sept jours.</span><br><br>
+      <span class="t-result">    7 Races  ·  6 Classes</span><br>
+      <span class="t-result">    Xam sa dëkk. — Connais ton royaume.</span><br><br>
+      <span class="t-prompt">Entrez le nom de votre personnage :</span><br>
+      <span class="t-comment">(Tapez votre nom puis Entrée. Entrée seul = 'Bamba Diop')</span>
+    </div>
+
+    <h3>Les 5 étapes de création</h3>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">①</span>
+        <h3>Le Nom</h3>
+        <p>Bamba Diop par défaut, modifiable librement. Ce nom sera prononcé par tous les PNJ du jeu.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">②</span>
+        <h3>Le Genre</h3>
+        <p>Homme ou femme. Une femme dans la garde royale est rare — une ligne de prologue l'explique. Les PNJ réagissent différemment et certaines options de dialogue sont exclusives.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">③</span>
+        <h3>La Race</h3>
+        <p>7 peuples du Sénégal historique, chacun avec des bonus de stats et une capacité passive unique.</p>
+        <span class="card-badge">→ Voir section Races</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">④</span>
+        <h3>La Classe</h3>
+        <p>6 rôles sociaux de la culture sénégalaise, avec des capacités de combat et de dialogue uniques.</p>
+        <span class="card-badge">→ Voir section Classes</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">⑤</span>
+        <h3>La Difficulté</h3>
+        <p>Trois niveaux. Choisir selon ton expérience des RPGs textuels.</p>
+        <span class="card-badge">→ Voir ci-dessous</span>
+      </div>
+    </div>
+
+    <h3>Niveaux de difficulté</h3>
+    <div class="diff-row">
+      <div class="diff-box diff-easy">
+        <div class="diff-name">Initié</div>
+        <div class="diff-desc">Tutoriel optionnel disponible. La mort t'assomme — tu te réveilles à l'Auberge de Mbacké (PV réduits). Pour découvrir DAMEL.</div>
+      </div>
+      <div class="diff-box diff-med">
+        <div class="diff-name">Guerrier</div>
+        <div class="diff-desc">Expérience recommandée. La mort recharge automatiquement la dernière sauvegarde (à défaut, réveil à l'Auberge). Pour les joueurs RPG.</div>
+      </div>
+      <div class="diff-box diff-hard">
+        <div class="diff-name">Damel</div>
+        <div class="diff-desc">Ennemis renforcés. La mort = fin de partie définitive. Pour ceux qui veulent vraiment souffrir.</div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>✦ Conseil</strong>
+      Tu peux modifier tous tes choix avant de confirmer la création. Une fois le jeu démarré, utilise <span style="color:var(--vert-clair); font-family:monospace">SAUVEGARDER</span> régulièrement — la commande fonctionne partout sauf en combat.
+    </div>
+  </section>
+
+  <!-- ===================== RACES ===================== -->
+  <section id="races">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Les 7 Races</h2>
+      <div class="section-line"></div>
+    </div>
+    <p>Chaque peuple du Sénégal historique offre des bonus de stats différents et une capacité passive unique. Certaines races débloquent des accès exclusifs à des factions ou des dialogues.</p>
+
+    <div class="race-grid">
+      <div class="race-card" data-people="Peuple">
+        <div class="race-name">Wolof</div>
+        <div class="race-bonuses">CHR +2 · SAG +1</div>
+        <div class="race-ability">✦ Teranga</div>
+        <div class="race-desc">Les PNJ sont naturellement bienveillants. Dialogues wolof exclusifs. Accès privilégié aux marchands et nobles.</div>
+      </div>
+      <div class="race-card" data-people="Peuple">
+        <div class="race-name">Sérère</div>
+        <div class="race-bonuses">SAG +2 · INT +1</div>
+        <div class="race-ability">✦ Communion</div>
+        <div class="race-desc">Parle aux Pangool une fois par repos. Accès à la faction Rab cachée. Résistance naturelle aux envoûtements.</div>
+      </div>
+      <div class="race-card" data-people="Peuple">
+        <div class="race-name">Peul</div>
+        <div class="race-bonuses">DEX +2 · CON +1</div>
+        <div class="race-ability">✦ Nomade</div>
+        <div class="race-desc">Aucun malus de terrain, fuite quasi garantie. Les animaux ne sont pas hostiles par défaut.</div>
+      </div>
+      <div class="race-card" data-people="Peuple">
+        <div class="race-name">Mandingue</div>
+        <div class="race-bonuses">FOR +2 · CON +1</div>
+        <div class="race-ability">✦ Sang de Lion</div>
+        <div class="race-desc">+2 dégâts quand les PV tombent sous 50%. Respect naturel des guerriers ennemis.</div>
+      </div>
+      <div class="race-card" data-people="Peuple">
+        <div class="race-name">Lébou</div>
+        <div class="race-bonuses">INT +2 · CHR +1</div>
+        <div class="race-ability">✦ Rab</div>
+        <div class="race-desc">Résistance naturelle aux malédictions et possessions. Accès exclusif à la faction Rab cachée.</div>
+      </div>
+      <div class="race-card" data-people="Peuple">
+        <div class="race-name">Soninké</div>
+        <div class="race-bonuses">INT +2 · SAG +1</div>
+        <div class="race-ability">✦ Alchimie</div>
+        <div class="race-desc">Identifie et modifie les objets sans spécialiste. Accès aux archives commerciales.</div>
+      </div>
+      <div class="race-card" data-people="Peuple">
+        <div class="race-name">Diola</div>
+        <div class="race-bonuses">CON +2 · DEX +1</div>
+        <div class="race-ability">✦ Femb · Kañalen</div>
+        <div class="race-desc">+2 défense sous 30% PV. Esquive garantie une fois par combat. Accès aux couches populaires ignorées des nobles.</div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>✦ Races secrètes</strong>
+      Seuls le Sérère et le Lébou peuvent débloquer la faction cachée des Rab, en trouvant le Borom Xam-Xam dans la forêt de Thiès de nuit.
+    </div>
+  </section>
+
+  <!-- ===================== CLASSES ===================== -->
+  <section id="classes">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Les 6 Classes</h2>
+      <div class="section-line"></div>
+    </div>
+    <p>Les classes reflètent les rôles sociaux réels de la culture sénégalaise. Chaque classe a un dé de vie, plusieurs capacités uniques, et influence profondément les options de dialogue.</p>
+
+    <div class="class-grid">
+      <div class="class-card">
+        <div class="class-header">
+          <div class="class-name">Ceddo</div>
+          <div class="class-die">d10 PV</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-dim); font-style:italic;">Guerrier noble, gardien de la tradition animiste. Armure lourde.</p>
+        <ul class="ability-list">
+          <li><span class="ability-name">Ngor</span><span class="ability-desc">Duel d'honneur — les ennemis ne peuvent pas intervenir. Une fois par combat.</span></li>
+          <li><span class="ability-name">Teudd</span><span class="ability-desc">Cri de guerre qui fait fuir les ennemis faibles.</span></li>
+        </ul>
+        <span class="class-tag tag-easy">✦ RECOMMANDÉ DÉBUTANTS</span>
+      </div>
+
+      <div class="class-card">
+        <div class="class-header">
+          <div class="class-name">Griot</div>
+          <div class="class-die">d8 PV</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-dim); font-style:italic;">Mémoire vivante du peuple. Maître des mots et des chants.</p>
+        <ul class="ability-list">
+          <li><span class="ability-name">Tasumay</span><span class="ability-desc">Paralyse un ennemi humain de honte. Inefficace sur les esprits.</span></li>
+          <li><span class="ability-name">Xarala</span><span class="ability-desc">Chant qui soigne des PV en plein combat.</span></li>
+          <li><span class="ability-name">Waxtan</span><span class="ability-desc">Révèle des informations cachées sur un PNJ.</span></li>
+        </ul>
+      </div>
+
+      <div class="class-card">
+        <div class="class-header">
+          <div class="class-name">Marabout</div>
+          <div class="class-die">d8 PV</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-dim); font-style:italic;">Homme de foi. La classe la plus polyvalente face aux esprits.</p>
+        <ul class="ability-list">
+          <li><span class="ability-name">Safara</span><span class="ability-desc">Soigne 1d8 PV ou inflige des dégâts massifs aux Rab.</span></li>
+          <li><span class="ability-name">Doua</span><span class="ability-desc">Prière qui restaure des PV en combat.</span></li>
+        </ul>
+      </div>
+
+      <div class="class-card">
+        <div class="class-header">
+          <div class="class-name">Borom Xam-Xam</div>
+          <div class="class-die">d6 PV</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-dim); font-style:italic;">Sorcier-savant. Fragile mais dévastateur contre les entités cachées.</p>
+        <ul class="ability-list">
+          <li><span class="ability-name">Garrabou</span><span class="ability-desc">Malédiction qui réduit les capacités ennemies pendant 3 tours.</span></li>
+          <li><span class="ability-name">Dëkk bi</span><span class="ability-desc">Révèle automatiquement les faiblesses et entités cachées.</span></li>
+        </ul>
+        <span class="class-tag tag-hard">✦ CLASSE EXPERTE</span>
+      </div>
+
+      <div class="class-card">
+        <div class="class-header">
+          <div class="class-name">Gaïndé</div>
+          <div class="class-die">d10 PV</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-dim); font-style:italic;">Chasseur-lion. Maître de la furtivité et des embuscades.</p>
+        <ul class="ability-list">
+          <li><span class="ability-name">Simb</span><span class="ability-desc">Imite un animal pour se camoufler dans l'environnement.</span></li>
+          <li><span class="ability-name">Boppam</span><span class="ability-desc">Attaque furtive — double les dégâts si le tour précédent était en esquive.</span></li>
+          <li><span class="ability-name">Wàll</span><span class="ability-desc">Piège qui immobilise l'ennemi pendant un tour.</span></li>
+        </ul>
+      </div>
+
+      <div class="class-card">
+        <div class="class-header">
+          <div class="class-name">Tëgg</div>
+          <div class="class-die">d8 PV</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-dim); font-style:italic;">Forgeron. Seule classe capable de forger des armes blessant les Rab.</p>
+        <ul class="ability-list">
+          <li><span class="ability-name">Sëkël</span><span class="ability-desc">Analyse un objet et révèle ses propriétés magiques.</span></li>
+          <li><span class="ability-name">Tool</span><span class="ability-desc">Frappe de forge à dégâts très élevés — mais l'ennemi attaque en premier.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warn-box tip-box">
+      <strong>⚠ Forger contre les Rab</strong>
+      Les armes ordinaires ne blessent ni les Rab ni Sokhna Diaw (0 dégât). Toutes les classes peuvent faire forger le <strong>Glaive sacré</strong> puis la <strong>Lame de l'Ancêtre</strong> chez Tëgg Moussa (commande FORGER) en suivant les conseils d'Ibou. Le Marabout peut aussi blesser les Rab avec Safara.
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <section id="stats">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Stats & Mécaniques</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <span class="stat-abbr">FOR</span>
+        <span class="stat-name">Force</span>
+        <span class="stat-desc">Dégâts physiques en mêlée</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-abbr">DEX</span>
+        <span class="stat-name">Dextérité</span>
+        <span class="stat-desc">Initiative, esquive, dégâts à distance</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-abbr">CON</span>
+        <span class="stat-name">Constitution</span>
+        <span class="stat-desc">Points de vie maximum</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-abbr">INT</span>
+        <span class="stat-name">Intelligence</span>
+        <span class="stat-desc">Puissance des sorts offensifs, identification d'objets</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-abbr">SAG</span>
+        <span class="stat-name">Sagesse</span>
+        <span class="stat-desc">Résistance aux envoûtements et malédictions</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-abbr">CHR</span>
+        <span class="stat-name">Charisme</span>
+        <span class="stat-desc">Capacités sociales, verbales et de négociation</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-abbr">PV</span>
+        <span class="stat-name">Points de Vie</span>
+        <span class="stat-desc">À 0 : évanoui ou mort selon la difficulté</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>✦ Formule des Modificateurs</strong>
+      Les dés tournent en arrière-plan, invisibles pour toi. Le modificateur d'une stat = (valeur − 10) ÷ 2, arrondi à l'inférieur. Exemple : FOR 14 → modificateur +2. Tu vois uniquement la narration et les dégâts chiffrés.
+    </div>
+
+    <h3>Relations avec les PNJ</h3>
+    <p>Chaque PNJ a une relation évolutive avec toi. Elle s'affiche à chaque changement important.</p>
+    <div class="terminal">
+      <div class="terminal-bar"><div class="t-dot t-red"></div><div class="t-dot t-yellow"></div><div class="t-dot t-green"></div></div>
+      <span class="t-comment">Inconnu  →  Méfiant  →  Neutre  →  Confiant  →  Allié</span><br><br>
+      <span class="t-result">→ Relation Samba Laobé : Neutre → Confiant</span>
+    </div>
+  </section>
+
+  <!-- ===================== GAMEPLAY ===================== -->
+  <section id="gameplay">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Gameplay & Commandes</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>Exploration</h3>
+        <table class="cmd-table">
+          <thead><tr><th>Commande</th><th>Alias</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="cmd-key">N / S / E / O</td><td class="cmd-alt">1/2/3/4</td><td class="cmd-desc">Se déplacer</td></tr>
+            <tr><td class="cmd-key">REGARDER</td><td class="cmd-alt">R</td><td class="cmd-desc">Observer la zone</td></tr>
+            <tr><td class="cmd-key">EXAMINER [objet]</td><td class="cmd-alt">—</td><td class="cmd-desc">Inspecter un élément — peut ajouter une note au journal</td></tr>
+            <tr><td class="cmd-key">PARLER [nom]</td><td class="cmd-alt">—</td><td class="cmd-desc">Engager un dialogue</td></tr>
+            <tr><td class="cmd-key">PRENDRE [objet]</td><td class="cmd-alt">—</td><td class="cmd-desc">Ramasser un objet</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Interface</h3>
+        <table class="cmd-table">
+          <thead><tr><th>Commande</th><th>Alias</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="cmd-key">INVENTAIRE</td><td class="cmd-alt">I</td><td class="cmd-desc">Voir les objets portés</td></tr>
+            <tr><td class="cmd-key">JOURNAL</td><td class="cmd-alt">J</td><td class="cmd-desc">Voir indices, quêtes, lexique</td></tr>
+            <tr><td class="cmd-key">LEXIQUE</td><td class="cmd-alt">—</td><td class="cmd-desc">Mots wolof et traductions</td></tr>
+            <tr><td class="cmd-key">SAUVEGARDER</td><td class="cmd-alt">—</td><td class="cmd-desc">Sauvegarder (hors combat)</td></tr>
+            <tr><td class="cmd-key">AIDE</td><td class="cmd-alt">—</td><td class="cmd-desc">Afficher toutes les commandes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>Combat — Tour par Tour</h3>
+    <p>Les dés tournent en arrière-plan. Tu vois uniquement la narration et les dégâts chiffrés. Tape le numéro ou le mot — les deux sont acceptés.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar"><div class="t-dot t-red"></div><div class="t-dot t-yellow"></div><div class="t-dot t-green"></div><span class="terminal-title">COMBAT</span></div>
+      <span class="t-warn">⚔  COMBAT DÉCLENCHÉ</span><br><br>
+      <span class="t-comment">  Sbire de la Guilde      PV ██████████    12/12</span><br>
+      <span class="t-comment">  Exécuteur de la Guilde  PV ████████████████████  20/20</span><br>
+      <span class="t-result">  Bamba Diop              PV ████████████████████  24/24</span><br><br>
+      <span class="t-cmd">  Que faites-vous ?</span><br>
+      <span class="t-comment">    1. Attaquer</span><br>
+      <span class="t-comment">    2. Ngor</span><br>
+      <span class="t-comment">    3. Utiliser objet</span><br>
+      <span class="t-comment">    4. Fuir</span><br><br>
+      <span class="t-prompt">> 2</span><br><br>
+      <span class="t-result">Ton sabre fend l'air avec précision.</span><br><br>
+      <span class="t-success">  → Tu infliges 9 dégâts à l'Exécuteur.</span><br>
+      <span class="t-comment">  Exécuteur de la Guilde  PV ███████             11/20</span><br><br>
+      <span class="t-comment">  → L'Exécuteur t'inflige 0 dégât. (esquive)</span><br>
+      <span class="t-result">  Bamba Diop              PV ████████████████████  24/24</span>
+    </div>
+
+    <h3>Dialogue — Menus à Choix</h3>
+    <div class="terminal">
+      <div class="terminal-bar"><div class="t-dot t-red"></div><div class="t-dot t-yellow"></div><div class="t-dot t-green"></div><span class="terminal-title">DIALOGUE</span></div>
+      <span class="t-prompt">> PARLER samba_laobe</span><br><br>
+      <span class="t-result">"Bamba Diop. Fils de Daouda le Ceddo déchu.</span><br>
+      <span class="t-result">Je me souviens de ton père. Waaw."</span><br><br>
+      <span class="t-comment">  1. "Qui a tué le Damel ?"</span><br>
+      <span class="t-comment">  2. "Que faisais-tu cette nuit-là ?"</span><br>
+      <span class="t-comment">  3. "Je cherche des informations sur Sokhna Diaw."</span><br><br>
+      <span class="t-warn">[ GRIOT WOLOF uniquement ]</span><br>
+      <span class="t-success">  4. Xarala — Chanter son histoire pour l'émouvoir.</span><br><br>
+      <span class="t-prompt">> 4</span><br><br>
+      <span class="t-result">Tu commences à chantonner doucement.</span><br>
+      <span class="t-result">Samba Laobé ferme les yeux une seconde.</span><br><br>
+      <span class="t-success">  → Relation Samba Laobé : Neutre → Confiant</span><br><br>
+      <span class="t-result">"La nuit du meurtre — j'ai vu une femme sortir</span><br>
+      <span class="t-result">du palais. Son boubou portait le motif du clan Diaw."</span><br><br>
+      <span class="t-success">[ Note ajoutée au journal : boubou clan Diaw ]</span>
+    </div>
+
+    <h3>Journal — Trois Sections</h3>
+    <div class="cards-grid">
+      <div class="card success">
+        <h3>📝 Indices</h3>
+        <p>Notes ajoutées automatiquement lors des examinations et dialogues clés. La clé de l'enquête.</p>
+      </div>
+      <div class="card">
+        <h3>📜 Quêtes</h3>
+        <p>Liste des quêtes actives et terminées avec statut de progression. Consulte souvent.</p>
+      </div>
+      <div class="card danger">
+        <h3>📖 Lexique</h3>
+        <p>Tous les mots wolof rencontrés avec leur traduction. Accessible aussi via la commande LEXIQUE.</p>
+      </div>
+    </div>
+
+    <h3>Inventaire</h3>
+    <div class="terminal">
+      <div class="terminal-bar"><div class="t-dot t-red"></div><div class="t-dot t-yellow"></div><div class="t-dot t-green"></div><span class="terminal-title">INVENTAIRE</span></div>
+      <span class="t-result">══════════════════════════════════════════</span><br>
+      <span class="t-result">  INVENTAIRE — Bamba Diop</span><br>
+      <span class="t-result">══════════════════════════════════════════</span><br><br>
+      <span class="t-comment">  Arme équipée   : Sabre de garde  (1d8 + FOR)</span><br>
+      <span class="t-comment">  Armure équipée : Cuir renforcé   (DEF +3)</span><br><br>
+      <span class="t-result">  Objets portés :</span><br>
+      <span class="t-comment">    x2  Potion de soin       (restaure 1d8 PV)</span><br>
+      <span class="t-comment">    x1  Clé de fer           (ouvre les appartements du Damel)</span><br>
+      <span class="t-warn">    x1  Gris-gris de Sokhna  (objet de quête ★)</span><br>
+      <span class="t-comment">    x1  Couteau de jet       (1d4 dégâts, distance)</span><br><br>
+      <span class="t-result">  Or : 45 pièces</span><br>
+      <span class="t-comment">  Poids : 4/10  ████</span>
+    </div>
+
+    <div class="tip-box">
+      <strong>✦ Objets de quête</strong>
+      Les objets de quête sont signalés par ★ pour ne pas être vendus par erreur. Ne les vends jamais — ils sont souvent irremplaçables.
+    </div>
+  </section>
+
+  <!-- ===================== FACTIONS ===================== -->
+  <section id="factions">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Les Factions</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Tu rejoins une faction en gagnant la <strong style="color:var(--ocre-pale)">confiance</strong> de son chef (niveau « Confiant ») puis en choisissant « Rejoindre… » dans le dialogue. Le jeu te demande une confirmation : <strong>le choix est irréversible</strong> et trahir sa faction coûte la confiance de son chef. Les Ceddos et les Marabouts se ferment mutuellement leurs portes (un Marabout ne parle pas à Demba Watt, un Ceddo pas à Thierno Kounta). Pour devenir <em>Allié</em> d'un chef, il faut d'abord être membre de sa faction.</p>
+
+    <div class="faction-grid">
+      <div class="faction-card faction-ceddo">
+        <span class="faction-icon">⚔</span>
+        <div class="faction-name">Ceddos de Watt</div>
+        <div class="faction-values">TRADITION · FORCE · HONNEUR</div>
+        <p class="faction-perk">Accès aux armes, soldats et protection immédiate. Ferme les Marabouts et le Village Lébou.</p>
+        <div class="faction-end">→ Fin Ceddo</div>
+      </div>
+      <div class="faction-card faction-marabout">
+        <span class="faction-icon">📿</span>
+        <div class="faction-name">Ordre de Thierno Kounta</div>
+        <div class="faction-values">FOI · SAVOIR · RÉFORME</div>
+        <p class="faction-perk">Accès aux archives, contacts et amulettes puissantes. Les Ceddos te méprisent.</p>
+        <div class="faction-end">→ Fin Marabout</div>
+      </div>
+      <div class="faction-card faction-sans-nom">
+        <span class="faction-icon">⚖</span>
+        <div class="faction-name">Sans-nom de Ndéye Fatou</div>
+        <div class="faction-values">VÉRITÉ · JUSTICE · ÉQUILIBRE</div>
+        <p class="faction-perk">Accès à tous les secrets mais aucun soutien militaire. La voie la plus difficile.</p>
+        <div class="faction-end">→ Fin Réconciliation</div>
+      </div>
+      <div class="faction-card faction-rab faction-hidden">
+        <span class="faction-icon">👁</span>
+        <div class="faction-name">Les Rab</div>
+        <div class="faction-values">CACHÉE · ESPRITS · MYSTÈRE</div>
+        <p class="faction-perk">Uniquement Sérère ou Lébou. Trouver le Borom Xam-Xam dans la forêt de Thiès la nuit.</p>
+        <div class="faction-end" style="color:#C080FF">→ Voie secrète</div>
+      </div>
+    </div>
+
+    <div class="warn-box tip-box">
+      <strong>⚠ Choix irréversible</strong>
+      Une fois intégré à une faction, les portes des autres se ferment progressivement. Réfléchis avant d'aider un personnage clé en Acte 1 — c'est ce geste qui décide de ton camp.
+    </div>
+  </section>
+
+  <!-- ===================== ACTES ===================== -->
+  <section id="actes">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Les 3 Actes</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot act1"></div>
+        <div class="timeline-label">Niveaux 1–3 · Acte 1</div>
+        <div class="timeline-title">L'Enquête</div>
+        <p>Cinq témoins aux témoignages contradictoires. Trois suspects à identifier. Le joueur explore la carte, interroge les PNJ, examine les indices. Le choix de faction émerge organiquement selon les PNJ aidés. La nuit du meurtre se reconstitue pièce par pièce.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot act2"></div>
+        <div class="timeline-label">Niveaux 4–6 · Acte 2</div>
+        <div class="timeline-title">La Vérité cachée</div>
+        <p>La sorcière Sokhna Diaw est découverte. Récupération des trois gris-gris essentiels pour affronter les Rab : dans les appartements du Damel (clé de fer d'Ibrahima), sous le vieux fromager de la Forêt de Thiès (gardé), au fond du fleuve Sénégal (un Rab le garde). Les zones du nord se débloquent. L'urgence monte.</p>
+        <div class="warn-box tip-box" style="margin-top:16px">
+          <strong>⚠ Zones débloquées en Acte 2</strong>
+          La Route de Thiès (B3), la Forêt de Thiès (B2), les Hautes Terres (B1), les Bords du Fleuve (A1), le Port (B7) et le Village Lébou (A7) deviennent accessibles à l'Acte 2. L'Acte 2 commence quand l'enquête ET « Choisir ton camp » sont terminées ; l'Acte 3 quand « Trouver le document scellé » et « Les trois gris-gris » le sont aussi.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot act3"></div>
+        <div class="timeline-label">Niveaux 7–8 · Acte 3</div>
+        <div class="timeline-title">La Confrontation</div>
+        <p>Affrontement final dans le sanctuaire de Dakar (B8). La stratégie dépend de l'allié choisi et de la classe jouée. Samba Laobé, si tu l'as recruté en lui rapportant les trois gris-gris, peut dissoudre les enchantements de Sokhna Diaw avec sa parole.</p>
+        <div class="tip-box" style="margin-top:16px">
+          <strong>✦ Prérequis du sanctuaire</strong>
+          Le sanctuaire (★) s'ouvre à l'Acte 3. Les Falaises de Dakar (B8) sont gardées par un Exécuteur de la Guilde. Face à Sokhna Diaw, la fuite est impossible : prépare tes PV (REPOS à l'Auberge), la Lame de l'Ancêtre ou l'un des trois autres dénouements.
+        </div>
+      </div>
+    </div>
+
+    <h3>Les Trois Gris-Gris — Acte 2</h3>
+    <div class="cards-grid">
+      <div class="card danger">
+        <span class="card-icon">🗡</span>
+        <h3>Gris-gris des Appartements</h3>
+        <p>Dans les appartements privés du Damel (D4), à l'est du palais. Il faut la clé de fer, donnée par le Commandant Ibrahima quand il est Allié. Commande : PRENDRE GRIS-GRIS.</p>
+        <span class="card-badge danger">Appartements D4</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌳</span>
+        <h3>Gris-gris de la Forêt</h3>
+        <p>Sous le vieux fromager de la Forêt de Thiès (B2). Un gardien le protège : EXAMINER GRIS-GRIS puis accepter le combat. Thierno Kounta (Confiant) en révèle l'emplacement.</p>
+        <span class="card-badge">Forêt B2</span>
+      </div>
+      <div class="card success">
+        <span class="card-icon">🌊</span>
+        <h3>Gris-gris du Fleuve</h3>
+        <p>Au fond du fleuve (A1). Demande d'abord au Pêcheur Alioune ce qu'il y a d'étrange. Plonger déclenche un combat sans fuite contre un Rab du fleuve : il faut le Glaive sacré (ou être Marabout) et des PV pleins.</p>
+        <span class="card-badge success">Bords du Fleuve A1</span>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>✦ Forger le Glaive sacré</strong>
+      Après avoir nourri Ibou (quête « Un prisonnier affamé »), demande-lui « Comment tuer un Rab ? ». Rapporte du fer sacré (Hautes Terres, fuis le Rab la première fois : touche 4), de l'eau sacrée (Bords du fleuve) à Tëgg Moussa et tape FORGER. Plus tard, les plumes du Rab du fleuve + le glaive donnent la Lame de l'Ancêtre (Ibou doit être Confiant).
+    </div>
+  </section>
+
+  <!-- ===================== PNJ ===================== -->
+  <section id="pnj">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Personnages Clés</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="pnj-grid">
+      <div class="pnj-card">
+        <div class="pnj-avatar">🗡</div>
+        <div class="pnj-info">
+          <div class="pnj-name">Bamba Diop</div>
+          <div class="pnj-role">Le joueur</div>
+          <div class="pnj-desc">Fils d'un Ceddo en disgrâce, ni noble ni roturier. Accusé du meurtre du Damel.</div>
+        </div>
+      </div>
+      <div class="pnj-card">
+        <div class="pnj-avatar">⚔</div>
+        <div class="pnj-info">
+          <div class="pnj-name">Demba Watt</div>
+          <div class="pnj-role">Ceddo · Prétendant</div>
+          <div class="pnj-desc">Ambitieux, brutal, loyal à la tradition. Sait que Sokhna Diaw existe mais refuse de l'admettre. Chef des Ceddos.</div>
+          <span class="pnj-relation">Faction CEDDO</span>
+        </div>
+      </div>
+      <div class="pnj-card">
+        <div class="pnj-avatar">📿</div>
+        <div class="pnj-info">
+          <div class="pnj-name">Thierno Kounta</div>
+          <div class="pnj-role">Marabout · Réformateur</div>
+          <div class="pnj-desc">Intransigeant, veut islamiser le Cayor. Son péché secret : un gris-gris utilisé il y a vingt ans.</div>
+          <span class="pnj-relation">Faction MARABOUT</span>
+        </div>
+      </div>
+      <div class="pnj-card">
+        <div class="pnj-avatar">⚖</div>
+        <div class="pnj-info">
+          <div class="pnj-name">Ndéye Fatou</div>
+          <div class="pnj-role">Fille illégitime du Damel</div>
+          <div class="pnj-desc">Seule à avoir vu Sokhna Diaw. Détient un document scellé prouvant sa légitimité au trône.</div>
+          <span class="pnj-relation">Faction SANS-NOM</span>
+        </div>
+      </div>
+      <div class="pnj-card">
+        <div class="pnj-avatar">🎵</div>
+        <div class="pnj-info">
+          <div class="pnj-name">Samba Laobé</div>
+          <div class="pnj-role">Griot du Palais</div>
+          <div class="pnj-desc">Mémoire vivante du Cayor. Sa parole peut dissoudre les enchantements de Sokhna Diaw. Devient allié en Acte 3 si tu lui rapportes les trois gris-gris.</div>
+          <span class="pnj-relation">Allié clé Acte 3</span>
+        </div>
+      </div>
+      <div class="pnj-card">
+        <div class="pnj-avatar">🔮</div>
+        <div class="pnj-info">
+          <div class="pnj-name">Sokhna Diaw</div>
+          <div class="pnj-role">Sorcière Lébou · Antagoniste</div>
+          <div class="pnj-desc">Son clan a perdu ses terres injustement. Son but est la justice — ses moyens sont un pacte avec les Rab mauvais. Antagoniste moralement complexe.</div>
+          <span class="pnj-relation" style="border-color:#6B00B8; color:#C080FF">Fin Boss</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINS ===================== -->
+  <section id="fins">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Les 4 Fins</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card danger">
+        <span class="card-icon">⚔</span>
+        <h3>La Lame de l'Ancêtre</h3>
+        <p>Sokhna Diaw est vaincue par les armes. Le pacte meurt avec elle.</p>
+        <p style="font-size:12px; color:var(--text-dim);">Condition : Lame de l'Ancêtre équipée (Glaive sacré + plumes de Rab, forgés chez Tëgg Moussa). Allié conseillé : Demba Watt (quête « Marche des Ceddos ») et Ibou (Allié : il frappe en premier).</p>
+        <span class="card-badge danger">Combat</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎵</span>
+        <h3>La Parole du Griot</h3>
+        <p>Samba Laobé conte l'histoire des Diaw ; les enchantements se dissolvent.</p>
+        <p style="font-size:12px; color:var(--text-dim);">Condition : quête « La Parole du Griot » (Samba Laobé Allié, ce qui arrive à l'Acte 3 s'il est Confiant).</p>
+        <span class="card-badge">Sans combat</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">📿</span>
+        <h3>La Voie de la Foi</h3>
+        <p>Thierno Kounta brise le pacte par la prière.</p>
+        <p style="font-size:12px; color:var(--text-dim);">Condition : rejoindre l'Ordre, devenir Allié de Thierno et accepter « Marchons ensemble ».</p>
+        <span class="card-badge">Sans combat</span>
+      </div>
+      <div class="card special">
+        <span class="card-icon">👑</span>
+        <h3>Le Règne de Ndéye Fatou</h3>
+        <p>La lettre scellée et les trois gris-gris convainquent Sokhna Diaw. Ndéye Fatou monte sur le trône.</p>
+        <p style="font-size:12px; color:var(--text-dim);">Condition : rejoindre les Sans-nom, devenir Allié de Ndéye Fatou (« C'est fait. Marchons. »), avoir la lettre et les trois gris-gris.</p>
+        <span class="card-badge" style="border-color:var(--ocre-pale); color:var(--ocre-pale)">★ La plus juste</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>✦ Quêtes secondaires</strong>
+      Les courses de Kofi (Marché), Objets perdus (Auberge), La relique du forgeron et L'escorte de Baye Ibou (acte 2, Baye te suit ; fuir ou perdre un combat fait échouer l'escorte), Rumeurs au port (Alioune, Ndèye).
+    </div>
+    <div class="tip-box">
+      <strong>✦ Nouveautés</strong>
+      Commandes ajoutées : CARTE (M), FORGER, REPOS (Auberge), VITESSE. L'armure équipée réduit les dégâts reçus, l'amulette protège du prochain coup. Dans un dialogue, un texte libre demande 3 lettres minimum.
+    </div>
+    <div class="tip-box">
+      <strong>ℹ En cours de développement</strong>
+      Pas encore actifs en jeu : la faction cachée des Rab, les capacités passives des races et les capacités de classe autres que celle du combat (option 2).
+    </div>
+  </section>
+
+  <!-- ===================== LEXIQUE ===================== -->
+  <section id="lexique">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>Lexique Wolof</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>Les mots wolof sont glissés naturellement dans les dialogues des PNJ. Ils s'ajoutent automatiquement à ton lexique in-game. Voici ceux que tu rencontreras le plus souvent.</p>
+
+    <div class="lexicon-grid">
+      <div class="lex-item"><div class="lex-word">Waaw</div><div class="lex-trans">Oui</div></div>
+      <div class="lex-item"><div class="lex-word">Dégg</div><div class="lex-trans">Comprendre / entendre</div></div>
+      <div class="lex-item"><div class="lex-word">Damel</div><div class="lex-trans">Roi du Cayor</div></div>
+      <div class="lex-item"><div class="lex-word">Ceddo</div><div class="lex-trans">Guerrier noble animiste</div></div>
+      <div class="lex-item"><div class="lex-word">Teranga</div><div class="lex-trans">Hospitalité sénégalaise</div></div>
+      <div class="lex-item"><div class="lex-word">Rab</div><div class="lex-trans">Esprit ancestral (Sérère)</div></div>
+      <div class="lex-item"><div class="lex-word">Xam-Xam</div><div class="lex-trans">Savoir / connaissance</div></div>
+      <div class="lex-item"><div class="lex-word">Griot</div><div class="lex-trans">Gardien de la mémoire orale</div></div>
+      <div class="lex-item"><div class="lex-word">Ngor</div><div class="lex-trans">Honneur / dignité</div></div>
+      <div class="lex-item"><div class="lex-word">Gris-gris</div><div class="lex-trans">Amulette protectrice</div></div>
+      <div class="lex-item"><div class="lex-word">Lingère</div><div class="lex-trans">Reine / grande dame</div></div>
+      <div class="lex-item"><div class="lex-word">Boubou</div><div class="lex-trans">Vêtement traditionnel</div></div>
+      <div class="lex-item"><div class="lex-word">Pangool</div><div class="lex-trans">Ancêtres divinisés (Sérère)</div></div>
+      <div class="lex-item"><div class="lex-word">Safara</div><div class="lex-trans">Eau sainte du marabout</div></div>
+      <div class="lex-item"><div class="lex-word">Banco</div><div class="lex-trans">Argile séchée (matériau)</div></div>
+      <div class="lex-item"><div class="lex-word">Tëgg</div><div class="lex-trans">Forgeron / artisan</div></div>
+      <div class="lex-item"><div class="lex-word">Gaïndé</div><div class="lex-trans">Lion</div></div>
+      <div class="lex-item"><div class="lex-word">Dëkk bi</div><div class="lex-trans">Le village / le lieu</div></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">✦ DAMEL ✦</div>
+  <p>Le Cayor, 1670 · RPG Textuel · Fait à Dakar, Sénégal</p>
+  <p style="margin-top:8px; font-size:10px; opacity:0.4;">Xam sa dëkk. — Connais ton royaume.</p>
+</footer>
+
+</body>
+</html>

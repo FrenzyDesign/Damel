@@ -1,0 +1,203 @@
+"""
+music.py — Musique de fond + effets sonores avec pygame
+FIX EXE : les chemins sont calculés À L'APPEL des fonctions,
+pas à l'import — sinon sys._MEIPASS n'existe pas encore.
+"""
+import os
+import sys
+
+# ── Initialisation pygame différée ────────────────────────────────────────
+_pygame_ok = False
+
+def _init_pygame():
+    global _pygame_ok
+    if _pygame_ok:
+        return True
+    try:
+        import pygame
+        pygame.mixer.pre_init(frequency=44100, size=-16, channels=2, buffer=512)
+        pygame.mixer.init()
+        pygame.mixer.set_num_channels(8)
+        _pygame_ok = True
+        return True
+    except Exception as e:
+        print(f"[Musique] pygame indisponible : {e}")
+        return False
+
+# ── Résolution des chemins À L'APPEL (pas à l'import) ────────────────────
+# C'est le correctif clé : sys._MEIPASS n'est disponible qu'après le
+# démarrage complet de PyInstaller, pas au moment de l'import du module.
+
+def _base():
+    """Retourne le dossier de base — _MEIPASS en exe, dossier source sinon."""
+    if hasattr(sys, '_MEIPASS'):
+        return sys._MEIPASS
+    return os.path.dirname(os.path.abspath(__file__))
+
+def _chemin_musique(nom_fichier):
+    return os.path.join(_base(), "music", nom_fichier)
+
+def _chemin_son(nom_fichier):
+    return os.path.join(_base(), "sounds", nom_fichier)
+
+# Noms de fichiers seulement — les chemins complets sont calculés à l'appel
+MUSIQUES = {
+    "menu":      "menu.mp3",
+    "combat":    "combat.mp3",
+    "tutoriel":  "tutoriel.mp3",
+    "boss":      "boss.mp3",
+    "histoire":  "histoire.mp3",
+    "ville":     "ville.mp3",    # Palais, Place du Marché, Auberge
+    "tension":   "tension.mp3",  # Prison, Appartements du Damel
+    "nature":    "nature.mp3",   # Route Thiès, Forêt, Hautes Terres, Fleuve
+    "mer":       "mer.mp3",      # Port, Village Lébou, Falaises
+    "sanctuaire":"sanctuaire.mp3", # Sanctuaire de Sokhna
+}
+
+# Mapping zone → musique
+MUSIQUE_PAR_ZONE = {
+    "palais_royal":       "ville",
+    "quartier_nobles":    "ville",
+    "quartier_forgerons": "ville",
+    "place_marche":       "ville",
+    "auberge":            "ville",
+    "mosquee":            "ville",
+    "prison_royale":      "tension",
+    "appartements_damel": "tension",
+    "route_thies":        "nature",
+    "foret_thies":        "nature",
+    "hautes_terres":      "nature",
+    "bords_fleuve":       "nature",
+    "port_dakar":         "mer",
+    "village_lebou":      "mer",
+    "falaises_dakar":     "mer",
+    "sanctuaire_sokhna":  "sanctuaire",
+}
+
+SONS = {
+    "attaque":     "attaque.wav",
+    "degats":      "degats.wav",
+    "victoire":    "victoire.wav",
+    "defaite":     "defaite.wav",
+    "capacite":    "capacite.wav",
+    "pas":         "pas.wav",
+    "fuite":       "fuite.wav",
+    "sort":        "sort.wav",
+    "soin":        "soin.wav",
+    "inventaire":  "inventaire.wav",
+    "journal":     "journal.wav",
+    "check":       "check.wav",
+    "gold":        "gold.wav",
+    "drop":        "drop.wav",
+    "equip":       "equip.wav",
+    "save":        "save.wav",
+    "up":          "up.wav",
+    "xp":          "xp.wav",
+    "act":         "act.wav",
+}
+
+_sons_charges = {}
+_musique_actuelle = None
+_musique_zone = "menu"      # musique de la zone où se trouve le joueur
+_MUSIQUES_DE_ZONE = {"ville", "tension", "nature", "mer", "sanctuaire"}
+
+
+# ── Musique de fond ────────────────────────────────────────────────────────
+
+def jouer_musique(cle, volume=0.5, boucle=True):
+    global _musique_actuelle
+    if not _init_pygame():
+        return
+    import pygame
+
+    if _musique_actuelle == cle:
+        return
+
+    nom = MUSIQUES.get(cle)
+    if not nom:
+        print(f"[Musique] Clé inconnue : {cle}")
+        return
+
+    chemin = _chemin_musique(nom)   # calculé ici, pas à l'import
+    if not os.path.exists(chemin) and cle in _MUSIQUES_DE_ZONE:
+        # Fichier de zone absent : on garde l'ambiance du menu plutôt que le silence
+        if _musique_actuelle in (None, "combat", "tutoriel"):
+            return jouer_musique("menu", volume, boucle)
+        return
+    if not os.path.exists(chemin):
+        print(f"[Musique] Fichier introuvable : {chemin}")
+        return
+
+    try:
+        pygame.mixer.music.fadeout(800)
+        pygame.mixer.music.load(chemin)
+        pygame.mixer.music.set_volume(volume)
+        pygame.mixer.music.play(-1 if boucle else 0, fade_ms=500)
+        _musique_actuelle = cle
+    except Exception as e:
+        print(f"[Musique] Erreur lecture : {e}")
+
+def arreter_musique(fondu=500):
+    global _musique_actuelle
+    if not _init_pygame():
+        return
+    import pygame
+    pygame.mixer.music.fadeout(fondu)
+    _musique_actuelle = None
+
+def volume_musique(volume):
+    if not _init_pygame():
+        return
+    import pygame
+    pygame.mixer.music.set_volume(max(0.0, min(1.0, volume)))
+
+
+# ── Effets sonores ─────────────────────────────────────────────────────────
+
+def _charger_son(cle):
+    if not _init_pygame():
+        return None
+    import pygame
+    if cle not in _sons_charges:
+        nom = SONS.get(cle)
+        if not nom:
+            return None
+        chemin = _chemin_son(nom)   # calculé ici, pas à l'import
+        if os.path.exists(chemin):
+            try:
+                _sons_charges[cle] = pygame.mixer.Sound(chemin)
+            except Exception as e:
+                print(f"[Son] Erreur chargement {cle} : {e}")
+                return None
+        else:
+            print(f"[Son] Fichier introuvable : {chemin}")
+            return None
+    return _sons_charges.get(cle)
+
+def jouer_son(cle, volume=0.7):
+    son = _charger_son(cle)
+    if son:
+        son.set_volume(volume)
+        son.play()
+
+def jouer_son_canal(cle, canal=1, volume=0.7):
+    if not _init_pygame():
+        return
+    import pygame
+    son = _charger_son(cle)
+    if son:
+        c = pygame.mixer.Channel(canal)
+        c.set_volume(volume)
+        c.play(son)
+
+# ── Musique de zone : mémorisée pour être reprise après un combat ─────────
+
+def musique_de_zone(cle_zone):
+    """Joue (et mémorise) la musique de la zone donnée."""
+    global _musique_zone
+    _musique_zone = MUSIQUE_PAR_ZONE.get(cle_zone, "ville")
+    jouer_musique(_musique_zone)
+
+def reprendre_musique_zone():
+    """À appeler en sortie de combat : remet la musique du lieu."""
+    jouer_musique(_musique_zone)

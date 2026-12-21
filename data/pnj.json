@@ -1,0 +1,1248 @@
+{
+  "commandant_ibrahima": {
+    "nom": "Commandant Ibrahima",
+    "zone": "palais_royal",
+    "relation": "Méfiant",
+    "faction": null,
+    "dialogues": {
+      "Méfiant": {
+        "texte": "Commandant Ibrahima te regarde froidement. \"Tu étais de garde cette nuit-là. Ne t'avise pas de quitter la ville.\"",
+        "options": [
+          {
+            "texte": "\"Je n'ai rien fait.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Neutre": {
+        "texte": "\"Tu enquêtes encore ? Soit. Mais ne me fais pas perdre mon temps.\"",
+        "options": [
+          {
+            "texte": "\"Avez-vous vu quelque chose d'inhabituel ?\"",
+            "effet": "info",
+            "info": "La porte des appartements était forcée avant mon arrivée. Quelqu'un avait une clé.",
+            "note": "Porte appartements forcée avant l'arrivée du Commandant — clé utilisée",
+            "coche_objectif": {
+              "quete": "enquete_meurtre",
+              "index": 0
+            }
+          },
+          {
+            "texte": "\"Qui d'autre était présent cette nuit-là ?\"",
+            "effet": "info",
+            "info": "Un homme en boubou sombre est sorti par la porte nord vers minuit. Je n'ai pas vu son visage.",
+            "note": "Homme en boubou sombre — porte nord — minuit — témoin Ibrahima"
+          },
+          {
+            "texte": "\"Je cherche des alliés.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Confiant": {
+        "texte": "\"Entre nous — je soupçonne Demba Watt. Mais je ne peux rien prouver sans témoin.\"",
+        "options": [
+          {
+            "texte": "\"Pourquoi Demba Watt ?\"",
+            "effet": "info",
+            "info": "Il était dans le couloir une heure avant le meurtre. Il prétend chercher le Damel.",
+            "note": "Demba Watt dans le couloir — une heure avant le meurtre"
+          },
+          {
+            "texte": "\"Je veux t'aider à trouver la vérité.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Allié": {
+        "texte": "\"Je suis avec toi. Tu as prouvé ta valeur. Prends cette clé.\"",
+        "options": [
+          {
+            "texte": "(Prendre la clé de fer pour accéder aux appartements.)",
+            "effet": "objet",
+            "objet": "cle_fer",
+            "note": null
+          },
+          {
+            "texte": "\"Qu'attends-tu de moi maintenant ?\"",
+            "effet": "info",
+            "note": null,
+            "permanent": true,
+            "info": "Trouve le coupable. C'est tout ce qui compte. Je garderai tes arrières."
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Pourquoi as-tu emprisonné Ibou ?\"",
+            "effet": "info",
+            "info": "Il colportait des rumeurs. En temps de crise, les rumeurs tuent. C'était pour le protéger autant que pour maintenir l'ordre.",
+            "note": "Ibrahima dit avoir emprisonné Ibou 'pour le protéger' — version officielle douteuse",
+            "condition": "prison_visitee"
+          },
+          {
+            "texte": "\"Je veux que tu libères Ibou.\"",
+            "effet": "ibrahima_ibou_sequence",
+            "condition": "quete_active:liberer_ibou"
+          }
+        ]
+      }
+    }
+  },
+  "servante_rokhaya": {
+    "nom": "Servante Rokhaya",
+    "zone": "palais_royal",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Rokhaya baisse la tête. \"Je ne sais rien. Je ne veux pas d'ennuis.\"",
+        "options": [
+          {
+            "texte": "\"Personne ne saura que tu m'as parlé.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Confiant": {
+        "texte": "\"J'ai entendu des voix cette nuit-là. Une femme. Elle chantait quelque chose d'étrange près des appartements.\"",
+        "options": [
+          {
+            "texte": "\"À quoi ressemblait-elle ?\"",
+            "effet": "info",
+            "info": "Grande, boubou indigo, des cauris dans les cheveux. Elle sentait l'encens et la mer.",
+            "note": "Description de Sokhna Diaw — boubou indigo — cauris — odeur mer",
+            "coche_objectif": {
+              "quete": "enquete_meurtre",
+              "index": 1
+            }
+          },
+          {
+            "texte": "\"À quelle heure ?\"",
+            "effet": "info",
+            "info": "Peu après minuit. Elle chantait tout bas. Je n'ai pas osé m'approcher.",
+            "note": "Femme chantante — minuit — appartements — Rokhaya témoin"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    }
+  },
+  "ndeye_fatou": {
+    "nom": "Ndéye Fatou",
+    "zone": "palais_royal",
+    "relation": "Méfiant",
+    "faction": null,
+    "dialogues": {
+      "Méfiant": {
+        "texte": "Ndéye Fatou te regarde avec des yeux épuisés. \"Encore un qui veut m'interroger. Je n'ai rien à dire.\"",
+        "options": [
+          {
+            "texte": "\"Je cherche la vérité, pas un coupable.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ],
+        "options_exclusives": {
+          "femme": {
+            "texte": "\"Je comprends ce que c'est d'être ignorée.\"",
+            "effet": "relation++",
+            "note": null
+          }
+        }
+      },
+      "Neutre": {
+        "texte": "\"Tu es différent des autres. Peut-être que tu mérites la vérité.\"",
+        "options": [
+          {
+            "texte": "\"Avez-vous vu quelque chose ?\"",
+            "effet": "info",
+            "info": "J'ai vu Sokhna Diaw. Une fois. Elle parlait avec mon père trois jours avant sa mort.",
+            "note": "Sokhna Diaw — rencontre avec le Damel — trois jours avant le meurtre"
+          },
+          {
+            "texte": "\"Que voulez-vous ?\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Confiant": {
+        "texte": "\"Mon père m'avait reconnue. Il existe un document. Mais je ne sais pas où il l'a caché.\"",
+        "options": [
+          {
+            "texte": "\"Je vais le trouver.\"",
+            "effet": "quete",
+            "quete": "trouver_document",
+            "note": null
+          },
+          {
+            "texte": "\"Rejoindre votre cause.\"",
+            "effet": "faction",
+            "faction": "sans_nom",
+            "note": null
+          },
+          {
+            "texte": "\"Je serai à tes côtés jusqu'au trône, Ndéye.\"",
+            "effet": "relation+",
+            "note": null,
+            "condition": "faction:sans_nom"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Allié": {
+        "texte": "\"Si tu trouves le document et les trois gris-gris, je pourrai prendre ma place légitime.\"",
+        "options": [
+          {
+            "texte": "\"C'est fait. Marchons.\"",
+            "effet": "quete",
+            "quete": "acte3_reconciliation",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    }
+  },
+  "samba_laobe": {
+    "nom": "Samba Laobé",
+    "zone": "place_marche",
+    "relation": "Méfiant",
+    "faction": null,
+    "dialogues": {
+      "Méfiant": {
+        "texte": "Samba Laobé te regarde approcher sans surprise. \"Enfant de Daouda le Ceddo déchu. Je me souviens de ton père. Waaw.\"",
+        "options": [
+          {
+            "texte": "\"Qui a tué le Damel ?\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"On parle d'une femme que personne ne nomme. Tu sais quelque chose ?\"",
+            "effet": "relation+",
+            "note": null,
+            "condition": "sans_indice:sokhna"
+          },
+          {
+            "texte": "\"Je cherche des informations sur Sokhna Diaw.\"",
+            "effet": "relation+",
+            "note": null,
+            "condition": "indice:sokhna"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ],
+        "options_exclusives": {
+          "Griot": {
+            "texte": "Xarala — Chanter son histoire pour l'émouvoir.",
+            "effet": "relation++",
+            "note": "Samba Laobé ému — lien établi",
+            "exclusif_permanent": true
+          },
+          "Wolof": {
+            "texte": "Teranga — Approche chaleureuse.",
+            "effet": "relation+",
+            "note": null,
+            "exclusif_permanent": true
+          }
+        }
+      },
+      "Neutre": {
+        "texte": "\"Tu reviens. Bien. Un griot aime les gens qui posent des questions.\"",
+        "options": [
+          {
+            "texte": "\"La nuit du meurtre — qu'as-tu vu ?\"",
+            "effet": "info",
+            "info": "Une femme en boubou du clan Diaw est sortie par la porte des servantes. Elle portait un sac de cuir.",
+            "note": "Boubou clan Diaw — porte des servantes — sac de cuir — Samba Laobé témoin",
+            "coche_objectif": {
+              "quete": "enquete_meurtre",
+              "index": 3
+            }
+          },
+          {
+            "texte": "\"Peux-tu m'aider ?\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Confiant": {
+        "texte": "\"Reviens avec les trois gris-gris. Ma parole sera ton arme la plus puissante.\"",
+        "options": [
+          {
+            "texte": "\"Comment trouver les gris-gris ?\"",
+            "effet": "info",
+            "info": "Le premier est dans les appartements du Damel. Le second dans la forêt de Thiès, sous un vieux fromager. Le troisième au fond du fleuve, au bout des Hautes Terres.",
+            "note": "Emplacement des trois gris-gris — appartements du Damel, forêt de Thiès, fleuve — Samba Laobé"
+          },
+          {
+            "texte": "\"Le moment est venu, Samba. Je suis prêt à affronter Sokhna Diaw.\"",
+            "effet": "relation+",
+            "note": null,
+            "condition": "acte:3"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Allié": {
+        "texte": "\"Yëgël sa baat. Je suis prêt. Allons finir ça.\"",
+        "options": [
+          {
+            "texte": "\"Allons affronter Sokhna Diaw.\"",
+            "effet": "quete",
+            "quete": "acte3_samba",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Parle-moi de l'histoire du Cayor.\"",
+            "effet": "samba_lore_1",
+            "permanent": true,
+            "condition": "histoire_a_ecouter"
+          },
+          {
+            "texte": "\"Parle-moi de Sokhna Diaw.\"",
+            "effet": "samba_lore_2",
+            "condition": "quete_active:lore_cayor_2&indice:sokhna"
+          },
+          {
+            "texte": "\"Dis-moi tout sur les motivations de Sokhna Diaw.\"",
+            "effet": "samba_lore_3",
+            "condition": "quete_active:lore_cayor_3&indice:sokhna"
+          },
+          {
+            "texte": "\"Comment pourrais-je enquêter sur le crime ?\"",
+            "effet": "info",
+            "note": "Pistes de Samba — Ibrahima et Rokhaya au palais, appartements du Damel (clé), témoin en prison à nourrir, rumeurs du Marché",
+            "condition": "objectif_complete:enquete_meurtre:3",
+            "permanent": true,
+            "info": "Commence par ceux qui étaient au palais cette nuit-là : le Commandant Ibrahima et la servante Rokhaya. Les appartements du Damel sont fermés à clé, et c'est Ibrahima qui la détient : il ne la confie qu'à ceux en qui il a confiance. On murmure aussi qu'un témoin croupit en prison — il ne parlera pas le ventre vide. Écoute les rumeurs du Marché, et note tout dans ton journal : les indices parlent à qui sait les assembler."
+          }
+        ]
+      }
+    }
+  },
+  "marchande_fatou": {
+    "nom": "Marchande Mame Diarra",
+    "zone": "place_marche",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Marchande Mame Diarra arrange ses tissus sans lever les yeux. \"Je vends, je n'espionne pas. Mais cette nuit-là...\"",
+        "options": [
+          {
+            "texte": "\"Tu as besoin d'un service ?\"",
+            "effet": "quete",
+            "quete": "contrats_marche",
+            "info": "Justement ! J'ai un colis à livrer au Noble Amadou dans le Quartier des Nobles. 30 pièces d'or si tu le déposes et reviens me confirmer.",
+            "permanent": true
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Je cherche des ingrédients pour un repas.\"",
+            "effet": "acheter_ingredient",
+            "cout": 15,
+            "info": "Riz, poisson séché, légumes... Pour 15 pièces d'or, je te prépare tout ce qu'il faut.",
+            "note": "Ingrédients achetés chez Mame Diarra pour le repas d'Ibou",
+            "condition": "objectif_complete:nourrir_ibou:0",
+            "permanent": false
+          },
+          {
+            "texte": "\"La livraison chez Amadou est faite.\"",
+            "effet": "colis_confirme",
+            "condition": "objectif_complete:contrats_marche:0"
+          },
+          {
+            "texte": "\"Le tissu pour Samba Laobé — j'en ai besoin.\"",
+            "effet": "acheter_tissu_samba",
+            "condition": "quete_active:lore_cayor_1"
+          }
+        ]
+      }
+    }
+  },
+  "aubergiste_mariama": {
+    "nom": "Aubergiste Mariama",
+    "zone": "auberge",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Mariama essuie le comptoir avec un sourire fatigué. \"Bienvenue. Tape SAUVEGARDER ici pour ne pas perdre ta progression.\"",
+        "options": [
+          {
+            "texte": "\"As-tu vu quelque chose de suspect ?\"",
+            "effet": "info",
+            "info": "Un homme est passé la nuit du meurtre. Boubou sombre, capuche relevée. Il n'a pas pris de chambre — il cherchait quelque chose.",
+            "note": "Homme boubou sombre capuche relevée — auberge — nuit du meurtre"
+          },
+          {
+            "texte": "\"Je veux acheter des potions.\"",
+            "effet": "boutique",
+            "catalogue": [
+              "potion_soin",
+              "potion_grands_soins"
+            ],
+            "prix": {
+              "potion_soin": 10,
+              "potion_grands_soins": 30
+            },
+            "permanent": true
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Je dois nourrir un prisonnier. Peux-tu préparer quelque chose ?\"",
+            "effet": "mariama_info_repas",
+            "condition": "quete_active:nourrir_ibou"
+          },
+          {
+            "texte": "\"Voilà les ingrédients — prépare le repas.\"",
+            "effet": "donner_repas_mariama",
+            "condition": "ingredients_achetes"
+          },
+          {
+            "texte": "\"J'ai trouvé ton carnet de comptes.\"",
+            "effet": "carnet_rendu",
+            "condition": "possede:carnet_comptes",
+            "note": null
+          },
+          {
+            "texte": "\"Tu as besoin d'aide pour quelque chose ?\"",
+            "effet": "quete",
+            "quete": "objets_perdus",
+            "info": "Mon carnet de comptes a disparu ! Il doit être quelque part dans la salle...",
+            "condition": "quete_absente:objets_perdus"
+          }
+        ]
+      }
+    }
+  },
+  "demba_watt": {
+    "nom": "Demba Watt",
+    "zone": "quartier_nobles",
+    "relation": "Neutre",
+    "faction": "ceddos",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Demba Watt t'examine de la tête aux pieds. \"Fils de Ceddo. Bien. Au moins tu n'es pas un de ces marabouts.\"",
+        "options": [
+          {
+            "texte": "\"Où étiez-vous la nuit du meurtre ?\"",
+            "effet": "info",
+            "info": "Dans mes appartements. Seul. Personne ne peut le confirmer.",
+            "note": "Alibi de Demba Watt — non confirmé — suspect potentiel"
+          },
+          {
+            "texte": "\"Je cherche des alliés.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ],
+        "options_exclusives": {
+          "Ceddo": {
+            "texte": "Ngor — Défi d'honneur pour établir le respect.",
+            "effet": "info",
+            "info": "Demba Watt te regarde avec un respect nouveau. \"Tu as du cœur, soldat.\"",
+            "note": null,
+            "exclusif_permanent": true
+          },
+          "Mandingue": {
+            "texte": "\"Le sang de l'Empire reconnaît le vôtre.\"",
+            "effet": "relation+",
+            "note": null
+          }
+        }
+      },
+      "Confiant": {
+        "texte": "\"Tu as du mérite, jeune soldat. Le Cayor a besoin d'hommes comme toi.\"",
+        "options": [
+          {
+            "texte": "\"Rejoindre les Ceddos.\"",
+            "effet": "faction",
+            "faction": "ceddos",
+            "note": null
+          },
+          {
+            "texte": "\"Que savez-vous de Sokhna Diaw ?\"",
+            "effet": "info",
+            "info": "Ce nom... je ne veux pas en entendre parler. Cherche du côté du village Lébou.",
+            "note": "Demba Watt connaît Sokhna Diaw — renvoie vers village Lébou"
+          },
+          {
+            "texte": "\"Les Ceddos ont ma loyauté, Demba. Je marcherai avec vous jusqu'au bout.\"",
+            "effet": "relation+",
+            "note": null,
+            "condition": "faction:ceddos"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Allié": {
+        "texte": "\"Les Ceddos sont avec toi. Donne l'ordre et nous marchons.\"",
+        "options": [
+          {
+            "texte": "\"Marchons sur le sanctuaire.\"",
+            "effet": "quete",
+            "quete": "acte3_ceddo",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    },
+    "restriction_classe": [
+      "Marabout"
+    ],
+    "dialogue_classe_hostile": {
+      "Marabout": "Demba Watt plisse les yeux. \"Un homme de prière qui vient me parler ? Le Cayor n'a pas besoin de vos livres étrangers. Nous n'avons rien à nous dire. Va prier ailleurs.\""
+    }
+  },
+  "noble_amadou": {
+    "nom": "Noble Amadou",
+    "zone": "quartier_nobles",
+    "relation": "Méfiant",
+    "faction": null,
+    "dialogues": {
+      "Méfiant": {
+        "texte": "Noble Amadou te toise avec dédain. \"Un soldat de basse extraction qui pose des questions. Va voir ailleurs.\"",
+        "options": [
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Je viens livrer un colis de la Marchande Mame Diarra.\"",
+            "effet": "colis_livre",
+            "info": "Ah, enfin ! Merci, soldat. Dis à Mame Diarra que la commande est reçue.",
+            "note": "Colis livré au Noble Amadou — retourner voir Mame Diarra pour la récompense",
+            "condition": "quete_active:contrats_marche"
+          }
+        ]
+      }
+    }
+  },
+  "tegg_moussa": {
+    "nom": "Tëgg Moussa",
+    "zone": "quartier_forgerons",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Tëgg Moussa frappe son enclume sans s'arrêter. \"Je forge. Je ne parle pas. Reviens avec une commande ou pars.\"",
+        "options": [
+          {
+            "texte": "\"Montre-moi tes armes.\"",
+            "effet": "boutique",
+            "catalogue": [
+              "sabre_garde",
+              "lance_ceddo",
+              "arc_peul",
+              "couteau_jet",
+              "cuir_renforce",
+              "armure_lourde",
+              "boubou_protege"
+            ],
+            "prix": {
+              "sabre_garde": 25,
+              "lance_ceddo": 40,
+              "arc_peul": 20,
+              "couteau_jet": 8,
+              "cuir_renforce": 20,
+              "armure_lourde": 60,
+              "boubou_protege": 10
+            },
+            "permanent": true
+          },
+          {
+            "texte": "\"Je veux vendre un objet.\"",
+            "effet": "vendre",
+            "permanent": true
+          },
+          {
+            "texte": "\"As-tu forgé quelque chose de spécial récemment ?\"",
+            "effet": "info",
+            "info": "Une lame courte, commandée par un homme que je ne connaissais pas. Il payait bien. Trop bien.",
+            "note": "Lame courte commandée par un inconnu — Tëgg Moussa"
+          },
+          {
+            "texte": "\"Je veux faire forger une arme sacrée contre les Rab.\"",
+            "effet": "info",
+            "note": null,
+            "exclusif_permanent": true,
+            "info": "Un Glaive sacré ? Apporte-moi du fer sacré des Hautes Terres et de l'eau du fleuve, puis tape FORGER ici. Pour la Lame de l'Ancêtre, il me faudra ce glaive et des plumes de Rab. Ibou connaît les rites."
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"As-tu besoin d'un service, Moussa ?\"",
+            "effet": "quete",
+            "quete": "relique_forgeron",
+            "condition": "acte:2&quete_absente:relique_forgeron",
+            "note": null,
+            "info": "Il y a un minerai étrange dans les Hautes Terres, différent du fer sacré. Rapporte-m'en un fragment, je saurai le travailler. Je paierai."
+          },
+          {
+            "texte": "\"Voici le minerai des Hautes Terres.\"",
+            "effet": "rendre_objet",
+            "objet": "minerai_hautes_terres",
+            "quete": "relique_forgeron",
+            "index": 2,
+            "condition": "possede:minerai_hautes_terres",
+            "note": "Minerai des Hautes Terres confié à Tëgg Moussa",
+            "info": "Hm... oui. Ce métal chante sous le marteau. Voilà qui paie bien ton voyage."
+          }
+        ]
+      }
+    }
+  },
+  "thierno_kounta": {
+    "nom": "Thierno Kounta",
+    "zone": "mosquee",
+    "relation": "Neutre",
+    "faction": "marabouts",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Thierno Kounta lève les yeux de son livre. \"Un soldat qui cherche la vérité. C'est rare. Qu'Allah guide tes pas.\"",
+        "options": [
+          {
+            "texte": "\"Que savez-vous du meurtre ?\"",
+            "effet": "info",
+            "info": "Le Damel avait des ennemis parmi les siens. Cherche du côté des terres confisquées.",
+            "note": "Terres confisquées — piste du mobile"
+          },
+          {
+            "texte": "\"Je cherche des alliés.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ],
+        "options_exclusives": {
+          "Marabout": {
+            "texte": "\"Je suis de l'ordre. Nous partageons la même foi.\"",
+            "effet": "relation++",
+            "note": null
+          },
+          "Sérère": {
+            "texte": "\"Je respecte toutes les voies vers le divin.\"",
+            "effet": "relation+",
+            "note": null
+          }
+        }
+      },
+      "Confiant": {
+        "texte": "\"Je vais te confier quelque chose. Il y a vingt ans, j'ai moi-même eu recours à un gris-gris. Je comprends leur pouvoir.\"",
+        "options": [
+          {
+            "texte": "\"Rejoindre l'ordre des Marabouts.\"",
+            "effet": "faction",
+            "faction": "marabouts",
+            "note": null
+          },
+          {
+            "texte": "\"Où est le second gris-gris ?\"",
+            "effet": "info",
+            "info": "Dans la forêt de Thiès. Sous les racines du vieux fromager au centre de la clairière.",
+            "note": "Gris-gris 2 — fromager — clairière — forêt Thiès"
+          },
+          {
+            "texte": "\"Je suis votre frère de foi, Thierno. Guidez-moi jusqu'au bout.\"",
+            "effet": "relation+",
+            "note": null,
+            "condition": "faction:marabouts"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Allié": {
+        "texte": "\"L'ordre prie pour toi. Va, et qu'Allah t'accompagne.\"",
+        "options": [
+          {
+            "texte": "\"Marchons ensemble.\"",
+            "effet": "quete",
+            "quete": "acte3_marabout",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Frère, puis-je recevoir une amulette de protection ?\"",
+            "effet": "boutique_thierno_gratuit",
+            "condition": "faction:marabouts",
+            "catalogue": [
+              "amulette_coran",
+              "amulette_protection_forte"
+            ],
+            "limite_gratuite": 2,
+            "permanent": true
+          }
+        ]
+      }
+    },
+    "restriction_classe": [
+      "Ceddo"
+    ],
+    "dialogue_classe_hostile": {
+      "Ceddo": "Thierno Kounta te toise froidement. \"Un Ceddo dans ma mosquée. Tu représentes tout ce contre quoi je me bats. Je n'ai rien à te dire. Pars.\""
+    }
+  },
+  "gardien_oumar": {
+    "nom": "Gardien Oumar",
+    "zone": "prison_royale",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Le Gardien Oumar bâille et te regarde. \"Le prisonnier ne veut parler qu'à quelqu'un qui lui apporte de quoi manger. C'est tout ce que je sais.\"",
+        "options": [
+          {
+            "texte": "\"Qui a ordonné son emprisonnement ?\"",
+            "effet": "info",
+            "info": "Ordre direct du Commandant Ibrahima. Le lendemain du meurtre, à l'aube.",
+            "note": "Prisonnier Ibou — emprisonné par ordre du Commandant — lendemain du meurtre"
+          },
+          {
+            "texte": "\"Pourquoi Ibou a-t-il été emprisonné ?\"",
+            "effet": "info",
+            "info": "Ordre direct du Commandant Ibrahima. Le lendemain du meurtre, à l'aube. Ibrahima a dit qu'Ibou savait des choses gênantes.",
+            "note": "Ibou emprisonné sur ordre d'Ibrahima — lendemain du meurtre — car il savait quelque chose"
+          },
+          {
+            "texte": "\"Je veux voir le prisonnier Ibou.\"",
+            "effet": "info",
+            "info": "Tu peux lui parler — sa cellule est au fond. Mais il ne parlera pas sans manger. C'est ce qu'il répète depuis deux jours.",
+            "note": "Ibou n'a pas mangé depuis deux jours — refuse de parler sans nourriture"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"J'ai un message de Kofi le marchand.\"",
+            "effet": "message_kofi",
+            "condition": "quete_active:courses_marche",
+            "note": null
+          }
+        ]
+      }
+    }
+  },
+  "prisonnier_ibou": {
+    "nom": "Prisonnier Ibou",
+    "zone": "prison_royale",
+    "relation": "Méfiant",
+    "faction": null,
+    "dialogues": {
+      "Méfiant": {
+        "texte": "Ibou se recroqueville dans sa cellule. \"Je n'ai rien fait. Je ne dirai rien. Pas sans manger. J'ai faim depuis deux jours.\"",
+        "options": [
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Neutre": {
+        "texte": "Ibou avale le dernier morceau et lève les yeux. \"Xam nga... J'ai vu Sokhna Diaw entrer dans les appartements du Damel. Par la fenêtre ouest. Deux nuits avant le meurtre. Le Damel ne savait pas qu'elle était là.\"",
+        "options": [
+          {
+            "texte": "\"Tu en es certain ?\"",
+            "effet": "info",
+            "info": "Certain. Elle portait un sac de cuir et en est ressortie une heure plus tard. J'aurais dû parler, mais Ibrahima m'a fait taire avant que je puisse.",
+            "note": "Sokhna Diaw — fenêtre ouest — appartements — deux nuits avant le meurtre — témoin Ibou — Ibrahima l'a fait taire"
+          },
+          {
+            "texte": "\"Pourquoi Ibrahima t'a-t-il emprisonné ?\"",
+            "effet": "info",
+            "info": "Il a dit que je mentais. Mais je pense qu'il protège quelqu'un... ou qu'il a peur.",
+            "note": "Ibrahima a emprisonné Ibou pour le faire taire — possible complicité ou peur"
+          },
+          {
+            "texte": "\"Je vais essayer de te faire libérer.\"",
+            "effet": "quete",
+            "quete": "liberer_ibou"
+          },
+          {
+            "texte": "\"Comment tuer un Rab ? Mes armes ne servent à rien contre eux.\"",
+            "effet": "quete",
+            "note": "Glaive sacré — fer sacré Hautes Terres + eau du fleuve profond — Tëgg Moussa (commande FORGER)",
+            "quete": "forger_arme_rab",
+            "condition": "quete_absente:forger_arme_rab",
+            "info": "Le fer ordinaire traverse les Rab comme de la fumée. Il te faut un Glaive sacré : du fer sacré des Hautes Terres, de l'eau puisée là où le fleuve est le plus profond — et Moussa le forgeron pour tout assembler. Prends la commande FORGER chez lui."
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Confiant": {
+        "texte": "Ibou te regarde avec gratitude. \"Tu m'as sorti de ce trou. Je te dois quelque chose de plus grand qu'un témoignage.\"",
+        "options": [
+          {
+            "texte": "\"Que sais-tu sur Sokhna Diaw ?\"",
+            "effet": "info",
+            "info": "Elle n'est pas une simple sorcière. Elle commande les Rab. Les armes normales ne peuvent pas la blesser. Il faut une Lame de l'Ancêtre — forgée selon les rites des Pangool.",
+            "note": "Sokhna Diaw commande les Rab — armes normales inefficaces — seule la Lame de l'Ancêtre peut la vaincre"
+          },
+          {
+            "texte": "\"Peux-tu m'expliquer comment forger la Lame de l'Ancêtre ?\"",
+            "effet": "quete",
+            "quete": "forger_lame_ancetre",
+            "info": "Le Glaive sacré n'est que la moitié du chemin. Il faut le tremper dans les plumes d'un Rab vaincu — le Rab du fleuve en laisse. Rapporte glaive et plumes à Moussa : FORGER. La Lame de l'Ancêtre est la seule arme qui blesse vraiment Sokhna Diaw.",
+            "note": "Lame de l'Ancêtre — Glaive sacré + plumes d'un Rab vaincu — Tëgg Moussa (commande FORGER)",
+            "condition": "quete_terminee:forger_arme_rab"
+          },
+          {
+            "texte": "\"L'heure est venue, Ibou. Combats à mes côtés contre Sokhna Diaw.\"",
+            "effet": "relation+",
+            "note": null,
+            "condition": "acte:3"
+          },
+          {
+            "texte": "\"Comment tuer un Rab ? Mes armes ne servent à rien contre eux.\"",
+            "effet": "quete",
+            "note": "Glaive sacré — fer sacré Hautes Terres + eau du fleuve profond — Tëgg Moussa (commande FORGER)",
+            "quete": "forger_arme_rab",
+            "condition": "quete_absente:forger_arme_rab",
+            "info": "Le fer ordinaire traverse les Rab comme de la fumée. Il te faut un Glaive sacré : du fer sacré des Hautes Terres, de l'eau puisée là où le fleuve est le plus profond — et Moussa le forgeron pour tout assembler. Prends la commande FORGER chez lui."
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Allié": {
+        "texte": "Ibou pose la main sur ton épaule. \"Je me battrai à tes côtés contre Sokhna Diaw. Tu as ma parole.\"",
+        "options": [
+          {
+            "texte": "\"Nous marcherons ensemble.\"",
+            "effet": "info",
+            "info": "Je serai là au sanctuaire. Compte sur moi.",
+            "note": "Ibou sera présent au sanctuaire comme allié"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Je t'apporte de quoi manger.\" (apporter Repas chaud)",
+            "effet": "donner_repas",
+            "condition": "quete_active:nourrir_ibou",
+            "permanent": true
+          }
+        ]
+      }
+    }
+  },
+  "vieux_temoin_abdou": {
+    "nom": "Vieux Témoin Abdou",
+    "zone": "port_dakar",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Le vieil Abdou fixe la mer sans te regarder. \"Sokhna Diaw... je connais ce nom depuis trop longtemps.\"",
+        "options": [
+          {
+            "texte": "\"Qui est-elle vraiment ?\"",
+            "effet": "info",
+            "info": "Fille d'un pêcheur du clan Diaw, dont les terres ont été confisquées par le Damel il y a quinze ans. Elle a juré vengeance à son père mourant.",
+            "note": "Clan Diaw — terres confisquées il y a 15 ans — mobile de vengeance — Abdou"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    }
+  },
+  "guerisseuse_ndeye": {
+    "nom": "Guérisseuse Ndèye",
+    "zone": "village_lebou",
+    "relation": "Méfiant",
+    "faction": null,
+    "dialogues": {
+      "Méfiant": {
+        "texte": "La guérisseuse te regarde avec suspicion. \"Un étranger au village Lébou. Qu'est-ce que tu veux ?\"",
+        "options": [
+          {
+            "texte": "\"Je cherche Sokhna Diaw.\"",
+            "effet": "relation+",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Neutre": {
+        "texte": "\"Sokhna Diaw a appris les arts des Rab ici. Puis elle est devenue quelque chose que nous ne reconnaissons plus.\"",
+        "options": [
+          {
+            "texte": "\"Où se trouve son sanctuaire ?\"",
+            "effet": "info",
+            "info": "Sous les falaises au sud du port de Dakar. Une grotte que seuls les Lébou connaissent. Va au port, puis au sud.",
+            "note": "Sanctuaire de Sokhna — sous les falaises sud — port de Dakar"
+          },
+          {
+            "texte": "\"Peut-elle être vaincue ?\"",
+            "effet": "info",
+            "info": "Les armes normales ne font rien contre les Rab. Il lui faut une prière, une parole de griot, ou l'eau bénite d'un marabout.",
+            "note": "Sokhna Diaw immunisée aux armes normales — faiblesse aux griots, marabouts, paroles"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Alioune parle d'hommes de la Guilde qui achètent le silence. C'est vrai ?\"",
+            "effet": "info",
+            "condition": "quete_active:rumeurs_port",
+            "coche_objectif": {
+              "quete": "rumeurs_port",
+              "index": 1
+            },
+            "note": "Ndèye confirme : la Guilde achète le silence des pêcheurs Lébou",
+            "info": "C'est vrai. Ils sont venus avec des bourses pleines. Certains ont accepté. Ceux qui ont refusé ont eu des ennuis."
+          }
+        ]
+      }
+    }
+  },
+  "pecheur_alioune": {
+    "nom": "Pêcheur Alioune",
+    "zone": "bords_fleuve",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Alioune remonte son filet lentement. \"Tu cherches quelque chose dans le fleuve ? Les Rab du fleuve gardent bien leurs secrets.\"",
+        "options": [
+          {
+            "texte": "\"Que sais-tu du meurtre du Damel ?\"",
+            "effet": "info",
+            "info": "Je n'étais pas au palais cette nuit-là. Mais j'ai vu des lumières étranges sur le fleuve. Bleues. Comme des Rab.",
+            "note": "Lumières bleues sur le fleuve la nuit du meurtre — possible activité des Rab"
+          },
+          {
+            "texte": "\"Y a-t-il quelque chose d'étrange dans ce fleuve ?\"",
+            "effet": "info",
+            "info": "Au fond, là où le courant ralentit entre les deux rochers... j'y ai plongé une fois. J'ai vu quelque chose briller. Je n'y retournerai jamais. Mais toi, si tu oses, tu peux essayer.",
+            "note": "Quelque chose brille au fond du fleuve entre deux rochers — Alioune accepte de montrer l'endroit"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"Des rumeurs courent sur le port. Tu sais quelque chose ?\"",
+            "effet": "quete",
+            "quete": "rumeurs_port",
+            "condition": "quete_absente:rumeurs_port",
+            "note": null,
+            "info": "On dit que des hommes de la Guilde achètent le silence des pêcheurs, du côté du village Lébou. Va voir la guérisseuse Ndèye : elle saura si c'est vrai."
+          },
+          {
+            "texte": "\"La guérisseuse confirme : la Guilde paie les pêcheurs pour se taire.\"",
+            "effet": "info",
+            "condition": "objectif_complete:rumeurs_port:1",
+            "coche_objectif": {
+              "quete": "rumeurs_port",
+              "index": 2
+            },
+            "note": "Rumeur confirmée — la Guilde achète le silence des pêcheurs — Alioune",
+            "info": "Alors c'est vrai... Merci de m'avoir écouté, soldat. Je ne ferai plus confiance à ceux qui paient sans rien demander."
+          }
+        ]
+      }
+    }
+  },
+  "birane": {
+    "nom": "Birane",
+    "zone": "quartier_forgerons",
+    "relation": "Méfiant",
+    "faction": null,
+    "dialogues": {
+      "Méfiant": {
+        "texte": "Un homme à l'air agité te regarde de biais. \"Toppeul fale — va voir ailleurs. T'as rien à faire ici.\"",
+        "options": [
+          {
+            "texte": "\"Que fais-tu ici ?\"",
+            "effet": "info",
+            "info": "Je travaille. Comme tout le monde. Maintenant laisse-moi tranquille.",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "(Le démasquer comme suspect)",
+            "effet": "birane_combat",
+            "condition": "quete_active:apprehender_suspect"
+          }
+        ]
+      }
+    }
+  },
+  "mourtada": {
+    "nom": "Mourtada",
+    "zone": "mosquee",
+    "relation": "Neutre",
+    "faction": "marabouts",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Un homme en grand boubou blanc te dévisage. \"Bienvenue dans la maison d'Allah, étranger. Je vends protection et remèdes pour l'âme et le corps.\"",
+        "options": [
+          {
+            "texte": "\"Montre-moi ce que tu vends.\"",
+            "effet": "boutique",
+            "catalogue": [
+              "amulette_coran",
+              "amulette_protection_forte",
+              "potion_soin",
+              "potion_grands_soins"
+            ],
+            "prix": {
+              "amulette_coran": 15,
+              "amulette_protection_forte": 35,
+              "potion_soin": 10,
+              "potion_grands_soins": 30
+            },
+            "permanent": true
+          },
+          {
+            "texte": "\"Tu es marabout ? Qui t'a formé ?\"",
+            "effet": "info",
+            "info": "Thierno Kounta m'a initié. Mais nos chemins ont divergé. Je sers Allah à ma manière.",
+            "note": "Mourtada — formé par Thierno mais en disgrâce — présence suspecte à la mosquée"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    }
+  },
+  "baye_ibou": {
+    "nom": "Marchand Baye Ibou",
+    "zone": "place_marche",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Un marchand aux épaules larges te regarde. \"Soldat, j'ai besoin d'une escorte jusqu'au fleuve. La route est dangereuse. Je paie bien.\"",
+        "options": [
+          {
+            "texte": "\"Où dois-tu aller ?\"",
+            "effet": "info",
+            "note": null,
+            "condition": "avant_acte:2",
+            "info": "Aux bords du fleuve, mais la route du nord est encore barrée. Reviens quand le royaume sera ouvert, soldat."
+          },
+          {
+            "texte": "\"Je t'escorte. Quel est ton prix ?\"",
+            "effet": "quete",
+            "quete": "escorte_baye_ibou",
+            "info": "Soixante pièces d'or à l'arrivée. On part quand tu veux.",
+            "condition": "acte:2&quete_absente:escorte_baye_ibou",
+            "permanent": true
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"On continue la route ensemble.\"",
+            "effet": "info",
+            "info": "Je te suis. Montre le chemin, soldat.",
+            "note": null,
+            "condition": "quete_active:escorte_baye_ibou",
+            "permanent": true
+          },
+          {
+            "texte": "\"Nous sommes arrivés au fleuve.\"",
+            "effet": "escorte_terminer",
+            "condition": "escorte_au_fleuve",
+            "note": null
+          }
+        ]
+      }
+    }
+  },
+  "marchand_kofi": {
+    "nom": "Marchand Kofi",
+    "zone": "place_marche",
+    "relation": "Neutre",
+    "faction": null,
+    "dialogues": {
+      "Neutre": {
+        "texte": "Kofi t'interpelle depuis son étal. \"Eh, soldat ! Tu cherches à gagner quelques pièces ?\"",
+        "options": [
+          {
+            "texte": "\"Qu'est-ce que tu proposes ?\"",
+            "effet": "info",
+            "info": "J'ai besoin que tu portes un message au Gardien Oumar à la prison. 20 pièces à la clé.",
+            "note": null
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      },
+      "Quête": {
+        "options": [
+          {
+            "texte": "\"J'accepte de porter le message.\"",
+            "effet": "quete",
+            "quete": "courses_marche",
+            "condition": "quete_absente:courses_marche"
+          },
+          {
+            "texte": "\"Message remis à Oumar.\"",
+            "effet": "courses_confirme",
+            "condition": "objectif_complete:courses_marche:1"
+          }
+        ]
+      }
+    }
+  }
+}
