@@ -307,6 +307,20 @@
             }
           },
           {
+            "texte": "(Lui montrer l'amulette d'os trouvée chez le Damel.)",
+            "effet": "info",
+            "condition": "possede:gris_gris_1",
+            "info": "Samba pâlit. \"Où as-tu... Garde-la loin des enfants. Je connais ce travail : celui d'une main qui ne pardonne pas. Il y en a deux autres, j'en suis sûr — un dans la forêt de Thiès, un au fond du fleuve. Je ne dirai pas à qui elle est. Pas encore.\"",
+            "note": "Amulette d'os — Samba reconnaît un travail sinistre — deux autres gris-gris à trouver (Thiès, fleuve)"
+          },
+          {
+            "texte": "\"Y a-t-il autre chose à chercher sur les lieux ?\"",
+            "effet": "info",
+            "condition": "sans_possede:gris_gris_1",
+            "info": "\"Retourne dans la chambre du Damel et cherche ce qui pulse dans l'ombre. Tu y trouveras quelque chose d'important. Ne le lâche pas.\"",
+            "note": "Samba conseille de fouiller de nouveau les appartements du Damel"
+          },
+          {
             "texte": "\"Peux-tu m'aider ?\"",
             "effet": "relation+",
             "note": null

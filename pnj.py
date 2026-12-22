@@ -54,6 +54,9 @@ class PNJ:
                        for c in cond.split("&"))
         if cond.startswith("indice:") or cond.startswith("sans_indice:"):
             mot = cond.split(":", 1)[1].lower()
+            if mot == "sokhna":     # le nom n'est « connu » qu'à la fin de l'Acte 2
+                import utils
+                return utils.NOM_SOKHNA_CONNU if cond.startswith("indice:") else not utils.NOM_SOKHNA_CONNU
             journal = getattr(gq, "_journal", None)
             present = any(mot in i["texte"].lower() for i in journal.indices) if journal else False
             return present if cond.startswith("indice:") else not present
@@ -68,6 +71,8 @@ class PNJ:
             return getattr(personnage, "_tissu_samba_achete", False) or not getattr(personnage, "_tissu_demande", False)
         if cond.startswith("avant_acte:"):
             return getattr(personnage, "acte", 1) < int(cond[len("avant_acte:"):])
+        if cond.startswith("sans_possede:"):
+            return not (inventaire and inventaire.possede(cond[len("sans_possede:"):]))
         if cond.startswith("possede:"):
             return bool(inventaire and inventaire.possede(cond[len("possede:"):]))
         if cond == "escorte_au_fleuve":

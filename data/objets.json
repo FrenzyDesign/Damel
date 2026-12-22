@@ -148,28 +148,28 @@
     "description": "Une lettre portant le sceau du Damel. Elle reconnaît Ndéye Fatou comme héritière légitime."
   },
   "gris_gris_1": {
-    "nom": "Gris-gris de Sokhna — Premier",
+    "nom": "Gris-gris — Premier",
     "type": "objet_quete",
     "poids": 0,
     "valeur_or": 0,
     "objet_quete": true,
-    "description": "Une amulette d'os et de cuir. Elle pulse d'une énergie sombre. Premier des trois gris-gris de Sokhna Diaw."
+    "description": "Une amulette d'os et de cuir. Elle pulse d'une énergie sombre. Qui a pu fabriquer une chose pareille ?"
   },
   "gris_gris_2": {
-    "nom": "Gris-gris de Sokhna — Deuxième",
+    "nom": "Gris-gris — Deuxième",
     "type": "objet_quete",
     "poids": 0,
     "valeur_or": 0,
     "objet_quete": true,
-    "description": "Une petite statuette en bois noirci. Deuxième des trois gris-gris de Sokhna Diaw."
+    "description": "Une petite statuette en bois noirci, gravée de signes que tu ne connais pas. Elle ressemble à l'amulette des appartements du Damel."
   },
   "gris_gris_3": {
-    "nom": "Gris-gris de Sokhna — Troisième",
+    "nom": "Gris-gris — Troisième",
     "type": "objet_quete",
     "poids": 0,
     "valeur_or": 0,
     "objet_quete": true,
-    "description": "Un collier de coquillages et de plumes — tiré des profondeurs du fleuve. Troisième des trois gris-gris de Sokhna Diaw."
+    "description": "Un collier de coquillages et de plumes — tiré des profondeurs du fleuve. Le troisième de la série."
   },
   "repas_ibou": {
     "nom": "Repas chaud",

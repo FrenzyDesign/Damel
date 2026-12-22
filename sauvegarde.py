@@ -112,6 +112,8 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     p = save["personnage"]
     for champ in ("niveau", "xp", "pv", "pv_max", "or_pieces", "faction", "acte", "zone_actuelle", "stats"):
         setattr(personnage, champ, p[champ])
+    import utils
+    utils.synchroniser_nom_sokhna(personnage)
     personnage._relations_trahies = set(p.get("relations_trahies", []))
     personnage._achats_gratuits_thierno = p.get("achats_gratuits_thierno", 0)
     personnage._ingredients_achetes = p.get("ingredients_achetes", False)

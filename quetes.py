@@ -195,6 +195,7 @@ class GestionnaireQuetes:
             )
             if toutes_terminees:
                 p.acte = 3
+                self._reveler_nom_sokhna()
                 self._afficher_debut_acte(p.acte)
                 try:
                     samba = self._gpnj.pnj.get("samba_laobe") if self._gpnj else None
@@ -202,6 +203,21 @@ class GestionnaireQuetes:
                         samba.relation = "Allié"
                 except Exception:
                     pass
+
+    def _reveler_nom_sokhna(self):
+        """Fin de l'Acte 2 : le nom tenu secret depuis le début est enfin connu."""
+        import utils
+        if utils.NOM_SOKHNA_CONNU:
+            return
+        utils.definir_nom_sokhna_connu(True)
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Les trois gris-gris, le sceau du Damel, les silences du griot : tout s'assemble.", Fore.WHITE, mode="lecture")
+        afficher_lent("  Le nom que Samba Laobé refusait de prononcer te vient enfin aux lèvres.", Fore.WHITE, mode="lecture")
+        afficher_lent("  « Sokhna Diaw. »", Fore.RED, mode="lecture")
+        j = getattr(self, "_journal", None)
+        if j:
+            j.ajouter_indice("Le nom est connu : Sokhna Diaw, du clan Diaw — les trois gris-gris portent sa marque.",
+                             "Cayor")
 
     def _afficher_debut_acte(self, acte):
         from ui import afficher_separateur

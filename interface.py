@@ -4,6 +4,7 @@ interface.py — Interface graphique DAMEL, style Silverbrook
 
 import tkinter as tk
 import threading
+from utils import masquer_nom
 import time
 import queue
 
@@ -217,6 +218,7 @@ class InterfaceJeu:
         Appelée depuis le thread Tk → écriture directe (sinon gel de 2 s : le
         thread Tk attendait un événement qu'il devait lui-même déclencher).
         Appelée depuis le thread de jeu → planifiée puis attendue brièvement."""
+        texte = masquer_nom(texte)
         def _f(rendu=None):
             self.zone.configure(state="normal")
             self.zone.insert(tk.END, texte + "\n", tag)
@@ -253,6 +255,7 @@ class InterfaceJeu:
         """Effet machine à écrire : la ligne s'écrit progressivement (rendu par Tk)."""
         if self._ferme:
             return
+        texte = masquer_nom(texte)
         if threading.current_thread() is threading.main_thread() or duree <= 0.02 or self._skip:
             self._skip = False
             self._ecrire_sync(texte, tag)

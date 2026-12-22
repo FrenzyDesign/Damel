@@ -95,6 +95,8 @@ def lier_session(personnage, monde, inventaire, journal, gq, gpnj):
 
 def initialiser_jeu(personnage, silencieux=False):
     """silencieux=True : utilisé par le tutoriel (ni quêtes, ni bannière, ni équipement)."""
+    import utils
+    utils.synchroniser_nom_sokhna(personnage)
     monde = Monde()
     inventaire = Inventaire()
     journal = Journal()
@@ -709,6 +711,8 @@ def afficher_commandes_bas():
     )
 
 def boucle_jeu(personnage, monde, inventaire, journal, gq, gpnj):
+    import utils
+    utils.synchroniser_nom_sokhna(personnage)
     monde.afficher_zone(personnage.zone_actuelle)
     monde.zones[personnage.zone_actuelle]["visite"] = True
     gq.synchroniser()
