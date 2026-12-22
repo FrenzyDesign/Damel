@@ -16,6 +16,7 @@ _NIVEAUX_VITESSE = [("lecture", 1.0), ("normale", 0.6), ("rapide", 0.25), ("inst
 VITESSE_TEXTE = 1.0
 CARACTERES_PAR_SECONDE = 14.0
 DUREE_MAX_LIGNE = 8.0      # secondes, à vitesse « lecture »
+CARACTERES_PAR_SECONDE_MSG = 30.0   # lignes « normales » (menus, descriptions) : machine à écrire plus vive
 PAUSE_FACTEUR = 1.5        # 0,7 s de pause demandée → ~0,4 s à vitesse « lecture »
 
 def _fichier_reglages():
@@ -78,6 +79,22 @@ def afficher_titre():
     print(f"{Fore.YELLOW}   Xam sa dëkk. — Connais ton royaume. {Style.RESET_ALL}")
     print(f"{Fore.YELLOW} ════════════════════════════════════════════ {Style.RESET_ALL}")
 
+def _laisser_lire(texte):
+    """Temps de lecture après une ligne affichée d'un coup : les blocs n'arrivent plus tous
+    en même temps. Proportionnel à la longueur, réglé par « vitesse », coupé si on tape une touche."""
+    import threading
+    if FAST or VITESSE_TEXTE <= 0 or not texte.strip():
+        return
+    if threading.current_thread() is threading.main_thread():
+        return
+    attente = min(0.25 + len(texte) / 60.0, 1.6) * VITESSE_TEXTE
+    fin = time.time() + attente
+    while time.time() < fin:
+        if getattr(_interface, "_skip", False):
+            _interface._skip = False
+            return
+        time.sleep(0.03)
+
 def afficher_message(texte, couleur=None):
     if _interface:
         mapping = {
@@ -88,7 +105,14 @@ def afficher_message(texte, couleur=None):
             None:        "or",
         }
         tag = mapping.get(couleur, "or")
-        _interface.ecrire(texte, tag=tag)
+        if (FAST or VITESSE_TEXTE <= 0 or not texte.strip() or len(texte) < 12
+                or not hasattr(_interface, "ecrire_lent")):
+            _interface.ecrire(texte, tag=tag)
+        else:
+            _interface.ecrire_lent(
+                texte, tag=tag,
+                duree=min(len(texte) / CARACTERES_PAR_SECONDE_MSG, 4.0) * VITESSE_TEXTE)
+        _laisser_lire(texte)
     else:
         if couleur:
             print(f"{couleur}{texte}{Style.RESET_ALL}")
