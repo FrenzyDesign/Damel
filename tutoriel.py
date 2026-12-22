@@ -443,9 +443,9 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
     }
 
     afficher_message("", Fore.WHITE)
-    afficher_lent("  Bienvenue dans DAMEL, soldat.", Fore.YELLOW, delai=0.04)
-    afficher_lent("  Ce tutoriel va t'apprendre à survivre dans le Cayor.", Fore.WHITE, delai=0.03)
-    afficher_lent("  Lis chaque instruction et suis-la à la lettre.", Fore.WHITE, delai=0.03)
+    afficher_lent("  Bienvenue dans DAMEL, soldat.", Fore.YELLOW, delai=0.04, mode="lecture")
+    afficher_lent("  Ce tutoriel va t'apprendre à survivre dans le Cayor.", Fore.WHITE, delai=0.03, mode="lecture")
+    afficher_lent("  Lis chaque instruction et suis-la à la lettre.", Fore.WHITE, delai=0.03, mode="lecture")
     pause_ok()
 
     for k in sorted(ETAPES.keys()):

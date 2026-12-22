@@ -1,6 +1,6 @@
 import time
 from colorama import Fore
-from ui import afficher_fiche as afficher_lent, afficher_message, afficher_separateur
+from ui import afficher_fiche as afficher_lent, afficher_fiche as afficher_message, afficher_message as _msg, afficher_separateur
 
 _NOMS_ZONES = None
 
@@ -141,10 +141,10 @@ class Journal:
         except Exception:
             pass
         afficher_separateur()
-        afficher_lent("  LEXIQUE WOLOF", Fore.GREEN, 0.04)
+        _msg("  LEXIQUE WOLOF", Fore.GREEN, mode="instant")
         afficher_separateur()
         for mot, trad in self.lexique.items():
-            afficher_message(f"  {mot:<22} → {trad}", Fore.GREEN)
+            _msg(f"  {mot:<22} → {trad}", Fore.GREEN, mode="instant")
         afficher_separateur()
 
     def afficher_journal(self):

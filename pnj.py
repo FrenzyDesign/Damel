@@ -154,6 +154,11 @@ class PNJ:
                     continue
             normales.append(o)
 
+        # Ordre logique : les « suites » (progression de la relation, dernière question)
+        # ne sont proposées qu'une fois épuisées les questions d'information du palier.
+        if any(self._est_contenu(o) for o in normales):
+            normales = [o for o in normales if not self._est_suite(o)]
+
         # Insérer les options Quête avant Mangi dem
         options_quete = self._options_quete(personnage, gq, monde, inventaire)
 
@@ -161,6 +166,18 @@ class PNJ:
         if quitter_opt:
             resultat.append(quitter_opt)
         return resultat
+
+    @staticmethod
+    def _est_suite(option):
+        """Option qui vient « après » : faire progresser la relation, ou question de clôture permanente."""
+        e = str(option.get("effet", ""))
+        return e.startswith("relation") or (option.get("permanent") and e == "info")
+
+    @staticmethod
+    def _est_contenu(option):
+        """Question d'information ou don d'objet, à épuiser avant les suites."""
+        return (option.get("effet") in ("info", "objet")
+                and not option.get("permanent") and not option.get("exclusif_permanent"))
 
     def marquer_option_utilisee(self, option, depuis_quete=False):
         bucket = "Quête" if depuis_quete else self.relation

@@ -108,7 +108,7 @@ def classer_ligne(texte, couleur=None):
     if t.endswith("?") and len(t) < 80:
         return "info"
     if couleur == Fore.GREEN and ' : ' in t[:40]:
-        return "info"          # réponse choisie par le joueur
+        return "reponse"       # réplique choisie par le joueur
     if couleur == Fore.GREEN and len(t) < 70:
         return "info"          # changement de statut, récompense
     if couleur == Fore.RED and len(t) < 60:
@@ -135,8 +135,12 @@ def _attendre(secondes):
 
 def _pause_apres(mode, texte, couleur):
     t = texte.strip()
-    if mode == "fiche":
-        p = 0.07
+    if mode == "instant":
+        p = 0.0
+    elif mode == "fiche":
+        p = 0.03
+    elif mode == "reponse":
+        p = min(0.7 + len(t) / 35.0, 2.6)
     elif mode == "liste":
         p = 0.45
     elif mode == "lecture":
@@ -166,7 +170,9 @@ def afficher_message(texte, couleur=None, mode=None):
     """Ligne affichée d'un coup, suivie d'une pause de lecture (jamais en machine à écrire)."""
     if _interface:
         m = mode or classer_ligne(texte, couleur)
-        _presenter(texte, couleur, "info" if m == "lecture" else m)
+        if m == "lecture" and not mode:
+            m = "info"
+        _presenter(texte, couleur, m)
     else:
         print(f"{couleur}{texte}{Style.RESET_ALL}" if couleur else texte)
 
@@ -181,13 +187,23 @@ def afficher_fiche(texte, couleur=Fore.WHITE, delai=0.0):
     afficher_message(texte, couleur, mode="fiche")
 
 
-def afficher_statut(texte, couleur=Fore.WHITE, delai=0.025):
+def _est_consigne(t):
+    return bool(_RE_ENUM.match(t) or _RE_STAT.match(t) or t.strip().startswith(_SYMBOLES)
+                or any(m in t for m in _MARQUEURS))
+
+
+def afficher_statut(texte, couleur=Fore.WHITE, delai=0.025, mode=None):
     """Comme afficher_lent, mais la machine à écrire est réservée aux paroles (guillemets) :
     combat, tutoriel, statuts et consignes s'affichent d'un coup avec une pause de lecture."""
     if _interface:
-        m = "fiche" if delai <= 0 else classer_ligne(texte, couleur)
-        if m == "lecture" and '"' not in texte:
-            m = "info"
+        m = mode or ("fiche" if delai <= 0 else classer_ligne(texte, couleur))
+        if not mode:
+            if m == "lecture" and '"' not in texte and couleur != Fore.WHITE:
+                m = "info"
+            # tutoriel : les explications en blanc se lisent à la machine à écrire
+            elif (m == "info" and couleur == Fore.WHITE and len(texte.strip()) >= 20
+                    and not _est_consigne(texte)):
+                m = "lecture"
         _presenter(texte, couleur, m)
     else:
         afficher_lent(texte, couleur, delai)
@@ -241,12 +257,12 @@ def barre_pv(nom, pv, pv_max):
 
 def afficher_zone(nom_zone, description, sorties, presents, objets):
     afficher_separateur()
-    afficher_lent(f"[ {nom_zone.upper()} ]", Fore.YELLOW, delai=0.05)
-    afficher_lent(f"{description}", Fore.YELLOW, delai=0.03)
-    afficher_message("", Fore.WHITE)
-    afficher_lent(f"Sorties               : {', '.join(sorties.keys())}", Fore.YELLOW, delai=0.02)
-    afficher_lent(f"Présents dans la zone : {', '.join(presents) if presents else 'Personne.'}", Fore.YELLOW, delai=0.02)
-    afficher_lent(f"Objets                : {', '.join(objets) if objets else 'Rien.'}", Fore.YELLOW, delai=0.02)
+    afficher_message(f"[ {nom_zone.upper()} ]", Fore.YELLOW, mode="instant")
+    afficher_message(f"{description}", Fore.YELLOW, mode="instant")
+    afficher_message("", Fore.WHITE, mode="instant")
+    afficher_message(f"Sorties               : {', '.join(sorties.keys())}", Fore.YELLOW, mode="instant")
+    afficher_message(f"Présents dans la zone : {', '.join(presents) if presents else 'Personne.'}", Fore.YELLOW, mode="instant")
+    afficher_message(f"Objets                : {', '.join(objets) if objets else 'Rien.'}", Fore.YELLOW, mode="instant")
     afficher_separateur()
 
 def afficher_aide():

@@ -459,7 +459,7 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             if not objet:
                 afficher_message(f"  Vous examinez {cle_trouvee}.", Fore.WHITE)
                 return "ok"
-            afficher_message(f"  {objet['description']}", Fore.WHITE)
+            afficher_message(f"  {objet['description']}", Fore.WHITE, mode="lecture")
             journal.ajouter_indice(objet['description'], zone['nom'])
 
             if personnage.zone_actuelle == "appartements_damel":

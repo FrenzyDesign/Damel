@@ -14,7 +14,7 @@ CAPACITE = {
 }
 
 def choisir_nom():
-    afficher_lent("Entrez le nom de votre personnage : ", Fore.YELLOW, delai=0.04)
+    afficher_lent("Entrez le nom de votre personnage : ", Fore.YELLOW, delai=0.04, mode="lecture")
     afficher_lent("(Tapez votre nom puis Entrée. Entrée seul = 'Bamba Diop')", Fore.WHITE, delai=0.04)
     nom = demander_commande(">", garder_casse=True)  # ← garder la casse
     if nom.strip() == "":
@@ -22,7 +22,7 @@ def choisir_nom():
     return nom.strip()
 
 def choisir_genre():
-    afficher_lent("Choisissez un genre", Fore.YELLOW, 0.04)
+    afficher_lent("Choisissez un genre", Fore.YELLOW, 0.04, mode="lecture")
     pause(0.7)
     afficher_message("1. Homme")
     pause(0.7)
@@ -39,7 +39,7 @@ def choisir_genre():
                 afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
 
 def choisir_race():
-    afficher_lent("Choisissez une race", Fore.YELLOW)
+    afficher_lent("Choisissez une race", Fore.YELLOW, mode="lecture")
     pause(0.7)
     afficher_message("1. Wolof      — CHR+2, SAG+1  |  Teranga", Fore.GREEN)
     pause(0.7)
@@ -76,7 +76,7 @@ def choisir_race():
                 afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
 
 def choisir_classe():
-    afficher_lent("Choisissez une classe", Fore.YELLOW)
+    afficher_lent("Choisissez une classe", Fore.YELLOW, mode="lecture")
     pause(0.7)
     afficher_message("1. Ceddo          — d10  |  Ngor, Teudd", Fore.GREEN)
     pause(0.7)
@@ -109,7 +109,7 @@ def choisir_classe():
                 afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
 
 def choisir_difficulte():
-    afficher_lent("Choisissez la difficulté : ", Fore.YELLOW)
+    afficher_lent("Choisissez la difficulté : ", Fore.YELLOW, mode="lecture")
     pause(0.7)
     afficher_message("1. Initié   — Mort = évanoui (retour au lieu sûr). Fuite toujours garantie.", Fore.GREEN)
     afficher_message("           Tutoriel disponible au démarrage.", Fore.WHITE)
