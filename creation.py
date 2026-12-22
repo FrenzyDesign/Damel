@@ -23,11 +23,13 @@ def choisir_nom():
 
 def choisir_genre():
     afficher_lent("Choisissez un genre", Fore.YELLOW, 0.04, mode="lecture")
-    pause(0.7)
-    afficher_message("1. Homme")
-    pause(0.7)
-    afficher_message("2. Femme")
-    pause(0.7)
+    pause(0.5)
+    afficher_message("1. Homme", Fore.GREEN, mode="instant")
+    pause(0.3)
+    afficher_message("2. Femme", Fore.GREEN, mode="instant")
+    pause(0.3)
+    afficher_message("   Le genre ne change aucune statistique : seuls quelques dialogues et réactions de PNJ diffèrent.", Fore.WHITE, mode="instant")
+    pause(0.5)
     while True:
         genre = demander_commande().lower()
         match genre:
@@ -40,21 +42,22 @@ def choisir_genre():
 
 def choisir_race():
     afficher_lent("Choisissez une race", Fore.YELLOW, mode="lecture")
-    pause(0.7)
-    afficher_message("1. Wolof      — CHR+2, SAG+1  |  Teranga", Fore.GREEN)
-    pause(0.7)
-    afficher_message("2. Sérère     — SAG+2, INT+1  |  Communion", Fore.GREEN)
-    pause(0.7)
-    afficher_message("3. Peul       — DEX+2, CON+1  |  Nomade", Fore.GREEN)
-    pause(0.7)
-    afficher_message("4. Mandingue  — FOR+2, CON+1  |  Sang de lion", Fore.GREEN)
-    pause(0.7)
-    afficher_message("5. Lébou      — INT+2, CHR+1  |  Rab", Fore.GREEN)
-    pause(0.7)
-    afficher_message("6. Soninké    — INT+2, SAG+1  |  Alchimie", Fore.GREEN)
-    pause(0.7)
-    afficher_message("7. Diola      — CON+2, DEX+1  |  Femb, Kañalen", Fore.GREEN)
-    pause(0.7)
+    pause(0.5)
+    lignes = [
+        ("1", "Wolof",     "CHR+2, SAG+1"),
+        ("2", "Sérère",    "SAG+2, INT+1"),
+        ("3", "Peul",      "DEX+2, CON+1"),
+        ("4", "Mandingue", "FOR+2, CON+2"),
+        ("5", "Lébou",     "INT+2, CHR+1"),
+        ("6", "Soninké",   "INT+2, SAG+1"),
+        ("7", "Diola",     "CON+2, DEX+1"),
+    ]
+    for num, nom, stats in lignes:
+        t = Personnage.TRAITS_RACE[nom]
+        afficher_message(f"{num}. {nom:<10} — {stats}", Fore.GREEN, mode="instant")
+        afficher_message(f"      ＋ {t['pour']}", Fore.GREEN, mode="instant")
+        afficher_message(f"      － {t['contre']}", Fore.RED, mode="instant")
+        pause(0.35)
     while True:
         race = demander_commande().lower()
         match race:
@@ -77,19 +80,21 @@ def choisir_race():
 
 def choisir_classe():
     afficher_lent("Choisissez une classe", Fore.YELLOW, mode="lecture")
-    pause(0.7)
-    afficher_message("1. Ceddo          — d10  |  Ngor, Teudd", Fore.GREEN)
-    pause(0.7)
-    afficher_message("2. Griot          — d8   |  Tasumay, Xarala, Waxtan", Fore.GREEN)
-    pause(0.7)
-    afficher_message("3. Marabout       — d8   |  Safara, Doua", Fore.GREEN)
-    pause(0.7)
-    afficher_message("4. Borom Xam-Xam  — d6   |  Garrabou, Dëkk bi", Fore.GREEN)
-    pause(0.7)
-    afficher_message("5. Gaïndé         — d10  |  Simb, Boppam, Wàll", Fore.GREEN)
-    pause(0.7)
-    afficher_message("6. Tëgg           — d8   |  Sëkël, Tool", Fore.GREEN)
-    pause(0.7)
+    pause(0.5)
+    lignes = [
+        ("1", "Ceddo",         "d10  |  Ngor, Teudd"),
+        ("2", "Griot",         "d8   |  Tasumay, Xarala, Waxtan"),
+        ("3", "Marabout",      "d8   |  Safara, Doua"),
+        ("4", "Borom Xam-Xam", "d6   |  Garrabou, Dëkk bi"),
+        ("5", "Gaïndé",        "d10  |  Simb, Boppam, Wàll"),
+        ("6", "Tëgg",          "d8   |  Sëkël, Tool"),
+    ]
+    for num, nom, desc in lignes:
+        pour, contre = Personnage.TRAITS_CLASSE[nom]
+        afficher_message(f"{num}. {nom:<14} — {desc}", Fore.GREEN, mode="instant")
+        afficher_message(f"      ＋ {pour}", Fore.GREEN, mode="instant")
+        afficher_message(f"      － {contre}", Fore.RED, mode="instant")
+        pause(0.35)
     while True:
         classe = demander_commande().lower()
         match classe:
@@ -150,6 +155,10 @@ def afficher_recapitulatif(nom, genre, race, classe, difficulte):
     afficher_message(f"  Classe     : {classe}", Fore.GREEN)
     pause(0.7)
     afficher_message(f"  Difficulté : {difficulte}", Fore.GREEN)
+    t = Personnage.TRAITS_RACE.get(race, {})
+    if t:
+        afficher_message(f"  Atout race : {t['pour']}", Fore.GREEN)
+        afficher_message(f"  Handicap   : {t['contre']}", Fore.RED)
     afficher_message("", Fore.WHITE)
     pause(0.7)
 

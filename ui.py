@@ -255,10 +255,11 @@ def barre_pv(nom, pv, pv_max):
     texte = f"{nom:<20} PV {barre}  {pv}/{pv_max}"
     afficher_lent(texte, Fore.WHITE, delai=0.01)
 
-def afficher_zone(nom_zone, description, sorties, presents, objets):
+def afficher_zone(nom_zone, description, sorties, presents, objets, narratif=False):
     afficher_separateur()
     afficher_message(f"[ {nom_zone.upper()} ]", Fore.YELLOW, mode="instant")
-    afficher_message(f"{description}", Fore.YELLOW, mode="instant")
+    # En déplacement, la description s'écrit à la machine ; REGARDER l'affiche d'un coup.
+    afficher_message(f"{description}", Fore.YELLOW, mode="lecture" if narratif else "instant")
     afficher_message("", Fore.WHITE, mode="instant")
     afficher_message(f"Sorties               : {', '.join(sorties.keys())}", Fore.YELLOW, mode="instant")
     afficher_message(f"Présents dans la zone : {', '.join(presents) if presents else 'Personne.'}", Fore.YELLOW, mode="instant")

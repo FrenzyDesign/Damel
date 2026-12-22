@@ -476,5 +476,22 @@
     ],
     "recompense_xp": 100,
     "recompense_or": 35
+  },
+  "preuve_ndeye": {
+    "nom": "Prouver ta valeur à Ndéye Fatou",
+    "description": "Ndéye Fatou se méfie des hommes. Montre-lui que tu mérites sa confiance.",
+    "acte": 1,
+    "objectifs": [
+      {
+        "texte": "Rendre visite au témoin à la prison royale",
+        "complete": false
+      },
+      {
+        "texte": "Donner 10 pièces d'or aux familles des servantes",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 100,
+    "recompense_or": 0
   }
 }

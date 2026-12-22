@@ -114,7 +114,7 @@ class Inventaire:
                     jouer_son("soin")
                 except Exception:
                     pass
-                soin = objet["valeur_effet"]
+                soin = int(round(objet["valeur_effet"] * personnage.trait("potion", 1)))
                 personnage.soigner(soin)
                 self.retirer(cle_effective)
                 afficher_message(f"  Vous utilisez {objet['nom']} — +{soin} PV.", Fore.GREEN)
@@ -189,8 +189,9 @@ class Inventaire:
         afficher_lent(f"  Or : {or_pieces} pièces", Fore.YELLOW, delai=0.0)
         largeur = 10
         rempli = int((self.poids_actuel / self.poids_max) * largeur)
-        barre = "█" * rempli + " " * (largeur - rempli)
-        afficher_lent(f"  Poids : {self.poids_actuel}/{self.poids_max}  [{barre}]", Fore.WHITE, delai=0.02)
+        rempli = min(largeur, rempli)
+        barre = "▰" * rempli + "▱" * (largeur - rempli)
+        afficher_lent(f"  Charge : {self.poids_actuel}/{self.poids_max}  {barre}", Fore.WHITE, delai=0.02)
         afficher_message("", Fore.WHITE)
         afficher_lent("  Commandes : equiper [nom] | utiliser [nom] | laisser [nom]", Fore.YELLOW, delai=0.02)
         afficher_separateur()

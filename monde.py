@@ -14,7 +14,7 @@ class Monde:
     def obtenir_zone(self, cle):
         return self.zones.get(cle, None)
 
-    def afficher_zone(self, cle):
+    def afficher_zone(self, cle, narratif=False):
         zone = self.obtenir_zone(cle)
         if zone is None:
             afficher_message(f"Zone '{cle}' introuvable.", Fore.RED)
@@ -38,6 +38,7 @@ class Monde:
             sorties=zone["sorties"],
             presents=self.presents_de(cle),
             objets=noms_objets,
+            narratif=narratif,
         )
 
     def presents_de(self, cle):
@@ -89,7 +90,7 @@ class Monde:
             musique_de_zone(cle_destination)
         except Exception:
             pass
-        self.afficher_zone(cle_destination)
+        self.afficher_zone(cle_destination, narratif=True)
         self._maj_fenetre(personnage, inventaire)
 
         # ── Ennemis fixes (première visite) ────────────────────────────────

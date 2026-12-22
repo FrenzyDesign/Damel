@@ -56,6 +56,10 @@ def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, mond
             "bouclier": getattr(personnage, '_bouclier', 0),
             "fin": getattr(personnage, '_fin', None),
             "escorte_active": getattr(personnage, '_escorte_active', False),
+            "jour":           getattr(personnage, 'jour', 1),
+            "pas_du_jour":    getattr(personnage, 'pas_du_jour', 0),
+            "objets_examines": sorted(getattr(personnage, 'objets_examines', set())),
+            "amulette_identifiee": getattr(personnage, 'amulette_identifiee', False),
             "acte":         personnage.acte,
             "zone_actuelle":personnage.zone_actuelle,
             "stats":        personnage.stats,
@@ -122,6 +126,10 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     personnage._bouclier = p.get("bouclier", 0)
     personnage._fin = p.get("fin")
     personnage._escorte_active = p.get("escorte_active", False)
+    personnage.jour = p.get("jour", 1)
+    personnage.pas_du_jour = p.get("pas_du_jour", 0)
+    personnage.objets_examines = set(p.get("objets_examines", []))
+    personnage.amulette_identifiee = p.get("amulette_identifiee", False)
 
     inventaire.objets = []
     inventaire.poids_actuel = 0
@@ -139,6 +147,9 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
                     inventaire.objets.append(objet)
                     inventaire.poids_actuel += objet["poids"]
                     break
+    personnage._inventaire = inventaire
+    if personnage.amulette_identifiee and "gris_gris_1" in inventaire.catalogue:
+        inventaire.catalogue["gris_gris_1"]["nom"] = "Gris-gris — Premier"
     inventaire.arme_equipee   = save["inventaire"]["arme_equipee"]
     inventaire.armure_equipee = save["inventaire"]["armure_equipee"]
 

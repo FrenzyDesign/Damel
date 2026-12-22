@@ -37,28 +37,39 @@ NOMS_COURTS = {
 
 
 def donnees_carte(monde, personnage):
+    """Carte sans spoiler : seules les zones visitées ou voisines d'une zone visitée
+    apparaissent ; les voisines non visitées sont masquées (« ??? »)."""
     zones = monde.zones
     grille = calculer_grille(zones)
+    connues = {c for c, z in zones.items() if z.get("visite") or c == personnage.zone_actuelle}
+    visibles = set(connues)
+    for c in connues:
+        for t in zones[c]["sorties"].values():
+            if t in zones:
+                visibles.add(t)
     noeuds, liens = [], set()
     for cle, (x, y) in grille.items():
+        if cle not in visibles:
+            continue
         z = zones[cle]
         if cle == personnage.zone_actuelle:
             etat = "actuelle"
-        elif z.get("acte_requis", 1) > personnage.acte:
-            etat = "acte"
         elif z.get("visite"):
             etat = "visitee"
         else:
             etat = "inconnue"
+        masque = etat == "inconnue"
         noeuds.append({
-            "cle": cle, "nom": z["nom"], "court": NOMS_COURTS.get(cle, z["nom"][:10]),
+            "cle": cle, "nom": "???" if masque else z["nom"],
+            "court": "?" if masque else NOMS_COURTS.get(cle, z["nom"][:10]),
             "x": x, "y": y, "etat": etat,
-            "acte": z.get("acte_requis", 1),
-            "cle_requise": bool(z.get("cle_requise")),
-            "pnj": list(z.get("presents", [])),
+            "acte": 0 if masque else z.get("acte_requis", 1),
+            "cle_requise": False if masque else bool(z.get("cle_requise")),
+            "pnj": [] if masque else list(z.get("presents", [])),
         })
         for d, t in z["sorties"].items():
-            liens.add(tuple(sorted((cle, t))))
+            if t in visibles:
+                liens.add(tuple(sorted((cle, t))))
     return {"noeuds": noeuds, "liens": sorted(liens), "acte": personnage.acte}
 
 

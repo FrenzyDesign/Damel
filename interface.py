@@ -113,6 +113,11 @@ class InterfaceJeu:
         # Séparateur or sous la barre titre
         tk.Frame(self.root, bg=C["or_dim"], height=1).pack(fill=tk.X)
 
+        # Bandeau du compte à rebours (jours avant le couronnement)
+        self._bandeau_jours = tk.Label(self.root, text="", bg="#2A1A05", fg="#FFD27A",
+                                       font=(POLICE, 11, "bold"), pady=3)
+        self._bandeau_jours.pack(fill=tk.X)
+
         # Zone texte principale
         corps = tk.Frame(self.root, bg=C["fond"])
         corps.pack(fill=tk.BOTH, expand=True)
@@ -467,9 +472,9 @@ class InterfaceJeu:
         """Rafraîchit la barre joueur. Appelable depuis le thread de jeu."""
         if self._ferme or not personnage or not hasattr(self, "_lbl"):
             return
-        arme = "—"
-        if inventaire is not None and getattr(inventaire, "arme_equipee", None):
-            arme = inventaire.arme_equipee
+        arme = None
+        if inventaire is not None:
+            arme = getattr(inventaire, "arme_equipee", None) or "—"
         zone_nom = personnage.zone_actuelle
         try:
             from journal import nom_zone_affichable
@@ -483,7 +488,17 @@ class InterfaceJeu:
             self._lbl["pv_ic"].config(text="💖")
             self._lbl["pv"].config(text=f"{personnage.pv}/{personnage.pv_max}{sep}")
             self._lbl["arme_ic"].config(text="🗡")
-            self._lbl["arme"].config(text=f"{arme}{sep}")
+            if arme is not None:
+                self._lbl["arme"].config(text=f"{arme}{sep}")
+            try:
+                from temps import texte_bandeau, jours_restants
+                self._bandeau_jours.config(text=texte_bandeau(personnage))
+                if jours_restants(personnage) <= 2:
+                    self._bandeau_jours.config(bg="#4A0F0F", fg="#FFB0B0")
+                else:
+                    self._bandeau_jours.config(bg="#2A1A05", fg="#FFD27A")
+            except Exception:
+                pass
             self._lbl["or_ic"].config(text="◉")
             self._lbl["or"].config(text=f"{personnage.or_pieces} or{sep}")
             self._lbl["zone"].config(text="")

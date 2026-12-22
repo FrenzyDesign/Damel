@@ -84,6 +84,11 @@ def lier_session(personnage, monde, inventaire, journal, gq, gpnj):
                       Fore.RED, delai=0.03)
         afficher_message("  [ Escorte échouée — tu peux la reprendre auprès de Baye Ibou, au Marché ]", Fore.RED)
     personnage._echec_escorte = _echec_escorte
+    personnage._inventaire = inventaire
+    try:
+        inventaire.poids_max = 10 + personnage.trait("poids", 0)
+    except Exception:
+        pass
     try:
         from ui import get_interface
         itf = get_interface()
@@ -141,16 +146,28 @@ import unicodedata
 def _norm(texte):
     return unicodedata.normalize('NFD', texte).encode('ascii', 'ignore').decode('ascii').lower()
 
-def _trouver_objet_zone(terme, zone, inventaire):
-    """Cherche un objet de la zone par clé exacte, puis par morceau de clé ou de nom."""
+def _trouver_objet_zone(terme, zone, inventaire, prenable=False):
+    """Cherche un objet de la zone : clé exacte, puis début de mot, puis morceau de nom.
+    prenable=True ignore les décors (objets de type « indice »)."""
     objets_zone = zone.get("objets", []) if zone else []
-    terme = _norm(terme)
-    if terme in objets_zone:
-        return terme
+    terme = _norm(terme).strip()
+    if not terme:
+        return None
+    candidats = []
     for cle in objets_zone:
         objet = inventaire.obtenir_objet(cle)
-        nom_objet = _norm(objet["nom"]) if objet else cle.lower()
-        if terme and (terme in _norm(cle) or terme in nom_objet):
+        if prenable and objet and objet.get("type") == "indice":
+            continue
+        candidats.append((cle, _norm(cle), _norm(objet["nom"]) if objet else cle.lower()))
+    for cle, k, n in candidats:
+        if terme == k or terme == n:
+            return cle
+    for cle, k, n in candidats:
+        mots = n.replace("'", " ").replace("-", " ").split() + k.split("_")
+        if any(m.startswith(terme) for m in mots):
+            return cle
+    for cle, k, n in candidats:
+        if terme in k or terme in n:
             return cle
     return None
 
@@ -462,6 +479,9 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 afficher_message(f"  Vous examinez {cle_trouvee}.", Fore.WHITE)
                 return "ok"
             afficher_message(f"  {objet['description']}", Fore.WHITE, mode="lecture")
+            if not hasattr(personnage, "objets_examines"):
+                personnage.objets_examines = set()
+            personnage.objets_examines.add(cle_trouvee)
             journal.ajouter_indice(objet['description'], zone['nom'])
 
             if personnage.zone_actuelle == "appartements_damel":
@@ -476,7 +496,7 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             elif cle_trouvee == "gris_gris_3" and personnage.zone_actuelle == "bords_fleuve":
                 _recuperer_gris_gris_3(personnage, monde, zone, inventaire, journal, gq)
             elif cle_trouvee == "gris_gris_1":
-                afficher_message("  (Tape PRENDRE GRIS-GRIS pour le ramasser.)", Fore.YELLOW)
+                afficher_message("  (Tape PRENDRE AMULETTE pour la ramasser.)", Fore.YELLOW)
             return "ok"
 
         # ── UTILISER / ÉQUIPER ────────────────────────────────────────────
@@ -501,7 +521,12 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
         if commande.startswith("prendre "):
             terme = commande[8:].strip()
             zone = monde.obtenir_zone(personnage.zone_actuelle)
-            cle_trouvee = _trouver_objet_zone(terme, zone, inventaire)
+            cle_trouvee = _trouver_objet_zone(terme, zone, inventaire, prenable=True)
+            if not cle_trouvee:
+                # décor (bougie…) : on le reconnaît pour dire qu'il ne se prend pas
+                if _trouver_objet_zone(terme, zone, inventaire):
+                    afficher_message("  Cet objet ne peut pas être pris.", Fore.RED)
+                    return "ok"
             if not cle_trouvee:
                 afficher_message(f"  Vous ne voyez pas '{terme}' ici.", Fore.RED)
                 return "ok"
@@ -511,6 +536,12 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 return "ok"
             if cle_trouvee in ("gris_gris_2", "gris_gris_3"):
                 afficher_message("  Utilise EXAMINER pour interagir avec cet objet.", Fore.YELLOW)
+                return "ok"
+            if personnage.zone_actuelle == "appartements_damel" \
+                    and cle_trouvee not in getattr(personnage, "objets_examines", set()):
+                afficher_message(f"  Tu n'as pas encore examiné {objet['nom']}. "
+                                 f"Tape EXAMINER {objet['nom'].split()[0].upper()} d'abord : on ne ramasse pas "
+                                 f"une pièce à conviction sans la regarder.", Fore.YELLOW)
                 return "ok"
             if cle_trouvee == "lettre_scellee" and not (gq.est_active("trouver_document") or gq.est_terminee("trouver_document")):
                 afficher_message("  Tu examines la lettre mais tu ne sais pas encore ce que tu cherches.", Fore.YELLOW)
@@ -571,6 +602,11 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                     return "ok"
             deplace = monde.se_deplacer(personnage, action, inventaire)
             if deplace:
+                from temps import avancer_temps, temps_ecoule
+                if avancer_temps(personnage, 1):
+                    if temps_ecoule(personnage, monde, inventaire, journal, gq, gpnj) == "recharge":
+                        monde.afficher_zone(personnage.zone_actuelle)
+                    return "ok"
                 if personnage.zone_actuelle == "quartier_forgerons" and gq.est_active("apprehender_suspect"):
                     gq.completer_objectif("apprehender_suspect", 0)
                 if personnage.zone_actuelle == "prison_royale":
@@ -616,6 +652,9 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 afficher_lent("  Mariama t'installe près du feu avec un bol de thé brûlant.", Fore.WHITE, 0.03)
                 pause(1)
                 personnage.pv = personnage.pv_max
+                from temps import avancer_temps, temps_ecoule, COUT_REPOS
+                if avancer_temps(personnage, COUT_REPOS):
+                    temps_ecoule(personnage, monde, inventaire, journal, gq, gpnj)
                 afficher_lent(f"  Tu te réveilles reposé. PV : {personnage.pv}/{personnage.pv_max}.", Fore.GREEN, 0.03)
                 afficher_message("  (N'oublie pas SAUVEGARDER.)", Fore.YELLOW)
 
@@ -738,6 +777,8 @@ def boucle_jeu(personnage, monde, inventaire, journal, gq, gpnj):
     except FinDePartie as fin:
         afficher_message("", Fore.WHITE)
         afficher_lent("  ✦ FIN DE LA PARTIE ✦", Fore.RED, delai=0.05)
+        if fin.raison == "couronnement":
+            afficher_lent("  Le Cayor a perdu la course contre le temps.", Fore.RED, delai=0.04)
         if fin.raison == "mort":
             afficher_lent("  Le Cayor n'aura pas son héros.", Fore.RED, delai=0.04)
         afficher_lent("  [ Tape Entrée pour fermer le jeu ]", Fore.GREEN, delai=0.03)

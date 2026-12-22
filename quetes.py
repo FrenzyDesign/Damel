@@ -7,7 +7,7 @@ from utils import chemin_ressource
 # Regroupement par acte — inclut les nouvelles quêtes secondaires
 ACTES_QUETES = {
     1: ["enquete_meurtre", "choisir_faction", "trouver_document",
-        "nourrir_ibou", "liberer_ibou", "apprehender_suspect",
+        "preuve_ndeye", "nourrir_ibou", "liberer_ibou", "apprehender_suspect",
         "contrats_marche", "lore_cayor_1", "lore_cayor_2"],
     2: ["trouver_gris_gris", "forger_arme_rab", "forger_lame_ancetre"],
     3: ["acte3_ceddo", "acte3_marabout", "acte3_samba", "acte3_reconciliation", "lore_cayor_3"],
@@ -82,6 +82,8 @@ class GestionnaireQuetes:
                 objs = self.quetes_actives["enquete_meurtre"]["quete"]["objectifs"]
                 if any(objs[i].get("complete") for i in (0, 1, 3)):
                     self._tick("lore_cayor_2", 0)
+            if self.est_active("preuve_ndeye") and visite("prison_royale"):
+                self._tick("preuve_ndeye", 0)
             a = inv.possede
             for q_acc in ("courses_marche", "objets_perdus", "escorte_baye_ibou",
                           "relique_forgeron", "rumeurs_port"):

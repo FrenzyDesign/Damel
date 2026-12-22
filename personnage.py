@@ -17,6 +17,40 @@ class Personnage:
         "Diola":     {"CON": 2, "DEX": 1}
     }
 
+    # Avantages / inconvénients de race (appliqués en jeu)
+    TRAITS_RACE = {
+        "Wolof":     {"prix": -0.10, "pv": -2,
+                      "pour": "Teranga : -10 % chez les marchands",
+                      "contre": "-2 PV de départ"},
+        "Sérère":    {"degats_esprit": 2, "degats_normaux": -1,
+                      "pour": "Communion : +2 dégâts contre Rab et esprits (arme adaptée)",
+                      "contre": "-1 dégât contre humains et animaux"},
+        "Peul":      {"fuite": 0.15, "animaux_recus": 0.75, "poids": -1,
+                      "pour": "Nomade : fuite +15 %, animaux 25 % moins dangereux",
+                      "contre": "charge maximale réduite de 1"},
+        "Mandingue": {"degats": 1, "prix": 0.10,
+                      "pour": "Sang de lion : +1 dégât en combat",
+                      "contre": "marchands méfiants : +10 % sur les prix"},
+        "Lébou":     {"esprit_recus": 0.75, "prix": 0.10,
+                      "pour": "Rab : -25 % de dégâts reçus des Rab et esprits",
+                      "contre": "gens de la mer, marchands méfiants : +10 % sur les prix"},
+        "Soninké":   {"potion": 1.5, "pv": -2,
+                      "pour": "Alchimie : potions de soin +50 %",
+                      "contre": "-2 PV de départ"},
+        "Diola":     {"reduction": 1, "prix": 0.10,
+                      "pour": "Femb : -1 dégât reçu à chaque coup (minimum 1)",
+                      "contre": "négociation difficile : +10 % sur les prix"},
+    }
+
+    TRAITS_CLASSE = {
+        "Ceddo":         ("Résistant (20 PV, d10), Ngor", "Marabouts et Thierno Kounta hostiles"),
+        "Gaïndé":        ("Résistant (20 PV, d10), Boppam x2", "Peu de moyens de persuasion"),
+        "Griot":         ("Tasumay x2 (paralysie), dialogues de griot", "Moins de PV (16, d8)"),
+        "Marabout":      ("Safara x2 (dégâts sacrés + soin), craint peu les Rab", "Demba Watt hostile"),
+        "Tëgg":          ("Tool : frappe de forge, lien avec les forgerons", "Une seule capacité par combat"),
+        "Borom Xam-Xam": ("Garrabou : affaiblit l'ennemi 3 tours", "Le plus fragile (12 PV, d6)"),
+    }
+
     PV_BASE = {
         "Ceddo":         20,
         "Gaïndé":        20,
@@ -65,6 +99,11 @@ class Personnage:
         self.or_pieces = 10
         self.faction = None
         self.acte = 1
+        self.jour = 1
+        self.pas_du_jour = 0
+        self.evenements_jours = []
+        self.objets_examines = set()
+        self.amulette_identifiee = False
         self.zone_actuelle = "palais_royal"
         self.stats = {
             "FOR": 10, "DEX": 10, "CON": 10,
@@ -85,19 +124,48 @@ class Personnage:
     def calculer_pv_max(self):
         pv_base = self.PV_BASE.get(self.classe, 14)
         mod_con = self.calculer_modificateur("CON")
-        return pv_base + mod_con
+        return max(1, pv_base + mod_con + self.trait("pv", 0))
+
+    def trait(self, nom, defaut=0):
+        return self.TRAITS_RACE.get(self.race, {}).get(nom, defaut)
+
+    def facteur_prix(self):
+        try:
+            from temps import facteur_prix_jour
+            jour = facteur_prix_jour(self)
+        except Exception:
+            jour = 0
+        return 1 + self.trait("prix", 0) + jour
+
+    def prix_ajuste(self, prix):
+        try:
+            return max(1, round(prix * self.facteur_prix()))
+        except TypeError:
+            return prix
+
+    def _rafraichir_hud(self):
+        try:
+            from ui import get_interface
+            itf = get_interface()
+            if itf is not None and hasattr(itf, "mettre_a_jour_joueur"):
+                itf.mettre_a_jour_joueur(self, getattr(self, "_inventaire", None), None)
+        except Exception:
+            pass
     
     def est_vivant(self):
         return self.pv > 0
     
     def soigner(self,quantite):
         self.pv = min(self.pv + quantite, self.pv_max)
+        self._rafraichir_hud()
     
     def prendre_degats(self, quantite):
         self.pv = max(0, self.pv - quantite)
+        self._rafraichir_hud()
 
     def gagner_xp(self,quantite):
         self.xp += quantite
+        self._rafraichir_hud()
         try:
             from music import jouer_son
             jouer_son("xp")

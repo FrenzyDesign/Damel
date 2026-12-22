@@ -216,6 +216,17 @@
             "texte": "\"Rejoindre votre cause.\"",
             "effet": "faction",
             "faction": "sans_nom",
+            "note": null,
+            "permanent": true
+          },
+          {
+            "texte": "(Donner 10 pièces d'or pour les familles des servantes.)",
+            "effet": "don_or",
+            "montant": 10,
+            "quete": "preuve_ndeye",
+            "index": 1,
+            "condition": "objectif_incomplet:preuve_ndeye:1",
+            "permanent": true,
             "note": null
           },
           {
@@ -294,7 +305,7 @@
         }
       },
       "Neutre": {
-        "texte": "\"Tu reviens. Bien. Un griot aime les gens qui posent des questions.\"",
+        "texte": "\"Hm. Tu poses les bonnes questions. Un griot aime les gens curieux.\"",
         "options": [
           {
             "texte": "\"La nuit du meurtre — qu'as-tu vu ?\"",
@@ -311,7 +322,12 @@
             "effet": "info",
             "condition": "possede:gris_gris_1",
             "info": "Où as-tu... Garde-la loin des enfants. Je connais ce travail : celui d'une main qui ne pardonne pas. Il y en a deux autres, j'en suis sûr — un dans la forêt de Thiès, un au fond du fleuve. Je ne dirai pas à qui elle est. Pas encore.",
-            "note": "Amulette d'os — Samba reconnaît un travail sinistre — deux autres gris-gris à trouver (Thiès, fleuve)"
+            "note": "Amulette d'os — Samba reconnaît un travail sinistre — deux autres gris-gris à trouver (Thiès, fleuve)",
+            "apres_options": [
+              "\"La nuit du meurtre — qu'as-tu vu ?\"",
+              "\"Comment pourrais-je enquêter sur le crime ?\""
+            ],
+            "identifie": "gris_gris_1"
           },
           {
             "texte": "\"Y a-t-il autre chose à chercher sur les lieux ?\"",
@@ -392,7 +408,6 @@
             "effet": "info",
             "note": "Pistes de Samba — Ibrahima et Rokhaya au palais, appartements du Damel (clé), témoin en prison à nourrir, rumeurs du Marché",
             "condition": "objectif_complete:enquete_meurtre:3",
-            "permanent": true,
             "info": "Commence par ceux qui étaient au palais cette nuit-là : le Commandant Ibrahima et la servante Rokhaya. Les appartements du Damel sont fermés à clé, et c'est Ibrahima qui la détient : il ne la confie qu'à ceux en qui il a confiance. On murmure aussi qu'un témoin croupit en prison — il ne parlera pas le ventre vide. Écoute les rumeurs du Marché, et note tout dans ton journal : les indices parlent à qui sait les assembler."
           }
         ]
@@ -556,7 +571,8 @@
             "texte": "\"Rejoindre les Ceddos.\"",
             "effet": "faction",
             "faction": "ceddos",
-            "note": null
+            "note": null,
+            "permanent": true
           },
           {
             "texte": "\"Que savez-vous de Sokhna Diaw ?\"",
@@ -752,7 +768,8 @@
             "texte": "\"Rejoindre l'ordre des Marabouts.\"",
             "effet": "faction",
             "faction": "marabouts",
-            "note": null
+            "note": null,
+            "permanent": true
           },
           {
             "texte": "\"Où est le second gris-gris ?\"",

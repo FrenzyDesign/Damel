@@ -91,3 +91,9 @@
 interface.py, ui.py, jeu.py, pnj.py, quetes.py, monde.py, combat.py, sauvegarde.py, personnage.py, journal.py,
 music.py, tutoriel.py, main.py, utils.py, **carte.py (nouveau)**, DAMEL.spec, data/{pnj,quetes,zones,monstres}.json,
 damel_carte.html, damel_guide.html. (`music/`, `sounds/`, `damel.ico` : inchangés — à garder chez toi.)
+
+## Compte à rebours, traits de race, factions
+- Compte à rebours de 7 jours (bandeau en haut), événements aux jours 3, 5, 6, 7 ; fin « Couronnement » si le temps s'écoule.
+- Races : avantages et inconvénients réels, affichés à la création ; classes et genre détaillés.
+- Ndéye Fatou : une femme rejoint directement, un homme doit prouver sa valeur (quête). « Rejoindre votre cause » toujours présent avec credo.
+- Carte sans spoiler, PV du bandeau synchronisés, examiner avant de prendre aux appartements, amulette identifiée par Samba.

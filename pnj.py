@@ -99,6 +99,12 @@ class PNJ:
                     obj = gq.quetes_actives[cle_q]["quete"]["objectifs"]
                     return int(idx_str) < len(obj) and obj[int(idx_str)].get("complete", False)
             return False
+        if cond.startswith("objectif_incomplet:"):
+            _, cle_q, idx_str = cond.split(":")
+            if gq and cle_q in gq.quetes_actives:
+                obj = gq.quetes_actives[cle_q]["quete"]["objectifs"]
+                return int(idx_str) < len(obj) and not obj[int(idx_str)].get("complete", False)
+            return False
         if cond == "prison_visitee":
             return monde.zones.get("prison_royale", {}).get("visite", False) if monde else False
         if cond == "ingredients_achetes":
@@ -156,6 +162,10 @@ class PNJ:
             )
             if not est_permanent and not est_boutique:
                 if o["texte"] in utilisees:
+                    continue
+            if o.get("apres_options"):
+                deja = set().union(*self.options_utilisees.values()) if self.options_utilisees else set()
+                if not all(x in deja for x in o["apres_options"]):
                     continue
             normales.append(o)
 
@@ -239,6 +249,10 @@ class PNJ:
                     self.ameliorer_relation()
 
             case "info":
+                if option.get("identifie") == "gris_gris_1" and inventaire is not None:
+                    personnage.amulette_identifiee = True
+                    if "gris_gris_1" in inventaire.catalogue:
+                        inventaire.catalogue["gris_gris_1"]["nom"] = "Gris-gris — Premier"
                 info = option.get("info", "")
                 note = option.get("note")
                 afficher_lent(f"  {self.nom} : \"{info}\"", Fore.WHITE, 0.03)
@@ -268,6 +282,17 @@ class PNJ:
                 cle_objet = option.get("objet")
                 if cle_objet and inventaire:
                     inventaire.ajouter(cle_objet)
+
+            case "don_or":
+                montant = int(option.get("montant", 10))
+                cq, ci = option.get("quete"), option.get("index", 1)
+                if personnage.or_pieces < montant:
+                    afficher_lent(f"  Il te faut {montant} pièces d'or.", Fore.RED, delai=0.03)
+                else:
+                    personnage.or_pieces -= montant
+                    afficher_lent(f"  Tu remets {montant} pièces d'or. {self.nom} hoche la tête.", Fore.GREEN, delai=0.03)
+                    if gq and cq:
+                        gq.completer_objectif(cq, ci)
 
             case "faction":
                 _gerer_choix_faction(option, personnage, inventaire, journal, gq)
@@ -1072,6 +1097,24 @@ def _gerer_choix_faction(option, personnage, inventaire, journal, gq):
             Fore.RED, delai=0.03
         )
         return
+    if personnage.faction != nouvelle_faction:
+        _presenter_cause(nouvelle_faction)
+    if nouvelle_faction == "sans_nom" and personnage.faction != "sans_nom":
+        femme = str(getattr(personnage, "genre", "")).lower().startswith("f")
+        if femme:
+            afficher_lent("  Ndéye Fatou : \"Une femme au palais sait ce que c'est que d'être ignorée. "
+                          "Pas besoin de preuve entre nous : tu es des nôtres.\"", Fore.YELLOW, delai=0.03)
+            _rejoindre_faction(nouvelle_faction, personnage, gq)
+            return
+        if gq and not gq.est_terminee("preuve_ndeye"):
+            if gq.est_active("preuve_ndeye"):
+                afficher_lent("  Ndéye Fatou : \"Tu n'as pas encore fini de me prouver ta valeur.\"",
+                              Fore.YELLOW, delai=0.03)
+            else:
+                afficher_lent("  Ndéye Fatou : \"Les hommes m'ont trop souvent fait des promesses. "
+                              "Prouve ta valeur d'abord, et nous verrons.\"", Fore.YELLOW, delai=0.03)
+                gq.activer_quete("preuve_ndeye")
+            return
     if personnage.faction and personnage.faction != nouvelle_faction:
         nom_actuelle = NOMS_FACTIONS.get(personnage.faction, personnage.faction)
         nom_nouvelle  = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
@@ -1096,6 +1139,30 @@ def _gerer_choix_faction(option, personnage, inventaire, journal, gq):
         if demander_commande() != "o":
             afficher_lent("  Vous hésitez et reculez.", Fore.WHITE)
             return
+    _rejoindre_faction(nouvelle_faction, personnage, gq)
+
+
+PROPOSITIONS_CAUSE = {
+    "ceddos": ["Demba Watt : \"Le Cayor appartient à ceux qui portent l'épée. Les marabouts prêchent la soumission, "
+               "les étrangers convoitent nos terres. Seuls les Ceddos gardent l'honneur du royaume.\"",
+               "Credo : la force protège la liberté. Le trône ne sera pas livré aux prêcheurs."],
+    "marabouts": ["Thierno Kounta : \"Le Cayor ne sera sauvé ni par l'épée ni par la ruse, mais par la foi et la justice. "
+                  "Notre ordre protège les faibles et juge selon la loi d'Allah.\"",
+                  "Credo : la justice avant la vengeance. Un trône sans foi ne dure pas."],
+    "sans_nom": ["Ndéye Fatou : \"Nous sommes les oubliés du palais : servantes, enfants sans nom, ceux que l'on efface. "
+                 "Mon père m'avait reconnue. Nous voulons que le trône revienne à qui il revient, par la vérité.\"",
+                 "Credo : la vérité d'abord. Personne ne doit être effacé."],
+    "rab": ["Une voix sans corps : \"Les hommes oublient leurs morts. Nous, nous nous souvenons.\"",
+            "Credo : honorer les esprits ou périr par leur colère."],
+}
+
+
+def _presenter_cause(faction):
+    for ligne in PROPOSITIONS_CAUSE.get(faction, []):
+        afficher_lent("  " + ligne, Fore.YELLOW, delai=0.03)
+
+
+def _rejoindre_faction(nouvelle_faction, personnage, gq):
     personnage.faction = nouvelle_faction
     nom_affiche = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
     afficher_lent(f"  ✦ Vous rejoignez {nom_affiche}.", Fore.YELLOW)
@@ -1137,6 +1204,7 @@ def _ouvrir_boutique(option, personnage, inventaire):
         obj = cat.get(cle)
         if obj:
             p = prix.get(cle, obj.get("valeur_or", "?"))
+            p = personnage.prix_ajuste(p)
             afficher_lent(f"  {i}. {obj['nom']:<30} {p} or", Fore.GREEN, delai=0.02)
             disponibles.append((cle, obj, p))
     afficher_lent(f"  {len(disponibles)+1}. Quitter la boutique", Fore.WHITE, delai=0.02)

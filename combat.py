@@ -115,14 +115,32 @@ def calculer_degats_joueur(personnage, inventaire, type_monstre="humain"):
             # Anti_rab sur humains : quasi inefficace (l'arme n'est pas faite pour ça)
             degats = max(1, degats // 4)
 
+    if degats > 0:
+        if type_monstre in ("rab", "esprit", "sokhna"):
+            degats += personnage.trait("degats_esprit", 0)
+        else:
+            degats += personnage.trait("degats_normaux", 0)
+        degats += personnage.trait("degats", 0)
     return max(0, degats)
 
 def calculer_degats_monstre(monstre, personnage=None):
     degats = random.randint(1, monstre["degats"])
+    if personnage is not None:
+        try:
+            from temps import bonus_degats_ennemis
+            degats += bonus_degats_ennemis(personnage)
+        except Exception:
+            pass
     # ── Les Rab/esprits font plus de dégâts aux non-Marabouts ─────────────
     if personnage and monstre.get("type") in ("rab", "esprit", "sokhna"):
         if personnage.classe != "Marabout":
             degats = int(degats * 1.4)
+    if personnage:
+        t = monstre.get("type")
+        if t == "animal":
+            degats = max(1, int(degats * personnage.trait("animaux_recus", 1)))
+        elif t in ("rab", "esprit", "sokhna"):
+            degats = max(1, int(degats * personnage.trait("esprit_recus", 1)))
     return degats
 
 def reduction_defensive(personnage, inventaire):
@@ -396,6 +414,7 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
             else:
                 monstre["pv"] = max(0, monstre["pv"] - degats)
                 texte = decrire_attaque_joueur(degats, monstre["nom"])
+                maj_barre_joueur(personnage, inventaire)
                 afficher_lent(f"  → {texte}", Fore.GREEN, delai=0.025)
                 pause(1)
                 afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
@@ -423,6 +442,7 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
                         break
             if objet_trouve:
                 inventaire.utiliser(objet_trouve, personnage)
+                maj_barre_joueur(personnage, inventaire)
             else:
                 afficher_lent("  Objet introuvable.", Fore.RED, delai=0.025)
 
@@ -430,7 +450,7 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
             if fuite_impossible:
                 afficher_lent("  Tu ne peux pas fuir ce combat !", Fore.RED, delai=0.025)
             else:
-                proba = PROBA_FUITE.get(diff, 0.65)
+                proba = min(1.0, PROBA_FUITE.get(diff, 0.65) + personnage.trait("fuite", 0))
                 if random.random() <= proba:
                     afficher_lent("  Vous fuyez le combat !", Fore.YELLOW, delai=0.025)
                     resultat = "fuite"
@@ -454,6 +474,8 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
                     afficher_lent(f"  {monstre['nom']} est affaibli par la malédiction.", Fore.YELLOW, delai=0.02)
 
                 degats = max(0, degats - reduction_defensive(personnage, inventaire))
+                if degats > 0:
+                    degats = max(1, degats - personnage.trait("reduction", 0))
                 bruitage("degats")
                 personnage.prendre_degats(degats)
                 texte = decrire_attaque_monstre(degats, monstre["nom"])
