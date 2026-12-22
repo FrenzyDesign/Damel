@@ -121,7 +121,7 @@ class InterfaceJeu:
         panneau = tk.Frame(corps, bg=C["fond_barre"], width=270)
         panneau.pack(side=tk.RIGHT, fill=tk.Y)
         panneau.pack_propagate(False)
-        self._mini = tk.Canvas(panneau, bg=C["fond_barre"], highlightthickness=0, cursor="hand2")
+        self._mini = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, cursor="hand2")
         self._mini.pack(fill=tk.BOTH, expand=True)
         self._mini.bind("<Configure>", lambda e: self._dessiner_mini())
         self._mini.bind("<Button-1>", lambda e: self._ouvrir_grande_carte())
@@ -478,7 +478,7 @@ class InterfaceJeu:
             pass
 
         def _maj():
-            sep = " · "
+            sep = "  "
             self._lbl["nom"].config(text=f"{personnage.nom}{sep}{personnage.classe} {personnage.race} Niv.{personnage.niveau}{sep}")
             self._lbl["pv_ic"].config(text="💖")
             self._lbl["pv"].config(text=f"{personnage.pv}/{personnage.pv_max}{sep}")
@@ -486,7 +486,7 @@ class InterfaceJeu:
             self._lbl["arme"].config(text=f"{arme}{sep}")
             self._lbl["or_ic"].config(text="◉")
             self._lbl["or"].config(text=f"{personnage.or_pieces} or{sep}")
-            self._lbl["zone"].config(text=zone_nom)
+            self._lbl["zone"].config(text="")
         try:
             self.root.after(0, _maj)
         except Exception:
