@@ -1,6 +1,6 @@
 import time
 from colorama import Fore
-from ui import afficher_lent, afficher_message, afficher_separateur
+from ui import afficher_fiche as afficher_lent, afficher_message, afficher_separateur
 
 _NOMS_ZONES = None
 

@@ -1,4 +1,5 @@
 import os
+import re
 import time
 from colorama import init, Fore, Back, Style
 init()
@@ -16,7 +17,6 @@ _NIVEAUX_VITESSE = [("lecture", 1.0), ("normale", 0.6), ("rapide", 0.25), ("inst
 VITESSE_TEXTE = 1.0
 CARACTERES_PAR_SECONDE = 16.0
 DUREE_MAX_LIGNE = 8.0      # secondes, à vitesse « lecture »
-CARACTERES_PAR_SECONDE_MSG = 32.0   # lignes « normales » (menus, descriptions) : machine à écrire plus vive
 PAUSE_FACTEUR = 1.5        # 0,7 s de pause demandée → ~0,4 s à vitesse « lecture »
 
 def _fichier_reglages():
@@ -79,69 +79,130 @@ def afficher_titre():
     print(f"{Fore.YELLOW}   Xam sa dëkk. — Connais ton royaume. {Style.RESET_ALL}")
     print(f"{Fore.YELLOW} ════════════════════════════════════════════ {Style.RESET_ALL}")
 
-def _laisser_lire(texte):
-    """Temps de lecture après une ligne affichée d'un coup : les blocs n'arrivent plus tous
-    en même temps. Proportionnel à la longueur, réglé par « vitesse », coupé si on tape une touche."""
-    import threading
-    if FAST or VITESSE_TEXTE <= 0 or not texte.strip():
+_TAGS = {Fore.YELLOW: "or", Fore.GREEN: "vert", Fore.RED: "rouge", Fore.WHITE: "blanc", None: "or"}
+
+_RE_ENUM = re.compile(r"^\s*(\d+\s*[.\-)]|[-•▸►·]\s|x\d)")
+_RE_STAT = re.compile(r"^\s*([A-Z]{3}\s+\d|PV\b|Or\s*:|Poids|Niveau|XP\b|Arme|Armure|Objets)")
+_SYMBOLES = ("→", "+", "[", "(", "⚔", "✦", "✓", "✗", "➤", "⚠", "═", "─", "★", "✧", "▶")
+_MARQUEURS = ("Tape ", "Tapez", "Commandes", "Astuce", "(O/N)", "Entrée", "introuvable",
+              "inconnue", "invalide", "sauvegard", "Entrez ", "Choisissez", "Que voulez", "Que faites")
+
+
+def classer_ligne(texte, couleur=None):
+    """Décide comment une ligne est présentée.
+       'lecture' : machine à écrire (narration, dialogues des personnages, épilogue)
+       'info'    : ligne d'un coup puis pause de lecture (réponses, lignes importantes, statuts)
+       'liste'   : ligne d'un coup, pause régulière (énumérations, menus)
+       'fiche'   : ligne d'un coup, quasi sans pause (journal, inventaire : beaucoup d'infos)"""
+    t = texte.strip()
+    if not t:
+        return "fiche"
+    if _RE_ENUM.match(texte):
+        return "liste"
+    if _RE_STAT.match(texte):
+        return "fiche"
+    if t.startswith(_SYMBOLES) or any(m in t for m in _MARQUEURS):
+        return "info"
+    if len(t) < 20 or (t.upper() == t and len(t) < 70):
+        return "info"
+    if t.endswith("?") and len(t) < 80:
+        return "info"
+    if couleur == Fore.GREEN and ' : ' in t[:40]:
+        return "info"          # réponse choisie par le joueur
+    if couleur == Fore.GREEN and len(t) < 70:
+        return "info"          # changement de statut, récompense
+    if couleur == Fore.RED and len(t) < 60:
+        return "info"          # avertissement, dégâts
+    if '"' in t or '«' in t or t.endswith((".", "…", "!", ",")):
+        return "lecture"
+    return "info"
+
+
+def _attendre(secondes):
+    """Pause ignorée si le joueur tape une touche."""
+    if secondes <= 0:
         return
+    import threading
     if threading.current_thread() is threading.main_thread():
         return
-    attente = min(0.25 + len(texte) / 60.0, 1.6) * VITESSE_TEXTE
-    fin = time.time() + attente
+    fin = time.time() + secondes
     while time.time() < fin:
         if getattr(_interface, "_skip", False):
             _interface._skip = False
             return
         time.sleep(0.03)
 
-def afficher_message(texte, couleur=None):
-    if _interface:
-        mapping = {
-            Fore.YELLOW: "or",
-            Fore.GREEN:  "vert",
-            Fore.RED:    "rouge",
-            Fore.WHITE:  "blanc",
-            None:        "or",
-        }
-        tag = mapping.get(couleur, "or")
-        if (FAST or VITESSE_TEXTE <= 0 or not texte.strip() or len(texte) < 12
-                or not hasattr(_interface, "ecrire_lent")):
-            _interface.ecrire(texte, tag=tag)
-        else:
-            _interface.ecrire_lent(
-                texte, tag=tag,
-                duree=min(len(texte) / CARACTERES_PAR_SECONDE_MSG, 4.0) * VITESSE_TEXTE)
-        _laisser_lire(texte)
+
+def _pause_apres(mode, texte, couleur):
+    t = texte.strip()
+    if mode == "fiche":
+        p = 0.07
+    elif mode == "liste":
+        p = 0.45
+    elif mode == "lecture":
+        p = 0.45
+    else:  # info
+        p = min(0.35 + len(t) / 45.0, 1.8)
+        if couleur == Fore.RED or t.startswith(("⚠", "✦", "═")):
+            p *= 1.4        # ligne importante
+    return p * VITESSE_TEXTE
+
+
+def _presenter(texte, couleur, mode):
+    """Affichage dans la fenêtre selon le mode ; terminal : comportement historique."""
+    tag = _TAGS.get(couleur, "or")
+    if FAST or VITESSE_TEXTE <= 0:
+        _interface.ecrire(texte, tag=tag)
+        return
+    if mode == "lecture" and hasattr(_interface, "ecrire_lent"):
+        duree = min(len(texte) / CARACTERES_PAR_SECONDE, DUREE_MAX_LIGNE) * VITESSE_TEXTE
+        _interface.ecrire_lent(texte, tag=tag, duree=duree)
     else:
-        if couleur:
-            print(f"{couleur}{texte}{Style.RESET_ALL}")
-        else:
-            print(texte)
+        _interface.ecrire(texte, tag=tag)
+    _attendre(_pause_apres(mode, texte, couleur))
+
+
+def afficher_message(texte, couleur=None, mode=None):
+    """Ligne affichée d'un coup, suivie d'une pause de lecture (jamais en machine à écrire)."""
+    if _interface:
+        m = mode or classer_ligne(texte, couleur)
+        _presenter(texte, couleur, "info" if m == "lecture" else m)
+    else:
+        print(f"{couleur}{texte}{Style.RESET_ALL}" if couleur else texte)
+
 
 def afficher_rapide(texte, couleur=None):
-    """Ligne instantanée (compatibilité v6)."""
-    afficher_message(texte, couleur)
+    """Ligne affichée d'un coup, presque sans pause (journal, inventaire…)."""
+    afficher_message(texte, couleur, mode="fiche")
 
-def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025):
+
+def afficher_fiche(texte, couleur=Fore.WHITE, delai=0.0):
+    """Même chose, avec la signature d'afficher_lent (pour journal, inventaire, fiches)."""
+    afficher_message(texte, couleur, mode="fiche")
+
+
+def afficher_statut(texte, couleur=Fore.WHITE, delai=0.025):
+    """Comme afficher_lent, mais la machine à écrire est réservée aux paroles (guillemets) :
+    combat, tutoriel, statuts et consignes s'affichent d'un coup avec une pause de lecture."""
+    if _interface:
+        m = "fiche" if delai <= 0 else classer_ligne(texte, couleur)
+        if m == "lecture" and '"' not in texte:
+            m = "info"
+        _presenter(texte, couleur, m)
+    else:
+        afficher_lent(texte, couleur, delai)
+
+
+def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None):
     """
-    Interface graphique : effet « machine à écrire » rendu par Tkinter
-    (aucune attente bloquante, durée plafonnée, ignorable en tapant une touche).
+    Choisit automatiquement la présentation (voir classer_ligne) :
+    machine à écrire pour la narration et les dialogues, apparition + pause pour le reste.
+    `mode` force un choix : "lecture", "info", "liste" ou "fiche".
     Terminal : lettre par lettre comme avant.
     """
     if _interface:
-        mapping = {
-            Fore.YELLOW: "or",
-            Fore.GREEN:  "vert",
-            Fore.RED:    "rouge",
-            Fore.WHITE:  "blanc",
-        }
-        tag = mapping.get(couleur, "or")
-        if FAST or VITESSE_TEXTE <= 0 or delai <= 0 or not hasattr(_interface, "ecrire_lent"):
-            _interface.ecrire(texte, tag=tag)
-        else:
-            duree = min(len(texte) / CARACTERES_PAR_SECONDE, DUREE_MAX_LIGNE) * VITESSE_TEXTE
-            _interface.ecrire_lent(texte, tag=tag, duree=duree)
+        m = mode or ("fiche" if delai <= 0 else classer_ligne(texte, couleur))
+        _presenter(texte, couleur, m)
     else:
         print(couleur, end="", flush=True)
         for lettre in texte:

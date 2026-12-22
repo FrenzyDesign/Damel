@@ -1,7 +1,7 @@
 import json
 import time
 from colorama import Fore
-from ui import afficher_lent, afficher_message, afficher_separateur
+from ui import afficher_statut as afficher_lent, afficher_message, afficher_separateur
 from utils import chemin_ressource
 
 # Regroupement par acte — inclut les nouvelles quêtes secondaires

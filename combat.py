@@ -3,7 +3,7 @@ import random
 import time
 from colorama import Fore
 from music import arreter_musique, jouer_son
-from ui import afficher_lent, afficher_message, barre_pv, demander_commande, pause
+from ui import afficher_statut as afficher_lent, afficher_message, barre_pv, demander_commande, pause
 from utils import chemin_ressource
 
 CAPACITES_COMBAT = {

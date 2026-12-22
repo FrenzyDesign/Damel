@@ -8,7 +8,7 @@ import time
 from colorama import Fore
 from music import arreter_musique, jouer_musique
 from personnage import Personnage
-from ui import afficher_lent, afficher_message, afficher_separateur, demander_commande, pause
+from ui import afficher_statut as afficher_lent, afficher_message, afficher_separateur, demander_commande, pause
 from jeu import initialiser_jeu, traiter_commande
 
 

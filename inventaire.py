@@ -1,7 +1,7 @@
 import json
 from collections import Counter
 from colorama import Fore
-from ui import afficher_lent, afficher_message, afficher_separateur
+from ui import afficher_fiche as afficher_lent, afficher_message, afficher_separateur
 from utils import chemin_ressource
 
 class Inventaire:

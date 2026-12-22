@@ -10,7 +10,7 @@ from monde import Monde
 from personnage import Personnage
 from pnj import GestionnairePNJ
 from quetes import GestionnaireQuetes
-from ui import afficher_lent, afficher_message
+from ui import afficher_fiche as afficher_lent, afficher_message
 from utils import chemin_ressource
 
 

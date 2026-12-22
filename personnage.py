@@ -122,18 +122,18 @@ class Personnage:
     
     def afficher_stats(self):
         afficher_separateur()
-        afficher_lent(f"  {self.nom.upper()} — {self.race} {self.classe}", Fore.YELLOW, delai=0.04)
+        afficher_fiche(f"  {self.nom.upper()} — {self.race} {self.classe}", Fore.YELLOW, delai=0.04)
         xp_suivant = self.XP_PAR_NIVEAU.get(self.niveau)
         txt_xp = f"{self.xp}/{xp_suivant}" if xp_suivant else f"{self.xp} (niveau max)"
-        afficher_lent(f"  Niveau {self.niveau}  |  XP : {txt_xp}  |  Or : {self.or_pieces} pièces", Fore.YELLOW, delai=0.04)
+        afficher_fiche(f"  Niveau {self.niveau}  |  XP : {txt_xp}  |  Or : {self.or_pieces} pièces", Fore.YELLOW, delai=0.04)
         afficher_separateur()
-        afficher_lent(f"  FOR  {self.stats['FOR']}  ({self.calculer_modificateur('FOR'):+})       PV      {self.pv}/{self.pv_max}", Fore.GREEN, delai=0.02)
-        afficher_lent(f"  DEX  {self.stats['DEX']}  ({self.calculer_modificateur('DEX'):+})       Zone    {_nom_zone(self.zone_actuelle)}", Fore.GREEN, delai=0.02)
-        afficher_lent(f"  CON  {self.stats['CON']}  ({self.calculer_modificateur('CON'):+})       Acte    {self.acte}", Fore.GREEN, delai=0.02)
+        afficher_fiche(f"  FOR  {self.stats['FOR']}  ({self.calculer_modificateur('FOR'):+})       PV      {self.pv}/{self.pv_max}", Fore.GREEN, delai=0.02)
+        afficher_fiche(f"  DEX  {self.stats['DEX']}  ({self.calculer_modificateur('DEX'):+})       Zone    {_nom_zone(self.zone_actuelle)}", Fore.GREEN, delai=0.02)
+        afficher_fiche(f"  CON  {self.stats['CON']}  ({self.calculer_modificateur('CON'):+})       Acte    {self.acte}", Fore.GREEN, delai=0.02)
         nom_faction = self.NOMS_FACTIONS_AFFICHAGE.get(self.faction, self.faction) if self.faction else "Aucune"
-        afficher_lent(f"  INT  {self.stats['INT']}  ({self.calculer_modificateur('INT'):+})       Faction {nom_faction}", Fore.GREEN, delai=0.02)
-        afficher_lent(f"  SAG  {self.stats['SAG']}  ({self.calculer_modificateur('SAG'):+})", Fore.GREEN, delai=0.02)
-        afficher_lent(f"  CHR  {self.stats['CHR']}  ({self.calculer_modificateur('CHR'):+})", Fore.GREEN, delai=0.02)
+        afficher_fiche(f"  INT  {self.stats['INT']}  ({self.calculer_modificateur('INT'):+})       Faction {nom_faction}", Fore.GREEN, delai=0.02)
+        afficher_fiche(f"  SAG  {self.stats['SAG']}  ({self.calculer_modificateur('SAG'):+})", Fore.GREEN, delai=0.02)
+        afficher_fiche(f"  CHR  {self.stats['CHR']}  ({self.calculer_modificateur('CHR'):+})", Fore.GREEN, delai=0.02)
         afficher_separateur()
     
     def __str__(self):
