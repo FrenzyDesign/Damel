@@ -14,9 +14,9 @@ MODE_DEV = True
 # Vitesse du texte : (nom, facteur). « lecture » = ~22 caractères/seconde, pour lire pendant l'écriture.
 _NIVEAUX_VITESSE = [("lecture", 1.0), ("normale", 0.6), ("rapide", 0.25), ("instantanée", 0.0)]
 VITESSE_TEXTE = 1.0
-CARACTERES_PAR_SECONDE = 22.0
-DUREE_MAX_LIGNE = 5.0      # secondes, à vitesse « lecture »
-PAUSE_FACTEUR = 1.0        # 0,7 s de pause demandée → ~0,4 s à vitesse « lecture »
+CARACTERES_PAR_SECONDE = 14.0
+DUREE_MAX_LIGNE = 8.0      # secondes, à vitesse « lecture »
+PAUSE_FACTEUR = 1.5        # 0,7 s de pause demandée → ~0,4 s à vitesse « lecture »
 
 def _fichier_reglages():
     from utils import chemin_donnees_utilisateur
