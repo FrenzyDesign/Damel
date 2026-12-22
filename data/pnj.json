@@ -317,13 +317,15 @@
             "texte": "\"Y a-t-il autre chose à chercher sur les lieux ?\"",
             "effet": "info",
             "condition": "sans_possede:gris_gris_1",
-            "info": "\"Retourne dans la chambre du Damel et cherche ce qui pulse dans l'ombre. Tu y trouveras quelque chose d'important. Ne le lâche pas.\"",
-            "note": "Samba conseille de fouiller de nouveau les appartements du Damel"
+            "info": "As-tu bien fouillé les appartements du Damel ? Retourne y chercher. Un griot ne parle pas de ce qu'il n'a pas vu : ramène-moi ce que tu y trouveras.",
+            "note": "Samba conseille de fouiller de nouveau les appartements du Damel",
+            "permanent": true
           },
           {
             "texte": "\"Peux-tu m'aider ?\"",
             "effet": "relation+",
-            "note": null
+            "note": null,
+            "condition": "possede:gris_gris_1"
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -335,10 +337,10 @@
         "texte": "\"Reviens avec les trois gris-gris. Ma parole sera ton arme la plus puissante.\"",
         "options": [
           {
-            "texte": "\"Comment trouver les gris-gris ?\"",
+            "texte": "\"Où trouver les deux autres ?\"",
             "effet": "info",
-            "info": "Le premier est dans les appartements du Damel. Le second dans la forêt de Thiès, sous un vieux fromager. Le troisième au fond du fleuve, au bout des Hautes Terres.",
-            "note": "Emplacement des trois gris-gris — appartements du Damel, forêt de Thiès, fleuve — Samba Laobé"
+            "info": "Le second est dans la forêt de Thiès, sous un vieux fromager. Le troisième au fond du fleuve, au bout des Hautes Terres.",
+            "note": "Emplacement des deux autres gris-gris — forêt de Thiès, fleuve — Samba Laobé"
           },
           {
             "texte": "\"Le moment est venu, Samba. Je suis prêt à affronter Sokhna Diaw.\"",
