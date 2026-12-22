@@ -237,6 +237,18 @@ class InterfaceJeu:
             return
         rendu.wait(timeout=2.0)
 
+    @staticmethod
+    def _rythme(nb_car, duree, pas_min=12):
+        """(délai en ms entre deux étapes, caractères par étape) pour écrire nb_car en `duree` secondes.
+        Correctif : avant, 1 caractère toutes les 12 ms était un plancher (~80 car/s) qui
+        ignorait les vitesses plus lentes."""
+        nb_car = max(1, nb_car)
+        delai_car = duree * 1000.0 / nb_car          # ms par caractère
+        if delai_car >= pas_min:
+            return int(delai_car), 1
+        nb_pas = max(1, int(duree * 1000 / pas_min))
+        return pas_min, max(1, -(-nb_car // nb_pas))
+
     def ecrire_lent(self, texte, tag="or", duree=0.3):
         """Effet machine à écrire : la ligne s'écrit progressivement (rendu par Tk)."""
         if self._ferme:
@@ -248,9 +260,7 @@ class InterfaceJeu:
         self._noter(texte)
         fini = threading.Event()
         etat = {"i": 0}
-        pas_ms = 12
-        nb_pas = max(1, int(duree * 1000 / pas_ms))
-        taille = max(1, -(-len(texte) // nb_pas))
+        pas_ms, taille = self._rythme(len(texte), duree)
 
         def _pas():
             if self._skip or etat["i"] >= len(texte):
