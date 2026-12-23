@@ -11,6 +11,7 @@
 - **Seconde vague** (Guerrier/Damel) : le combat continue sans intro ni coupure de musique. Humains : « se relève, plus furieux » (PV max ×2, dégâts +40 %). Autres : « Un autre ennemi surgit de l'ombre ! ». Butin/XP de chaque ennemi abattu.
 - **Duel d'honneur** : objets interdits, fuite impossible (affiché dans le menu). Ceddo à mains nues : Gaañ (poing lourd ×1,5, 2 usages) et Mbott (saisie ×2, 1 usage, 40 % d'étourdir) à la place de Dagg/Rey.
 - **Exécuteur de la Guilde** : seconde vague obligatoire, même en Initié.
+- **Boss** : aucun ne capitule (Sokhna, Exécuteur, Rab du Fleuve, Gardien, Loup-Garou) ; seul Demba s'incline en duel.
 - **Sokhna Diaw corsée** : 150 PV, dégâts 12, rage à mi-vie (+3), MALÉDICTION DU SANG tous les 3 tours (dégâts ×2, ×1,6 en Initié), ne capitule jamais.
 - **Ceddo** : Dagg ×1,5 (2 usages), Rey ×2 (1 usage).
 - **Changer d'arme en plein combat** : « Utiliser / équiper un objet » (prend le tour), interdit en duel.

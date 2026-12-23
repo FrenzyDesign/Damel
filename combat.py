@@ -595,8 +595,8 @@ def menu_combat(personnage, utilisations, fuite_impossible=False, duel=False, in
         afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
 
 def jet_moral(monstre):
-    if monstre.get("type") == "sokhna":
-        return False                      # la boss finale ne capitule jamais
+    if monstre.get("type") == "sokhna" or (monstre.get("cle") in (set(MUSIQUE_BOSS) | {"loup_garou"}) and monstre.get("cle") != "duel_demba"):
+        return False                      # les boss se battent jusqu'au bout (seul Demba, en duel, s'incline)
     if monstre["pv"] <= monstre["pv_max"] * 0.25:
         if random.randint(1, 20) < 8:
             afficher_lent(f"\n  {monstre['nom']} capitule !", Fore.YELLOW, delai=0.025)
