@@ -646,7 +646,7 @@ TYPES_AFFICHES = {"humain": "humain", "animal": "animal", "rab": "Rab — esprit
 
 # Musique des combats de boss (les autres ennemis : « combat »)
 MUSIQUE_BOSS = {"sokhna_diaw_boss": "boss", "rab_fleuve": "rab_fleuve", "executeur_guilde": "executeur",
-                "gardien_coffre": "gardien", "duel_demba": "demba"}
+                "gardien_coffre": "gardien", "duel_demba": "demba", "loup_garou": "loup_garou"}
 
 
 def _intro_combat(monstre, son_debut, fuite_impossible=False):

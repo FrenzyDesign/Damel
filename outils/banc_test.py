@@ -620,7 +620,7 @@ def main():
     try:                                  # sons et musique prêts avant le premier combat
         import music
         music.prechauffer(["debut_animal_3", "debut_humain_epee", "attaque", "degats", "capacite", "equip"],
-                          ["combat", "boss", "gardien", "rab_fleuve", "executeur", "demba"])
+                          ["combat", "boss", "gardien", "rab_fleuve", "executeur", "demba", "loup_garou"])
         _etape("audio prêt")
     except Exception:
         pass

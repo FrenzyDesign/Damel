@@ -75,6 +75,7 @@ MUSIQUES = {
     "menu":      "menu.mp3",
     "combat":    "combat.mp3",
     "tutoriel":  "tutoriel.mp3",
+    "loup_garou": "loup_garou.mp3",   # Loup-Garou — ancien thème de boss
     "boss":      "boss.mp3",          # Sokhna Diaw — Queen of Sorcery
     "gardien":   "gardien.mp3",       # Gardien du gris-gris — Guardian's Awakening
     "rab_fleuve": "rab_fleuve.mp3",   # Rab du Fleuve — The Storm's Final Breath
