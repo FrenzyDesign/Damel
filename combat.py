@@ -583,12 +583,17 @@ def _intro_combat(monstre, son_debut, fuite_impossible=False):
     attendre = (lambda t: None) if getattr(ui, "FAST", False) else ui._attendre
     sujet = {"humain": "Un adversaire", "animal": "Une bête", "rab": "Une présence",
              "esprit": "Une présence", "sokhna": "Une silhouette"}.get(monstre.get("type"), "Un adversaire")
-    if son_debut:                       # chargé AVANT d'écrire : le son part avec le titre, sans retard
-        try:
-            from music import _charger_son
-            _charger_son(son_debut)
-        except Exception:
-            pass
+    # Son d'ouverture et musique partent AU MÊME INSTANT que le titre ; la musique est lancée dans un
+    # fil à part pour ne jamais retarder l'affichage.
+    import threading
+    try:
+        from music import jouer_musique, prechauffer
+        prechauffer([son_debut] if son_debut else [])
+        cle_mus = "boss" if monstre.get("cle") == "sokhna_diaw_boss" or monstre.get("boss") else "combat"
+        threading.Thread(target=jouer_musique, args=(cle_mus,), daemon=True).start()
+    except Exception:
+        pass
+    if son_debut:
         bruitage(son_debut)
     afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.05)
     attendre(0.7)
@@ -622,12 +627,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     fuite_impossible = monstre.get("fuite_impossible", False) or forcer_fuite_impossible
 
     son_debut, son_fin, son_defaite = _sons_monstre(cle_monstre, monstre)
+    monstre["cle"] = cle_monstre
     _intro_combat(monstre, son_debut, fuite_impossible)
-    try:
-        from music import jouer_musique
-        jouer_musique("boss" if cle_monstre == "sokhna_diaw_boss" else "combat")
-    except Exception:
-        pass
 
     diff = getattr(personnage, 'difficulte', 'Guerrier')
 

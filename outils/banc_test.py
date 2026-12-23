@@ -605,6 +605,13 @@ def main():
     _etape("démarrage Python")
     _proteger_sauvegarde()
     _etape("jeu chargé")
+    try:                                  # sons et musique prêts avant le premier combat
+        import music
+        music.prechauffer(["debut_animal_3", "debut_humain_epee", "attaque", "degats", "capacite", "equip"],
+                          ["combat", "boss"])
+        _etape("audio prêt")
+    except Exception:
+        pass
     _regler_vitesse()
     _etape("prêt")
     print("\n════════ BANC DE TEST DAMEL ════════" + ("  (sans aucune pause)" if RAPIDE else "  (vitesse " + (VITESSE or __import__("ui").nom_vitesse()) + (")" if VITESSE else " : celle de ton jeu)")))

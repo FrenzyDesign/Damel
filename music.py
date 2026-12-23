@@ -234,6 +234,28 @@ def jouer_son_canal(cle, canal=1, volume=0.7):
         c.set_volume(volume)
         c.play(son)
 
+def prechauffer(cles_sons=(), musiques=()):
+    """Initialise le mixeur et charge à l'avance sons et musiques : le premier son joué en jeu
+    (début de combat…) part alors sans retard. Sans effet si l'audio est indisponible."""
+    if not _init_pygame():
+        return
+    for c in cles_sons:
+        try:
+            _charger_son(c)
+        except Exception:
+            pass
+    import pygame
+    for m in musiques:                     # lit le fichier une fois : il reste en cache disque
+        try:
+            nom = MUSIQUES.get(m)
+            if nom:
+                with open(_chemin_musique(nom), "rb") as f:
+                    while f.read(1 << 20):
+                        pass
+        except Exception:
+            pass
+
+
 # ── Musique de zone : mémorisée pour être reprise après un combat ─────────
 
 def musique_de_zone(cle_zone):
