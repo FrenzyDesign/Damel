@@ -154,14 +154,14 @@ def _pause_apres(mode, texte, couleur):
     return p * VITESSE_TEXTE
 
 
-def _presenter(texte, couleur, mode):
+def _presenter(texte, couleur, mode, cps=None):
     """Affichage dans la fenêtre selon le mode ; terminal : comportement historique."""
     tag = _TAGS.get(couleur, "or")
     if FAST or VITESSE_TEXTE <= 0:
         _interface.ecrire(texte, tag=tag)
         return
     if mode == "lecture" and hasattr(_interface, "ecrire_lent"):
-        duree = min(len(texte) / CARACTERES_PAR_SECONDE, DUREE_MAX_LIGNE) * VITESSE_TEXTE
+        duree = min(len(texte) / (cps or CARACTERES_PAR_SECONDE), DUREE_MAX_LIGNE) * VITESSE_TEXTE
         _interface.ecrire_lent(texte, tag=tag, duree=duree)
     else:
         _interface.ecrire(texte, tag=tag)
@@ -205,7 +205,7 @@ def _est_consigne(t):
                 or any(m in t for m in _MARQUEURS))
 
 
-def afficher_statut(texte, couleur=Fore.WHITE, delai=0.025, mode=None):
+def afficher_statut(texte, couleur=Fore.WHITE, delai=0.025, mode=None, cps=None):
     """Comme afficher_lent, mais la machine à écrire est réservée aux paroles (guillemets) :
     combat, tutoriel, statuts et consignes s'affichent d'un coup avec une pause de lecture."""
     if _interface:
@@ -217,12 +217,12 @@ def afficher_statut(texte, couleur=Fore.WHITE, delai=0.025, mode=None):
             elif (m == "info" and couleur == Fore.WHITE and len(texte.strip()) >= 20
                     and not _est_consigne(texte)):
                 m = "lecture"
-        _presenter(texte, couleur, m)
+        _presenter(texte, couleur, m, cps)
     else:
         afficher_lent(texte, couleur, delai)
 
 
-def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None):
+def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None, cps=None):
     """
     Choisit automatiquement la présentation (voir classer_ligne) :
     machine à écrire pour la narration et les dialogues, apparition + pause pour le reste.
@@ -231,7 +231,7 @@ def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None):
     """
     if _interface:
         m = mode or ("fiche" if delai <= 0 else classer_ligne(texte, couleur))
-        _presenter(texte, couleur, m)
+        _presenter(texte, couleur, m, cps)      # cps : débit de la machine à écrire (défaut 16 car/s)
     else:
         print(couleur, end="", flush=True)
         for lettre in texte:

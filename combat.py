@@ -356,7 +356,7 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
                 afficher_lent(f"  → {decrire_attaque_joueur(0, monstre['nom'], inefficace=True)}", Fore.RED, delai=0.025, mode="reponse")
             else:
                 afficher_lent(f"  → {decrire_attaque_joueur(degats, monstre['nom'], arme=_nom_arme(inventaire))}", Fore.GREEN, delai=0.025, mode="reponse")
-                afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture")
+                afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
 
         case "rey":
             degats = int(calculer_degats_joueur(personnage, inventaire, type_monstre) * 1.5)
@@ -367,7 +367,7 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
             if degats == 0:
                 afficher_lent(f"  → {decrire_attaque_joueur(0, monstre['nom'], inefficace=True)}", Fore.RED, delai=0.025, mode="reponse")
             else:
-                afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture")
+                afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
 
         case "tagg":
             soin = random.randint(2, 7)
@@ -472,7 +472,7 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
             pause(0.3)
             bruitage("attaque")
             afficher_lent(f"  → Tu touches {monstre['nom']} en plein mouvement.", Fore.GREEN, delai=0.025)
-            afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture")
+            afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
 
         case "door":
             degats = random.randint(2, 20)
@@ -594,21 +594,21 @@ def _intro_combat(monstre, son_debut, fuite_impossible=False):
         threading.Thread(target=jouer_musique, args=(cle_mus,), daemon=True).start()
     except Exception:
         pass
-    afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.05)
+    afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.05, cps=30)
     attendre(0.7)
     if son_debut:                       # le bruitage accompagne « se dresse devant vous »
         bruitage(son_debut)
-    afficher_lent(f"  {sujet} se dresse devant vous !", Fore.RED, delai=0.04, mode="lecture")
+    afficher_lent(f"  {sujet} se dresse devant vous !", Fore.RED, delai=0.04, mode="lecture", cps=36)
     attendre(1.0)
     ui.afficher_separateur()
     attendre(0.5)                       # courte respiration avant le nom
-    afficher_lent(f"      {monstre['nom'].upper()}", Fore.RED, delai=0.07)
+    afficher_lent(f"      {monstre['nom'].upper()}", Fore.RED, delai=0.07, cps=22)
     attendre(0.5)
     afficher_lent(f"      {TYPES_AFFICHES.get(monstre.get('type'), monstre.get('type', '')).capitalize()} · {monstre['pv_max']} PV",
-                  Fore.YELLOW, delai=0.03)
+                  Fore.YELLOW, delai=0.03, cps=45)
     ui.afficher_separateur()
     if fuite_impossible:
-        afficher_lent("  ⚠  La fuite est impossible ici !", Fore.RED, delai=0.025)
+        afficher_lent("  ⚠  La fuite est impossible ici !", Fore.RED, delai=0.025, cps=45)
     attendre(1.2)
 
 
@@ -650,7 +650,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 texte = decrire_attaque_joueur(degats, monstre["nom"], arme=_nom_arme(inventaire))
                 maj_barre_joueur(personnage, inventaire)
                 afficher_lent(f"  → {texte}", Fore.GREEN, delai=0.025, mode="reponse")
-                afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture")
+                afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
             impact(0.2)
             if monstre["pv"] == 0:
                 resultat = "victoire"
@@ -734,7 +734,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 personnage.prendre_degats(degats)
                 texte = decrire_attaque_monstre(degats, monstre["nom"])
                 afficher_lent(f"  → {texte}", Fore.RED, delai=0.025, mode="reponse")
-                afficher_lent(f"  → Tu reçois {degats} dégâts.", Fore.RED, delai=0.025, mode="lecture")
+                afficher_lent(f"  → Tu reçois {degats} dégâts.", Fore.RED, delai=0.025, mode="lecture", cps=45)
                 impact(0.2)
 
                 maj_barre_joueur(personnage, inventaire)
