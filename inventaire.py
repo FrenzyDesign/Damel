@@ -159,6 +159,14 @@ class Inventaire:
                 else:
                     besoins.boire(personnage, objet["valeur_effet"])
                     afficher_message(f"  Tu bois : {objet['nom']}. La soif recule.", Fore.GREEN)
+                extra = objet.get("effets_extra", {})
+                if extra.get("soif"):
+                    besoins.boire(personnage, extra["soif"])
+                if extra.get("faim"):
+                    besoins.manger(personnage, extra["faim"])
+                if extra.get("fatigue"):
+                    besoins.reposer(personnage, extra["fatigue"])
+                    afficher_message("  Tes jambes se reposent un peu.", Fore.GREEN)
                 try:
                     import temps
                     temps.passer(personnage, "objet")

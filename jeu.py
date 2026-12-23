@@ -560,6 +560,18 @@ def _afficher_besoins(personnage):
     afficher_separateur()
 
 
+def _meilleur_aliment(inventaire, effet, manque):
+    """Parmi les aliments/boissons portés, celui qui colle le mieux au manque : le plus gros qui ne
+    gaspille pas (valeur <= manque + 10), sinon le plus petit."""
+    portes = [(cle, o) for cle, o in inventaire.catalogue.items()
+              if o.get("effet") == effet and inventaire.possede(cle)]
+    if not portes:
+        return None
+    ok = [x for x in portes if x[1]["valeur_effet"] <= manque + 10]
+    cle = max(ok, key=lambda x: x[1]["valeur_effet"])[0] if ok else min(portes, key=lambda x: x[1]["valeur_effet"])[0]
+    return cle
+
+
 def _boire(personnage, inventaire, gpnj):
     import besoins
     if personnage.zone_actuelle in POINTS_D_EAU:
@@ -567,19 +579,19 @@ def _boire(personnage, inventaire, gpnj):
         besoins.boire(personnage, 60)
         _temps("objet", personnage, gpnj, 2)
         return
-    for cle in ("calebasse_eau",):
-        if inventaire.possede(cle):
-            inventaire.utiliser(cle, personnage)
-            return
-    afficher_message("  Pas d'eau ici, et aucune calebasse dans ton sac.", Fore.RED)
+    cle = _meilleur_aliment(inventaire, "eau", getattr(personnage, "soif", 50))
+    if cle:
+        inventaire.utiliser(cle, personnage)
+        return
+    afficher_message("  Pas d'eau ici, et rien à boire dans ton sac.", Fore.RED)
 
 
 def _manger(personnage, inventaire, gpnj):
-    for cle in ("ration_riz", "pain_mil"):
-        if inventaire.possede(cle):
-            inventaire.utiliser(cle, personnage)
-            return
-    afficher_message("  Tu n'as rien à manger. (Mariama et le Marché vendent des vivres.)", Fore.RED)
+    cle = _meilleur_aliment(inventaire, "nourriture", getattr(personnage, "faim", 50))
+    if cle:
+        inventaire.utiliser(cle, personnage)
+        return
+    afficher_message("  Tu n'as rien à manger. (Mariama, le Marché et le village Lébou vendent des vivres.)", Fore.RED)
 
 
 def _temps(action, personnage, gpnj, n=1):

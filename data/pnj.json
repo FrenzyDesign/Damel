@@ -484,11 +484,21 @@
             "texte": "\"Tu vends de quoi manger et boire ?\"",
             "effet": "boutique",
             "catalogue": [
-              "pain_mil",
+              "pain",
+              "soow",
+              "lakh",
+              "bissap",
+              "bouye",
+              "gerte",
               "calebasse_eau"
             ],
             "prix": {
-              "pain_mil": 2,
+              "pain": 2,
+              "soow": 3,
+              "lakh": 5,
+              "bissap": 2,
+              "bouye": 2,
+              "gerte": 1,
               "calebasse_eau": 1
             },
             "permanent": true
@@ -548,18 +558,20 @@
             "texte": "\"Je veux acheter à manger, à boire ou des potions.\"",
             "effet": "boutique",
             "catalogue": [
-              "ration_riz",
-              "pain_mil",
+              "thieboudienne",
+              "thiere",
+              "ataya",
               "calebasse_eau",
               "potion_soin",
               "potion_grands_soins"
             ],
             "prix": {
+              "thieboudienne": 12,
+              "thiere": 3,
+              "ataya": 2,
+              "calebasse_eau": 1,
               "potion_soin": 10,
-              "potion_grands_soins": 30,
-              "ration_riz": 5,
-              "pain_mil": 2,
-              "calebasse_eau": 1
+              "potion_grands_soins": 30
             },
             "permanent": true
           },
@@ -1162,6 +1174,21 @@
             "effet": "info",
             "info": "Les armes normales ne font rien contre les Rab. Il lui faut une prière, une parole de griot, ou l'eau bénite d'un marabout.",
             "note": "Sokhna Diaw immunisée aux armes normales — faiblesse aux griots, marabouts, paroles"
+          },
+          {
+            "texte": "\"Vous vendez du poisson fumé ?\"",
+            "effet": "boutique",
+            "catalogue": [
+              "kethiakh",
+              "gerte",
+              "bouye"
+            ],
+            "prix": {
+              "kethiakh": 6,
+              "gerte": 1,
+              "bouye": 2
+            },
+            "permanent": true
           },
           {
             "texte": "\"Mangi dem.\"",

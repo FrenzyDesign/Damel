@@ -107,6 +107,12 @@ def boire(p, valeur):
     _signaler(p)
 
 
+def reposer(p, valeur):
+    """Un peu de repos hors sommeil (Ataya…)."""
+    p.fatigue = max(0, p.fatigue - valeur)
+    _signaler(p)
+
+
 # ── Sommeil ───────────────────────────────────────────────────────────────────
 
 def _dormir(p, heures, recup_fatigue=1.0, recup_pv=1.0, gpnj=None):

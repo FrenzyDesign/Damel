@@ -345,25 +345,117 @@
     "objet_quete": false,
     "description": "Un paquet d'herbes séchées du Borom Xam-Xam. Restaure 6 PV."
   },
-  "pain_mil": {
-    "nom": "Galette de mil",
+  "thiere": {
+    "nom": "Thiéré",
     "type": "consommable",
     "effet": "nourriture",
-    "valeur_effet": 30,
+    "valeur_effet": 40,
+    "poids": 1,
+    "valeur_or": 3,
+    "objet_quete": false,
+    "description": "Du couscous de mil à la vapeur, sauce chaude. Le repas de base (faim -40)."
+  },
+  "thieboudienne": {
+    "nom": "Thieboudienne",
+    "type": "consommable",
+    "effet": "nourriture",
+    "valeur_effet": 80,
+    "poids": 2,
+    "valeur_or": 12,
+    "objet_quete": false,
+    "description": "Le grand plat : riz, poisson, légumes, sauce rouge. Très consistant (faim -80), mais lourd à porter."
+  },
+  "ataya": {
+    "nom": "Ataya",
+    "type": "consommable",
+    "effet": "eau",
+    "valeur_effet": 25,
     "poids": 1,
     "valeur_or": 2,
     "objet_quete": false,
-    "description": "Une galette de mil encore tiède. Calme la faim (-30)."
+    "description": "Trois verres de thé fort et sucré. Désaltère (-25) et repose un peu (fatigue -8).",
+    "effets_extra": {
+      "fatigue": 8
+    }
   },
-  "ration_riz": {
-    "nom": "Bol de riz au poisson",
+  "soow": {
+    "nom": "Soow",
+    "type": "consommable",
+    "effet": "nourriture",
+    "valeur_effet": 25,
+    "poids": 1,
+    "valeur_or": 3,
+    "objet_quete": false,
+    "description": "Du lait caillé frais. Nourrit (faim -25) et désaltère (soif -20).",
+    "effets_extra": {
+      "soif": 20
+    }
+  },
+  "bissap": {
+    "nom": "Bissap",
+    "type": "consommable",
+    "effet": "eau",
+    "valeur_effet": 40,
+    "poids": 1,
+    "valeur_or": 2,
+    "objet_quete": false,
+    "description": "Un jus d'hibiscus glacé. Calme la soif (-40)."
+  },
+  "lakh": {
+    "nom": "Lakh",
     "type": "consommable",
     "effet": "nourriture",
     "valeur_effet": 55,
     "poids": 1,
     "valeur_or": 5,
     "objet_quete": false,
-    "description": "Un vrai repas : riz, poisson séché, sauce. Calme bien la faim (-55)."
+    "description": "Du mil au lait caillé, un plat du marché. Nourrit (faim -55) et désaltère un peu (soif -10).",
+    "effets_extra": {
+      "soif": 10
+    }
+  },
+  "kethiakh": {
+    "nom": "Kéthiakh",
+    "type": "consommable",
+    "effet": "nourriture",
+    "valeur_effet": 50,
+    "poids": 1,
+    "valeur_or": 6,
+    "objet_quete": false,
+    "description": "Du poisson fumé des Lébou. Se conserve : la provision des longues routes (faim -50)."
+  },
+  "gerte": {
+    "nom": "Gerte",
+    "type": "consommable",
+    "effet": "nourriture",
+    "valeur_effet": 15,
+    "poids": 1,
+    "valeur_or": 1,
+    "objet_quete": false,
+    "description": "Une poignée d'arachides grillées (faim -15)."
+  },
+  "bouye": {
+    "nom": "Bouye",
+    "type": "consommable",
+    "effet": "eau",
+    "valeur_effet": 35,
+    "poids": 1,
+    "valeur_or": 2,
+    "objet_quete": false,
+    "description": "Un jus de fruit de baobab. Désaltère (-35) et cale un peu (faim -10).",
+    "effets_extra": {
+      "faim": 10
+    }
+  },
+  "pain": {
+    "nom": "Pain",
+    "type": "consommable",
+    "effet": "nourriture",
+    "valeur_effet": 25,
+    "poids": 1,
+    "valeur_or": 2,
+    "objet_quete": false,
+    "description": "Un pain du marché, encore croustillant (faim -25)."
   },
   "calebasse_eau": {
     "nom": "Calebasse d'eau",
