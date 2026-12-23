@@ -18,8 +18,21 @@ import json
 import time
 import traceback
 
-try:
-    os.system("")                      # active les couleurs ANSI du terminal Windows
+_T0 = time.time()
+print("Chargement du banc de test…", flush=True)      # affiché tout de suite : l'écran n'est plus vide
+
+
+def _etape(nom):
+    print(f"  · {nom} ({time.time() - _T0:.1f} s)", flush=True)
+
+
+try:                                   # active les couleurs ANSI du terminal Windows (sans lancer de processus)
+    import ctypes
+    _k = ctypes.windll.kernel32
+    _h = _k.GetStdHandle(-11)
+    _m = ctypes.c_ulong()
+    _k.GetConsoleMode(_h, ctypes.byref(_m))
+    _k.SetConsoleMode(_h, _m.value | 0x0004)
 except Exception:
     pass
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -589,8 +602,11 @@ def _regler_vitesse():
 def main():
     global SAUT
     mem = {}
+    _etape("démarrage Python")
     _proteger_sauvegarde()
+    _etape("jeu chargé")
     _regler_vitesse()
+    _etape("prêt")
     print("\n════════ BANC DE TEST DAMEL ════════" + ("  (sans aucune pause)" if RAPIDE else "  (vitesse " + (VITESSE or __import__("ui").nom_vitesse()) + (")" if VITESSE else " : celle de ton jeu)")))
     while True:
         import ui
