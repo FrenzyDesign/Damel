@@ -67,7 +67,7 @@ PROBA_FUITE = {
 }
 
 # ── Probabilité de double combat (ennemi supplémentaire après victoire) ───────
-# Ennemis dont la seconde vague est OBLIGATOIRE (Guerrier/Damel) : l'Exécuteur se relève toujours.
+# Ennemis dont la seconde vague est OBLIGATOIRE (toutes difficultés) : l'Exécuteur se relève toujours.
 SECONDE_VAGUE_OBLIGATOIRE = {"executeur_guilde"}
 
 PROBA_DOUBLE = {
@@ -171,6 +171,19 @@ def calculer_degats_joueur(personnage, inventaire, type_monstre="humain"):
             degats += personnage.trait("degats_normaux", 0)
         degats += personnage.trait("degats", 0)
     return max(0, degats)
+
+def _sokhna_special(monstre, degats, diff):
+    """Boss finale : rage à mi-vie, et tous les 3 tours une attaque maudite qui frappe double."""
+    monstre["tour_boss"] = monstre.get("tour_boss", 0) + 1
+    if not monstre.get("enragee") and monstre["pv"] <= monstre["pv_max"] * 0.5:
+        monstre["enragee"] = True
+        afficher_lent("  Sokhna hurle. Ses yeux deviennent blancs : elle est ENRAGÉE !", Fore.RED, delai=0.04, mode="lecture", cps=36)
+    if monstre.get("enragee"):
+        degats += 3
+    if monstre["tour_boss"] % 3 == 0:
+        afficher_lent("  Sokhna lève les mains : « Que ton sang me réponde ! » — MALÉDICTION DU SANG", Fore.MAGENTA, delai=0.04, mode="lecture", cps=36)
+        degats = int(degats * (2.0 if diff != "Initié" else 1.6))
+    return degats
 
 def calculer_degats_monstre(monstre, personnage=None):
     degats = random.randint(1, monstre["degats"])
@@ -582,6 +595,8 @@ def menu_combat(personnage, utilisations, fuite_impossible=False, duel=False, in
         afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
 
 def jet_moral(monstre):
+    if monstre.get("type") == "sokhna":
+        return False                      # la boss finale ne capitule jamais
     if monstre["pv"] <= monstre["pv_max"] * 0.25:
         if random.randint(1, 20) < 8:
             afficher_lent(f"\n  {monstre['nom']} capitule !", Fore.YELLOW, delai=0.025)
@@ -692,10 +707,10 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     diff = getattr(personnage, 'difficulte', 'Guerrier')
 
     # Seconde vague décidée d'avance (Guerrier/Damel) : le combat CONTINUE, sans intro ni coupure de musique.
-    seconde_vague = (diff in ("Guerrier", "Damel") and type_monstre != "sokhna" and not duel
-                     and not fuite_impossible
+    seconde_vague = (type_monstre != "sokhna" and not duel
                      and (cle_monstre in SECONDE_VAGUE_OBLIGATOIRE
-                          or random.random() < PROBA_DOUBLE.get(diff, 0.0)))
+                          or (diff in ("Guerrier", "Damel") and not fuite_impossible
+                              and random.random() < PROBA_DOUBLE.get(diff, 0.0))))
     vaincus_en_plus = 0
 
     def _vague_suivante():
@@ -830,6 +845,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 pause(1.0)
             else:
                 degats = calculer_degats_monstre(monstre, personnage)
+                if type_monstre == "sokhna":
+                    degats = _sokhna_special(monstre, degats, diff)
                 if monstre.get("maudit", 0) > 0:
                     monstre["maudit"] -= 1
                     degats = max(1, degats // 2)
