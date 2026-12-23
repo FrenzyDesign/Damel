@@ -170,6 +170,15 @@ def jouer_musique(cle, volume=0.5, boucle=True, fondu=500, force=False):
         pygame.mixer.music.set_volume(volume)
         pygame.mixer.music.play(-1 if boucle else 0, fade_ms=fondu)
         _musique_actuelle = cle
+        import threading, time as _t
+        def _verif(c=cle):
+            _t.sleep(1.5)
+            try:
+                _log(f"après 1,5 s : {c} busy={pygame.mixer.music.get_busy()} "
+                     f"volume={pygame.mixer.music.get_volume():.2f} pos={pygame.mixer.music.get_pos()} ms")
+            except Exception as e2:
+                _log(f"vérif impossible : {e2!r}")
+        threading.Thread(target=_verif, daemon=True).start()
     except Exception as e:
         _log(f"ERREUR lecture {chemin} : {e!r}")
         print(f"[Musique] Erreur lecture : {e}")
