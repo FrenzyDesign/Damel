@@ -5,7 +5,7 @@ Lancer :   python outils/banc_test.py        (depuis la racine du dépôt)
 
 Rien ici n'est inclus dans l'exe et ta sauvegarde n'est jamais touchée.
 À chaque choix : 0 = revenir en arrière.   Texte : mêmes pauses que le jeu, et une touche quelconque les saute (Windows) ;
-vitesse : « rapide » par défaut ; --normale / --lecture = rythme du vrai jeu ; --instantane = texte d'un coup ; --sec = aucune pause
+vitesse : celle de ton jeu par défaut ; --rapide / --normale / --lecture / --instantane pour forcer ; --sec = aucune pause
 
   1. COMBAT   : ennemi + classe + puissance du perso (minable … écrasant) + jour/nuit
   2. DIALOGUE : PNJ + classe, puis (option) relation et conditions qui changent la conversation
@@ -18,15 +18,18 @@ import json
 import time
 import traceback
 
+try:
+    os.system("")                      # active les couleurs ANSI du terminal Windows
+except Exception:
+    pass
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 os.chdir(RACINE)
-# Vitesse du texte : par défaut « rapide » (lisible sans traîner). Menus et barres de PV sans pauses,
-# petites pauses d'impact des coups, début de combat posé.
-#   --normale / --lecture : rythme du vrai jeu   --instantane : texte d'un coup   --sec : aucune pause
+# Vitesse du texte : par défaut celle de ton jeu (reglages.json, commande VITESSE). Pour forcer :
+#   --rapide / --normale / --lecture / --instantane   ·   --sec : aucune pause du tout
 RAPIDE = "--sec" in sys.argv
-VITESSE = ("lecture" if "--lecture" in sys.argv else "normale" if "--normale" in sys.argv
-           else "instantanée" if "--instantane" in sys.argv else "rapide")
+VITESSE = next((n for n, f in (("lecture", "--lecture"), ("normale", "--normale"), ("rapide", "--rapide"),
+                               ("instantanée", "--instantane")) if f in sys.argv), None)
 if RAPIDE:
     os.environ["DAMEL_FAST"] = "1"
 
@@ -569,8 +572,7 @@ def menu_depart_libre(mem):
 def _regler_vitesse():
     """Impose la vitesse du banc (sans toucher à reglages.json du jeu)."""
     import ui
-    ui.charger_reglages = lambda: None
-    ui._sauver_reglages = lambda: None
+    ui._sauver_reglages = lambda: None           # le banc ne modifie jamais tes réglages
     niveaux = dict(ui._NIVEAUX_VITESSE)
     if VITESSE in niveaux:
         ui.VITESSE_TEXTE = niveaux[VITESSE]
@@ -580,7 +582,7 @@ def main():
     mem = {}
     _proteger_sauvegarde()
     _regler_vitesse()
-    print("\n════════ BANC DE TEST DAMEL ════════" + ("  (sans aucune pause)" if RAPIDE else f"  (vitesse {VITESSE})"))
+    print("\n════════ BANC DE TEST DAMEL ════════" + ("  (sans aucune pause)" if RAPIDE else "  (vitesse " + (VITESSE or __import__("ui").nom_vitesse()) + (")" if VITESSE else " : celle de ton jeu)")))
     while True:
         choix = choisir("MENU PRINCIPAL", [
             ("combat", "Combats"), ("dialogue", "Dialogues"),
