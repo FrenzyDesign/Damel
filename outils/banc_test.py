@@ -3,31 +3,68 @@ BANC DE TEST DE DAMEL — hors jeu, dans le terminal de VS Code.
 
 Lancer :   python outils/banc_test.py        (depuis la racine du dépôt)
 
-Rien ici n'est inclus dans l'exe et rien ne touche à ta sauvegarde.
-Chaque lancement repart d'un état neuf auquel on applique TON scénario, donc
-tu peux rejouer le même test autant de fois que tu veux après avoir corrigé le code.
+Rien ici n'est inclus dans l'exe et ta sauvegarde n'est jamais touchée.
+À chaque choix : 0 = revenir en arrière.   Texte : mêmes pauses que le jeu ;
+ajoute  --rapide  pour tout afficher d'un coup :  python outils/banc_test.py --rapide
 
-  1. COMBAT     : choix de l'ennemi, de la classe, de l'arme, des PV, de l'heure, de la zone…
-  2. DIALOGUE   : choix du PNJ, de la classe/race/genre, de la relation, et de CHAQUE condition
-                  qui fait changer la conversation (quête, faction, objet, acte, indice…)
-  3. FIN        : les 5 fins du sanctuaire, avec les objets/factions qu'il faut
-  4. DÉPART LIBRE : lance le vrai jeu depuis un état de ton choix (zone, heure, besoins, or…)
+  1. COMBAT   : ennemi + classe + puissance du perso (minable … écrasant) + jour/nuit
+  2. DIALOGUE : PNJ + classe, puis (option) relation et conditions qui changent la conversation
+  3. FIN      : les 5 fins du sanctuaire (+ la Lame manquante)
+  4. LIBRE    : le vrai jeu depuis un état préparé (zone, jour/nuit, besoins)
 """
 import os
 import sys
 import json
-import re
+import time
 import traceback
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 os.chdir(RACINE)
-os.environ["DAMEL_FAST"] = "1"          # texte instantané
-os.environ.setdefault("SDL_AUDIODRIVER", os.environ.get("SDL_AUDIODRIVER", ""))
+RAPIDE = "--rapide" in sys.argv
+if RAPIDE:
+    os.environ["DAMEL_FAST"] = "1"
 
 ANSI = {"or": "\033[33m", "vert": "\033[32m", "rouge": "\033[31m", "blanc": "\033[0m",
         "gris": "\033[90m", "cyan": "\033[36m"}
 RESET = "\033[0m"
+BACK = object()          # « revenir en arrière »
+
+
+class InterfaceConsole:
+    """Ce que le jeu demande à la fenêtre Tk, ici dans le terminal (avec flush et machine à écrire)."""
+    root = None
+    _skip = False
+
+    def ecrire(self, texte, couleur=None, tag=None, **k):
+        if "\x1e" in texte or "\x1f" in texte:      # ligne multicolore
+            morceaux = [m.split("\x1f", 1) if "\x1f" in m else [tag or "blanc", m] for m in texte.split("\x1e")]
+            print("".join(ANSI.get(t, "") + s + RESET for t, s in morceaux), flush=True)
+        else:
+            print(ANSI.get(tag, "") + texte + RESET, flush=True)
+
+    def ecrire_lent(self, texte, tag=None, duree=None, delai=None, **k):
+        if RAPIDE or not texte:
+            return self.ecrire(texte, tag=tag)
+        pas = (duree / len(texte)) if duree else (delai or 0.02)
+        sys.stdout.write(ANSI.get(tag, ""))
+        for c in texte:
+            sys.stdout.write(c)
+            sys.stdout.flush()
+            time.sleep(min(pas, 0.05))
+        sys.stdout.write(RESET + "\n")
+        sys.stdout.flush()
+
+    def obtenir_commande(self, prompt="> "):
+        try:
+            return input(ANSI["cyan"] + prompt + RESET)
+        except (EOFError, KeyboardInterrupt):
+            raise EOFError
+
+    def __getattr__(self, nom):                    # barres, carte… : rien à faire ici
+        if nom.startswith("__"):
+            raise AttributeError(nom)
+        return lambda *a, **k: None
 
 
 def _proteger_sauvegarde():
@@ -39,34 +76,24 @@ def _proteger_sauvegarde():
     jeu._enregistrer_fin = lambda cle: {cle}
 
 
-class InterfaceConsole:
-    """Interface minimale : tout ce que le jeu demande à la fenêtre Tk, ici dans le terminal."""
-    root = None
-
-    def ecrire(self, texte, couleur=None, tag=None, **k):
-        if "\x1e" in texte or "\x1f" in texte:      # ligne multicolore
-            morceaux = [m.split("\x1f", 1) if "\x1f" in m else [tag or "blanc", m] for m in texte.split("\x1e")]
-            texte = "".join(ANSI.get(t, "") + s + RESET for t, s in morceaux)
-            print(texte)
-        else:
-            print(ANSI.get(tag, "") + texte + RESET)
-
-    def ecrire_lent(self, texte, tag=None, delai=0.02, **k):
-        self.ecrire(texte, tag=tag)
-
-    def obtenir_commande(self, prompt="> "):
+def dans_le_fil_du_jeu(fonction, *args):
+    """Le jeu tourne dans un fil secondaire (comme avec la fenêtre) : sans ça, ui ignore ses pauses."""
+    import threading
+    res = {}
+    def cible():
         try:
-            return input(ANSI["cyan"] + prompt + RESET)
-        except (EOFError, KeyboardInterrupt):
-            raise EOFError
+            res["v"] = fonction(*args)
+        except EOFError:
+            res["eof"] = True
+        except Exception:
+            print("\033[31m" + traceback.format_exc() + RESET, flush=True)
+    t = threading.Thread(target=cible)
+    t.start()
+    t.join()
+    return res.get("v")
 
-    def __getattr__(self, nom):                    # barres, carte, musique d'interface… : rien à faire ici
-        if nom.startswith("__"):
-            raise AttributeError(nom)
-        return lambda *a, **k: None
 
-
-# ─────────────────────────────────────────────────────────────────────────────
+# ── saisies (0 = retour) ─────────────────────────────────────────────────────
 def lire(prompt, defaut=None):
     try:
         r = input(f"\033[36m{prompt}\033[0m ").strip()
@@ -77,8 +104,8 @@ def lire(prompt, defaut=None):
 
 
 def choisir(titre, options, defaut=0, colonnes=1):
-    """options : liste de (valeur, libellé). Retourne la valeur choisie."""
-    print(f"\n── {titre} ──")
+    """options : [(valeur, libellé)]. Retourne la valeur, ou BACK si on tape 0."""
+    print(f"\n── {titre} ──   (0 = retour)")
     lignes = [f"  {i + 1:>2}. {lib}" for i, (_, lib) in enumerate(options)]
     if colonnes > 1:
         l = max(len(x) for x in lignes) + 2
@@ -88,31 +115,34 @@ def choisir(titre, options, defaut=0, colonnes=1):
         print("\n".join(lignes))
     while True:
         r = lire(f"Choix [Entrée = {defaut + 1}] :", str(defaut + 1))
+        if r in ("0", "b", "B"):
+            return BACK
         if r.isdigit() and 1 <= int(r) <= len(options):
             return options[int(r) - 1][0]
         print("  Numéro invalide.")
 
 
-def oui(question, defaut=False):
-    r = lire(f"{question} ({'O/n' if defaut else 'o/N'}) :", "o" if defaut else "n")
-    return r.lower().startswith("o")
-
-
-def nombre(question, defaut, mini=0, maxi=10 ** 6):
-    while True:
-        r = lire(f"{question} [{defaut}] :", str(defaut))
-        try:
-            v = int(r)
-            if mini <= v <= maxi:
-                return v
-        except ValueError:
-            pass
-        print("  Nombre invalide.")
+def assistant(etapes, sc):
+    """Enchaîne les étapes ; 0 revient à l'étape précédente. False si on quitte au tout début."""
+    i = 0
+    while i < len(etapes):
+        if etapes[i](sc) is BACK:
+            if i == 0:
+                return False
+            i -= 1
+        else:
+            i += 1
+    return True
 
 
 CLASSES = ["Ceddo", "Griot", "Marabout", "Borom Xam-Xam", "Gaïndé", "Tëgg"]
-RACES = ["Wolof", "Sérère", "Peul", "Mandingue", "Lébou", "Soninké", "Diola"]
-DIFFS = ["Initié", "Guerrier", "Damel"]
+PUISSANCES = [  # clé, libellé, ratio PV / baseline, FOR, potions
+    ("minable", "Minable (≈ 1/3 des PV, FOR 6, 0 potion)", 0.35, 6, 0),
+    ("faible", "Plus faible que l'ennemi", 0.7, 8, 0),
+    ("egal", "Au niveau de l'ennemi", 1.0, 10, 1),
+    ("fort", "Plus fort que l'ennemi", 1.8, 14, 2),
+    ("ecrasant", "Totalement plus fort", 4.0, 22, 3),
+]
 
 
 def donnees(nom):
@@ -120,45 +150,44 @@ def donnees(nom):
         return json.load(f)
 
 
-# ── Construction d'un état de jeu neuf ───────────────────────────────────────
-def nouvel_etat(profil, tutoriel_ok=True):
-    """profil : dict(classe, race, genre, diff, pv, force, niveau, or, heure, zone, besoins…)"""
-    import ui
+def etape_classe(sc):
+    r = choisir("Classe (pour tester ses techniques)", [(c, c) for c in CLASSES], CLASSES.index(sc.get("classe", "Ceddo")), 3)
+    if r is not BACK:
+        sc["classe"] = r
+    return r
+
+
+def etape_jour_nuit(sc):
+    r = choisir("Moment", [("jour", "Jour (midi)"), ("nuit", "Nuit (hors de la ville : ennemis +1 dégât)")],
+                0 if sc.get("moment", "jour") == "jour" else 1)
+    if r is not BACK:
+        sc["moment"] = r
+    return r
+
+
+def nouvel_etat(sc, zone=None, extra=None):
+    """État de jeu neuf. sc : classe, moment, puissance/ennemi, objets… (race/genre fixes, sauf demande)."""
+    import ui, io, contextlib
     from personnage import Personnage
     from jeu import initialiser_jeu
-    import utils
     ui.set_interface(InterfaceConsole())
-    p = Personnage("Testeur", profil.get("genre", "Homme"), profil.get("race", "Wolof"),
-                   profil.get("classe", "Ceddo"), profil.get("diff", "Initié"))
-    if profil.get("pv"):
-        p.pv_max = p.pv = profil["pv"]
-    if profil.get("force"):
-        p.stats["FOR"] = profil["force"]
-    p.or_pieces = profil.get("or", 20)
+    p = Personnage("Testeur", sc.get("genre", "Homme"), sc.get("race", "Wolof"), sc.get("classe", "Ceddo"), "Guerrier")
+    p.or_pieces = 20
     p.compte_actif = True
-    # on tait l'affichage de l'initialisation (annonces de quêtes, équipement)
-    import io, contextlib
-    tampon = io.StringIO()
-    with contextlib.redirect_stdout(tampon):
+    with contextlib.redirect_stdout(io.StringIO()):
         ctx = initialiser_jeu(p)
     monde, inv, j, gq, gpnj = ctx
-    if profil.get("zone") and profil["zone"] in monde.zones:
-        p.zone_actuelle = profil["zone"]
-        monde.zones[p.zone_actuelle]["visite"] = True
-    if profil.get("heure") is not None:                    # heure 0-23 du jour 1
-        p.minutes = int(profil["heure"]) * 60
-        if profil["heure"] < 8:
-            p.minutes += 1440
+    z = zone or ("foret_thies" if sc.get("moment") else "palais_royal")
+    if z in monde.zones:
+        p.zone_actuelle = z
+        monde.zones[z]["visite"] = True
+    if sc.get("moment") == "nuit":
+        p.minutes = 23 * 60                       # jour 1, 23h
+    else:
+        p.minutes = 12 * 60
     for k in ("fatigue", "faim", "soif"):
-        if k in profil:
-            setattr(p, k, float(profil[k]))
-    for cle in profil.get("objets", []):
-        inv.ajouter(cle)
-    if profil.get("arme") == "aucune":
-        inv.arme_equipee = None
-    elif profil.get("arme"):
-        inv.ajouter(profil["arme"])
-        inv.equiper(profil["arme"])
+        if k in (extra or {}):
+            setattr(p, k, float(extra[k]))
     try:
         import temps
         temps.maj_presences(p, gpnj)
@@ -167,73 +196,66 @@ def nouvel_etat(profil, tutoriel_ok=True):
     return p, ctx
 
 
-def profil_personnage(titre="PERSONNAGE", avance=True):
-    print(f"\n════ {titre} ════")
-    prof = {}
-    prof["classe"] = choisir("Classe", [(c, c) for c in CLASSES], colonnes=3)
-    prof["race"] = choisir("Race", [(r, r) for r in RACES], colonnes=4)
-    prof["genre"] = choisir("Genre", [("Homme", "Homme"), ("Femme", "Femme")])
-    prof["diff"] = choisir("Difficulté", [(d, d) for d in DIFFS])
-    if avance and oui("Régler PV / force / or ?", False):
-        prof["pv"] = nombre("PV max", 20, 1, 9999)
-        prof["force"] = nombre("FOR", 10, 1, 40)
-        prof["or"] = nombre("Or", 20, 0, 9999)
-    return prof
-
-
 # ── 1. COMBAT ────────────────────────────────────────────────────────────────
+def regler_perso_pour(p, inv, monstre, puissance):
+    cle, _, ratio, force, potions = next(x for x in PUISSANCES if x[0] == puissance)
+    base = max(14, round(monstre["pv"] * 1.5))
+    p.pv_max = p.pv = max(5, round(base * ratio))
+    p.stats["FOR"] = force
+    for _ in range(potions):
+        inv.ajouter("potion_soin")
+
+
 def menu_combat_test(mem):
     mons = donnees("monstres.json")
-    objets = donnees("objets.json")
-    armes = [("", "Arme de départ de la classe")] + [("aucune", "Aucune (à mains nues)")] + \
-            [(k, f"{v.get('nom', k)}") for k, v in objets.items() if v.get("type") == "arme"]
+    sc = mem.setdefault("combat", {"puissance": "egal", "moment": "jour", "classe": "Ceddo"})
+
+    def e_ennemi(s):
+        r = choisir("ENNEMI", [(k, f"{v['nom']:<28} {v['type']:<8} {v['pv']:>3} PV") for k, v in mons.items()],
+                    list(mons).index(s["cle"]) if s.get("cle") in mons else 0)
+        if r is not BACK:
+            s["cle"] = r
+        return r
+
+    def e_puiss(s):
+        r = choisir("Puissance de ton personnage face à cet ennemi", [(x[0], x[1]) for x in PUISSANCES],
+                    [x[0] for x in PUISSANCES].index(s["puissance"]))
+        if r is not BACK:
+            s["puissance"] = r
+        return r
+
+    etapes = [e_ennemi, etape_classe, e_puiss, etape_jour_nuit]
+    if not assistant(etapes, sc):
+        return
     while True:
-        sc = mem.setdefault("combat", {})
-        if not sc.get("cle"):
-            sc["cle"] = choisir("ENNEMI", [(k, f"{k:<20} {v['nom']} ({v['type']}, {v['pv']} PV)") for k, v in mons.items()], colonnes=1)
-            sc["profil"] = profil_personnage("TON PERSONNAGE", True)
-            sc["arme"] = choisir("Arme équipée", armes, 0, colonnes=2)
-            sc["heure"] = nombre("Heure du jour (0-23, 22 = nuit)", 12, 0, 23)
-            sc["zone"] = lire("Zone (clé, vide = palais_royal ; ex: foret_thies, bords_fleuve) :", "palais_royal")
-            sc["potions"] = nombre("Potions de soin", 1, 0, 9)
         m = mons[sc["cle"]]
-        print(f"\n▶ {m['nom']} | {sc['profil']['classe']} {sc['profil']['race']} {sc['profil']['diff']} | arme={sc['arme'] or 'départ'} | {sc['heure']}h | {sc['zone']}")
-        r = lire("[Entrée] lancer · [c] changer le scénario · [m] menu principal :", "")
-        if r.lower() == "m":
+        print(f"\n▶ {m['nom']} | {sc['classe']} | {sc['puissance']} | {sc['moment']}")
+        r = lire("[Entrée] lancer · [e] ennemi · [k] classe · [p] puissance · [j] jour/nuit · [0] menu :", "")
+        if r == "0":
             return
-        if r.lower() == "c":
-            mem["combat"] = {}
+        fn = {"e": e_ennemi, "k": etape_classe, "p": e_puiss, "j": etape_jour_nuit}.get(r.lower())
+        if fn:
+            fn(sc)
             continue
-        profil = dict(sc["profil"])
-        profil.update(arme=sc["arme"], heure=sc["heure"], zone=sc["zone"])
-        p, ctx = nouvel_etat(profil)
-        monde, inv, j, gq, gpnj = ctx
-        for _ in range(sc["potions"]):
-            inv.ajouter("potion_soin")
-        from combat import combat
+        p, ctx = nouvel_etat(sc)
+        regler_perso_pour(p, ctx[1], m, sc["puissance"])
+        print(f"   Ton perso : {p.pv}/{p.pv_max} PV, FOR {p.stats['FOR']}, {sum(1 for o in ctx[1].objets if 'potion' in o['nom'].lower())} potion(s)")
         pv0 = p.pv
-        try:
-            res = combat(p, sc["cle"], inv, sc["cle"] == "sokhna_diaw_boss")
-        except EOFError:
-            return
-        except Exception:
-            print("\033[31m" + traceback.format_exc() + RESET)
-            continue
-        print(f"\n■ RÉSULTAT : {res} | PV {p.pv}/{p.pv_max} (début {pv0}) | or {p.or_pieces} | XP {getattr(p, 'xp', '?')}"
-              f" | inventaire : {', '.join(o['nom'] for o in inv.objets) or '—'}")
+        res = dans_le_fil_du_jeu(_lancer_combat, p, ctx, sc["cle"])
+        print(f"\n■ RÉSULTAT : {res} | PV {p.pv}/{p.pv_max} (début {pv0}) | or {p.or_pieces}")
+
+
+def _lancer_combat(p, ctx, cle):
+    from combat import combat
+    return combat(p, cle, ctx[1], cle == "sokhna_diaw_boss")
 
 
 # ── 2. DIALOGUE ──────────────────────────────────────────────────────────────
 RELATIONS = ["Méfiant", "Neutre", "Confiant", "Allié", "Quête"]
-FLAGS = {
-    "sans_flag:tissu_achete": "_tissu_samba_achete",
-    "ingredients_achetes": "_ingredients_achetes",
-    "escorte_au_fleuve": "_escorte_active",
-}
+FLAGS = {"ingredients_achetes": "_ingredients_achetes", "escorte_au_fleuve": "_escorte_active"}
 
 
 def conditions_du_pnj(pnj):
-    """Toutes les conditions utilisées par les options de ce PNJ (toutes relations confondues)."""
     trouvees = {}
     def balayer(bloc):
         for o in bloc.get("options", []) + list(bloc.get("options_exclusives", {}).values()):
@@ -243,14 +265,13 @@ def conditions_du_pnj(pnj):
         for a in bloc.get("textes_alt", []):
             for c in (a.get("condition") or "").split("&"):
                 if c:
-                    trouvees.setdefault(c, set()).add("(texte d'accueil) " + a["texte"][:30])
+                    trouvees.setdefault(c, set()).add("(accueil) " + a["texte"][:30])
     for bloc in pnj.dialogues.values():
         balayer(bloc)
     return trouvees
 
 
 def appliquer_condition(cond, valeur, p, ctx, pnj):
-    """Rend la condition vraie (valeur=True) ou fausse (valeur=False) dans l'état de jeu."""
     monde, inv, j, gq, gpnj = ctx
     ordre = ["Inconnu", "Méfiant", "Neutre", "Confiant", "Allié"]
     t, _, arg = cond.partition(":")
@@ -276,8 +297,8 @@ def appliquer_condition(cond, valeur, p, ctx, pnj):
     elif t == "possede":
         if valeur:
             inv.ajouter(arg)
-        else:
-            inv.retirer(arg) if inv.possede(arg) else None
+        elif inv.possede(arg):
+            inv.retirer(arg)
     elif t == "sans_possede":
         appliquer_condition("possede:" + arg, not valeur, p, ctx, pnj)
     elif t == "quete_active":
@@ -293,9 +314,8 @@ def appliquer_condition(cond, valeur, p, ctx, pnj):
         if q in gq.quetes_actives:
             gq.quetes_actives[q]["quete"]["objectifs"][int(i)]["complete"] = vrai
     elif t == "relation_min":
-        if valeur:
-            if ordre.index(pnj.relation) < ordre.index(arg):
-                pnj.relation = arg
+        if valeur and ordre.index(pnj.relation) < ordre.index(arg):
+            pnj.relation = arg
     elif t == "indice":
         if arg == "sokhna":
             import utils
@@ -308,8 +328,10 @@ def appliquer_condition(cond, valeur, p, ctx, pnj):
         gq.activer_quete("choisir_faction", silencieux=True)
         for o in gq.quetes_actives["choisir_faction"]["quete"]["objectifs"][:3]:
             o["complete"] = bool(valeur)
+    elif cond == "sans_flag:tissu_achete":
+        p._tissu_samba_achete = not valeur
     elif cond in FLAGS:
-        setattr(p, FLAGS[cond], bool(valeur) if cond != "sans_flag:tissu_achete" else not valeur)
+        setattr(p, FLAGS[cond], bool(valeur))
     elif cond == "histoire_a_ecouter":
         p._tissu_samba_achete = bool(valeur)
         p._tissu_demande = not valeur
@@ -318,169 +340,206 @@ def appliquer_condition(cond, valeur, p, ctx, pnj):
 
 
 def etat_condition(cond, p, ctx, pnj):
-    monde, inv, j, gq, gpnj = ctx
-    return bool(pnj._evaluer_condition({"condition": cond}, p, gq, monde, inv))
+    return bool(pnj._evaluer_condition({"condition": cond}, p, ctx[3], ctx[0], ctx[1]))
 
 
 def menu_dialogue_test(mem):
     from pnj import GestionnairePNJ
     liste = GestionnairePNJ().pnj
-    while True:
-        sc = mem.setdefault("dialogue", {})
-        if not sc.get("cle"):
-            sc["cle"] = choisir("PNJ", [(k, f"{k:<20} {v.nom} — {v.zone}") for k, v in liste.items()], colonnes=1)
-            sc["profil"] = profil_personnage("TON PERSONNAGE", False)
-            sc["relation"] = None
-            sc["conds"] = {}
-            sc["heure"] = 10
+    sc = mem.setdefault("dialogue", {"moment": "jour", "classe": "Ceddo", "relation": None, "conds": {}})
+
+    def e_pnj(s):
+        r = choisir("PNJ", [(k, f"{v.nom:<26} {v.zone}") for k, v in liste.items()],
+                    list(liste).index(s["cle"]) if s.get("cle") in liste else 0)
+        if r is not BACK:
+            s["cle"] = r
+            s["relation"] = None
+            s["conds"] = {}
+        return r
+
+    if not assistant([e_pnj, etape_classe], sc):
+        return
+
+    def preparer():
         pnj0 = liste[sc["cle"]]
-        niveaux = [n for n in RELATIONS if n in pnj0.dialogues]
-        if sc["relation"] not in niveaux:
-            sc["relation"] = pnj0.relation if pnj0.relation in niveaux else niveaux[0]
-        conds = conditions_du_pnj(pnj0)
-        print(f"\n════ {pnj0.nom} ({sc['cle']}) · {sc['profil']['classe']} {sc['profil']['race']} {sc['profil']['genre']} ════")
-        print(f"  Blocs de dialogue : {', '.join(niveaux)}")
-        print(f"  [r] Relation / bloc  : {sc['relation']}")
-        hor = donnees("pnj.json").get(sc["cle"], {}).get("horaires")
-        print(f"  [h] Heure            : {sc['heure']}h  (ouvert de {hor[0]}h à {hor[1]}h)" if hor else f"  [h] Heure            : {sc['heure']}h  (toujours disponible)")
-        if pnj0.restriction_classe:
-            print(f"  (hostile aux classes : {', '.join(pnj0.restriction_classe)})")
-        # état courant des conditions (calculé sur un état de test)
-        p, ctx = nouvel_etat(dict(sc["profil"], heure=sc["heure"], zone=pnj0.zone))
+        p, ctx = nouvel_etat(sc, zone=pnj0.zone)
         pnj = ctx[4].pnj[sc["cle"]]
+        niv = [n for n in RELATIONS if n in pnj0.dialogues]
+        if sc["relation"] not in niv:
+            sc["relation"] = pnj.relation if pnj.relation in niv else niv[0]
         pnj.relation = sc["relation"]
         for c, v in sc["conds"].items():
             appliquer_condition(c, v, p, ctx, pnj)
+        return pnj0, p, ctx, pnj, niv
+
+    while True:
+        pnj0, p, ctx, pnj, niv = preparer()
+        print(f"\n▶ {pnj0.nom} | {sc['classe']} | {sc['moment']} | relation {sc['relation']}"
+              f"{'  | conditions forcées : ' + str(len(sc['conds'])) if sc['conds'] else ''}")
+        r = lire("[Entrée] parler · [c] relation & conditions · [k] classe · [j] jour/nuit · [n] autre PNJ · [0] menu :", "")
+        if r == "0":
+            return
+        if r.lower() == "k":
+            etape_classe(sc)
+        elif r.lower() == "j":
+            etape_jour_nuit(sc)
+        elif r.lower() == "n":
+            assistant([e_pnj, etape_classe], sc)
+        elif r.lower() == "c":
+            sous_menu_conditions(sc, pnj0, p, ctx, pnj, niv)
+        elif r == "":
+            print("\n" + "─" * 60)
+            dans_le_fil_du_jeu(lambda: pnj.parler(p, ctx[1], ctx[2], ctx[3], ctx[0]))
+            print("─" * 60)
+            print(f"■ Relation : {pnj.relation} | or {p.or_pieces} | faction {p.faction} | quêtes : "
+                  f"{', '.join(k + ('✔' if v['statut'] == 'terminée' else '') for k, v in ctx[3].quetes_actives.items())}")
+
+
+def sous_menu_conditions(sc, pnj0, p, ctx, pnj, niv):
+    while True:
+        conds = conditions_du_pnj(pnj0)
         cles = sorted(conds)
-        if cles:
-            print("  Conditions qui changent la conversation (taper le numéro pour basculer) :")
+        print(f"\n── Relation & conditions de {pnj0.nom} ──   (0 = retour)")
+        print(f"   r. Relation : {sc['relation']}   (blocs : {', '.join(niv)})")
+        if pnj0.restriction_classe:
+            print(f"      (hostile aux classes : {', '.join(pnj0.restriction_classe)})")
         for i, c in enumerate(cles, 1):
             voulu = sc["conds"].get(c)
             marque = {True: "forcée VRAIE", False: "forcée FAUSSE", None: "défaut"}[voulu]
             actuel = "✔" if etat_condition(c, p, ctx, pnj) else "✘"
-            print(f"   {i:>2}. [{actuel}] {c:<42} ({marque})  → {' | '.join(sorted(conds[c]))[:60]}")
-        print("  [Entrée] lancer · [c] autre scénario · [m] menu principal · [a] tout remettre par défaut")
-        r = lire("Choix :", "")
-        if r.lower() == "m":
+            print(f"  {i:>2}. [{actuel}] {c:<40} {marque:<13} → {' | '.join(sorted(conds[c]))[:50]}")
+        print("   a. tout remettre par défaut")
+        r = lire("Numéro à basculer (vrai → faux → défaut) :", "0").lower()
+        if r == "0":
             return
-        if r.lower() == "c":
-            mem["dialogue"] = {}
-            continue
-        if r.lower() == "a":
+        if r == "a":
             sc["conds"] = {}
-            continue
-        if r.lower() == "r":
-            sc["relation"] = choisir("Relation", [(n, n) for n in niveaux])
-            continue
-        if r.lower() == "h":
-            sc["heure"] = nombre("Heure (0-23)", sc["heure"], 0, 23)
-            continue
-        if r.isdigit() and 1 <= int(r) <= len(cles):
+        elif r == "r":
+            v = choisir("Relation", [(n, n) for n in niv])
+            if v is not BACK:
+                sc["relation"] = v
+                pnj.relation = v
+        elif r.isdigit() and 1 <= int(r) <= len(cles):
             c = cles[int(r) - 1]
             cour = sc["conds"].get(c)
-            sc["conds"][c] = True if cour is None else (False if cour else None)
-            if sc["conds"][c] is None:
-                del sc["conds"][c]
-            continue
-        if r:
-            continue
-        # lancement
-        print("\n" + "─" * 60)
-        try:
-            pnj.parler(p, ctx[1], ctx[2], ctx[3], ctx[0])
-        except EOFError:
-            return
-        except Exception:
-            print("\033[31m" + traceback.format_exc() + RESET)
-        print("─" * 60)
-        print(f"■ Relation après conversation : {pnj.relation} | or {p.or_pieces} | faction {p.faction}"
-              f" | quêtes : {', '.join(k + ('✔' if v['statut'] == 'terminée' else '') for k, v in ctx[3].quetes_actives.items())}")
+            nouv = True if cour is None else (False if cour else None)
+            if nouv is None:
+                sc["conds"].pop(c, None)
+            else:
+                sc["conds"][c] = nouv
+                appliquer_condition(c, nouv, p, ctx, pnj)
+        # on reconstruit un état neuf avec les conditions forcées
+        p2, ctx2 = nouvel_etat(sc, zone=pnj0.zone)
+        pnj2 = ctx2[4].pnj[sc["cle"]]
+        pnj2.relation = sc["relation"]
+        for c, v in sc["conds"].items():
+            appliquer_condition(c, v, p2, ctx2, pnj2)
+        p, ctx, pnj = p2, ctx2, pnj2
 
 
 # ── 3. FINS ──────────────────────────────────────────────────────────────────
+FINS_TEST = [
+    ("ceddos", "Fin 1 · Ceddos (avec la Lame)", dict(faction="ceddos", lame=True, refus=False, ibou=False)),
+    ("ceddos_sans", "Fin 1 · Ceddos SANS la Lame (doit être refusée)", dict(faction="ceddos", lame=False, refus=False, ibou=False)),
+    ("marabouts", "Fin 2 · Marabouts (prière)", dict(faction="marabouts", lame=False, refus=False, ibou=False)),
+    ("sans_nom", "Fin 3 · Sans-nom (réconciliation)", dict(faction="sans_nom", lame=False, refus=False, ibou=False)),
+    ("pacte", "Fin 4 · Pacte (trois refus, Ibou libéré)", dict(faction=None, lame=False, refus=True, ibou=True)),
+    ("seul", "Fin 5 · Damel seul (voie libre + Lame)", dict(faction=None, lame=True, refus=True, ibou=False)),
+]
+
+
 def menu_fin_test(mem):
-    sc = {}
-    sc["faction"] = choisir("Faction du joueur", [(None, "Aucune (voie libre)"), ("ceddos", "Ceddos"),
-                                                  ("marabouts", "Marabouts"), ("sans_nom", "Sans-nom")])
-    sc["refus"] = oui("A refusé les trois camps ?", sc["faction"] is None)
-    sc["items"] = oui("Possède les 3 gris-gris + la lettre scellée ?", True)
-    sc["lame"] = oui("Possède et équipe la Lame de l'Ancêtre ?", False)
-    sc["ibou"] = oui("Ibou libéré et Confiant (condition du Pacte) ?", True)
-    profil = profil_personnage("TON PERSONNAGE", True)
-    p, ctx = nouvel_etat(profil)
-    monde, inv, j, gq, gpnj = ctx
-    p.acte = 3
-    p.faction = sc["faction"]
-    p.factions_refusees = {"ceddos", "marabouts", "sans_nom"} if sc["refus"] else (
-        {"ceddos", "marabouts", "sans_nom"} - {sc["faction"]} if sc["faction"] else set())
-    if sc["items"]:
+    sc = mem.setdefault("fin", {"classe": "Ceddo", "moment": "jour"})
+    def e_fin(s):
+        r = choisir("Quelle fin tester ?", [(k, lib) for k, lib, _ in FINS_TEST])
+        if r is not BACK:
+            s["fin"] = r
+        return r
+    if not assistant([e_fin, etape_classe], sc):
+        return
+    while True:
+        cfg = next(c for k, _, c in FINS_TEST if k == sc["fin"])
+        r = lire("[Entrée] lancer · [f] autre fin · [k] classe · [0] menu :", "")
+        if r == "0":
+            return
+        if r.lower() == "f":
+            e_fin(sc)
+            continue
+        if r.lower() == "k":
+            etape_classe(sc)
+            continue
+        p, ctx = nouvel_etat(sc, zone="sanctuaire_sokhna")
+        monde, inv, j, gq, gpnj = ctx
+        p.acte = 3
+        p.faction = cfg["faction"]
+        tous = {"ceddos", "marabouts", "sans_nom"}
+        p.factions_refusees = tous if cfg["refus"] else (tous - {cfg["faction"]} if cfg["faction"] else set())
         for c in ("gris_gris_1", "gris_gris_2", "gris_gris_3", "lettre_scellee"):
             inv.ajouter(c)
-    if sc["lame"]:
-        inv.ajouter("lame_ibou")
-        inv.equiper("lame_ibou")
-    if sc["ibou"]:
-        gpnj.pnj["prisonnier_ibou"].relation = "Confiant"
-        gq.activer_quete("liberer_ibou", silencieux=True)
-        gq.quetes_actives["liberer_ibou"]["statut"] = "terminée"
-    for q in ("acte3_samba", "acte3_marabout", "acte3_reconciliation", "acte3_ceddo"):
-        gq.activer_quete(q, silencieux=True)
-    p.zone_actuelle = "sanctuaire_sokhna"
-    from jeu import scene_finale
-    try:
-        scene_finale(p, *ctx)
-    except EOFError:
-        return
-    except Exception:
-        print("\033[31m" + traceback.format_exc() + RESET)
-    print(f"\n■ Fin atteinte : {getattr(p, '_fin', None)}")
+        if cfg["lame"]:
+            inv.ajouter("lame_ibou")
+            inv.equiper("lame_ibou")
+        if cfg["ibou"]:
+            gpnj.pnj["prisonnier_ibou"].relation = "Confiant"
+            gq.activer_quete("liberer_ibou", silencieux=True)
+            gq.quetes_actives["liberer_ibou"]["statut"] = "terminée"
+        for q in ("acte3_samba", "acte3_marabout", "acte3_reconciliation", "acte3_ceddo"):
+            gq.activer_quete(q, silencieux=True)
+        p.pv_max = p.pv = 200
+        p.stats["FOR"] = 20
+        from jeu import scene_finale
+        dans_le_fil_du_jeu(lambda: scene_finale(p, *ctx))
+        print(f"\n■ Fin atteinte : {getattr(p, '_fin', None)}")
 
 
 # ── 4. DÉPART LIBRE ──────────────────────────────────────────────────────────
+ETATS_BESOINS = [
+    ("frais", "Frais (0 / 0 / 0)", dict(fatigue=0, faim=0, soif=0)),
+    ("gene", "Gêné (55 / 55 / 55)", dict(fatigue=55, faim=55, soif=55)),
+    ("critique", "Critique (80 / 80 / 80)", dict(fatigue=80, faim=80, soif=80)),
+    ("limite", "À la limite de l'effondrement (97 / 60 / 60)", dict(fatigue=97, faim=60, soif=60)),
+]
+
+
 def menu_depart_libre(mem):
     from monde import Monde
     zones = list(Monde().zones)
-    profil = profil_personnage("TON PERSONNAGE", True)
-    profil["zone"] = choisir("Zone de départ", [(z, z) for z in zones], colonnes=3)
-    profil["heure"] = nombre("Heure (0-23)", 8, 0, 23)
-    profil["fatigue"] = nombre("Fatigue (0-100)", 10, 0, 100)
-    profil["faim"] = nombre("Faim (0-100)", 15, 0, 100)
-    profil["soif"] = nombre("Soif (0-100)", 0, 0, 100)
-    objets = lire("Objets à ajouter (clés séparées par des espaces, ex: potion_soin pain_mil lame_ibou) :", "")
-    profil["objets"] = objets.split() if objets else []
-    p, ctx = nouvel_etat(profil)
-    p.acte = nombre("Acte (1-3)", 1, 1, 3)
+    sc = mem.setdefault("libre", {"classe": "Ceddo", "moment": "jour", "zone": "palais_royal", "besoins": "frais"})
+    def e_zone(s):
+        r = choisir("Zone de départ", [(z, z) for z in zones], zones.index(s["zone"]), 3)
+        if r is not BACK:
+            s["zone"] = r
+        return r
+    def e_besoins(s):
+        r = choisir("Besoins au départ", [(k, l) for k, l, _ in ETATS_BESOINS])
+        if r is not BACK:
+            s["besoins"] = r
+        return r
+    if not assistant([etape_classe, e_zone, etape_jour_nuit, e_besoins], sc):
+        return
+    extra = next(d for k, _, d in ETATS_BESOINS if k == sc["besoins"])
+    p, ctx = nouvel_etat(sc, zone=sc["zone"], extra=extra)
     from jeu import boucle_jeu
-    print("\n(Tape QUITTER pour revenir ici.)")
-    try:
-        boucle_jeu(p, *ctx)
-    except (EOFError, SystemExit):
-        pass
-    except Exception:
-        print("\033[31m" + traceback.format_exc() + RESET)
+    print("\n(Tape QUITTER pour revenir au menu ; réponds N à « sauvegarder ».)")
+    dans_le_fil_du_jeu(lambda: boucle_jeu(p, *ctx))
 
 
 def main():
     mem = {}
     _proteger_sauvegarde()
-    print("\n════════ BANC DE TEST DAMEL ════════")
+    print("\n════════ BANC DE TEST DAMEL ════════" + ("  (mode rapide)" if RAPIDE else ""))
     while True:
         choix = choisir("MENU PRINCIPAL", [
-            ("combat", "Combats (tous les ennemis, toutes les classes)"),
-            ("dialogue", "Dialogues (PNJ, relation, conditions)"),
-            ("fin", "Les 5 fins du sanctuaire"),
-            ("libre", "Départ libre : le vrai jeu depuis un état choisi"),
-            ("quitter", "Quitter"),
-        ])
-        if choix == "quitter":
+            ("combat", "Combats"), ("dialogue", "Dialogues"),
+            ("fin", "Les fins du sanctuaire"), ("libre", "Départ libre dans le vrai jeu"),
+            ("quitter", "Quitter")], 0)
+        if choix in ("quitter", BACK):
             return
         try:
             {"combat": menu_combat_test, "dialogue": menu_dialogue_test,
              "fin": menu_fin_test, "libre": menu_depart_libre}[choix](mem)
         except SystemExit:
             return
-        except EOFError:
-            pass
 
 
 if __name__ == "__main__":
