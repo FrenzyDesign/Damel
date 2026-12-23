@@ -313,7 +313,8 @@ def decrire_attaque_joueur(degats, nom_cible, inefficace=False, arme=False):
             return f"Tes poings atteignent {nom_cible}. Un coup sec, bien placé."
         if arme is False:
             return f"Ton arme touche {nom_cible}. Une entaille nette."
-        return f"Ton {arme[0].lower() + arme[1:]} atteint {nom_cible} de plein fouet."
+        fem = arme.split()[0].lower() in ("lance", "lame", "serpe")
+        return f"{'Ta' if fem else 'Ton'} {arme[0].lower() + arme[1:]} atteint {nom_cible} de plein fouet."
     elif degats > 0:
         return f"Tu touches {nom_cible} — blessure légère."
     else:

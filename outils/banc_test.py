@@ -270,6 +270,17 @@ def regler_perso_pour(p, inv, monstre, puissance):
     p.stats["FOR"] = force
     for _ in range(potions):
         inv.ajouter("potion_soin")
+    # arme adaptée au niveau ET capable d'atteindre l'ennemi (esprits : glaive sacré ; Sokhna : lame)
+    type_m = monstre.get("type", "humain")
+    if type_m == "sokhna":
+        arme = "lame_ibou"
+    elif type_m in ("rab", "esprit"):
+        arme = "glaive_rab"
+    else:
+        arme = {"minable": "serpe_guerisseur", "faible": "sabre_garde"}.get(puissance, "lance_ceddo")
+    inv.ajouter(arme)
+    inv.equiper(arme)
+    return inv.catalogue[arme]["nom"]
 
 
 def menu_combat_test(mem):
@@ -304,7 +315,8 @@ def menu_combat_test(mem):
             fn(sc)
             continue
         p, ctx = nouvel_etat(sc)
-        regler_perso_pour(p, ctx[1], m, sc["puissance"])
+        arme = regler_perso_pour(p, ctx[1], m, sc["puissance"])
+        print(f"   Arme équipée : {arme}")
         print(f"   Ton perso : {p.pv}/{p.pv_max} PV, FOR {p.stats['FOR']}, {sum(1 for o in ctx[1].objets if 'potion' in o['nom'].lower())} potion(s)")
         pv0 = p.pv
         res = dans_le_fil_du_jeu(_lancer_combat, p, ctx, sc["cle"])
