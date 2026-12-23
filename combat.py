@@ -67,6 +67,9 @@ PROBA_FUITE = {
 }
 
 # ── Probabilité de double combat (ennemi supplémentaire après victoire) ───────
+# Ennemis dont la seconde vague est OBLIGATOIRE (Guerrier/Damel) : l'Exécuteur se relève toujours.
+SECONDE_VAGUE_OBLIGATOIRE = {"executeur_guilde"}
+
 PROBA_DOUBLE = {
     "Initié":   0.0,
     "Guerrier": 0.12,
@@ -690,7 +693,9 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
 
     # Seconde vague décidée d'avance (Guerrier/Damel) : le combat CONTINUE, sans intro ni coupure de musique.
     seconde_vague = (diff in ("Guerrier", "Damel") and type_monstre != "sokhna" and not duel
-                     and not fuite_impossible and random.random() < PROBA_DOUBLE.get(diff, 0.0))
+                     and not fuite_impossible
+                     and (cle_monstre in SECONDE_VAGUE_OBLIGATOIRE
+                          or random.random() < PROBA_DOUBLE.get(diff, 0.0)))
     vaincus_en_plus = 0
 
     def _vague_suivante():

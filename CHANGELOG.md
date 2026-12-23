@@ -10,6 +10,7 @@
 # Lot « Combats : seconde vague, duel, équipement, musiques de boss »
 - **Seconde vague** (Guerrier/Damel) : le combat continue sans intro ni coupure de musique. Humains : « se relève, plus furieux » (PV max ×2, dégâts +40 %). Autres : « Un autre ennemi surgit de l'ombre ! ». Butin/XP de chaque ennemi abattu.
 - **Duel d'honneur** : objets interdits, fuite impossible (affiché dans le menu). Ceddo à mains nues : Gaañ (poing lourd ×1,5, 2 usages) et Mbott (saisie ×2, 1 usage, 40 % d'étourdir) à la place de Dagg/Rey.
+- **Exécuteur de la Guilde** : seconde vague obligatoire (Guerrier/Damel), il se relève toujours.
 - **Ceddo** : Dagg ×1,5 (2 usages), Rey ×2 (1 usage).
 - **Changer d'arme en plein combat** : « Utiliser / équiper un objet » (prend le tour), interdit en duel.
 - Barres de PV alignées sur le nom le plus long ; « 1 dégât » au singulier.
