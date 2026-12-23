@@ -28,6 +28,7 @@ os.chdir(RACINE)
 # Vitesse du texte : par défaut celle de ton jeu (reglages.json, commande VITESSE). Pour forcer :
 #   --rapide / --normale / --lecture / --instantane   ·   --sec : aucune pause du tout
 RAPIDE = "--sec" in sys.argv
+SAUT = "--sans-saut" not in sys.argv      # une touche saute les pauses (désactivable : --sans-saut)
 VITESSE = next((n for n, f in (("lecture", "--lecture"), ("normale", "--normale"), ("rapide", "--rapide"),
                                ("instantanée", "--instantane")) if f in sys.argv), None)
 if RAPIDE:
@@ -41,6 +42,8 @@ BACK = object()          # « revenir en arrière »
 
 def _touche_pressee():
     """True si le joueur a appuyé sur une touche (Windows : n'importe laquelle ; ailleurs : Entrée)."""
+    if not SAUT:
+        return False
     try:
         import msvcrt
         if msvcrt.kbhit():
@@ -66,8 +69,12 @@ class InterfaceConsole:
     et une touche quelconque saute les pauses, comme dans la vraie fenêtre)."""
     root = None
 
+    _t_ecrit = 0.0
+
     @property
     def _skip(self):                 # lu par ui._attendre à chaque pas de pause
+        if time.time() - self._t_ecrit < 0.15:       # chaque ligne reste au moins un instant à l'écran
+            return False
         return _touche_pressee()
 
     @_skip.setter
@@ -75,6 +82,7 @@ class InterfaceConsole:
         pass
 
     def ecrire(self, texte, couleur=None, tag=None, **k):
+        self._t_ecrit = time.time()
         if "\x1e" in texte or "\x1f" in texte:      # ligne multicolore
             morceaux = [m.split("\x1f", 1) if "\x1f" in m else [tag or "blanc", m] for m in texte.split("\x1e")]
             print("".join(ANSI.get(t, "") + s + RESET for t, s in morceaux), flush=True)
@@ -579,17 +587,28 @@ def _regler_vitesse():
 
 
 def main():
+    global SAUT
     mem = {}
     _proteger_sauvegarde()
     _regler_vitesse()
     print("\n════════ BANC DE TEST DAMEL ════════" + ("  (sans aucune pause)" if RAPIDE else "  (vitesse " + (VITESSE or __import__("ui").nom_vitesse()) + (")" if VITESSE else " : celle de ton jeu)")))
     while True:
+        import ui
         choix = choisir("MENU PRINCIPAL", [
             ("combat", "Combats"), ("dialogue", "Dialogues"),
             ("fin", "Les fins du sanctuaire"), ("libre", "Départ libre dans le vrai jeu"),
+            ("vitesse", f"Vitesse du texte : {ui.nom_vitesse()}  (changer)"),
+            ("saut", f"Une touche saute les pauses : {'OUI' if SAUT else 'NON'}  (changer)"),
             ("quitter", "Quitter")], 0)
         if choix in ("quitter", BACK):
             return
+        if choix == "vitesse":
+            niveaux = [n for n, _ in ui._NIVEAUX_VITESSE]
+            ui.VITESSE_TEXTE = dict(ui._NIVEAUX_VITESSE)[niveaux[(niveaux.index(ui.nom_vitesse()) + 1) % len(niveaux)]]
+            continue
+        if choix == "saut":
+            SAUT = not SAUT
+            continue
         try:
             {"combat": menu_combat_test, "dialogue": menu_dialogue_test,
              "fin": menu_fin_test, "libre": menu_depart_libre}[choix](mem)
