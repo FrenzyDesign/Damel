@@ -4,7 +4,7 @@ BANC DE TEST DE DAMEL — hors jeu, dans le terminal de VS Code.
 Lancer :   python outils/banc_test.py        (depuis la racine du dépôt)
 
 Rien ici n'est inclus dans l'exe et ta sauvegarde n'est jamais touchée.
-À chaque choix : 0 = revenir en arrière.   Texte : mêmes pauses que le jeu ;
+À chaque choix : 0 = revenir en arrière.   Texte : mêmes pauses que le jeu, et une touche quelconque les saute (Windows) ;
 ajoute  --rapide  pour tout afficher d'un coup :  python outils/banc_test.py --rapide
 
   1. COMBAT   : ennemi + classe + puissance du perso (minable … écrasant) + jour/nuit
@@ -31,10 +31,40 @@ RESET = "\033[0m"
 BACK = object()          # « revenir en arrière »
 
 
+def _touche_pressee():
+    """True si le joueur a appuyé sur une touche (Windows : n'importe laquelle ; ailleurs : Entrée)."""
+    try:
+        import msvcrt
+        if msvcrt.kbhit():
+            while msvcrt.kbhit():
+                msvcrt.getwch()
+            return True
+        return False
+    except ImportError:
+        pass
+    try:
+        if sys.stdin.isatty():
+            import select
+            if select.select([sys.stdin], [], [], 0)[0]:
+                sys.stdin.readline()
+                return True
+    except Exception:
+        pass
+    return False
+
+
 class InterfaceConsole:
-    """Ce que le jeu demande à la fenêtre Tk, ici dans le terminal (avec flush et machine à écrire)."""
+    """Ce que le jeu demande à la fenêtre Tk, ici dans le terminal (flush, machine à écrire,
+    et une touche quelconque saute les pauses, comme dans la vraie fenêtre)."""
     root = None
-    _skip = False
+
+    @property
+    def _skip(self):                 # lu par ui._attendre à chaque pas de pause
+        return _touche_pressee()
+
+    @_skip.setter
+    def _skip(self, valeur):
+        pass
 
     def ecrire(self, texte, couleur=None, tag=None, **k):
         if "\x1e" in texte or "\x1f" in texte:      # ligne multicolore
@@ -48,7 +78,10 @@ class InterfaceConsole:
             return self.ecrire(texte, tag=tag)
         pas = (duree / len(texte)) if duree else (delai or 0.02)
         sys.stdout.write(ANSI.get(tag, ""))
-        for c in texte:
+        for i, c in enumerate(texte):
+            if _touche_pressee():                      # touche = tout afficher d'un coup
+                sys.stdout.write(texte[i:])
+                break
             sys.stdout.write(c)
             sys.stdout.flush()
             time.sleep(min(pas, 0.05))
@@ -56,6 +89,10 @@ class InterfaceConsole:
         sys.stdout.flush()
 
     def obtenir_commande(self, prompt="> "):
+        try:
+            _touche_pressee()                          # vide les touches tapées pendant l'animation
+        except Exception:
+            pass
         try:
             return input(ANSI["cyan"] + prompt + RESET)
         except (EOFError, KeyboardInterrupt):
