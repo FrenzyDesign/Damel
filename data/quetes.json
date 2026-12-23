@@ -6,23 +6,28 @@
     "objectifs": [
       {
         "texte": "Interroger le Commandant Ibrahima",
-        "complete": false
+        "complete": false,
+        "etape": 1
       },
       {
         "texte": "Interroger la Servante Rokhaya",
-        "complete": false
+        "complete": false,
+        "etape": 1
       },
       {
         "texte": "Examiner la scène de crime",
-        "complete": false
+        "complete": false,
+        "etape": 2
       },
       {
         "texte": "Parler à Samba Laobé",
-        "complete": false
+        "complete": false,
+        "etape": 2
       },
       {
         "texte": "Donner à manger à Ibou et obtenir son témoignage",
-        "complete": false
+        "complete": false,
+        "etape": 3
       }
     ],
     "recompense_xp": 200,
@@ -47,7 +52,8 @@
       }
     ],
     "recompense_xp": 300,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "trouver_gris_gris": {
     "nom": "Récupérer les trois gris-gris",
@@ -77,19 +83,23 @@
     "objectifs": [
       {
         "texte": "Rencontrer Demba Watt",
-        "complete": false
+        "complete": false,
+        "etape": 2
       },
       {
         "texte": "Rencontrer Thierno Kounta",
-        "complete": false
+        "complete": false,
+        "etape": 3
       },
       {
         "texte": "Rencontrer Ndéye Fatou",
-        "complete": false
+        "complete": false,
+        "etape": 1
       },
       {
-        "texte": "Choisir une faction (ou les refuser toutes)",
-        "complete": false
+        "texte": "Choisir une faction",
+        "complete": false,
+        "etape": 4
       }
     ],
     "recompense_xp": 100,
@@ -114,7 +124,8 @@
       }
     ],
     "recompense_xp": 1000,
-    "recompense_or": 100
+    "recompense_or": 100,
+    "lineaire": true
   },
   "acte3_marabout": {
     "nom": "La Voie de la Foi",
@@ -135,7 +146,8 @@
       }
     ],
     "recompense_xp": 1000,
-    "recompense_or": 100
+    "recompense_or": 100,
+    "lineaire": true
   },
   "acte3_samba": {
     "nom": "La Parole du Griot",
@@ -156,7 +168,8 @@
       }
     ],
     "recompense_xp": 1000,
-    "recompense_or": 100
+    "recompense_or": 100,
+    "lineaire": true
   },
   "acte3_reconciliation": {
     "nom": "Le Règne de Ndéye Fatou",
@@ -181,7 +194,8 @@
       }
     ],
     "recompense_xp": 1500,
-    "recompense_or": 200
+    "recompense_or": 200,
+    "lineaire": true
   },
   "nourrir_ibou": {
     "nom": "Un prisonnier affamé",
@@ -206,7 +220,8 @@
       }
     ],
     "recompense_xp": 100,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "liberer_ibou": {
     "nom": "La liberté d'Ibou",
@@ -227,7 +242,8 @@
       }
     ],
     "recompense_xp": 150,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "forger_arme_rab": {
     "nom": "Le Glaive sacré",
@@ -252,7 +268,8 @@
       }
     ],
     "recompense_xp": 300,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "forger_lame_ancetre": {
     "nom": "La Lame de l'Ancêtre",
@@ -273,7 +290,8 @@
       }
     ],
     "recompense_xp": 400,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "contrats_marche": {
     "nom": "Menus services",
@@ -290,7 +308,8 @@
       }
     ],
     "recompense_xp": 80,
-    "recompense_or": 30
+    "recompense_or": 30,
+    "lineaire": true
   },
   "lore_cayor_1": {
     "nom": "La mémoire du Cayor — I",
@@ -307,7 +326,8 @@
       }
     ],
     "recompense_xp": 80,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "lore_cayor_2": {
     "nom": "La mémoire du Cayor — II",
@@ -324,7 +344,8 @@
       }
     ],
     "recompense_xp": 100,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "lore_cayor_3": {
     "nom": "La mémoire du Cayor — III",
@@ -341,7 +362,8 @@
       }
     ],
     "recompense_xp": 120,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "apprehender_suspect": {
     "nom": "Appréhender le suspect",
@@ -366,7 +388,8 @@
       }
     ],
     "recompense_xp": 150,
-    "recompense_or": 20
+    "recompense_or": 20,
+    "lineaire": true
   },
   "courses_marche": {
     "nom": "Les courses de Kofi",
@@ -387,7 +410,8 @@
       }
     ],
     "recompense_xp": 50,
-    "recompense_or": 20
+    "recompense_or": 20,
+    "lineaire": true
   },
   "escorte_baye_ibou": {
     "nom": "Escorte du marchand Baye Ibou",
@@ -408,7 +432,8 @@
       }
     ],
     "recompense_xp": 180,
-    "recompense_or": 60
+    "recompense_or": 60,
+    "lineaire": true
   },
   "objets_perdus": {
     "nom": "Objets perdus",
@@ -429,7 +454,8 @@
       }
     ],
     "recompense_xp": 60,
-    "recompense_or": 25
+    "recompense_or": 25,
+    "lineaire": true
   },
   "relique_forgeron": {
     "nom": "La relique du forgeron",
@@ -450,7 +476,8 @@
       }
     ],
     "recompense_xp": 150,
-    "recompense_or": 45
+    "recompense_or": 45,
+    "lineaire": true
   },
   "rumeurs_port": {
     "nom": "Rumeurs au port",
@@ -471,7 +498,8 @@
       }
     ],
     "recompense_xp": 100,
-    "recompense_or": 35
+    "recompense_or": 35,
+    "lineaire": true
   },
   "preuve_ndeye": {
     "nom": "Prouver ta valeur à Ndéye Fatou",
@@ -488,7 +516,8 @@
       }
     ],
     "recompense_xp": 100,
-    "recompense_or": 0
+    "recompense_or": 0,
+    "lineaire": true
   },
   "remonter_a_sokhna": {
     "nom": "Remonter jusqu'à celle qu'on ne nomme pas",

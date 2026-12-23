@@ -43,12 +43,22 @@ class Personnage:
     }
 
     TRAITS_CLASSE = {
-        "Ceddo":         ("20 PV, d10 · Fit (coup double), Jëm (charge) · Ngor : +50 % de dégâts sous 30 % de PV", "Marabouts et Thierno Kounta hostiles"),
+        "Ceddo":         ("20 PV, d10 · Dagg (coup double), Rey (charge) · Ngor : +50 % de dégâts sous 30 % de PV", "Marabouts et Thierno Kounta hostiles"),
         "Gaïndé":        ("20 PV, d10 · Simb (bond x2), Khirou (rugissement) · Jàmbaar : +1 dégât", "Peu de moyens de persuasion"),
-        "Griot":         ("Woy (chant qui soigne), Kagn (moquerie qui paralyse) · Waxtaan : dialogues de griot", "Moins de PV (16, d8)"),
-        "Marabout":      ("Safara (sacré ou soin), Ñaan (protection) · Baraka : soins +25 %", "Demba Watt hostile"),
+        "Griot":         ("Tagg (louange qui soigne), Xas (parole qui blesse selon l'ennemi) · Waxtaan : dialogues de griot", "Moins de PV (16, d8)"),
+        "Marabout":      ("Safara (sacré ou soin), Ñaan (protection) · Baraka : soins +25 %", "Demba Watt et les Ceddos hostiles"),
         "Tëgg":          ("Door (frappe de forge), Weñ (lame chauffée +3) · Dëgër : -1 dégât reçu", "Une seule frappe de forge par combat"),
         "Borom Xam-Xam": ("Garab (soin), Setlou (affaiblit l'ennemi) · Gëstu : meilleur flair pour les indices", "Le plus fragile (12 PV, d6)"),
+    }
+
+    # Équipement de départ de chaque classe : (arme, [autres objets])
+    KITS = {
+        "Ceddo":         ("sabre_garde",       ["potion_soin"]),
+        "Griot":         ("xalam",             ["potion_soin"]),
+        "Marabout":      ("baton_marabout",    ["potion_soin"]),
+        "Borom Xam-Xam": ("serpe_guerisseur",  ["herbes_medicinales", "potion_soin", "potion_soin"]),
+        "Gaïndé":        ("lance_gainde",      ["potion_soin"]),
+        "Tëgg":          ("marteau_forge",     ["potion_soin"]),
     }
 
     PV_BASE = {
@@ -99,10 +109,13 @@ class Personnage:
         self._or_pieces = 10
         self.faction = None
         self.acte = 1
-        self.jour = 1
+        self.minutes = 8 * 60          # Jour 1, 08h00 (minutes depuis minuit du jour 1)
+        self.fatigue = 10.0            # besoins : 0 (bien) à 100 (effondrement)
+        self.faim = 15.0
+        self.soif = 15.0
+        self._niveau_besoin = {"fatigue": 0, "faim": 0, "soif": 0}
         self.compte_actif = False
         self.factions_refusees = set()
-        self.pas_du_jour = 0
         self.evenements_jours = []
         self.objets_examines = set()
         self.amulette_identifiee = False
@@ -115,6 +128,14 @@ class Personnage:
         self.pv_max = self.calculer_pv_max()
         self.pv = self.pv_max
     
+    @property
+    def jour(self):
+        return self.minutes // 1440 + 1
+
+    @jour.setter
+    def jour(self, v):                  # anciennes sauvegardes : on reprend à 08h00 du jour indiqué
+        self.minutes = (max(1, int(v)) - 1) * 1440 + 8 * 60
+
     def appliquer_bonus_race(self):
         bonus = self.BONUS_RACE.get(self.race, {})
         for stat, valeur in bonus.items():

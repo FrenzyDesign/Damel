@@ -46,7 +46,9 @@
     },
     "presents": [
       "Thierno Kounta",
-      "Mourtada"
+      "Mourtada",
+      "Serigne Modou",
+      "Talibé Moussa"
     ],
     "objets": [],
     "ennemis": [],
@@ -64,7 +66,9 @@
     },
     "presents": [
       "Demba Watt",
-      "Noble Amadou"
+      "Noble Amadou",
+      "Capitaine Ngagne Sarr",
+      "Biram Seck"
     ],
     "objets": [],
     "ennemis": [],
@@ -145,7 +149,9 @@
       "est": "place_marche"
     },
     "presents": [
-      "Aubergiste Mariama"
+      "Aubergiste Mariama",
+      "Awa Gueye",
+      "Khady Mbaye"
     ],
     "objets": [
       "carnet_comptes"

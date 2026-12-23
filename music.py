@@ -82,13 +82,13 @@ MUSIQUES = {
     "nature":    "nature.mp3",   # Route Thiès, Forêt, Hautes Terres, Fleuve
     "mer":       "mer.mp3",      # Port, Village Lébou, Falaises
     "sanctuaire":"sanctuaire.mp3", # Sanctuaire de Sokhna
-    "intro_sombre": "intro_sombre.mp3",  # Prologue : lamentation sombre
+    "sombre": "sombre.mp3",  # Prologue + Palais royal
     "scene_mort":   "scene_mort.mp3",    # Prologue : montée jusqu'au coup (à 10 s)
 }
 
 # Mapping zone → musique
 MUSIQUE_PAR_ZONE = {
-    "palais_royal":       "ville",
+    "palais_royal":       "sombre",
     "quartier_nobles":    "ville",
     "quartier_forgerons": "ville",
     "place_marche":       "ville",
@@ -134,7 +134,7 @@ SONS = {
 _sons_charges = {}
 _musique_actuelle = None
 _musique_zone = "menu"      # musique de la zone où se trouve le joueur
-_MUSIQUES_DE_ZONE = {"ville", "tension", "nature", "mer", "sanctuaire"}
+_MUSIQUES_DE_ZONE = {"ville", "tension", "nature", "mer", "sanctuaire", "sombre"}
 
 
 # ── Musique de fond ────────────────────────────────────────────────────────
@@ -205,9 +205,7 @@ def _charger_son(cle):
         return None
     import pygame
     if cle not in _sons_charges:
-        nom = SONS.get(cle)
-        if not nom:
-            return None
+        nom = SONS.get(cle) or f"{cle}.wav"      # tout fichier de sounds/ est utilisable par son nom
         chemin = _chemin_son(nom)   # calculé ici, pas à l'import
         if os.path.exists(chemin):
             try:
@@ -247,3 +245,29 @@ def musique_de_zone(cle_zone):
 def reprendre_musique_zone():
     """À appeler en sortie de combat : remet la musique du lieu."""
     jouer_musique(_musique_zone)
+
+
+# ── Variantes aléatoires : voix_homme_grave -> voix_homme_grave_1..N ────────
+_variantes = {}
+
+def variantes(prefixe):
+    if prefixe not in _variantes:
+        import re
+        try:
+            noms = os.listdir(os.path.join(_base(), "sounds"))
+        except OSError:
+            noms = []
+        motif = re.compile(re.escape(prefixe) + r"(_\d+)?\.wav$")
+        _variantes[prefixe] = sorted(n[:-4] for n in noms if motif.fullmatch(n))
+    return _variantes[prefixe]
+
+def jouer_son_alea(prefixe, volume=0.7, canal=None):
+    """Joue au hasard une variante du préfixe (ou le fichier du même nom). Silence si absent."""
+    import random
+    v = variantes(prefixe)
+    if not v:
+        return
+    if canal is None:
+        jouer_son(random.choice(v), volume)
+    else:
+        jouer_son_canal(random.choice(v), canal, volume)

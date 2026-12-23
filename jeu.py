@@ -1,7 +1,7 @@
 from colorama import Fore
 from ui import (afficher_lent, afficher_message, afficher_separateur,
                 afficher_titre, effacer_ecran, demander_commande, afficher_aide, pause,
-                afficher_rapide)
+                afficher_rapide, afficher_segments)
 from personnage import Personnage
 from monde import Monde
 from inventaire import Inventaire
@@ -35,6 +35,7 @@ COMMANDES = {
     "carte": "carte", "m": "carte",
     "vitesse": "vitesse",
     "repos": "repos", "dormir": "repos",
+    "boire": "boire", "manger": "manger", "besoins": "besoins", "etat": "besoins", "état": "besoins",
     "forger": "forger",
     "factions": "factions", "faction": "factions",
     "copier": "copier",
@@ -87,6 +88,7 @@ def lier_session(personnage, monde, inventaire, journal, gq, gpnj):
         afficher_message("  [ Escorte échouée — tu peux la reprendre auprès de Baye Ibou, au Marché ]", Fore.RED)
     personnage._echec_escorte = _echec_escorte
     personnage._inventaire = inventaire
+    personnage._gpnj = gpnj
     try:
         inventaire.poids_max = 10 + personnage.trait("poids", 0)
     except Exception:
@@ -98,7 +100,7 @@ def lier_session(personnage, monde, inventaire, journal, gq, gpnj):
             itf.etat_dev = lambda: resume_etat(personnage, monde, inventaire, journal, gq, gpnj)
     except Exception:
         pass
-    monde.session = {"inventaire": inventaire, "journal": journal, "gq": gq, "gpnj": gpnj}
+    monde.session = {"inventaire": inventaire, "journal": journal, "gq": gq, "gpnj": gpnj, "personnage": personnage}
 
 def initialiser_jeu(personnage, silencieux=False):
     """silencieux=True : utilisé par le tutoriel (ni quêtes, ni bannière, ni équipement)."""
@@ -116,9 +118,11 @@ def initialiser_jeu(personnage, silencieux=False):
 
     # Équipement de départ : le sabre de garde et une potion (le joueur était de garde)
     _msg = afficher_message
-    inventaire.ajouter("sabre_garde")
-    inventaire.equiper("sabre_garde")
-    inventaire.ajouter("potion_soin")
+    arme_depart, autres = Personnage.KITS.get(personnage.classe, ("sabre_garde", ["potion_soin"]))
+    inventaire.ajouter(arme_depart)
+    inventaire.equiper(arme_depart)
+    for cle in autres:
+        inventaire.ajouter(cle)
 
     gq.activer_quete("enquete_meurtre", silencieux=True)
     gq.activer_quete("choisir_faction", silencieux=True)
@@ -134,7 +138,7 @@ def initialiser_jeu(personnage, silencieux=False):
     afficher_lent("  Tu as sept jours pour trouver le vrai coupable.", Fore.WHITE, delai=0.03)
     afficher_separateur()
     for cle in ("enquete_meurtre", "choisir_faction"):
-        afficher_message(f"[ Nouvelle quête : {gq.quetes_actives[cle]['quete']['nom']} ]", Fore.YELLOW)
+        gq.annoncer_quete(cle)
     afficher_message("  (Tape J pour ton journal, AIDE pour les commandes, CARTE pour la carte.)", Fore.WHITE)
     afficher_message("", Fore.WHITE)
     return (monde, inventaire, journal, gq, gpnj)
@@ -358,6 +362,12 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None):
         zone["presents"] = []
     afficher_message("", Fore.WHITE)
     afficher_separateur()
+    if methode != "armes":      # fin sans combat : Sokhna souffre (le combat joue déjà son propre cri)
+        try:
+            from music import jouer_son
+            jouer_son("detresse_sokhna_2")
+        except Exception:
+            pass
     afficher_lent(f"  ✦ FIN {numero} SUR 5 — {titre} ✦", Fore.YELLOW, delai=0.05)
     afficher_separateur()
     if cle_fin == "seul" and methode in SORT_SOKHNA:
@@ -505,7 +515,18 @@ def traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
     if commande in ("se reposer", "reposer", "se reposer."):
         commande = "repos"
     try:
-        return _executer(commande, personnage, monde, inventaire, journal, gq, gpnj)
+        res = _executer(commande, personnage, monde, inventaire, journal, gq, gpnj)
+        # durée des petites actions (les déplacements, dialogues et combats comptent déjà)
+        mot = commande.split(" ", 1)[0]
+        if mot in ("examiner", "x"):
+            _temps("examiner", personnage, gpnj)
+        elif mot == "prendre":
+            _temps("prendre", personnage, gpnj)
+        # fin du temps imparti, effondrement par la fatigue
+        if res != "quitter":
+            import besoins
+            besoins.traiter(personnage, monde, inventaire, journal, gq, gpnj)
+        return res
     finally:
         # Après chaque commande : objectifs rattrapés, passages d'acte, carte à jour
         gq.synchroniser()
@@ -518,6 +539,55 @@ def traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
                 itf.mettre_a_jour_joueur(personnage, inventaire, monde)
         except Exception:
             pass
+
+
+POINTS_D_EAU = {"palais_royal", "place_marche", "auberge", "mosquee", "quartier_forgerons",
+                "village_lebou", "bords_fleuve", "port_dakar"}
+
+
+def _afficher_besoins(personnage):
+    import besoins
+    afficher_message("", Fore.WHITE)
+    afficher_separateur()
+    afficher_message("  TON ÉTAT", Fore.YELLOW, mode="info")
+    for b in ("fatigue", "faim", "soif"):
+        v = int(getattr(personnage, b, 0))
+        coul = Fore.RED if v >= besoins.CRITIQUE else (Fore.YELLOW if v >= besoins.GENE else Fore.GREEN)
+        pleins = v // 10
+        afficher_segments([(f"  {besoins.NOMS[b]:<8} {v:>3}/100  ", Fore.WHITE), ("■" * pleins, coul),
+                           ("□" * (10 - pleins), Fore.WHITE), (f"  {besoins.libelle(personnage, b)}", coul)], mode="fiche")
+    afficher_message("  (DORMIR à l'auberge, MANGER, BOIRE.)", Fore.YELLOW, mode="info")
+    afficher_separateur()
+
+
+def _boire(personnage, inventaire, gpnj):
+    import besoins
+    if personnage.zone_actuelle in POINTS_D_EAU:
+        afficher_lent("  Tu bois longuement à l'eau fraîche.", Fore.GREEN, delai=0.03)
+        besoins.boire(personnage, 60)
+        _temps("objet", personnage, gpnj, 2)
+        return
+    for cle in ("calebasse_eau",):
+        if inventaire.possede(cle):
+            inventaire.utiliser(cle, personnage)
+            return
+    afficher_message("  Pas d'eau ici, et aucune calebasse dans ton sac.", Fore.RED)
+
+
+def _manger(personnage, inventaire, gpnj):
+    for cle in ("ration_riz", "pain_mil"):
+        if inventaire.possede(cle):
+            inventaire.utiliser(cle, personnage)
+            return
+    afficher_message("  Tu n'as rien à manger. (Mariama et le Marché vendent des vivres.)", Fore.RED)
+
+
+def _temps(action, personnage, gpnj, n=1):
+    try:
+        import temps
+        temps.passer(personnage, action, n, gpnj)
+    except Exception:
+        pass
 
 
 def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
@@ -547,9 +617,8 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 _apres_dialogue(pnj_trouve, personnage, gq, gpnj)
                 zone_d = monde.obtenir_zone(personnage.zone_actuelle) or {}
                 apres = (tuple(zone_d.get("presents", [])), tuple(zone_d.get("objets", [])), personnage.acte)
-                if apres != avant:       # quelque chose a changé : on remontre la zone
-                    afficher_message("", Fore.WHITE)
-                    monde.afficher_zone(personnage.zone_actuelle)
+                afficher_message("", Fore.WHITE)          # après toute conversation : on regarde autour de soi
+                monde.afficher_zone(personnage.zone_actuelle)
             else:
                 afficher_message("  Cette personne n'est pas ici.", Fore.RED)
             return "ok"
@@ -690,11 +759,6 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                     return "ok"
             deplace = monde.se_deplacer(personnage, action, inventaire)
             if deplace:
-                from temps import avancer_temps, temps_ecoule
-                if avancer_temps(personnage, 1):
-                    if temps_ecoule(personnage, monde, inventaire, journal, gq, gpnj) == "recharge":
-                        monde.afficher_zone(personnage.zone_actuelle)
-                    return "ok"
                 if personnage.zone_actuelle == "quartier_forgerons" and gq.est_active("apprehender_suspect"):
                     gq.completer_objectif("apprehender_suspect", 0)
                 if personnage.zone_actuelle == "appartements_damel" and gq.est_active("trouver_document"):
@@ -732,22 +796,32 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             afficher_message(f"  Vitesse du texte : {niveau}. (VITESSE pour changer ; taper une touche affiche le texte d'un coup.)", Fore.GREEN)
 
         case "repos":
-            if personnage.zone_actuelle != "auberge":
-                afficher_message("  Tu ne peux te reposer qu'à l'Auberge de Mbacké.", Fore.RED)
-            elif personnage.pv >= personnage.pv_max:
-                afficher_message("  Mariama : \"Tu as bonne mine, soldat. Pas besoin de repos.\"", Fore.WHITE)
+            import besoins
+            if personnage.zone_actuelle == "auberge":
+                besoins.dormir_auberge(personnage, monde, inventaire, gpnj)
             else:
-                afficher_lent("  Mariama t'installe près du feu avec un bol de thé brûlant.", Fore.WHITE, 0.03)
-                pause(1)
-                personnage.pv = personnage.pv_max
-                from temps import avancer_temps, temps_ecoule, COUT_REPOS
-                if avancer_temps(personnage, COUT_REPOS):
-                    temps_ecoule(personnage, monde, inventaire, journal, gq, gpnj)
-                afficher_lent(f"  Tu te réveilles reposé. PV : {personnage.pv}/{personnage.pv_max}.", Fore.GREEN, 0.03)
-                afficher_message("  (N'oublie pas SAUVEGARDER.)", Fore.YELLOW)
+                afficher_message("  Dormir à la belle étoile est risqué : sommeil moins bon, risque de vol et de mauvaise rencontre.", Fore.YELLOW)
+                afficher_lent("  Camper ici pour 5 heures ? (O/N)", Fore.YELLOW, delai=0.03)
+                if demander_commande().strip().lower() in ("o", "oui"):
+                    res = besoins.dormir_dehors(personnage, monde, inventaire, gpnj, heures=5, volontaire=True,
+                                                journal=journal, gq=gq)
+                    if res in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
+                        pass
+
+        case "boire":
+            import besoins
+            _boire(personnage, inventaire, gpnj)
+
+        case "manger":
+            import besoins
+            _manger(personnage, inventaire, gpnj)
 
         case "forger":
             _forger(personnage, monde, inventaire, journal, gq)
+            _temps("forger", personnage, gpnj)
+
+        case "besoins":
+            _afficher_besoins(personnage)
 
         case "copier":
             from ui import get_interface, MODE_DEV

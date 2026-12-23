@@ -26,6 +26,10 @@ RESTRICTIONS_FACTION = {
 }
 
 
+DUREES_EFFET = {"samba_lore_1": 20, "samba_lore_2": 20, "samba_lore_3": 25,
+                "boutique": 4, "vendre": 4, "boutique_thierno_gratuit": 3, "donner_repas": 4}
+
+
 class PNJ:
     def __init__(self, cle, data):
         self.cle = cle
@@ -37,6 +41,9 @@ class PNJ:
         self.options_utilisees = {}
         self.restriction_classe = data.get("restriction_classe", [])
         self.dialogue_classe_hostile = data.get("dialogue_classe_hostile", {})
+        self.voix = data.get("voix")
+        self.zone_jour = data["zone"]
+        self._gestionnaire = None
 
     def est_hostile_a_classe(self, personnage):
         return personnage.classe in self.restriction_classe
@@ -458,6 +465,17 @@ class PNJ:
         return "ok"
 
     def parler(self, personnage, inventaire, journal, gq, monde=None):
+        import temps
+        if getattr(personnage, "compte_actif", False) and not temps.est_ouvert(self.cle, personnage):
+            h = temps.horaires().get(self.cle, (7, 19))
+            afficher_message(f"  {self.nom} a fermé pour la nuit. (Ouvert de {h[0]}h à {h[1]}h.)", Fore.YELLOW)
+            return
+        try:
+            from music import jouer_son_alea
+            if self.voix:
+                jouer_son_alea(self.voix, 0.8)
+        except Exception:
+            pass
         afficher_separateur()
         afficher_lent(f"  Discussion avec {self.nom}", Fore.YELLOW, delai=0.04)
         afficher_separateur()
@@ -536,6 +554,13 @@ class PNJ:
 
             resultat = self.appliquer_effet(option_choisie, personnage, inventaire, journal, gq, monde)
             self.marquer_option_utilisee(option_choisie, depuis_quete=depuis_quete)
+            try:
+                minutes = option_choisie.get("duree") or DUREES_EFFET.get(option_choisie.get("effet"))
+                if not minutes:
+                    minutes = 2 if len(option_choisie.get("info") or "") > 160 else 1
+                temps.avancer_minutes(personnage, minutes, self._gestionnaire)
+            except Exception:
+                pass
             if option_choisie.get("par_conversation"):
                 self._utilisees_conv.add(option_choisie["texte"])
 
@@ -1241,6 +1266,17 @@ def _refuser_faction(option, personnage, journal, gq):
         personnage.faction = None
         afficher_message("", Fore.WHITE)
         afficher_lent("  Les trois chefs ont entendu ta réponse : tu n'appartiens à personne.", Fore.YELLOW, delai=0.03)
+        afficher_lent("  Tu as choisi la solitude. Ni les Ceddos, ni les Marabouts, ni les Sans-nom ne te tendront plus la main :", Fore.YELLOW, delai=0.03)
+        afficher_lent("  tu t'es mis les trois camps à dos, et chacun s'en souviendra.", Fore.RED, delai=0.03)
+        try:
+            gp = getattr(personnage, "_gpnj", None)
+            if gp is not None:
+                for cle_chef in ("demba_watt", "thierno_kounta", "ndeye_fatou"):
+                    c = gp.pnj.get(cle_chef)
+                    if c is not None:
+                        c.relation = "Méfiant"
+        except Exception:
+            pass
         if journal:
             journal.ajouter_indice("Trois offres refusées — je marche seul. On dit que ceux qui n'appartiennent à personne "
                                    "entendent parfois ce que les autres ne perçoivent pas.", "palais_royal")
@@ -1435,6 +1471,8 @@ class GestionnairePNJ:
         with open(chemin_ressource("data/pnj.json"), encoding="utf-8") as f:
             data = json.load(f)
         self.pnj = {cle: PNJ(cle, info) for cle, info in data.items()}
+        for p in self.pnj.values():
+            p._gestionnaire = self
         self._monde = None
 
     def obtenir_pnj(self, cle):

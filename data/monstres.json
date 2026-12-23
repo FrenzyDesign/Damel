@@ -243,5 +243,66 @@
     "immunites": [],
     "butin": [],
     "duel": true
+  },
+  "bandit": {
+    "nom": "Bandit de grand chemin",
+    "type": "humain",
+    "pv": 14,
+    "pv_max": 14,
+    "defense": 11,
+    "attaque": 5,
+    "degats": 4,
+    "xp": 45,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_8"
+    ],
+    "voleur": true
+  },
+  "hyene": {
+    "nom": "Hyène",
+    "type": "animal",
+    "pv": 12,
+    "pv_max": 12,
+    "defense": 12,
+    "attaque": 6,
+    "degats": 3,
+    "xp": 40,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": []
+  },
+  "chien_errant": {
+    "nom": "Chien errant",
+    "type": "animal",
+    "pv": 9,
+    "pv_max": 9,
+    "defense": 11,
+    "attaque": 5,
+    "degats": 3,
+    "xp": 30,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": []
+  },
+  "soldat_ronde": {
+    "nom": "Soldat de ronde",
+    "type": "humain",
+    "pv": 16,
+    "pv_max": 16,
+    "defense": 12,
+    "attaque": 5,
+    "degats": 3,
+    "xp": 55,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_5"
+    ]
   }
 }

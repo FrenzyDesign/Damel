@@ -133,8 +133,13 @@ def etape_inventaire(personnage, monde, inventaire, journal, gq, gpnj):
     titre_etape("ÉTAPE 4 — TON INVENTAIRE")
 
     # Ajouter un sabre et une potion pour démonstration
-    if not inventaire.possede("sabre_garde"):
-        inventaire.ajouter("sabre_garde")
+    from personnage import Personnage as _P
+    arme_cle = _P.KITS.get(personnage.classe, ("sabre_garde", []))[0]
+    nom_arme = inventaire.catalogue[arme_cle]["nom"]
+    mot = nom_arme.split()[0].lower() if nom_arme.split()[0].lower() not in ("de", "la", "le") else nom_arme.split()[-1].lower()
+    mot = mot.replace("â", "a")
+    if not inventaire.possede(arme_cle):
+        inventaire.ajouter(arme_cle)
     if not inventaire.possede("potion_soin"):
         inventaire.ajouter("potion_soin")
 
@@ -152,20 +157,20 @@ def etape_inventaire(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
 
     # ── ÉQUIPER ────────────────────────────────────────────────────────────
-    afficher_lent("  Tu as un Sabre de garde dans l'inventaire.", Fore.WHITE, delai=0.03)
+    afficher_lent(f"  Tu as : {nom_arme}, ton arme de départ, dans l'inventaire.", Fore.WHITE, delai=0.03)
     afficher_lent("  Tape : EQUIPER [nom ou partie du nom]", Fore.WHITE, delai=0.03)
-    afficher_lent("  Exemple : 'equiper sabre'", Fore.GREEN, delai=0.02)
+    afficher_lent(f"  Exemple : 'equiper {mot}'", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
-    afficher_lent("  ➤ Tape : equiper sabre", Fore.YELLOW, delai=0.04)
+    afficher_lent(f"  ➤ Tape : equiper {mot}", Fore.YELLOW, delai=0.04)
     while True:
         cmd = demander_commande()
         if cmd.startswith("equiper "):
             traiter_commande(cmd, personnage, monde, inventaire, journal, gq, gpnj)
             if inventaire.arme_equipee:
                 break
-        afficher_message("  ✗ Tape : equiper sabre", Fore.RED)
+        afficher_message(f"  ✗ Tape : equiper {mot}", Fore.RED)
     afficher_message("", Fore.WHITE)
-    afficher_lent("  ✓ Le sabre est maintenant ton arme équipée. Ses dégâts s'ajoutent en combat.", Fore.GREEN, delai=0.03)
+    afficher_lent("  ✓ Ton arme est maintenant équipée. Ses dégâts s'ajoutent en combat.", Fore.GREEN, delai=0.03)
     afficher_message("", Fore.WHITE)
 
     # ── LAISSER ────────────────────────────────────────────────────────────
@@ -219,7 +224,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     from combat import (charger_monstre, calculer_degats_joueur, calculer_degats_monstre,
                         decrire_attaque_joueur, decrire_attaque_monstre,
                         appliquer_capacite, afficher_etat_combat, distribuer_butin,
-                        CAPACITES_COMBAT, UTILISATIONS_MAX)
+                        CAPACITES_COMBAT, CAPACITES_SECONDE, UTILISATIONS_MAX)
     try:
         jouer_musique("combat")
     except Exception:
@@ -249,6 +254,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
 
     utilisations = dict(UTILISATIONS_MAX)
     capacite = CAPACITES_COMBAT.get(personnage.classe, "capacite")
+    capacite2 = CAPACITES_SECONDE.get(personnage.classe, "capacite")
 
     # Potion pour l'étape
     if not inventaire.possede("potion_soin"):
@@ -279,7 +285,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     pause(2)
     if monstre["pv"] <= 0:
         monstre["pv"] = 1
-        afficher_lent("  (Le sbire reprend ses esprits pour la suite du tutoriel.)", Fore.YELLOW, delai=0.025)
+        afficher_lent("  (Le sbire revient à la vie pour la suite du tutoriel.)", Fore.YELLOW, delai=0.025)
     _tour_monstre(monstre, personnage)
     if not personnage.est_vivant():
         personnage.pv = 1
@@ -305,17 +311,43 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     appliquer_capacite(personnage, monstre, capacite.lower(), inventaire, utilisations)
     if monstre["pv"] <= 0:
         monstre["pv"] = 1
-        afficher_lent("  (Le sbire reprend ses esprits.)", Fore.YELLOW, delai=0.025)
+        afficher_lent("  (Le sbire revient à la vie.)", Fore.YELLOW, delai=0.025)
     _tour_monstre(monstre, personnage)
     if not personnage.est_vivant():
         personnage.pv = 1
     pause_ok()
 
-    # ─── TOUR 3 : UTILISER UN OBJET PAR NOM ──────────────────────────────
+    # ─── TOUR 3 : SECONDE CAPACITÉ ───────────────────────────────────────
     afficher_etat_combat(personnage, monstre)
     afficher_separateur()
-    afficher_lent("  TOUR 3 — UTILISER UN OBJET", Fore.YELLOW, delai=0.04)
-    afficher_lent("  Choix 4 = Utiliser un consommable. (Le choix 3 est ta seconde capacité.)", Fore.WHITE, delai=0.03)
+    afficher_lent(f"  TOUR 3 — SECONDE CAPACITÉ : {capacite2.upper()}", Fore.YELLOW, delai=0.04)
+    afficher_lent("  Choix 3 = Ta seconde capacité de classe, avec ses propres utilisations.", Fore.WHITE, delai=0.03)
+    afficher_lent(f"  Tu as donc deux techniques : {capacite.upper()} (choix 2) et {capacite2.upper()} (choix 3).", Fore.WHITE, delai=0.02)
+    afficher_message("", Fore.WHITE)
+    afficher_lent(f"  ➤ Tape 3 ou {capacite2.upper()}.", Fore.YELLOW, delai=0.04)
+    while True:
+        cmd = demander_commande()
+        if cmd in ("3", capacite2.lower()):
+            break
+        afficher_message(f"  ✗ Tape 3 ou {capacite2.upper()}.", Fore.RED)
+    try:
+        from music import jouer_son; jouer_son("capacite")
+    except Exception:
+        pass
+    appliquer_capacite(personnage, monstre, capacite2.lower(), inventaire, utilisations)
+    if monstre["pv"] <= 0:
+        monstre["pv"] = 1
+        afficher_lent("  (Le sbire revient à la vie pour la suite du tutoriel.)", Fore.YELLOW, delai=0.025)
+    _tour_monstre(monstre, personnage)
+    if not personnage.est_vivant():
+        personnage.pv = 1
+    pause_ok()
+
+    # ─── TOUR 4 : UTILISER UN OBJET PAR NOM ──────────────────────────────
+    afficher_etat_combat(personnage, monstre)
+    afficher_separateur()
+    afficher_lent("  TOUR 4 — UTILISER UN OBJET", Fore.YELLOW, delai=0.04)
+    afficher_lent("  Choix 4 = Utiliser un consommable. ", Fore.WHITE, delai=0.03)
     afficher_lent("  ✦ NOUVEAU : tape le nom ou une partie du nom !", Fore.YELLOW, delai=0.03)
     afficher_lent("  Exemples : 'potion soin', 'potion', 'soin' — tout fonctionne.", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
@@ -347,10 +379,10 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
         personnage.pv = 1
     pause_ok()
 
-    # ─── TOUR 4 : FUIR ───────────────────────────────────────────────────
+    # ─── TOUR 5 : FUIR ───────────────────────────────────────────────────
     afficher_etat_combat(personnage, monstre)
     afficher_separateur()
-    afficher_lent("  TOUR 4 — FUIR", Fore.YELLOW, delai=0.04)
+    afficher_lent("  TOUR 5 — FUIR", Fore.YELLOW, delai=0.04)
     afficher_lent("  Choix 5 = Tenter de fuir.", Fore.WHITE, delai=0.03)
     if difficulte == "Initié":
         afficher_lent("  En Initié : la fuite est garantie. Tu quittes sans XP ni butin.", Fore.GREEN, delai=0.02)

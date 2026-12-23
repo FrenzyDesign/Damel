@@ -7,16 +7,16 @@ from ui import afficher_statut as afficher_lent, afficher_message, barre_pv, dem
 from utils import chemin_ressource
 
 CAPACITES_COMBAT = {          # première capacité active
-    "Ceddo":         "Fit",
-    "Griot":         "Woy",
+    "Ceddo":         "Dagg",
+    "Griot":         "Tagg",
     "Marabout":      "Safara",
     "Borom Xam-Xam": "Garab",
     "Gaïndé":        "Simb",
     "Tëgg":          "Door",
 }
 CAPACITES_SECONDE = {         # seconde capacité active
-    "Ceddo":         "Jëm",
-    "Griot":         "Kagn",
+    "Ceddo":         "Rey",
+    "Griot":         "Xas",
     "Marabout":      "Ñaan",
     "Borom Xam-Xam": "Setlou",
     "Gaïndé":        "Khirou",
@@ -32,8 +32,8 @@ PASSIVES = {                  # capacité passive (toujours active)
 }
 
 UTILISATIONS_MAX = {
-    "fit": 1, "jëm": 2,
-    "woy": 2, "kagn": 2,
+    "dagg": 1, "rey": 2,
+    "tagg": 2, "xas": 2,
     "safara": 2, "ñaan": 1,
     "garab": 2, "setlou": 1,
     "simb": 2, "khirou": 1,
@@ -104,6 +104,12 @@ def calculer_degats_joueur(personnage, inventaire, type_monstre="humain"):
 
     degats = random.randint(1, de_arme) + personnage.calculer_modificateur(stat)
     degats += getattr(personnage, "_bonus_combat", 0)          # Weñ
+    try:
+        import besoins
+        if besoins.fatigue_critique(personnage):                # épuisé : gestes ralentis
+            degats -= 1
+    except Exception:
+        pass
     if personnage.classe == "Gaïndé":                          # passive Jàmbaar
         degats += 1
     if personnage.classe == "Ceddo" and personnage.pv <= personnage.pv_max * 0.3:   # passive Ngor
@@ -194,6 +200,101 @@ def bruitage(son):
     except Exception:
         pass
 
+
+# (début de combat, ennemi vaincu, joueur vaincu) — None = silence
+_A = ("debut_animal_1", "fin_animal_2", "debut_animal_1")
+_HUM = ("debut_humain_epee", "ecroulement_corps", "defaite_humain")
+SONS_COMBAT = {
+    "lion_foret":       ("debut_animal_3", "fin_lion", "debut_animal_3"),
+    "serpent_venimeux": ("debut_animal_4", None, "debut_animal_4"),
+    "aigle_falaise":    ("debut_aigle", "fin_aigle", "debut_aigle"),
+    "singe_agressif":   ("debut_singe", "ecroulement_corps", "debut_singe"),
+    "loup_garou":       _A,
+    "hyene":            ("debut_animal_2", "fin_animal_2", "debut_animal_2"),
+    "chien_errant":     ("debut_animal_5", "fin_animal_2", "debut_animal_5"),
+    "rab_mauvais":      ("debut_rab", "fin_rab", "debut_rab"),
+    "rab_fleuve":       ("debut_rab", "fin_rab", "debut_rab"),
+    "sbire_guilde":     ("debut_humain_dague", "ecroulement_corps", "defaite_humain"),
+    "homme_main_guilde": ("debut_humain_dague", "ecroulement_corps", "defaite_humain"),
+    "bandit":           ("debut_humain_dague", "ecroulement_corps", "defaite_humain"),
+    "executeur_guilde": ("debut_executeur_guilde", "ecroulement_corps", "defaite_humain"),
+    "duel_demba":       ("debut_duel_poings", "ecroulement_corps", "defaite_humain"),
+    "sokhna_diaw_boss": ("debut_sokhna", "detresse_sokhna", "rire_demon"),
+}
+
+
+def _sons_monstre(cle_monstre, monstre):
+    if cle_monstre in SONS_COMBAT:
+        return SONS_COMBAT[cle_monstre]
+    t = monstre.get("type", "humain")
+    return _A if t == "animal" else (("debut_rab", "fin_rab", "debut_rab") if t in ("rab", "esprit") else _HUM)
+
+
+def _son_attaque(inventaire):
+    """Coup de poing si aucune arme n'est équipée, sinon le son d'arme habituel."""
+    bruitage("coup_poing" if (inventaire is None or inventaire.arme_equipee is None) else "attaque")
+
+
+def _cle_objet(inventaire, objet):
+    for cle, o in inventaire.catalogue.items():
+        if o is objet or o == objet:
+            return cle
+    return None
+
+
+# ── Voleurs (bandits) : ils détroussent en plein combat ───────────────────────
+CHANCE_VOL = {"Initié": 0.15, "Guerrier": 0.25, "Damel": 0.35}
+CHANCE_FUITE_VOLEUR = {"Initié": 0.30, "Guerrier": 0.40, "Damel": 0.50}
+
+
+def _tenter_vol(monstre, personnage, inventaire, diff):
+    """Retourne True si le voleur a détroussé le joueur ce tour-ci."""
+    if random.random() >= CHANCE_VOL.get(diff, 0.25):
+        return False
+    butin = monstre.setdefault("butin_vole", {"or": 0, "objets": []})
+    objets_ok = [o for o in inventaire.objets if not o.get("objet_quete")
+                 and o["nom"] not in (inventaire.arme_equipee, inventaire.armure_equipee)]
+    if personnage.or_pieces > 0 and (not objets_ok or random.random() < 0.6):
+        somme = min(personnage.or_pieces, random.randint(5, 15))
+        personnage.or_pieces -= somme
+        butin["or"] += somme
+        bruitage("gold")
+        afficher_lent(f"  → {monstre['nom']} te délie la bourse : {somme} pièces d'or disparaissent !", Fore.RED, delai=0.025)
+    elif objets_ok:
+        o = random.choice(objets_ok)
+        cle = _cle_objet(inventaire, o)
+        inventaire.objets.remove(o)
+        inventaire.poids_actuel = max(0, inventaire.poids_actuel - o["poids"])
+        butin["objets"].append(cle)
+        bruitage("equip")
+        afficher_lent(f"  → {monstre['nom']} te subtilise : {o['nom']} !", Fore.RED, delai=0.025)
+    else:
+        return False
+    maj_barre_joueur(personnage, inventaire)
+    monstre["a_vole"] = True
+    return True
+
+
+def _rendre_butin(monstre, personnage, inventaire):
+    b = monstre.get("butin_vole")
+    if not b or (not b["or"] and not b["objets"]):
+        return
+    afficher_lent("  Tu récupères ce qu'il t'avait volé.", Fore.GREEN, delai=0.025)
+    if b["or"]:
+        personnage.or_pieces += b["or"]
+        bruitage("gold")
+        afficher_lent(f"  +{b['or']} pièces d'or (reprises).", Fore.YELLOW, delai=0.025)
+    for cle in b["objets"]:
+        if cle:
+            inventaire.ajouter(cle)
+    monstre["butin_vole"] = {"or": 0, "objets": []}
+
+
+def _butin_perdu(monstre):
+    b = monstre.get("butin_vole")
+    if b and (b["or"] or b["objets"]):
+        afficher_lent("  Ce qu'il t'avait volé est perdu.", Fore.RED, delai=0.025)
+
 def decrire_attaque_joueur(degats, nom_cible, inefficace=False):
     if inefficace:
         return f"Ton arme passe à travers {nom_cible} sans l'entamer. C'est une entité spirituelle !"
@@ -232,34 +333,34 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
 
     match capacite:
 
-        case "fit":
+        case "dagg":
             degats = calculer_degats_joueur(personnage, inventaire, type_monstre) * 2
             monstre["pv"] = max(0, monstre["pv"] - degats)
-            afficher_lent("  FIT ! Tu te jettes sur l'ennemi avec toute ta force !", Fore.YELLOW, delai=0.04)
+            afficher_lent("  DAGG ! Tu te jettes sur l'ennemi avec toute ta force !", Fore.YELLOW, delai=0.04)
             pause(0.3)
-            bruitage("attaque")
+            _son_attaque(inventaire)
             if degats == 0:
                 afficher_lent(f"  → {decrire_attaque_joueur(0, monstre['nom'], inefficace=True)}", Fore.RED, delai=0.025)
             else:
                 afficher_lent(f"  → {decrire_attaque_joueur(degats, monstre['nom'])}", Fore.GREEN, delai=0.025)
                 afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
 
-        case "jëm":
+        case "rey":
             degats = int(calculer_degats_joueur(personnage, inventaire, type_monstre) * 1.5)
             monstre["pv"] = max(0, monstre["pv"] - degats)
-            afficher_lent("  JËM ! Tu fonces, tête baissée !", Fore.YELLOW, delai=0.04)
+            afficher_lent("  REY ! Tu fonces, tête baissée !", Fore.YELLOW, delai=0.04)
             pause(0.3)
-            bruitage("attaque")
+            _son_attaque(inventaire)
             if degats == 0:
                 afficher_lent(f"  → {decrire_attaque_joueur(0, monstre['nom'], inefficace=True)}", Fore.RED, delai=0.025)
             else:
                 afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
 
-        case "woy":
+        case "tagg":
             soin = random.randint(2, 7)
             bruitage("soin")
             personnage.soigner(soin)
-            afficher_lent("  WOY ! Ton chant raffermit ton cœur.", Fore.YELLOW, delai=0.04)
+            afficher_lent("  TAGG ! Tu te loues à voix haute : ton cœur se raffermit.", Fore.YELLOW, delai=0.04)
             afficher_lent(f"  → Tu récupères {soin} PV.", Fore.GREEN, delai=0.025)
 
         case "ñaan":
@@ -296,19 +397,35 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
             afficher_lent("  WEÑ ! Tu bats ta lame à chaud, l'acier chante.", Fore.YELLOW, delai=0.04)
             afficher_lent("  → +3 dégâts à toutes tes attaques pour la suite du combat.", Fore.GREEN, delai=0.025)
 
-        case "kagn":
-            if type_monstre in ("rab", "esprit", "sokhna"):
-                afficher_lent("  KAGN — Les esprits ne se moquent pas !", Fore.RED, delai=0.03)
-                utilisations[capacite] += 1
-                return "ok"
+        case "xas":
+            # Xas : la parole du griot agit selon la nature de l'ennemi
             jet = random.randint(1, 20) + personnage.calculer_modificateur("CHR")
-            afficher_lent("  KAGN ! Tu te moques de lui avec un vers dévastateur...", Fore.YELLOW, delai=0.04)
+            bruitage("capacite")
+            afficher_lent("  XAS ! Tu lances un vers cinglant...", Fore.YELLOW, delai=0.04)
             pause(0.5)
-            if jet >= 12:
-                monstre["paralyse"] = 1
-                afficher_lent(f"  → {monstre['nom']} est paralysé de honte — passe son prochain tour !", Fore.GREEN, delai=0.025)
+            if type_monstre == "sokhna":
+                degats = 2
+                monstre["pv"] = max(0, monstre["pv"] - degats)
+                afficher_lent(f"  → Sokhna encaisse à peine : {degats} dégâts. Elle a entendu pire.", Fore.GREEN, delai=0.025)
+            elif type_monstre in ("rab", "esprit"):
+                degats = 3
+                monstre["pv"] = max(0, monstre["pv"] - degats)
+                afficher_lent(f"  → Ta parole le lie : {monstre['nom']} subit {degats} dégâts.", Fore.GREEN, delai=0.025)
+            elif type_monstre == "animal":
+                if random.random() < 0.25:
+                    monstre["paralyse"] = 1
+                    afficher_lent(f"  → Ton cri l'effraie : {monstre['nom']} passe son prochain tour !", Fore.GREEN, delai=0.025)
+                else:
+                    afficher_lent(f"  → {monstre['nom']} ne comprend pas tes vers.", Fore.RED, delai=0.025)
             else:
-                afficher_lent(f"  → {monstre['nom']} résiste à ta parole. (jet {jet} / DC 12)", Fore.RED, delai=0.025)
+                degats = random.randint(1, 4)
+                monstre["pv"] = max(0, monstre["pv"] - degats)
+                afficher_lent(f"  → L'insulte fait mouche : {degats} dégâts.", Fore.GREEN, delai=0.025)
+                if jet >= 10:
+                    monstre["paralyse"] = 1
+                    afficher_lent(f"  → {monstre['nom']} est humilié — il passe son prochain tour !", Fore.GREEN, delai=0.025)
+                else:
+                    afficher_lent(f"  → {monstre['nom']} serre les dents. (jet {jet} / DC 10)", Fore.RED, delai=0.025)
 
         case "safara":
             if type_monstre in ("rab", "esprit", "sokhna"):
@@ -424,10 +541,10 @@ def distribuer_butin(monstre, personnage, inventaire):
         else:
             inventaire.ajouter(item)
 
-def gerer_defaite(personnage, difficulte, sauvegarde_fn=None):
+def gerer_defaite(personnage, difficulte, son_defaite="defaite"):
     """Gère la mort selon la difficulté."""
     arreter_musique()
-    bruitage("defaite")
+    bruitage(son_defaite or "defaite")
     afficher_lent("⚔  DÉFAITE.", Fore.RED, delai=0.04)
     pause(0.3)
 
@@ -450,7 +567,7 @@ def gerer_defaite(personnage, difficulte, sauvegarde_fn=None):
         pause(2)
         return "mort_permanente"
 
-def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, degats_initiaux=0):
+def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, degats_initiaux=0):
     try:
         from music import jouer_musique
         jouer_musique("boss" if cle_monstre == "sokhna_diaw_boss" else "combat")
@@ -478,6 +595,9 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     afficher_lent(f"  {monstre['nom']} se dresse devant vous !", Fore.RED, delai=0.025)
     if fuite_impossible:
         afficher_lent("  ⚠  La fuite est impossible ici !", Fore.RED, delai=0.025)
+    son_debut, son_fin, son_defaite = _sons_monstre(cle_monstre, monstre)
+    if son_debut:
+        bruitage(son_debut)
     pause(0.5)
 
     diff = getattr(personnage, 'difficulte', 'Guerrier')
@@ -487,7 +607,7 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
         choix = menu_combat(personnage, utilisations, fuite_impossible=fuite_impossible)
 
         if choix in ("1", "attaquer"):
-            bruitage("attaque")
+            _son_attaque(inventaire)
             degats = calculer_degats_joueur(personnage, inventaire, type_monstre)
             if degats == 0:
                 afficher_lent(f"  → {decrire_attaque_joueur(0, monstre['nom'], inefficace=True)}", Fore.RED, delai=0.025)
@@ -547,14 +667,27 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
                     afficher_lent("  Tu tentes de fuir... mais l'ennemi te bloque !", Fore.RED, delai=0.025)
                     # La fuite échouée = l'ennemi attaque quand même
 
+        try:
+            import temps
+            temps.passer(personnage, "combat_tour")
+        except Exception:
+            pass
+
         # ── Tour du monstre ────────────────────────────────────────────────
         if monstre["pv"] > 0 and resultat is None:
             afficher_message("", Fore.WHITE)
             pause(0.5)
 
-            if monstre.get("paralyse", 0) > 0:
+            if monstre.get("voleur") and monstre.get("a_vole") and monstre.get("paralyse", 0) <= 0 \
+                    and random.random() < CHANCE_FUITE_VOLEUR.get(diff, 0.4):
+                bruitage("fuite")
+                afficher_lent(f"  {monstre['nom']} détale avec ton butin !", Fore.RED, delai=0.03)
+                resultat = "bandit_fuit"
+            elif monstre.get("paralyse", 0) > 0:
                 monstre["paralyse"] -= 1
                 afficher_lent(f"  {monstre['nom']} est paralysé — passe son tour.", Fore.YELLOW, delai=0.025)
+            elif monstre.get("voleur") and not monstre.get("a_vole") and _tenter_vol(monstre, personnage, inventaire, diff):
+                pause(1.0)
             else:
                 degats = calculer_degats_monstre(monstre, personnage)
                 if monstre.get("maudit", 0) > 0:
@@ -586,11 +719,16 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     if monstre.get("duel"):
         afficher_message("", Fore.WHITE)
         if resultat == "defaite":
+            if son_defaite:
+                bruitage(son_defaite)
             personnage.pv = max(1, personnage.pv_max // 4)
             personnage._rafraichir_hud()
             afficher_lent("  Tu t'écroules, le souffle coupé. Le duel est perdu — mais tu vis.", Fore.YELLOW, delai=0.025)
             return "duel_perdu"
         if resultat == "victoire":
+            if son_fin:
+                bruitage(son_fin)
+            pause(0.4)
             bruitage("victoire")
             afficher_lent("⚔  DUEL GAGNÉ !", Fore.GREEN, delai=0.04)
             personnage.gagner_xp(monstre["xp"])
@@ -610,8 +748,12 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     afficher_message("", Fore.WHITE)
     if resultat == "victoire":
         arreter_musique()
+        if son_fin:
+            bruitage(son_fin)
+            pause(0.5)
         bruitage("victoire")
         afficher_lent("⚔  VICTOIRE !", Fore.GREEN, delai=0.04)
+        _rendre_butin(monstre, personnage, inventaire)
         pause(0.3)
         bruitage("xp")
         personnage.gagner_xp(monstre["xp"])
@@ -627,12 +769,13 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
                 pause(0.5)
                 afficher_lent("  ⚠  Un autre ennemi surgit de l'ombre !", Fore.RED, delai=0.04)
                 pause(0.5)
-                resultat2 = combat(personnage, cle_monstre, inventaire)
+                resultat2 = _combat(personnage, cle_monstre, inventaire)
                 if resultat2 in ("evanoui", "sauvegarde", "mort_permanente"):
                     return resultat2
 
     elif resultat == "defaite":
-        code = gerer_defaite(personnage, diff)
+        _butin_perdu(monstre)
+        code = gerer_defaite(personnage, diff, son_defaite)
         try:
             from music import reprendre_musique_zone
             reprendre_musique_zone()
@@ -641,9 +784,13 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
         return code
 
     elif resultat == "fuite":
+        _butin_perdu(monstre)
         arreter_musique()
         bruitage("fuite")
         afficher_lent("  Vous avez fui le combat.", Fore.YELLOW, delai=0.025)
+    elif resultat == "bandit_fuit":
+        arreter_musique()
+        afficher_lent("  Il s'est enfui : ton butin est perdu. Tu ne l'auras pas rattrapé.", Fore.RED, delai=0.03)
 
     try:
         from music import reprendre_musique_zone
@@ -652,3 +799,18 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
         pass
 
     return resultat
+
+
+
+def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, degats_initiaux=0):
+    """Enveloppe : le duel d'honneur se bat à mains nues ; le temps passe pendant le combat."""
+    arme_avant = inventaire.arme_equipee if inventaire is not None else None
+    duel = cle_monstre == "duel_demba"
+    if duel and inventaire is not None:
+        inventaire.arme_equipee = None
+        afficher_lent("  Un duel d'honneur se bat à mains nues : tu poses ton arme.", Fore.YELLOW, delai=0.03)
+    try:
+        return _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible, degats_initiaux)
+    finally:
+        if duel and inventaire is not None:
+            inventaire.arme_equipee = arme_avant

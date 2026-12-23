@@ -131,6 +131,11 @@ class InterfaceJeu:
         self._charge.pack(side=tk.BOTTOM, fill=tk.X)
         self._charge.bind("<Configure>", lambda e: self._dessiner_charge())
         self._charge_val = (0, 10)
+        # Besoins (fatigue, faim, soif), juste au-dessus de la charge
+        self._besoins = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, height=58)
+        self._besoins.pack(side=tk.BOTTOM, fill=tk.X)
+        self._besoins.bind("<Configure>", lambda e: self._dessiner_besoins())
+        self._besoins_val = (0, 0, 0)
         self._mini = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, cursor="hand2")
         self._mini.pack(fill=tk.BOTH, expand=True)
         self._mini.bind("<Configure>", lambda e: self._dessiner_mini())
@@ -229,9 +234,19 @@ class InterfaceJeu:
         thread Tk attendait un événement qu'il devait lui-même déclencher).
         Appelée depuis le thread de jeu → planifiée puis attendue brièvement."""
         texte = masquer_nom(texte)
+        # Ligne multicolore : « tag\x1ftexte » séparés par \x1e (voir ui.afficher_segments)
+        morceaux = None
+        if "\x1e" in texte or "\x1f" in texte:
+            morceaux = [m.split("\x1f", 1) if "\x1f" in m else [tag, m] for m in texte.split("\x1e")]
+            texte = "".join(m[1] for m in morceaux)
         def _f(rendu=None):
             self.zone.configure(state="normal")
-            self.zone.insert(tk.END, texte + "\n", tag)
+            if morceaux:
+                for tg, tx in morceaux:
+                    self.zone.insert(tk.END, tx, tg)
+                self.zone.insert(tk.END, "\n", tag)
+            else:
+                self.zone.insert(tk.END, texte + "\n", tag)
             self.zone.configure(state="disabled")
             self.zone.see(tk.END)
             if rendu:
@@ -473,6 +488,31 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    def _dessiner_besoins(self):
+        cv = getattr(self, "_besoins", None)
+        if cv is None:
+            return
+        try:
+            cv.delete("all")
+            L = max(cv.winfo_width(), 120)
+            for i, (nom, v) in enumerate(zip(("Fatigue", "Faim", "Soif"), self._besoins_val)):
+                y = 8 + i * 17
+                col = "#C0392B" if v >= 75 else ("#D4AC0D" if v >= 50 else "#2E9E4F")
+                cv.create_text(10, y, anchor="w", text=nom, fill=C["or"], font=(POLICE, 8, "bold"))
+                x0, x1 = 70, L - 12
+                cv.create_rectangle(x0, y - 5, x1, y + 5, outline="#444444", fill="#1A1A1A")
+                cv.create_rectangle(x0, y - 5, x0 + (x1 - x0) * min(100, v) / 100.0, y + 5, outline=col, fill=col)
+        except Exception:
+            pass
+
+    def maj_charge(self, poids, maxi):
+        """Appelée par l'inventaire à chaque changement de poids."""
+        self._charge_val = (poids, maxi)
+        try:
+            self.root.after(0, self._dessiner_charge)
+        except Exception:
+            pass
+
     def _dessiner_charge(self):
         cv = getattr(self, "_charge", None)
         if cv is None:
@@ -525,9 +565,12 @@ class InterfaceJeu:
         except Exception:
             texte_xp = ""
 
+        self._besoins_val = (getattr(personnage, "fatigue", 0), getattr(personnage, "faim", 0), getattr(personnage, "soif", 0))
+
         def _maj():
             self._lbl["xp"].config(text=texte_xp)
             self._dessiner_charge()
+            self._dessiner_besoins()
             sep = "  "
             self._lbl["nom"].config(text=f"{personnage.nom}{sep}{personnage.classe} {personnage.race} Niv.{personnage.niveau}{sep}")
             self._lbl["pv_ic"].config(text="💖")
@@ -542,6 +585,8 @@ class InterfaceJeu:
                     self._bandeau_jours.config(bg="#2A1A05", fg="#FFD27A")
                 elif jours_restants(personnage) <= 2:
                     self._bandeau_jours.config(bg="#4A0F0F", fg="#FFB0B0")
+                elif __import__("temps").est_nuit(personnage):
+                    self._bandeau_jours.config(bg="#10182E", fg="#B8C8FF")
                 else:
                     self._bandeau_jours.config(bg="#2A1A05", fg="#FFD27A")
             except Exception:

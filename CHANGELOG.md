@@ -1,3 +1,16 @@
+# Lot « Horloge, besoins, bandits, sons de combat »
+- **Horloge 24 h** : départ Jour 1 08h00, couronnement Jour 8 08h00. Bandeau `Couronnement dans N jours · Jour J · 22h30 · Nuit`
+  (Fajar / Matin / Midi / Après-midi / Timis / Nuit). Chaque déplacement, dialogue, examen, combat, forge coûte du temps.
+- **Besoins** : fatigue, faim, soif (barres en haut à gauche, commandes `BESOINS`, `MANGER`, `BOIRE`, `DORMIR`). Nuit hors de la ville :
+  plus de rencontres, ennemis plus durs. Boutiques et forge fermées la nuit. Auberge gratuite en Initié, payante sinon. Effondrement : porté à l'auberge (en ville) ou vol/embuscade (dehors).
+- **Bandits** voleurs en combat (or, objets), fuite possible, butin récupéré si on les tue. **Rencontres aléatoires corrigées** : elles ne se déclenchaient jamais (clés de difficulté).
+- **Classes** : techniques renommées (Ceddo Dagg/Rey, Griot Tagg/Xas), kits de départ propres à chaque classe, tutoriel avec les deux capacités.
+- **Quêtes par étapes** : seule l'étape en cours est annoncée, les suivantes se révèlent ; « Choisir ton camp » = Ndéye, Demba, Thierno, puis le choix ;
+  refuser les trois camps reste secret (message de solitude, les chefs deviennent Méfiants).
+- **PNJ de factions** : Serigne Modou et Talibé Moussa (mosquée), Capitaine Ngagne Sarr et Biram Seck (quartier des nobles), Awa Gueye et Khady Mbaye (arrière-salle de l'auberge).
+- **Sons** : voix aléatoires au début des conversations, sons de début/fin de combat par ennemi, coup de poing, vol/fuite du bandit, cri de Sokhna (`detresse_sokhna_2` pour les fins sans combat), musique `sombre` pour le palais.
+- Crédits sons : sources Pixabay / Freesound, vérifier les licences avant diffusion publique.
+
 # Lot « 5 fins, compétences, ambiance sonore »
 - **Compétences** : 2 actives + 1 passive par classe (Ceddo Fit/Jëm/Ngor, Griot Woy/Kagn/Waxtaan, Marabout Safara/Ñaan/Baraka,
   Borom Xam-Xam Garab/Setlou/Gëstu, Gaïndé Simb/Khirou/Jàmbaar, Tëgg Door/Weñ/Dëgër). Menu de combat : 1 Attaquer, 2-3 capacités, 4 objet, 5 fuir.

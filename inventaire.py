@@ -1,7 +1,7 @@
 import json
 from collections import Counter
 from colorama import Fore
-from ui import afficher_fiche as afficher_lent, afficher_message, afficher_separateur
+from ui import afficher_fiche as afficher_lent, afficher_message, afficher_separateur, afficher_segments, get_interface
 from utils import chemin_ressource
 
 class Inventaire:
@@ -9,10 +9,37 @@ class Inventaire:
         self.objets = []
         self.arme_equipee = None
         self.armure_equipee = None
-        self.poids_actuel = 0
-        self.poids_max = 10
+        self._poids_actuel = 0
+        self._poids_max = 10
         with open(chemin_ressource("data/objets.json"), encoding="utf-8") as f:
             self.catalogue = json.load(f)
+
+    # Le poids prévient l'interface à chaque changement : la jauge est toujours à jour.
+    @property
+    def poids_actuel(self):
+        return self._poids_actuel
+
+    @poids_actuel.setter
+    def poids_actuel(self, v):
+        self._poids_actuel = v
+        self._notifier()
+
+    @property
+    def poids_max(self):
+        return self._poids_max
+
+    @poids_max.setter
+    def poids_max(self, v):
+        self._poids_max = v
+        self._notifier()
+
+    def _notifier(self):
+        try:
+            itf = get_interface()
+            if itf is not None and hasattr(itf, "maj_charge"):
+                itf.maj_charge(self._poids_actuel, self._poids_max)
+        except Exception:
+            pass
 
     def obtenir_objet(self, cle):
         return self.catalogue.get(cle, None)
@@ -118,6 +145,25 @@ class Inventaire:
                 personnage.soigner(soin)
                 self.retirer(cle_effective)
                 afficher_message(f"  Vous utilisez {objet['nom']} — +{soin} PV.", Fore.GREEN)
+            elif effet in ("nourriture", "eau"):
+                import besoins
+                try:
+                    from music import jouer_son
+                    jouer_son("soin")
+                except Exception:
+                    pass
+                self.retirer(cle_effective)
+                if effet == "nourriture":
+                    besoins.manger(personnage, objet["valeur_effet"])
+                    afficher_message(f"  Tu manges : {objet['nom']}. La faim recule.", Fore.GREEN)
+                else:
+                    besoins.boire(personnage, objet["valeur_effet"])
+                    afficher_message(f"  Tu bois : {objet['nom']}. La soif recule.", Fore.GREEN)
+                try:
+                    import temps
+                    temps.passer(personnage, "objet")
+                except Exception:
+                    pass
             elif effet == "protection":
                 # Stocker la protection sur le personnage
                 try:
@@ -189,8 +235,10 @@ class Inventaire:
         afficher_lent(f"  Or : {or_pieces} pièces", Fore.YELLOW, delai=0.0)
         largeur = max(1, int(self.poids_max))          # une case par place du sac
         rempli = min(largeur, int(self.poids_actuel))
-        barre = "▰" * rempli + "▱" * (largeur - rempli)
-        afficher_lent(f"  Charge : {self.poids_actuel}/{self.poids_max}  {barre}", Fore.WHITE, delai=0.02)
+        ratio = self.poids_actuel / largeur
+        coul = Fore.RED if ratio > 0.8 else (Fore.YELLOW if ratio > 0.5 else Fore.GREEN)
+        afficher_segments([(f"  Charge : {self.poids_actuel}/{self.poids_max}  ", Fore.WHITE),
+                           ("■" * rempli, coul), ("□" * (largeur - rempli), Fore.WHITE)], mode="fiche")
         afficher_message("", Fore.WHITE)
         afficher_lent("  Commandes : equiper [nom] | utiliser [nom] | laisser [nom]", Fore.YELLOW, delai=0.02)
         afficher_separateur()

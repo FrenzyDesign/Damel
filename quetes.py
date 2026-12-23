@@ -13,6 +13,32 @@ ACTES_QUETES = {
     3: ["acte3_ceddo", "acte3_marabout", "acte3_samba", "acte3_reconciliation", "lore_cayor_3"],
 }
 
+def etape_objectif(quete, i):
+    """Étape d'un objectif : champ « etape », sinon 1 (tout visible) ou son rang si la quête est « lineaire »."""
+    o = quete["objectifs"][i]
+    if o.get("etape"):
+        return o["etape"]
+    return i + 1 if quete.get("lineaire") else 1
+
+
+def etape_courante(quete):
+    restantes = [etape_objectif(quete, i) for i, o in enumerate(quete["objectifs"]) if not o.get("complete")]
+    return min(restantes) if restantes else max(etape_objectif(quete, i) for i in range(len(quete["objectifs"])))
+
+
+def objectifs_visibles(quete):
+    """[(index, objectif)] : l'étape en cours et les précédentes. Les suivantes restent à découvrir."""
+    cour = etape_courante(quete)
+    rangs = [(etape_objectif(quete, i), i) for i in range(len(quete["objectifs"]))]
+    res = [(i, quete["objectifs"][i]) for et, i in sorted(rangs) if et <= cour]
+    return res
+
+
+PRINCIPALES = ["enquete_meurtre", "choisir_faction", "trouver_document",
+               "trouver_gris_gris", "acte3_ceddo", "acte3_marabout",
+               "acte3_samba", "acte3_reconciliation"]
+
+
 class GestionnaireQuetes:
     def __init__(self):
         with open(chemin_ressource("data/quetes.json"), encoding="utf-8") as f:
@@ -43,9 +69,19 @@ class GestionnaireQuetes:
                 jouer_son("check")
             except Exception:
                 pass
-            afficher_message(f"[ Nouvelle quête : {quete['nom']} ]", Fore.YELLOW)
+            self.annoncer_quete(cle)
             # Rattrapage : ce que le joueur a déjà fait compte tout de suite
             self.synchroniser()
+
+    def annoncer_quete(self, cle):
+        """Titre de la quête et ses objectifs de l'étape en cours (les suivants se découvrent plus tard)."""
+        quete = self.quetes_actives[cle]["quete"]
+        principale = cle in PRINCIPALES
+        marque = "★ PRINCIPALE" if principale else "✦ SECONDAIRE"
+        afficher_message(f"[ Nouvelle quête : {quete['nom']} ]  {marque}", Fore.YELLOW)
+        for i, o in objectifs_visibles(quete):
+            if not o.get("complete"):
+                afficher_message(f"    ○ {o['texte']}", Fore.WHITE, mode="info")
 
     # ── Synchronisation état du monde → objectifs ──────────────────────────
     def _tick(self, cle, index):
@@ -131,7 +167,12 @@ class GestionnaireQuetes:
         objectif = quete["objectifs"][index_objectif]
         if objectif.get("complete"):
             return
+        cachee = etape_objectif(quete, index_objectif) > etape_courante(quete)
         objectif["complete"] = True
+        if cachee:                    # étape pas encore découverte : on la cochera sans l'annoncer
+            if all(o["complete"] for o in quete["objectifs"]):
+                self.terminer_quete(cle_quete, self._personnage)
+            return
         try:
             from music import jouer_son
             jouer_son("check")
@@ -141,6 +182,13 @@ class GestionnaireQuetes:
         tous_completes = all(o["complete"] for o in quete["objectifs"])
         if tous_completes:
             self.terminer_quete(cle_quete, self._personnage)
+        else:
+            avant = etape_objectif(quete, index_objectif)
+            apres = etape_courante(quete)
+            if apres > avant:               # étape terminée : la suivante se révèle
+                for i, o in objectifs_visibles(quete):
+                    if etape_objectif(quete, i) == apres and not o.get("complete"):
+                        afficher_message(f"[ Nouvel objectif : {o['texte']} ]", Fore.YELLOW)
 
     def terminer_quete(self, cle, personnage=None, inventaire=None):
         if cle not in self.quetes_actives:
@@ -297,7 +345,10 @@ def _afficher_une_quete(cle, data):
     couleur = Fore.YELLOW if active else Fore.GREEN
     tag = "[ ACTIVE ]  " if active else "[ TERMINÉE ]"
     afficher_message(f"    {tag} {quete['nom']}", couleur)
-    for obj in quete.get("objectifs", []):
+    cachees = len(quete.get("objectifs", [])) - len(objectifs_visibles(quete))
+    for i, obj in objectifs_visibles(quete):
         coche = "●" if obj.get("complete") else "○"
         afficher_message(f"      {coche} {obj['texte']}", Fore.WHITE)
-    afficher_message("", Fore.WHITE)
+    if active and cachees > 0:
+        afficher_message("      ○ …", Fore.WHITE)
+    afficher_message("    " + "·" * 40, Fore.WHITE, mode="fiche")

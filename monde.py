@@ -51,6 +51,11 @@ class Monde:
         noms_pnj = {p.nom: p for p in gpnj.pnj.values()}
         res = [n for n in zone["presents"] if n not in noms_pnj or noms_pnj[n].zone == cle]
         res += [p.nom for p in gpnj.pnj.values() if p.zone == cle and p.nom not in res]
+        perso = (self.session or {}).get("personnage")
+        if perso is not None and getattr(perso, "compte_actif", False):
+            import temps
+            cles = {p.nom: p.cle for p in gpnj.pnj.values()}
+            res = [f"{n} (fermé)" if n in cles and not temps.est_ouvert(cles[n], perso) else n for n in res]
         return res
 
     def se_deplacer(self, personnage, direction, inventaire=None):
@@ -79,6 +84,12 @@ class Monde:
             jouer_son("pas")
         except Exception:
             pass
+        try:
+            import temps
+            temps.avancer_minutes(personnage, temps.duree_trajet(personnage.zone_actuelle, cle_destination),
+                                  (self.session or {}).get("gpnj"))
+        except Exception:
+            pass
         personnage.zone_actuelle = cle_destination
         # Escorte : Baye Ibou suit le joueur
         if getattr(personnage, "_escorte_active", False) and self.session:
@@ -105,22 +116,19 @@ class Monde:
                     return False
             self.zones[cle_destination]["ennemis_actifs"] = False
 
-        # ── Spawn aléatoire selon difficulté ───────────────────────────────
-        spawns = destination.get("ennemis_aleatoires", {})
-        diff = getattr(personnage, 'difficulte', 'Guerrier')
-        liste_spawns = spawns.get(diff, [])
-        if liste_spawns:
-            # Tenter chaque ennemi avec sa probabilité
-            for cle_m, proba in liste_spawns:
-                if random.random() < proba:
-                    from ui import afficher_lent
-                    afficher_lent(f"\n  ⚠  Un ennemi surgit !", Fore.RED, delai=0.03)
-                    from combat import combat as lancer_combat
-                    resultat = lancer_combat(personnage, cle_m, inventaire)
-                    if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
-                        self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
-                        return False
-                    break  # Un seul combat aléatoire par déplacement
+        # ── Rencontre aléatoire (jour, ou nuit hors de la ville) ───────────
+        cle_m = None
+        if getattr(personnage, "compte_actif", False):
+            import rencontres
+            cle_m = rencontres.tirer_ennemi(personnage, destination)
+        if cle_m:
+            from ui import afficher_lent
+            afficher_lent(f"\n  ⚠  Un ennemi surgit !", Fore.RED, delai=0.03)
+            from combat import combat as lancer_combat
+            resultat = lancer_combat(personnage, cle_m, inventaire)
+            if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
+                self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
+                return False
 
         # ── Cocher objectif accès appartements ─────────────────────────────
         if cle_destination == "appartements_damel":

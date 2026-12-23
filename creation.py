@@ -5,8 +5,8 @@ from ui import *
 
 
 CAPACITE = {
-    "Ceddo":          {"Fit", "Jëm", "Ngor"},
-    "Griot":          {"Woy", "Kagn", "Waxtaan"},
+    "Ceddo":          {"Dagg", "Rey", "Ngor"},
+    "Griot":          {"Tagg", "Xas", "Waxtaan"},
     "Marabout":       {"Safara", "Ñaan", "Baraka"},
     "Borom Xam-Xam":  {"Garab", "Setlou", "Gëstu"},
     "Gaïndé":         {"Simb", "Khirou", "Jàmbaar"},
@@ -51,43 +51,27 @@ RACES_TABLEAU = [
 ]
 CLASSES_TABLEAU = [
     # nom,            PV/dé,   actives,        passive,    handicap
-    ("Ceddo",         "20 d10", "Fit · Jëm",    "Ngor",     "Marabouts hostiles"),
-    ("Griot",         "16 d8",  "Woy · Kagn",   "Waxtaan",  "peu de PV"),
-    ("Marabout",      "16 d8",  "Safara · Ñaan", "Baraka",  "Demba hostile"),
+    ("Ceddo",         "20 d10", "Dagg · Rey",   "Ngor",     "Marabouts hostiles"),
+    ("Griot",         "16 d8",  "Tagg · Xas",   "Waxtaan",  "peu de PV"),
+    ("Marabout",      "16 d8",  "Safara · Ñaan", "Baraka",  "Ceddos hostiles"),
     ("Borom Xam-Xam", "12 d6",  "Garab · Setlou", "Gëstu",  "le plus fragile"),
     ("Gaïndé",        "20 d10", "Simb · Khirou", "Jàmbaar", "peu de persuasion"),
     ("Tëgg",          "16 d8",  "Door · Weñ",   "Dëgër",    "1 frappe de forge/combat"),
 ]
 
 
-def _detail(nom, est_race):
-    if est_race:
-        t = Personnage.TRAITS_RACE[nom]
-        pour, contre = t["pour"], t["contre"]
-    else:
-        pour, contre = Personnage.TRAITS_CLASSE[nom]
-    afficher_message(f"  {nom}", Fore.YELLOW, mode="instant")
-    afficher_message(f"    ＋ {pour}", Fore.GREEN, mode="instant")
-    afficher_message(f"    － {contre}", Fore.RED, mode="instant")
-
-
 def choisir_race():
     afficher_lent("Choisissez une race", Fore.YELLOW, mode="lecture")
     pause(0.5)
-    afficher_message(f"  {'#':<2} {'Race':<10} {'Stats':<12} {'Atout':<27} Handicap", Fore.YELLOW, mode="instant")
+    afficher_message(f"  {'#':<2} {'Race':<10} {'Stats':<12} {'Atout':<29} Handicap", Fore.YELLOW, mode="instant")
     for i, (nom, stats, atout, hand) in enumerate(RACES_TABLEAU, 1):
-        afficher_message(f"  {i:<2} {nom:<10} {stats:<12} {'＋ ' + atout:<27} － {hand}", Fore.GREEN, mode="instant")
+        afficher_segments([(f"  {i:<2} {nom:<10} {stats:<12} ", Fore.GREEN),
+                           (f"+ {atout}".ljust(29) + " ", Fore.GREEN),
+                           (f"- {hand}", Fore.RED)], mode="instant")
         pause(0.15)
-    afficher_message("  (Tape ? et un numéro pour le détail, ex. ?3)", Fore.WHITE, mode="instant")
     noms = [r[0] for r in RACES_TABLEAU]
     while True:
         race = demander_commande().lower()
-        if race.startswith("?"):
-            ref = race[1:].strip()
-            for i, n in enumerate(noms, 1):
-                if ref == str(i) or ref == n.lower():
-                    _detail(n, True)
-            continue
         if race.isdigit() and 1 <= int(race) <= len(noms):
             return noms[int(race) - 1]
         for n in noms:
@@ -99,20 +83,14 @@ def choisir_race():
 def choisir_classe():
     afficher_lent("Choisissez une classe", Fore.YELLOW, mode="lecture")
     pause(0.5)
-    afficher_message(f"  {'#':<2} {'Classe':<14} {'PV':<7} {'Actives':<16} {'Passive':<8} Handicap", Fore.YELLOW, mode="instant")
+    afficher_message(f"  {'#':<2} {'Classe':<14} {'PV':<7} {'Actives':<14} {'Passive':<8} Handicap", Fore.YELLOW, mode="instant")
     for i, (nom, pv, act, pas, hand) in enumerate(CLASSES_TABLEAU, 1):
-        afficher_message(f"  {i:<2} {nom:<14} {pv:<7} {act:<16} {pas:<8} － {hand}", Fore.GREEN, mode="instant")
+        afficher_segments([(f"  {i:<2} {nom:<14} {pv:<7} {act:<14} {pas:<8} ", Fore.GREEN),
+                           (f"- {hand}", Fore.RED)], mode="instant")
         pause(0.15)
-    afficher_message("  (Tape ? et un numéro pour le détail, ex. ?2)", Fore.WHITE, mode="instant")
     noms = [c[0] for c in CLASSES_TABLEAU]
     while True:
         classe = demander_commande().lower()
-        if classe.startswith("?"):
-            ref = classe[1:].strip()
-            for i, n in enumerate(noms, 1):
-                if ref == str(i) or ref == n.lower():
-                    _detail(n, False)
-            continue
         if classe.isdigit() and 1 <= int(classe) <= len(noms):
             return noms[int(classe) - 1]
         alias = {"borom": "Borom Xam-Xam", "gainde": "Gaïndé", "tegg": "Tëgg"}
@@ -122,6 +100,7 @@ def choisir_classe():
         if classe in alias:
             return alias[classe]
         afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
+
 
 def choisir_difficulte():
     afficher_lent("Choisissez la difficulté : ", Fore.YELLOW, mode="lecture")
@@ -300,7 +279,7 @@ def afficher_prologue(personnage):
         pass
     afficher_message("", Fore.WHITE)
     _jusqua(17.0)
-    jouer_musique("intro_sombre", volume=0.5, fondu=1500)
+    jouer_musique("sombre", volume=0.5, fondu=1500)
     # ── FIX EXE : input() bloque silencieusement en mode GUI sans console.
     afficher_lent("[ Appuyez sur Entrée pour commencer ]", Fore.GREEN, delai=0.04)
     afficher_message("", Fore.WHITE)

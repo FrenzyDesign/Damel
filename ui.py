@@ -179,6 +179,17 @@ def afficher_message(texte, couleur=None, mode=None):
         print(f"{couleur}{texte}{Style.RESET_ALL}" if couleur else texte)
 
 
+def afficher_segments(segments, mode="liste"):
+    """Une ligne en plusieurs couleurs : segments = [(texte, couleur), ...]."""
+    plain = "".join(t for t, _ in segments)
+    if _interface:
+        payload = "\x1e".join(f"{_TAGS.get(c, 'or')}\x1f{t}" for t, c in segments)
+        _interface.ecrire(payload, tag="or")
+        _attendre(_pause_apres(mode, plain, segments[0][1]))
+    else:
+        print("".join(f"{c or ''}{t}{Style.RESET_ALL}" for t, c in segments))
+
+
 def afficher_rapide(texte, couleur=None):
     """Ligne affichée d'un coup, presque sans pause (journal, inventaire…)."""
     afficher_message(texte, couleur, mode="fiche")
@@ -289,7 +300,9 @@ def afficher_aide():
     afficher_message("  Personnage   : STATS                — affiche tes statistiques", Fore.GREEN)
     afficher_message("                 JOURNAL (ou J)       — indices et quêtes", Fore.GREEN)
     afficher_message("                 LEXIQUE (ou L)       — mots wolof", Fore.GREEN)
-    afficher_message("                 REPOS                — (à l'Auberge) regagne tous tes PV", Fore.GREEN)
+    afficher_message("                 BESOINS (ou ETAT)    — fatigue, faim et soif", Fore.GREEN)
+    afficher_message("                 MANGER / BOIRE       — vivres ; l'eau est libre au fleuve et aux puits", Fore.GREEN)
+    afficher_message("                 DORMIR (ou REPOS)    — Auberge : 3 h, 8 h ou jusqu'à l'aube ; dehors : camp de 5 h, risqué", Fore.GREEN)
     afficher_message("", Fore.WHITE)
     afficher_message("  Discussion   : PARLER [nom]         — parle à un personnage (3 lettres mini pour un texte libre)", Fore.GREEN)
     afficher_message("", Fore.WHITE)

@@ -274,5 +274,105 @@
     "valeur_or": 0,
     "objet_quete": true,
     "description": "Un éclat de minerai sombre qui chante quand on le frappe. Tëgg Moussa en parle depuis longtemps."
+  },
+  "xalam": {
+    "nom": "Xalam",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 6,
+    "stat": "CHR",
+    "poids": 2,
+    "valeur_or": 15,
+    "objet_quete": false,
+    "description": "Le luth du griot : il se joue, et en cas de besoin, il se brandit."
+  },
+  "baton_marabout": {
+    "nom": "Bâton de marabout",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 6,
+    "stat": "SAG",
+    "poids": 2,
+    "valeur_or": 15,
+    "objet_quete": false,
+    "description": "Un bâton de bois poli, un chapelet de graines enroulé autour de la poignée."
+  },
+  "serpe_guerisseur": {
+    "nom": "Serpe de guérisseur",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 6,
+    "stat": "FOR",
+    "poids": 2,
+    "valeur_or": 15,
+    "objet_quete": false,
+    "description": "Une petite serpe pour couper les plantes… et, au besoin, autre chose."
+  },
+  "lance_gainde": {
+    "nom": "Lance de chasseur",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 9,
+    "stat": "FOR",
+    "poids": 3,
+    "valeur_or": 15,
+    "objet_quete": false,
+    "description": "La lance des chasseurs de lion : longue, lourde, bien équilibrée."
+  },
+  "marteau_forge": {
+    "nom": "Marteau de forge",
+    "type": "arme",
+    "sous_type": "normal",
+    "degats_min": 1,
+    "degats_max": 8,
+    "stat": "FOR",
+    "poids": 3,
+    "valeur_or": 15,
+    "objet_quete": false,
+    "description": "Le marteau d'un Tëgg : fait pour le fer, efficace sur le reste."
+  },
+  "herbes_medicinales": {
+    "nom": "Herbes médicinales",
+    "type": "consommable",
+    "effet": "soin",
+    "valeur_effet": 6,
+    "poids": 1,
+    "valeur_or": 8,
+    "objet_quete": false,
+    "description": "Un paquet d'herbes séchées du Borom Xam-Xam. Restaure 6 PV."
+  },
+  "pain_mil": {
+    "nom": "Galette de mil",
+    "type": "consommable",
+    "effet": "nourriture",
+    "valeur_effet": 30,
+    "poids": 1,
+    "valeur_or": 2,
+    "objet_quete": false,
+    "description": "Une galette de mil encore tiède. Calme la faim (-30)."
+  },
+  "ration_riz": {
+    "nom": "Bol de riz au poisson",
+    "type": "consommable",
+    "effet": "nourriture",
+    "valeur_effet": 55,
+    "poids": 1,
+    "valeur_or": 5,
+    "objet_quete": false,
+    "description": "Un vrai repas : riz, poisson séché, sauce. Calme bien la faim (-55)."
+  },
+  "calebasse_eau": {
+    "nom": "Calebasse d'eau",
+    "type": "consommable",
+    "effet": "eau",
+    "valeur_effet": 45,
+    "poids": 1,
+    "valeur_or": 1,
+    "objet_quete": false,
+    "description": "Une calebasse d'eau fraîche. Calme la soif (-45)."
   }
 }

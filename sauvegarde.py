@@ -56,9 +56,11 @@ def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, mond
             "bouclier": getattr(personnage, '_bouclier', 0),
             "fin": getattr(personnage, '_fin', None),
             "escorte_active": getattr(personnage, '_escorte_active', False),
-            "jour":           getattr(personnage, 'jour', 1),
+            "minutes":        getattr(personnage, 'minutes', 480),
+            "fatigue":        getattr(personnage, 'fatigue', 0),
+            "faim":           getattr(personnage, 'faim', 0),
+            "soif":           getattr(personnage, 'soif', 0),
             "factions_refusees": sorted(getattr(personnage, 'factions_refusees', set())),
-            "pas_du_jour":    getattr(personnage, 'pas_du_jour', 0),
             "objets_examines": sorted(getattr(personnage, 'objets_examines', set())),
             "amulette_identifiee": getattr(personnage, 'amulette_identifiee', False),
             "acte":         personnage.acte,
@@ -127,10 +129,21 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     personnage._bouclier = p.get("bouclier", 0)
     personnage._fin = p.get("fin")
     personnage._escorte_active = p.get("escorte_active", False)
-    personnage.jour = p.get("jour", 1)
+    if "minutes" in p:
+        personnage.minutes = p["minutes"]
+    else:                                     # ancienne sauvegarde (jours + pas)
+        personnage.jour = p.get("jour", 1)
+    personnage.fatigue = p.get("fatigue", 10.0)
+    personnage.faim = p.get("faim", 15.0)
+    personnage.soif = p.get("soif", 15.0)
+    personnage._niveau_besoin = {"fatigue": 0, "faim": 0, "soif": 0}
     personnage.compte_actif = True
     personnage.factions_refusees = set(p.get("factions_refusees", []))
-    personnage.pas_du_jour = p.get("pas_du_jour", 0)
+    try:
+        import temps as _t
+        _t.maj_presences(personnage, gpnj)
+    except Exception:
+        pass
     personnage.objets_examines = set(p.get("objets_examines", []))
     personnage.amulette_identifiee = p.get("amulette_identifiee", False)
 

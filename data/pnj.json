@@ -82,7 +82,6 @@
             "texte": "\"Qu'attends-tu de moi maintenant ?\"",
             "effet": "info",
             "note": null,
-            "permanent": true,
             "info": "Trouve le coupable. C'est tout ce qui compte. Je garderai tes arrières."
           },
           {
@@ -113,7 +112,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme_grave"
   },
   "servante_rokhaya": {
     "nom": "Servante Rokhaya",
@@ -170,7 +170,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_femme_jeune"
   },
   "ndeye_fatou": {
     "nom": "Ndéye Fatou",
@@ -288,7 +289,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_femme_jeune"
   },
   "samba_laobe": {
     "nom": "Samba Laobé",
@@ -329,7 +331,7 @@
         ],
         "options_exclusives": {
           "Griot": {
-            "texte": "Woy — Chanter son histoire pour l'émouvoir.",
+            "texte": "Tagg — Chanter ses louanges pour l'émouvoir.",
             "effet": "relation++",
             "note": "Samba Laobé ému — lien établi",
             "exclusif_permanent": true
@@ -451,7 +453,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme_age"
   },
   "marchande_fatou": {
     "nom": "Marchande Mame Diarra",
@@ -475,7 +478,19 @@
             "effet": "info",
             "info": "Chez le Noble Amadou, au Quartier des Nobles. Dépose-le, puis reviens me confirmer.",
             "note": "Colis de Mame Diarra à livrer au Noble Amadou (Quartier des Nobles)",
-            "condition": "quete_active:contrats_marche",
+            "condition": "quete_active:contrats_marche"
+          },
+          {
+            "texte": "\"Tu vends de quoi manger et boire ?\"",
+            "effet": "boutique",
+            "catalogue": [
+              "pain_mil",
+              "calebasse_eau"
+            ],
+            "prix": {
+              "pain_mil": 2,
+              "calebasse_eau": 1
+            },
             "permanent": true
           },
           {
@@ -507,7 +522,12 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_femme",
+    "horaires": [
+      7,
+      19
+    ]
   },
   "aubergiste_mariama": {
     "nom": "Aubergiste Mariama",
@@ -525,15 +545,21 @@
             "note": "Homme boubou sombre capuche relevée — auberge — nuit du meurtre"
           },
           {
-            "texte": "\"Je veux acheter des potions.\"",
+            "texte": "\"Je veux acheter à manger, à boire ou des potions.\"",
             "effet": "boutique",
             "catalogue": [
+              "ration_riz",
+              "pain_mil",
+              "calebasse_eau",
               "potion_soin",
               "potion_grands_soins"
             ],
             "prix": {
               "potion_soin": 10,
-              "potion_grands_soins": 30
+              "potion_grands_soins": 30,
+              "ration_riz": 5,
+              "pain_mil": 2,
+              "calebasse_eau": 1
             },
             "permanent": true
           },
@@ -570,7 +596,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_femme"
   },
   "demba_watt": {
     "nom": "Demba Watt",
@@ -675,7 +702,8 @@
     ],
     "dialogue_classe_hostile": {
       "Marabout": "Demba Watt plisse les yeux. \"Un homme de prière qui vient me parler ? Le Cayor n'a pas besoin de vos livres étrangers. Nous n'avons rien à nous dire. Va prier ailleurs.\""
-    }
+    },
+    "voix": "voix_homme_grave"
   },
   "noble_amadou": {
     "nom": "Noble Amadou",
@@ -703,7 +731,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme"
   },
   "tegg_moussa": {
     "nom": "Tëgg Moussa",
@@ -784,7 +813,12 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme_grave",
+    "horaires": [
+      8,
+      18
+    ]
   },
   "thierno_kounta": {
     "nom": "Thierno Kounta",
@@ -903,7 +937,8 @@
     ],
     "dialogue_classe_hostile": {
       "Ceddo": "Thierno Kounta te toise froidement. \"Un Ceddo dans ma mosquée. Tu représentes tout ce contre quoi je me bats. Je n'ai rien à te dire. Pars.\""
-    }
+    },
+    "voix": "voix_homme_age"
   },
   "gardien_oumar": {
     "nom": "Gardien Oumar",
@@ -948,7 +983,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme"
   },
   "prisonnier_ibou": {
     "nom": "Prisonnier Ibou",
@@ -1065,7 +1101,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme_age"
   },
   "vieux_temoin_abdou": {
     "nom": "Vieux Témoin Abdou",
@@ -1088,7 +1125,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme_age"
   },
   "guerisseuse_ndeye": {
     "nom": "Guérisseuse Ndèye",
@@ -1146,7 +1184,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_femme_agee"
   },
   "pecheur_alioune": {
     "nom": "Pêcheur Alioune",
@@ -1198,7 +1237,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme"
   },
   "birane": {
     "nom": "Birane",
@@ -1230,7 +1270,8 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_enfant"
   },
   "mourtada": {
     "nom": "Mourtada",
@@ -1270,7 +1311,12 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_enfant",
+    "horaires": [
+      7,
+      19
+    ]
   },
   "baye_ibou": {
     "nom": "Marchand Baye Ibou",
@@ -1309,8 +1355,7 @@
             "effet": "info",
             "info": "Je te suis. Montre le chemin, soldat.",
             "note": null,
-            "condition": "quete_active:escorte_baye_ibou",
-            "permanent": true
+            "condition": "quete_active:escorte_baye_ibou"
           },
           {
             "texte": "\"Nous sommes arrivés au fleuve.\"",
@@ -1320,7 +1365,12 @@
           }
         ]
       }
-    }
+    },
+    "voix": "voix_homme",
+    "horaires": [
+      7,
+      19
+    ]
   },
   "marchand_kofi": {
     "nom": "Marchand Kofi",
@@ -1358,6 +1408,226 @@
             "texte": "\"Message remis à Oumar.\"",
             "effet": "courses_confirme",
             "condition": "objectif_complete:courses_marche:1"
+          }
+        ]
+      }
+    },
+    "voix": "voix_homme",
+    "horaires": [
+      7,
+      19
+    ]
+  },
+  "serigne_modou": {
+    "nom": "Serigne Modou",
+    "zone": "mosquee",
+    "relation": "Neutre",
+    "faction": "marabouts",
+    "voix": "voix_homme_age",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Serigne Modou égrène son chapelet à l'ombre de la mosquée. \"La paix soit sur toi, soldat. Que cherches-tu ici ?\"",
+        "options": [
+          {
+            "texte": "\"Que fait l'Ordre de Thierno Kounta ?\"",
+            "effet": "info",
+            "info": "Nous gardons le Livre et la mémoire des morts. Quand un roi tombe, c'est nous qui disons s'il faut pleurer ou craindre."
+          },
+          {
+            "texte": "\"Avez-vous senti quelque chose d'anormal cette nuit-là ?\"",
+            "effet": "info",
+            "info": "Les prières du Fajar sont restées sans réponse. Quand le ciel se tait, c'est qu'un Rab marche parmi les hommes.",
+            "note": "Serigne Modou : le ciel s'est tu la nuit du meurtre — un Rab en cause"
+          },
+          {
+            "texte": "\"Que puis-je faire pour l'Ordre ?\"",
+            "effet": "info",
+            "info": "Cherche les trois gris-gris avant qu'on ne s'en serve contre nous. Thierno t'en dira davantage.",
+            "condition": "faction:marabouts"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    },
+    "restriction_classe": [
+      "Ceddo"
+    ],
+    "dialogue_classe_hostile": {
+      "Ceddo": "Serigne Modou referme son chapelet. \"Un Ceddo à la porte de la mosquée... Va en paix, mais va ailleurs.\""
+    }
+  },
+  "talibe_moussa": {
+    "nom": "Talibé Moussa",
+    "zone": "mosquee",
+    "relation": "Neutre",
+    "faction": "marabouts",
+    "voix": "voix_homme",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Un jeune talibé balaie la cour en jetant des regards vers Thierno. \"Tu... tu veux voir le maître ?\"",
+        "options": [
+          {
+            "texte": "\"Tu connais Thierno depuis longtemps ?\"",
+            "effet": "info",
+            "info": "Depuis que j'ai sept ans. Il dit que le Cayor n'a pas besoin d'un roi, mais d'un guide."
+          },
+          {
+            "texte": "\"Tu as vu des étrangers au Fajar ?\"",
+            "effet": "info",
+            "info": "Une femme en boubou indigo est venue prier le matin de la mort du Damel. Elle sentait la mer. Elle n'a pas touché le sol de la mosquée.",
+            "note": "Talibé Moussa : une femme en indigo, odeur de mer, au Fajar — elle évitait le sol de la mosquée"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    },
+    "restriction_classe": [
+      "Ceddo"
+    ],
+    "dialogue_classe_hostile": {
+      "Ceddo": "Le talibé recule d'un pas, le balai serré comme une lance. \"Le maître ne reçoit pas les Ceddos.\""
+    }
+  },
+  "capitaine_ngagne": {
+    "nom": "Capitaine Ngagne Sarr",
+    "zone": "quartier_nobles",
+    "relation": "Neutre",
+    "faction": "ceddos",
+    "voix": "voix_homme_grave",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Le capitaine Ngagne Sarr affûte sa lance sans te regarder. \"Un soldat de la garde. Tu portes bien la poussière du palais.\"",
+        "options": [
+          {
+            "texte": "\"Que veut Demba Watt ?\"",
+            "effet": "info",
+            "info": "Un Damel qui monte à cheval, pas un Damel qui lit. Le Cayor s'est fait par la lance, il ne se gardera que par elle."
+          },
+          {
+            "texte": "\"Qui rôdait autour du palais ?\"",
+            "effet": "info",
+            "info": "Des gens du palais. Et des hommes de la Guilde, à la solde de qui paie le mieux. Cherche du côté de Dakar.",
+            "note": "Capitaine Ngagne : la Guilde loue ses hommes — piste vers Dakar"
+          },
+          {
+            "texte": "\"Comment gagner l'estime des Ceddos ?\"",
+            "effet": "info",
+            "info": "Bats-toi avec honneur. Demba respecte ceux qui relèvent un défi à mains nues.",
+            "condition": "faction:ceddos"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    },
+    "restriction_classe": [
+      "Marabout"
+    ],
+    "dialogue_classe_hostile": {
+      "Marabout": "Le capitaine lève à peine les yeux. \"Un homme de Thierno. Retourne à tes prières, nous n'avons rien à te dire.\""
+    }
+  },
+  "biram_seck": {
+    "nom": "Biram Seck",
+    "zone": "quartier_nobles",
+    "relation": "Neutre",
+    "faction": "ceddos",
+    "voix": "voix_homme",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Un jeune guerrier tourne autour de toi. \"Tu es avec Demba ? Moi, j'attends qu'on me donne un ennemi.\"",
+        "options": [
+          {
+            "texte": "\"Tu as déjà combattu ?\"",
+            "effet": "info",
+            "info": "Deux fois, contre des bandits sur la route de Thiès. Ils sont plus nombreux la nuit, et ils te vident la bourse en plein combat : tue-les avant qu'ils ne détalent avec ton or !"
+          },
+          {
+            "texte": "\"Des conseils pour voyager ?\"",
+            "effet": "info",
+            "info": "Ne marche pas la nuit hors de la ville : les bêtes rôdent, les Rab aussi. Dors à l'auberge. Et mange, bois : un soldat qui a faim frappe moins fort."
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    },
+    "restriction_classe": [
+      "Marabout"
+    ],
+    "dialogue_classe_hostile": {
+      "Marabout": "Biram crache à terre. \"Un homme de livres. Passe ton chemin.\""
+    }
+  },
+  "awa_gueye": {
+    "nom": "Awa Gueye",
+    "zone": "auberge",
+    "relation": "Neutre",
+    "faction": "sans_nom",
+    "voix": "voix_femme",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Awa Gueye plie un boubou dans l'arrière-salle. \"Des yeux fatigués de soldat... tu cherches quelqu'un, n'est-ce pas ?\"",
+        "options": [
+          {
+            "texte": "\"Tu connais Ndéye Fatou ?\"",
+            "effet": "info",
+            "info": "Elle a grandi parmi nous. Le Damel l'avait reconnue, mais le palais l'a fait taire."
+          },
+          {
+            "texte": "\"Que savent les gens qu'on efface ?\"",
+            "effet": "info",
+            "info": "Les servantes savent tout : qui entre, qui sort. Nous avons vu une femme en indigo se glisser par la porte des servantes.",
+            "note": "Awa Gueye : la femme en indigo est passée par la porte des servantes"
+          },
+          {
+            "texte": "\"Que puis-je faire pour les Sans-nom ?\"",
+            "effet": "info",
+            "info": "Cherche la vérité sans écraser personne. Et protège Ndéye : elle est tout ce qui nous reste.",
+            "condition": "faction:sans_nom"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
+          }
+        ]
+      }
+    }
+  },
+  "khady_mbaye": {
+    "nom": "Khady Mbaye",
+    "zone": "auberge",
+    "relation": "Neutre",
+    "faction": "sans_nom",
+    "voix": "voix_femme",
+    "dialogues": {
+      "Neutre": {
+        "texte": "Khady Mbaye berce un nourrisson, l'œil toujours sur la porte. \"On ne parle pas fort ici, soldat.\"",
+        "options": [
+          {
+            "texte": "\"Tu étais du palais ?\"",
+            "effet": "info",
+            "info": "J'y ai servi douze ans. On m'a renvoyée sans un mot. Mais je connais chaque couloir."
+          },
+          {
+            "texte": "\"Le Damel venait-il ici ?\"",
+            "effet": "info",
+            "info": "Jamais. Mais il voyait Ndéye en secret, par le couloir des cuisines. Il disait que le Cayor lui devait une place. Il l'a écrit quelque part.",
+            "note": "Khady Mbaye : le Damel voyait Ndéye en secret et a écrit son souhait quelque part"
+          },
+          {
+            "texte": "\"Mangi dem.\"",
+            "effet": "quitter"
           }
         ]
       }
