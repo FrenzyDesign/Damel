@@ -368,6 +368,11 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None):
             jouer_son("detresse_sokhna_2")
         except Exception:
             pass
+    try:
+        from music import jouer_musique
+        jouer_musique("fin", volume=0.55, boucle=False, fondu=1500, force=True)   # refrain de fin
+    except Exception:
+        pass
     afficher_lent(f"  ✦ FIN {numero} SUR 5 — {titre} ✦", Fore.YELLOW, delai=0.05)
     afficher_separateur()
     if cle_fin == "seul" and methode in SORT_SOKHNA:

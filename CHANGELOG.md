@@ -1,3 +1,6 @@
+# Lot « Musique de fin »
+- **Musique de fin** : `music/fin.ogg` (refrain Suno, 2 min 38, niveau aligné sur les autres musiques) jouée une fois à l'affichage de chaque fin numérotée.
+
 # Lot « Vivres, début de partie, carte vivante, thème jour/nuit »
 - **Nourriture** (nouveaux objets, boutiques de Mariama, Mame Diarra, Ndèye) : Thieboudienne, Thiéré, Ataya, Soow, Bissap, Lakh, Kéthiakh, Gerte, Bouye, pain. `MANGER`/`BOIRE` choisissent l'objet le mieux adapté au besoin ; certains ont un effet secondaire (ataya, soow, lakh, bouye).
 - **Prologue** : le couteau tombe sur « …est mort. », respirations entre les lignes, musique atténuée sur « Vous avez sept jours. », le bandeau du couronnement clignote en rouge.
