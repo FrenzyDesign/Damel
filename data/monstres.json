@@ -230,7 +230,7 @@
     "fuite_impossible": true
   },
   "duel_demba": {
-    "nom": "Demba Watt (défi d'honneur)",
+    "nom": "Demba Watt",
     "type": "humain",
     "pv": 28,
     "pv_max": 28,

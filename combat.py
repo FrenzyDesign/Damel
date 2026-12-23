@@ -295,13 +295,25 @@ def _butin_perdu(monstre):
     if b and (b["or"] or b["objets"]):
         afficher_lent("  Ce qu'il t'avait volé est perdu.", Fore.RED, delai=0.025)
 
-def decrire_attaque_joueur(degats, nom_cible, inefficace=False):
+def _nom_arme(inventaire):
+    """None = mains nues ; sinon le nom de l'arme équipée."""
+    if inventaire is None or inventaire.arme_equipee is None:
+        return None
+    return inventaire.arme_equipee
+
+
+def decrire_attaque_joueur(degats, nom_cible, inefficace=False, arme=False):
+    """arme : False = non précisée (tutoriel) · None = mains nues · str = nom de l'arme équipée."""
     if inefficace:
         return f"Ton arme passe à travers {nom_cible} sans l'entamer. C'est une entité spirituelle !"
     if degats >= 8:
         return f"Coup dévastateur. {nom_cible} vacille sous l'impact."
     elif degats >= 4:
-        return f"Ton sabre touche {nom_cible}. Une entaille nette."
+        if arme is None:
+            return f"Tes poings atteignent {nom_cible}. Un coup sec, bien placé."
+        if arme is False:
+            return f"Ton arme touche {nom_cible}. Une entaille nette."
+        return f"Ton {arme[0].lower() + arme[1:]} atteint {nom_cible} de plein fouet."
     elif degats > 0:
         return f"Tu touches {nom_cible} — blessure légère."
     else:
@@ -342,7 +354,7 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
             if degats == 0:
                 afficher_lent(f"  → {decrire_attaque_joueur(0, monstre['nom'], inefficace=True)}", Fore.RED, delai=0.025)
             else:
-                afficher_lent(f"  → {decrire_attaque_joueur(degats, monstre['nom'])}", Fore.GREEN, delai=0.025)
+                afficher_lent(f"  → {decrire_attaque_joueur(degats, monstre['nom'], arme=_nom_arme(inventaire))}", Fore.GREEN, delai=0.025)
                 afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
 
         case "rey":
@@ -519,6 +531,8 @@ def menu_combat(personnage, utilisations, fuite_impossible=False):
             afficher_lent("  5. Fuir", Fore.GREEN, delai=0.03)
         pause(0.2)
         choix = demander_commande()
+        if isinstance(choix, str) and choix.strip().isdigit():
+            choix = str(int(choix.strip()))
         if choix in ("1", "attaquer", "2", capacite.lower(), "3", capacite2.lower(), "4", "utiliser", "5", "fuir"):
             return choix
         afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
@@ -567,6 +581,31 @@ def gerer_defaite(personnage, difficulte, son_defaite="defaite"):
         pause(2)
         return "mort_permanente"
 
+TYPES_AFFICHES = {"humain": "humain", "animal": "animal", "rab": "Rab — esprit ancestral",
+                  "esprit": "esprit des hautes terres", "sokhna": "Sokhna"}
+
+
+def _intro_combat(monstre, son_debut, fuite_impossible=False):
+    """Début de combat posé : le bruit d'ouverture, puis le nom de l'ennemi qui apparaît lentement.
+    Une touche quelconque saute les pauses."""
+    import ui
+    attendre = (lambda t: None) if getattr(ui, "FAST", False) else ui._attendre
+    afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.06)
+    if son_debut:
+        bruitage(son_debut)
+    attendre(0.8)
+    ui.afficher_separateur()
+    afficher_lent(f"      {monstre['nom'].upper()}", Fore.RED, delai=0.07)
+    afficher_lent(f"      {TYPES_AFFICHES.get(monstre.get('type'), monstre.get('type', '')).capitalize()} · {monstre['pv_max']} PV",
+                  Fore.YELLOW, delai=0.03)
+    ui.afficher_separateur()
+    attendre(1.6)
+    afficher_lent(f"  {monstre['nom']} se dresse devant vous !", Fore.RED, delai=0.04)
+    if fuite_impossible:
+        afficher_lent("  ⚠  La fuite est impossible ici !", Fore.RED, delai=0.025)
+    attendre(0.9)
+
+
 def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, degats_initiaux=0):
     try:
         from music import jouer_musique
@@ -590,15 +629,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     type_monstre = monstre.get("type", "humain")
     fuite_impossible = monstre.get("fuite_impossible", False) or forcer_fuite_impossible
 
-    afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.04)
-    pause(0.3)
-    afficher_lent(f"  {monstre['nom']} se dresse devant vous !", Fore.RED, delai=0.025)
-    if fuite_impossible:
-        afficher_lent("  ⚠  La fuite est impossible ici !", Fore.RED, delai=0.025)
     son_debut, son_fin, son_defaite = _sons_monstre(cle_monstre, monstre)
-    if son_debut:
-        bruitage(son_debut)
-    pause(0.5)
+    _intro_combat(monstre, son_debut, fuite_impossible)
 
     diff = getattr(personnage, 'difficulte', 'Guerrier')
 
@@ -614,7 +646,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 afficher_lent("  ⚠  Equipez une arme adaptée aux entités spirituelles !", Fore.RED, delai=0.025)
             else:
                 monstre["pv"] = max(0, monstre["pv"] - degats)
-                texte = decrire_attaque_joueur(degats, monstre["nom"])
+                texte = decrire_attaque_joueur(degats, monstre["nom"], arme=_nom_arme(inventaire))
                 maj_barre_joueur(personnage, inventaire)
                 afficher_lent(f"  → {texte}", Fore.GREEN, delai=0.025)
                 pause(0.7)
