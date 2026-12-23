@@ -1,3 +1,11 @@
+# Lot « Combats : seconde vague, duel, équipement, musiques de boss »
+- **Seconde vague** (Guerrier/Damel) : le combat continue sans intro ni coupure de musique. Humains : « se relève, plus furieux » (PV max ×2, dégâts +40 %). Autres : « Un autre ennemi surgit de l'ombre ! ». Butin/XP de chaque ennemi abattu.
+- **Duel d'honneur** : objets interdits, fuite impossible (affiché dans le menu). Ceddo à mains nues : Gagn (poing lourd ×1,5, 2 usages) et Mbott (saisie ×2, 1 usage, 40 % d'étourdir) à la place de Dagg/Rey.
+- **Ceddo** : Dagg ×1,5 (2 usages), Rey ×2 (1 usage).
+- **Changer d'arme en plein combat** : « Utiliser / équiper un objet » (prend le tour), interdit en duel.
+- Barres de PV alignées sur le nom le plus long ; « 1 dégât » au singulier.
+- **Musiques de boss** : Sokhna, Rab du Fleuve, Exécuteur, Gardien du gris-gris, Demba (`music/*.ogg`). Son d'ouverture sur « se dresse devant vous », musique lancée avec le titre.
+
 # Lot « Horloge, besoins, bandits, sons de combat »
 - **Horloge 24 h** : départ Jour 1 08h00, couronnement Jour 8 08h00. Bandeau `Couronnement dans N jours · Jour J · 22h30 · Nuit`
   (Fajar / Matin / Midi / Après-midi / Timis / Nuit). Chaque déplacement, dialogue, examen, combat, forge coûte du temps.

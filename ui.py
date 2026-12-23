@@ -268,12 +268,12 @@ def afficher_separateur():
     else:
         print(f"{Fore.YELLOW}════════════════════════════════════════════{Style.RESET_ALL}")
 
-def barre_pv(nom, pv, pv_max, mode=None):
+def barre_pv(nom, pv, pv_max, mode=None, largeur_nom=20):
     largeur = 16
     rempli = int((pv / pv_max) * largeur)
     vide = largeur - rempli
     barre = "■" * rempli + " " * vide
-    texte = f"{nom:<20} PV {barre}  {pv}/{pv_max}"
+    texte = f"{nom:<{largeur_nom}} PV {barre}  {pv}/{pv_max}"
     afficher_lent(texte, Fore.WHITE, delai=0.01, mode=mode)
 
 def afficher_zone(nom_zone, description, sorties, presents, objets, narratif=False):
