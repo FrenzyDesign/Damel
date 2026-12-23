@@ -6,22 +6,38 @@ from music import arreter_musique, jouer_son
 from ui import afficher_statut as afficher_lent, afficher_message, barre_pv, demander_commande, pause
 from utils import chemin_ressource
 
-CAPACITES_COMBAT = {
-    "Ceddo":         "Ngor",
-    "Griot":         "Tasumay",
+CAPACITES_COMBAT = {          # première capacité active
+    "Ceddo":         "Fit",
+    "Griot":         "Woy",
     "Marabout":      "Safara",
-    "Borom Xam-Xam": "Garrabou",
-    "Gaïndé":        "Boppam",
-    "Tëgg":          "Tool",
+    "Borom Xam-Xam": "Garab",
+    "Gaïndé":        "Simb",
+    "Tëgg":          "Door",
+}
+CAPACITES_SECONDE = {         # seconde capacité active
+    "Ceddo":         "Jëm",
+    "Griot":         "Kagn",
+    "Marabout":      "Ñaan",
+    "Borom Xam-Xam": "Setlou",
+    "Gaïndé":        "Khirou",
+    "Tëgg":          "Weñ",
+}
+PASSIVES = {                  # capacité passive (toujours active)
+    "Ceddo":         "Ngor",
+    "Griot":         "Waxtaan",
+    "Marabout":      "Baraka",
+    "Borom Xam-Xam": "Gëstu",
+    "Gaïndé":        "Jàmbaar",
+    "Tëgg":          "Dëgër",
 }
 
 UTILISATIONS_MAX = {
-    "ngor":     1,
-    "tasumay":  2,
-    "safara":   2,
-    "garrabou": 1,
-    "boppam":   2,
-    "tool":     1,
+    "fit": 1, "jëm": 2,
+    "woy": 2, "kagn": 2,
+    "safara": 2, "ñaan": 1,
+    "garab": 2, "setlou": 1,
+    "simb": 2, "khirou": 1,
+    "door": 1, "weñ": 1,
 }
 
 # ── Probabilités de fuite selon difficulté ───────────────────────────────────
@@ -87,6 +103,11 @@ def calculer_degats_joueur(personnage, inventaire, type_monstre="humain"):
                 break
 
     degats = random.randint(1, de_arme) + personnage.calculer_modificateur(stat)
+    degats += getattr(personnage, "_bonus_combat", 0)          # Weñ
+    if personnage.classe == "Gaïndé":                          # passive Jàmbaar
+        degats += 1
+    if personnage.classe == "Ceddo" and personnage.pv <= personnage.pv_max * 0.3:   # passive Ngor
+        degats = int(degats * 1.5) + 1
 
     # ── Règles d'efficacité des armes ──────────────────────────────────────
     if type_monstre in ("rab", "esprit"):
@@ -211,10 +232,10 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
 
     match capacite:
 
-        case "ngor":
+        case "fit":
             degats = calculer_degats_joueur(personnage, inventaire, type_monstre) * 2
             monstre["pv"] = max(0, monstre["pv"] - degats)
-            afficher_lent("  NGOR ! Tu lances un défi d'honneur !", Fore.YELLOW, delai=0.04)
+            afficher_lent("  FIT ! Tu te jettes sur l'ennemi avec toute ta force !", Fore.YELLOW, delai=0.04)
             pause(0.3)
             bruitage("attaque")
             if degats == 0:
@@ -223,13 +244,65 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
                 afficher_lent(f"  → {decrire_attaque_joueur(degats, monstre['nom'])}", Fore.GREEN, delai=0.025)
                 afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
 
-        case "tasumay":
+        case "jëm":
+            degats = int(calculer_degats_joueur(personnage, inventaire, type_monstre) * 1.5)
+            monstre["pv"] = max(0, monstre["pv"] - degats)
+            afficher_lent("  JËM ! Tu fonces, tête baissée !", Fore.YELLOW, delai=0.04)
+            pause(0.3)
+            bruitage("attaque")
+            if degats == 0:
+                afficher_lent(f"  → {decrire_attaque_joueur(0, monstre['nom'], inefficace=True)}", Fore.RED, delai=0.025)
+            else:
+                afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
+
+        case "woy":
+            soin = random.randint(2, 7)
+            bruitage("soin")
+            personnage.soigner(soin)
+            afficher_lent("  WOY ! Ton chant raffermit ton cœur.", Fore.YELLOW, delai=0.04)
+            afficher_lent(f"  → Tu récupères {soin} PV.", Fore.GREEN, delai=0.025)
+
+        case "ñaan":
+            personnage._bouclier = getattr(personnage, "_bouclier", 0) + 5
+            bruitage("sort")
+            afficher_lent("  ÑAAN ! Ta prière t'enveloppe d'un voile de protection.", Fore.YELLOW, delai=0.04)
+            afficher_lent("  → Le prochain coup sera amorti de 5 points.", Fore.GREEN, delai=0.025)
+
+        case "garab":
+            soin = random.randint(3, 10)
+            bruitage("soin")
+            personnage.soigner(soin)
+            afficher_lent("  GARAB ! Tu appliques une préparation de plantes.", Fore.YELLOW, delai=0.04)
+            afficher_lent(f"  → Tu récupères {soin} PV.", Fore.GREEN, delai=0.025)
+
+        case "khirou":
             if type_monstre in ("rab", "esprit", "sokhna"):
-                afficher_lent("  TASUMAY — Sans effet sur les esprits !", Fore.RED, delai=0.03)
+                afficher_lent("  KHIROU — Les esprits ne craignent pas un rugissement !", Fore.RED, delai=0.03)
+                utilisations[capacite] += 1
+                return "ok"
+            jet = random.randint(1, 20) + personnage.calculer_modificateur("FOR")
+            bruitage("capacite")
+            afficher_lent("  KHIROU ! Tu rugis comme le gaynde !", Fore.YELLOW, delai=0.04)
+            pause(0.4)
+            if jet >= 11:
+                monstre["paralyse"] = 1
+                afficher_lent(f"  → {monstre['nom']} recule, terrifié — il passe son prochain tour !", Fore.GREEN, delai=0.025)
+            else:
+                afficher_lent(f"  → {monstre['nom']} tient bon. (jet {jet} / DC 11)", Fore.RED, delai=0.025)
+
+        case "weñ":
+            personnage._bonus_combat = getattr(personnage, "_bonus_combat", 0) + 3
+            bruitage("equip")
+            afficher_lent("  WEÑ ! Tu bats ta lame à chaud, l'acier chante.", Fore.YELLOW, delai=0.04)
+            afficher_lent("  → +3 dégâts à toutes tes attaques pour la suite du combat.", Fore.GREEN, delai=0.025)
+
+        case "kagn":
+            if type_monstre in ("rab", "esprit", "sokhna"):
+                afficher_lent("  KAGN — Les esprits ne se moquent pas !", Fore.RED, delai=0.03)
                 utilisations[capacite] += 1
                 return "ok"
             jet = random.randint(1, 20) + personnage.calculer_modificateur("CHR")
-            afficher_lent("  TASUMAY ! Tu prononces un vers dévastateur...", Fore.YELLOW, delai=0.04)
+            afficher_lent("  KAGN ! Tu te moques de lui avec un vers dévastateur...", Fore.YELLOW, delai=0.04)
             pause(0.5)
             if jet >= 12:
                 monstre["paralyse"] = 1
@@ -255,25 +328,25 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
                 pause(0.3)
                 afficher_lent(f"  → Tu récupères {soin} PV.", Fore.GREEN, delai=0.025)
 
-        case "garrabou":
+        case "setlou":
             monstre["maudit"] = 3
             bruitage("sort")
-            afficher_lent("  GARRABOU ! Tu maudis ton ennemi !", Fore.YELLOW, delai=0.04)
+            afficher_lent("  SETLOU ! Tu purges la force de ton ennemi !", Fore.YELLOW, delai=0.04)
             pause(0.3)
             afficher_lent(f"  → {monstre['nom']} est affaibli pour 3 tours — dégâts réduits de moitié.", Fore.GREEN, delai=0.025)
 
-        case "boppam":
+        case "simb":
             degats = (random.randint(1, 10) + personnage.calculer_modificateur("DEX")) * 2
             monstre["pv"] = max(0, monstre["pv"] - degats)
-            afficher_lent("  BOPPAM ! Attaque furtive depuis l'ombre !", Fore.YELLOW, delai=0.04)
+            afficher_lent("  SIMB ! Tu bondis sur lui, à l'improviste !", Fore.YELLOW, delai=0.04)
             pause(0.3)
             bruitage("attaque")
             afficher_lent(f"  → Tu touches {monstre['nom']} en plein mouvement.", Fore.GREEN, delai=0.025)
             afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
 
-        case "tool":
+        case "door":
             degats = random.randint(2, 20)
-            afficher_lent("  TOOL ! Tu lèves ton marteau de forge...", Fore.YELLOW, delai=0.04)
+            afficher_lent("  DOOR ! Tu lèves ton marteau de forge...", Fore.YELLOW, delai=0.04)
             pause(0.5)
             afficher_lent(f"  → {monstre['nom']} attaque en premier !", Fore.RED, delai=0.025)
             degats_ennemi = calculer_degats_monstre(monstre, personnage)
@@ -303,9 +376,13 @@ def afficher_etat_combat(personnage, monstre):
 
 def menu_combat(personnage, utilisations, fuite_impossible=False):
     capacite = CAPACITES_COMBAT.get(personnage.classe, "Capacité")
+    capacite2 = CAPACITES_SECONDE.get(personnage.classe, "Capacité")
     uses = utilisations.get(capacite.lower(), 0)
     couleur_cap = Fore.GREEN if uses > 0 else Fore.RED
     suffix = f" [{uses}x]" if uses > 0 else " [épuisé]"
+    uses2 = utilisations.get(capacite2.lower(), 0)
+    couleur_cap2 = Fore.GREEN if uses2 > 0 else Fore.RED
+    suffix2 = f" [{uses2}x]" if uses2 > 0 else " [épuisé]"
 
     while True:
         afficher_message("", Fore.WHITE)
@@ -315,15 +392,17 @@ def menu_combat(personnage, utilisations, fuite_impossible=False):
         pause(0.2)
         afficher_lent(f"  2. {capacite}{suffix}", couleur_cap, delai=0.03)
         pause(0.2)
-        afficher_lent("  3. Utiliser objet", Fore.GREEN, delai=0.03)
+        afficher_lent(f"  3. {capacite2}{suffix2}", couleur_cap2, delai=0.03)
+        pause(0.2)
+        afficher_lent("  4. Utiliser objet", Fore.GREEN, delai=0.03)
         pause(0.2)
         if fuite_impossible:
-            afficher_lent("  4. Fuir [IMPOSSIBLE]", Fore.RED, delai=0.03)
+            afficher_lent("  5. Fuir [IMPOSSIBLE]", Fore.RED, delai=0.03)
         else:
-            afficher_lent("  4. Fuir", Fore.GREEN, delai=0.03)
+            afficher_lent("  5. Fuir", Fore.GREEN, delai=0.03)
         pause(0.2)
         choix = demander_commande()
-        if choix in ("1", "attaquer", "2", capacite.lower(), "3", "utiliser", "4", "fuir"):
+        if choix in ("1", "attaquer", "2", capacite.lower(), "3", capacite2.lower(), "4", "utiliser", "5", "fuir"):
             return choix
         afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
 
@@ -387,6 +466,8 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
         monstre["pv"] = max(1, monstre["pv"] - degats_initiaux)
 
     capacite = CAPACITES_COMBAT.get(personnage.classe, "capacite")
+    capacite2 = CAPACITES_SECONDE.get(personnage.classe, "capacite")
+    personnage._bonus_combat = 0
     resultat = None
     utilisations = dict(UTILISATIONS_MAX)
     type_monstre = monstre.get("type", "humain")
@@ -416,9 +497,9 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
                 texte = decrire_attaque_joueur(degats, monstre["nom"])
                 maj_barre_joueur(personnage, inventaire)
                 afficher_lent(f"  → {texte}", Fore.GREEN, delai=0.025)
-                pause(1)
+                pause(0.7)
                 afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
-            pause(2)
+            pause(1.3)
             if monstre["pv"] == 0:
                 resultat = "victoire"
 
@@ -430,7 +511,15 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
             if monstre["pv"] == 0:
                 resultat = "victoire"
 
-        elif choix in ("3", "utiliser"):
+        elif choix in ("3", capacite2.lower()):
+            bruitage("capacite")
+            effet = appliquer_capacite(personnage, monstre, capacite2.lower(), inventaire, utilisations)
+            if effet == "fuite":
+                resultat = "fuite"
+            if monstre["pv"] == 0:
+                resultat = "victoire"
+
+        elif choix in ("4", "utiliser"):
             afficher_lent("  Quel objet voulez-vous utiliser ? (nom ou partie du nom)", Fore.YELLOW, delai=0.025)
             inventaire.afficher(personnage.nom, personnage.or_pieces)
             saisie = demander_commande("Objet > ").lower()
@@ -446,7 +535,7 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
             else:
                 afficher_lent("  Objet introuvable.", Fore.RED, delai=0.025)
 
-        elif choix in ("4", "fuir"):
+        elif choix in ("5", "fuir"):
             if fuite_impossible:
                 afficher_lent("  Tu ne peux pas fuir ce combat !", Fore.RED, delai=0.025)
             else:
@@ -475,14 +564,14 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
 
                 degats = max(0, degats - reduction_defensive(personnage, inventaire))
                 if degats > 0:
-                    degats = max(1, degats - personnage.trait("reduction", 0))
+                    degats = max(1, degats - personnage.trait("reduction", 0) - (1 if personnage.classe == "Tëgg" else 0))   # Dëgër
                 bruitage("degats")
                 personnage.prendre_degats(degats)
                 texte = decrire_attaque_monstre(degats, monstre["nom"])
                 afficher_lent(f"  → {texte}", Fore.RED, delai=0.025)
-                pause(1)
+                pause(0.7)
                 afficher_lent(f"  → Tu reçois {degats} dégâts.", Fore.RED, delai=0.025)
-                pause(2)
+                pause(1.3)
 
                 maj_barre_joueur(personnage, inventaire)
                 if not personnage.est_vivant():
@@ -492,6 +581,26 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
         if monstre["pv"] > 0 and resultat is None:
             if jet_moral(monstre):
                 resultat = "victoire"
+
+    # ── Duel d'honneur : jamais mortel ─────────────────────────────────────
+    if monstre.get("duel"):
+        afficher_message("", Fore.WHITE)
+        if resultat == "defaite":
+            personnage.pv = max(1, personnage.pv_max // 4)
+            personnage._rafraichir_hud()
+            afficher_lent("  Tu t'écroules, le souffle coupé. Le duel est perdu — mais tu vis.", Fore.YELLOW, delai=0.025)
+            return "duel_perdu"
+        if resultat == "victoire":
+            bruitage("victoire")
+            afficher_lent("⚔  DUEL GAGNÉ !", Fore.GREEN, delai=0.04)
+            personnage.gagner_xp(monstre["xp"])
+            afficher_lent(f"  +{monstre['xp']} XP", Fore.YELLOW, delai=0.025)
+        try:
+            from music import reprendre_musique_zone
+            reprendre_musique_zone()
+        except Exception:
+            pass
+        return resultat
 
     # ── Résultat final ─────────────────────────────────────────────────────
     if getattr(personnage, "_escorte_active", False) and resultat in ("fuite", "defaite"):

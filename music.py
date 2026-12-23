@@ -58,6 +58,8 @@ MUSIQUES = {
     "nature":    "nature.mp3",   # Route Thiès, Forêt, Hautes Terres, Fleuve
     "mer":       "mer.mp3",      # Port, Village Lébou, Falaises
     "sanctuaire":"sanctuaire.mp3", # Sanctuaire de Sokhna
+    "intro_sombre": "intro_sombre.mp3",  # Prologue : lamentation sombre
+    "scene_mort":   "scene_mort.mp3",    # Prologue : montée jusqu'au coup (à 10 s)
 }
 
 # Mapping zone → musique
@@ -100,6 +102,9 @@ SONS = {
     "up":          "up.wav",
     "xp":          "xp.wav",
     "act":         "act.wav",
+    "couteau":     "couteau.wav",        # « …est mort. »
+    "impact_sombre": "impact_sombre.wav",  # « Vous avez sept jours. »
+    "rire_demon":  "rire_demon.wav",     # game over
 }
 
 _sons_charges = {}
@@ -110,13 +115,13 @@ _MUSIQUES_DE_ZONE = {"ville", "tension", "nature", "mer", "sanctuaire"}
 
 # ── Musique de fond ────────────────────────────────────────────────────────
 
-def jouer_musique(cle, volume=0.5, boucle=True):
+def jouer_musique(cle, volume=0.5, boucle=True, fondu=500, force=False):
     global _musique_actuelle
     if not _init_pygame():
         return
     import pygame
 
-    if _musique_actuelle == cle:
+    if _musique_actuelle == cle and not force:
         return
 
     nom = MUSIQUES.get(cle)
@@ -135,10 +140,10 @@ def jouer_musique(cle, volume=0.5, boucle=True):
         return
 
     try:
-        pygame.mixer.music.fadeout(800)
+        pygame.mixer.music.fadeout(800 if fondu else 0)
         pygame.mixer.music.load(chemin)
         pygame.mixer.music.set_volume(volume)
-        pygame.mixer.music.play(-1 if boucle else 0, fade_ms=500)
+        pygame.mixer.music.play(-1 if boucle else 0, fade_ms=fondu)
         _musique_actuelle = cle
     except Exception as e:
         print(f"[Musique] Erreur lecture : {e}")

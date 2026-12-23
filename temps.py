@@ -21,12 +21,26 @@ def jours_restants(personnage):
     return max(0, JOURS_TOTAL - getattr(personnage, "jour", 1) + 1)
 
 
+def annoncer_compte_a_rebours(personnage):
+    """Active le bandeau au moment de « Vous avez sept jours. »"""
+    personnage.compte_actif = True
+    try:
+        personnage._rafraichir_hud()
+    except Exception:
+        pass
+
+
 def texte_bandeau(personnage):
+    if not getattr(personnage, "compte_actif", False):
+        return ""
     j = min(JOURS_TOTAL, getattr(personnage, "jour", 1))
     r = jours_restants(personnage)
+    seuil = PAS_PAR_JOUR.get(getattr(personnage, "difficulte", "Guerrier"), 20)
+    pas = min(seuil, getattr(personnage, "pas_du_jour", 0))
+    suite = f"  ·  {pas}/{seuil} pas avant l'aube"
     if r <= 1:
-        return f"⏳  DERNIER JOUR avant le couronnement  ·  Jour {j}/{JOURS_TOTAL}"
-    return f"⏳  Couronnement dans {r} jours  ·  Jour {j}/{JOURS_TOTAL}"
+        return f"⏳  DERNIER JOUR avant le couronnement  ·  Jour {j}/{JOURS_TOTAL}{suite}"
+    return f"⏳  Couronnement dans {r} jours  ·  Jour {j}/{JOURS_TOTAL}{suite}"
 
 
 def avancer_temps(personnage, pas=1):
@@ -82,11 +96,18 @@ def scene_couronnement(personnage, monde=None):
     """Fin si les sept jours s'écoulent sans que l'enquête ait abouti."""
     afficher_message("", Fore.WHITE)
     afficher_separateur()
+    try:
+        from music import arreter_musique, jouer_son
+        arreter_musique(300)
+        jouer_son("rire_demon", 0.9)
+    except Exception:
+        pass
     afficher_lent("  ✦ FIN — LE COURONNEMENT ✦", Fore.RED, delai=0.05)
     afficher_separateur()
     for l in [
         "  Le septième jour s'achève. Les tambours résonnent dans tout Mbacké.",
-        "  Sans preuve, sans coupable, le conseil couronne celui que l'on lui désigne.",
+        "  Sans preuve, sans coupable, le conseil couronne celui que l'on lui désigne :",
+        "  un Damel de paille, sans visage et sans volonté.",
         "  Dans la foule, une silhouette en boubou indigo sourit. Les cauris tintent dans ses cheveux.",
         "  Le Cayor a un nouveau Damel — et il appartient à celle qu'on ne nomme pas.",
     ]:

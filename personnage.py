@@ -43,12 +43,12 @@ class Personnage:
     }
 
     TRAITS_CLASSE = {
-        "Ceddo":         ("Résistant (20 PV, d10), Ngor", "Marabouts et Thierno Kounta hostiles"),
-        "Gaïndé":        ("Résistant (20 PV, d10), Boppam x2", "Peu de moyens de persuasion"),
-        "Griot":         ("Tasumay x2 (paralysie), dialogues de griot", "Moins de PV (16, d8)"),
-        "Marabout":      ("Safara x2 (dégâts sacrés + soin), craint peu les Rab", "Demba Watt hostile"),
-        "Tëgg":          ("Tool : frappe de forge, lien avec les forgerons", "Une seule capacité par combat"),
-        "Borom Xam-Xam": ("Garrabou : affaiblit l'ennemi 3 tours", "Le plus fragile (12 PV, d6)"),
+        "Ceddo":         ("20 PV, d10 · Fit (coup double), Jëm (charge) · Ngor : +50 % de dégâts sous 30 % de PV", "Marabouts et Thierno Kounta hostiles"),
+        "Gaïndé":        ("20 PV, d10 · Simb (bond x2), Khirou (rugissement) · Jàmbaar : +1 dégât", "Peu de moyens de persuasion"),
+        "Griot":         ("Woy (chant qui soigne), Kagn (moquerie qui paralyse) · Waxtaan : dialogues de griot", "Moins de PV (16, d8)"),
+        "Marabout":      ("Safara (sacré ou soin), Ñaan (protection) · Baraka : soins +25 %", "Demba Watt hostile"),
+        "Tëgg":          ("Door (frappe de forge), Weñ (lame chauffée +3) · Dëgër : -1 dégât reçu", "Une seule frappe de forge par combat"),
+        "Borom Xam-Xam": ("Garab (soin), Setlou (affaiblit l'ennemi) · Gëstu : meilleur flair pour les indices", "Le plus fragile (12 PV, d6)"),
     }
 
     PV_BASE = {
@@ -96,10 +96,12 @@ class Personnage:
         self.difficulte = difficulte
         self.niveau = 1
         self.xp = 0
-        self.or_pieces = 10
+        self._or_pieces = 10
         self.faction = None
         self.acte = 1
         self.jour = 1
+        self.compte_actif = False
+        self.factions_refusees = set()
         self.pas_du_jour = 0
         self.evenements_jours = []
         self.objets_examines = set()
@@ -143,6 +145,18 @@ class Personnage:
         except TypeError:
             return prix
 
+    @property
+    def or_pieces(self):
+        return self._or_pieces
+
+    @or_pieces.setter
+    def or_pieces(self, valeur):
+        self._or_pieces = valeur
+        try:
+            self._rafraichir_hud()
+        except Exception:
+            pass
+
     def _rafraichir_hud(self):
         try:
             from ui import get_interface
@@ -156,6 +170,8 @@ class Personnage:
         return self.pv > 0
     
     def soigner(self,quantite):
+        if self.classe == "Marabout":          # passive Baraka
+            quantite = int(quantite * 1.25 + 0.5)
         self.pv = min(self.pv + quantite, self.pv_max)
         self._rafraichir_hud()
     

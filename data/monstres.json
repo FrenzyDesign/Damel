@@ -228,5 +228,20 @@
     ],
     "butin": [],
     "fuite_impossible": true
+  },
+  "duel_demba": {
+    "nom": "Demba Watt (défi d'honneur)",
+    "type": "humain",
+    "pv": 28,
+    "pv_max": 28,
+    "defense": 10,
+    "attaque": 5,
+    "degats": 4,
+    "xp": 80,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [],
+    "duel": true
   }
 }

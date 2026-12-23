@@ -9,7 +9,7 @@ ACTES_QUETES = {
     1: ["enquete_meurtre", "choisir_faction", "trouver_document",
         "preuve_ndeye", "nourrir_ibou", "liberer_ibou", "apprehender_suspect",
         "contrats_marche", "lore_cayor_1", "lore_cayor_2"],
-    2: ["trouver_gris_gris", "forger_arme_rab", "forger_lame_ancetre"],
+    2: ["trouver_gris_gris", "remonter_a_sokhna", "forger_arme_rab", "forger_lame_ancetre"],
     3: ["acte3_ceddo", "acte3_marabout", "acte3_samba", "acte3_reconciliation", "lore_cayor_3"],
 }
 
@@ -82,8 +82,6 @@ class GestionnaireQuetes:
                 objs = self.quetes_actives["enquete_meurtre"]["quete"]["objectifs"]
                 if any(objs[i].get("complete") for i in (0, 1, 3)):
                     self._tick("lore_cayor_2", 0)
-            if self.est_active("preuve_ndeye") and visite("prison_royale"):
-                self._tick("preuve_ndeye", 0)
             a = inv.possede
             for q_acc in ("courses_marche", "objets_perdus", "escorte_baye_ibou",
                           "relique_forgeron", "rumeurs_port"):
@@ -184,6 +182,7 @@ class GestionnaireQuetes:
                 p.acte = 2
                 self._afficher_debut_acte(p.acte)
                 self.activer_quete("trouver_gris_gris")
+                self.activer_quete("remonter_a_sokhna")
                 if self.est_active("trouver_document") is False and not self.est_terminee("trouver_document"):
                     afficher_lent("  (Indice : Ndéye Fatou, au palais, parle d'un document caché du Damel.)",
                                   Fore.WHITE, delai=0.02)
@@ -212,6 +211,8 @@ class GestionnaireQuetes:
         if utils.NOM_SOKHNA_CONNU:
             return
         utils.definir_nom_sokhna_connu(True)
+        if self.est_active("remonter_a_sokhna"):
+            self.completer_objectif("remonter_a_sokhna", 0)
         afficher_message("", Fore.WHITE)
         afficher_lent("  Les trois gris-gris, le sceau du Damel, les silences du griot : tout s'assemble.", Fore.WHITE, mode="lecture")
         afficher_lent("  Le nom que Samba Laobé refusait de prononcer te vient enfin aux lèvres.", Fore.WHITE, mode="lecture")

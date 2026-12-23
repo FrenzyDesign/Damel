@@ -89,6 +89,12 @@
             "texte": "\"Mangi dem.\"",
             "effet": "quitter"
           }
+        ],
+        "textes_alt": [
+          {
+            "condition": "possede:cle_fer",
+            "texte": "\"Tu as ma clé. Que puis-je faire de plus pour toi ?\""
+          }
         ]
       },
       "Quête": {
@@ -122,6 +128,16 @@
             "texte": "\"Personne ne saura que tu m'as parlé.\"",
             "effet": "relation+",
             "note": null
+          },
+          {
+            "texte": "(Donner 10 pièces d'or à Rokhaya pour sa famille.)",
+            "effet": "don_or",
+            "montant": 10,
+            "quete": "preuve_ndeye",
+            "index": 0,
+            "permanent": true,
+            "reaction": "Rokhaya serre les pièces sans oser te regarder. \"Personne ne m'a jamais aidée sans rien demander... Je le dirai à Ndéye Fatou.\"",
+            "condition": "quete_active:preuve_ndeye&objectif_incomplet:preuve_ndeye:0"
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -217,17 +233,15 @@
             "effet": "faction",
             "faction": "sans_nom",
             "note": null,
-            "permanent": true
+            "permanent": true,
+            "condition": "trois_chefs_rencontres&offre_faction:sans_nom"
           },
           {
-            "texte": "(Donner 10 pièces d'or pour les familles des servantes.)",
-            "effet": "don_or",
-            "montant": 10,
-            "quete": "preuve_ndeye",
-            "index": 1,
-            "condition": "objectif_incomplet:preuve_ndeye:1",
-            "permanent": true,
-            "note": null
+            "texte": "\"Je ne rejoindrai pas les Sans-nom.\"",
+            "effet": "refus_faction",
+            "faction": "sans_nom",
+            "condition": "trois_chefs_rencontres&offre_faction:sans_nom",
+            "permanent": true
           },
           {
             "texte": "\"Je serai à tes côtés jusqu'au trône, Ndéye.\"",
@@ -236,8 +250,25 @@
             "condition": "faction:sans_nom"
           },
           {
+            "texte": "\"Rokhaya a été aidée. Elle te remercie.\"",
+            "effet": "info",
+            "info": "Elle me l'a dit elle-même. Un homme qui aide sans rien demander... Peut-être me suis-je trompée sur ceux de ton espèce.",
+            "note": "Ndéye Fatou a appris que j'ai aidé Rokhaya",
+            "condition": "objectif_complete:preuve_ndeye:0&objectif_incomplet:preuve_ndeye:1",
+            "coche_objectif": {
+              "quete": "preuve_ndeye",
+              "index": 1
+            }
+          },
+          {
             "texte": "\"Mangi dem.\"",
             "effet": "quitter"
+          }
+        ],
+        "textes_alt": [
+          {
+            "condition": "quete_terminee:trouver_document",
+            "texte": "\"Tu l'as trouvée, cette lettre... Mon père ne m'avait donc pas menti. Je n'osais plus l'espérer.\""
           }
         ]
       },
@@ -248,7 +279,8 @@
             "texte": "\"C'est fait. Marchons.\"",
             "effet": "quete",
             "quete": "acte3_reconciliation",
-            "note": null
+            "note": null,
+            "condition": "acte:3"
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -269,6 +301,12 @@
         "options": [
           {
             "texte": "\"Qui a tué le Damel ?\"",
+            "effet": "info",
+            "info": "Si je le savais, je ne le dirais pas au premier venu. Les griots qui parlent trop vite meurent jeunes. Montre-moi que tu sais écouter.",
+            "note": "Samba Laobé se méfie — il ne dira rien sans confiance"
+          },
+          {
+            "texte": "(Rester près de lui et l'écouter sans rien demander.)",
             "effet": "relation+",
             "note": null
           },
@@ -291,7 +329,7 @@
         ],
         "options_exclusives": {
           "Griot": {
-            "texte": "Xarala — Chanter son histoire pour l'émouvoir.",
+            "texte": "Woy — Chanter son histoire pour l'émouvoir.",
             "effet": "relation++",
             "note": "Samba Laobé ému — lien établi",
             "exclusif_permanent": true
@@ -335,7 +373,7 @@
             "condition": "sans_possede:gris_gris_1",
             "info": "As-tu bien fouillé les appartements du Damel ? Retourne y chercher. Un griot ne parle pas de ce qu'il n'a pas vu : ramène-moi ce que tu y trouveras.",
             "note": "Samba conseille de fouiller de nouveau les appartements du Damel",
-            "permanent": true
+            "par_conversation": true
           },
           {
             "texte": "\"Peux-tu m'aider ?\"",
@@ -377,7 +415,8 @@
             "texte": "\"Allons affronter Sokhna Diaw.\"",
             "effet": "quete",
             "quete": "acte3_samba",
-            "note": null
+            "note": null,
+            "condition": "acte:3"
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -391,7 +430,7 @@
             "texte": "\"Parle-moi de l'histoire du Cayor.\"",
             "effet": "samba_lore_1",
             "permanent": true,
-            "condition": "histoire_a_ecouter"
+            "condition": "histoire_a_ecouter&relation_min:Neutre"
           },
           {
             "texte": "\"Parle-moi de Sokhna Diaw.\"",
@@ -428,6 +467,15 @@
             "effet": "quete",
             "quete": "contrats_marche",
             "info": "Justement ! J'ai un colis à livrer au Noble Amadou dans le Quartier des Nobles. 30 pièces d'or si tu le déposes et reviens me confirmer.",
+            "permanent": true,
+            "condition": "quete_absente:contrats_marche"
+          },
+          {
+            "texte": "\"Où dois-je livrer le colis ?\"",
+            "effet": "info",
+            "info": "Chez le Noble Amadou, au Quartier des Nobles. Dépose-le, puis reviens me confirmer.",
+            "note": "Colis de Mame Diarra à livrer au Noble Amadou (Quartier des Nobles)",
+            "condition": "quete_active:contrats_marche",
             "permanent": true
           },
           {
@@ -455,7 +503,7 @@
           {
             "texte": "\"Le tissu pour Samba Laobé — j'en ai besoin.\"",
             "effet": "acheter_tissu_samba",
-            "condition": "quete_active:lore_cayor_1"
+            "condition": "quete_active:lore_cayor_1&sans_flag:tissu_achete"
           }
         ]
       }
@@ -551,11 +599,10 @@
         ],
         "options_exclusives": {
           "Ceddo": {
-            "texte": "Ngor — Défi d'honneur pour établir le respect.",
-            "effet": "info",
-            "info": "Demba Watt te regarde avec un respect nouveau. \"Tu as du cœur, soldat.\"",
-            "note": null,
-            "exclusif_permanent": true
+            "texte": "Ngor — Défi d'honneur : affronter Demba Watt au corps à corps.",
+            "effet": "duel_honneur",
+            "exclusif_permanent": true,
+            "note": null
           },
           "Mandingue": {
             "texte": "\"Le sang de l'Empire reconnaît le vôtre.\"",
@@ -572,6 +619,14 @@
             "effet": "faction",
             "faction": "ceddos",
             "note": null,
+            "permanent": true,
+            "condition": "trois_chefs_rencontres&offre_faction:ceddos"
+          },
+          {
+            "texte": "\"Je ne rejoindrai pas les Ceddos.\"",
+            "effet": "refus_faction",
+            "faction": "ceddos",
+            "condition": "trois_chefs_rencontres&offre_faction:ceddos",
             "permanent": true
           },
           {
@@ -590,6 +645,12 @@
             "texte": "\"Mangi dem.\"",
             "effet": "quitter"
           }
+        ],
+        "textes_alt": [
+          {
+            "condition": "faction:ceddos",
+            "texte": "\"Les Ceddos te comptent parmi les leurs. Parle, soldat.\""
+          }
         ]
       },
       "Allié": {
@@ -599,7 +660,8 @@
             "texte": "\"Marchons sur le sanctuaire.\"",
             "effet": "quete",
             "quete": "acte3_ceddo",
-            "note": null
+            "note": null,
+            "condition": "acte:3"
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -691,7 +753,8 @@
             "effet": "info",
             "note": null,
             "exclusif_permanent": true,
-            "info": "Un Glaive sacré ? Apporte-moi du fer sacré des Hautes Terres et de l'eau du fleuve, puis tape FORGER ici. Pour la Lame de l'Ancêtre, il me faudra ce glaive et des plumes de Rab. Ibou connaît les rites."
+            "info": "Un Glaive sacré ? Apporte-moi du fer sacré des Hautes Terres et de l'eau du fleuve, puis tape FORGER ici. Pour la Lame de l'Ancêtre, il me faudra ce glaive et des plumes de Rab. Ibou connaît les rites.",
+            "condition": "quete_terminee:liberer_ibou"
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -769,6 +832,14 @@
             "effet": "faction",
             "faction": "marabouts",
             "note": null,
+            "permanent": true,
+            "condition": "trois_chefs_rencontres&offre_faction:marabouts"
+          },
+          {
+            "texte": "\"Je ne rejoindrai pas les Marabouts.\"",
+            "effet": "refus_faction",
+            "faction": "marabouts",
+            "condition": "trois_chefs_rencontres&offre_faction:marabouts",
             "permanent": true
           },
           {
@@ -787,6 +858,12 @@
             "texte": "\"Mangi dem.\"",
             "effet": "quitter"
           }
+        ],
+        "textes_alt": [
+          {
+            "condition": "faction:marabouts",
+            "texte": "\"Frère, que la paix soit sur toi. Que veux-tu savoir ?\""
+          }
         ]
       },
       "Allié": {
@@ -796,7 +873,8 @@
             "texte": "\"Marchons ensemble.\"",
             "effet": "quete",
             "quete": "acte3_marabout",
-            "note": null
+            "note": null,
+            "condition": "acte:3"
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -897,6 +975,15 @@
             "note": "Sokhna Diaw — fenêtre ouest — appartements — deux nuits avant le meurtre — témoin Ibou — Ibrahima l'a fait taire"
           },
           {
+            "texte": "\"Que savais-tu d'autre sur cette nuit-là ?\"",
+            "effet": "info",
+            "apres_options": [
+              "\"Tu en es certain ?\""
+            ],
+            "info": "Il y avait une autre ombre, dans la cour, quand Sokhna... Une femme, oui. Je ne la nommerai pas entre ces murs : ils ont des oreilles. Libère-moi, et je te dirai tout.",
+            "note": "Ibou parle d'une femme sans la nommer — il ne dira plus rien tant qu'il est enfermé"
+          },
+          {
             "texte": "\"Pourquoi Ibrahima t'a-t-il emprisonné ?\"",
             "effet": "info",
             "info": "Il a dit que je mentais. Mais je pense qu'il protège quelqu'un... ou qu'il a peur.",
@@ -905,15 +992,10 @@
           {
             "texte": "\"Je vais essayer de te faire libérer.\"",
             "effet": "quete",
-            "quete": "liberer_ibou"
-          },
-          {
-            "texte": "\"Comment tuer un Rab ? Mes armes ne servent à rien contre eux.\"",
-            "effet": "quete",
-            "note": "Glaive sacré — fer sacré Hautes Terres + eau du fleuve profond — Tëgg Moussa (commande FORGER)",
-            "quete": "forger_arme_rab",
-            "condition": "quete_absente:forger_arme_rab",
-            "info": "Le fer ordinaire traverse les Rab comme de la fumée. Il te faut un Glaive sacré : du fer sacré des Hautes Terres, de l'eau puisée là où le fleuve est le plus profond — et Moussa le forgeron pour tout assembler. Prends la commande FORGER chez lui."
+            "quete": "liberer_ibou",
+            "apres_options": [
+              "\"Que savais-tu d'autre sur cette nuit-là ?\""
+            ]
           },
           {
             "texte": "\"Mangi dem.\"",
@@ -978,7 +1060,7 @@
           {
             "texte": "\"Je t'apporte de quoi manger.\" (apporter Repas chaud)",
             "effet": "donner_repas",
-            "condition": "quete_active:nourrir_ibou",
+            "condition": "quete_active:nourrir_ibou&possede:repas_ibou",
             "permanent": true
           }
         ]
@@ -1267,7 +1349,10 @@
             "texte": "\"J'accepte de porter le message.\"",
             "effet": "quete",
             "quete": "courses_marche",
-            "condition": "quete_absente:courses_marche"
+            "condition": "quete_absente:courses_marche",
+            "apres_options": [
+              "\"Qu'est-ce que tu proposes ?\""
+            ]
           },
           {
             "texte": "\"Message remis à Oumar.\"",

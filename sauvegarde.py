@@ -57,6 +57,7 @@ def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, mond
             "fin": getattr(personnage, '_fin', None),
             "escorte_active": getattr(personnage, '_escorte_active', False),
             "jour":           getattr(personnage, 'jour', 1),
+            "factions_refusees": sorted(getattr(personnage, 'factions_refusees', set())),
             "pas_du_jour":    getattr(personnage, 'pas_du_jour', 0),
             "objets_examines": sorted(getattr(personnage, 'objets_examines', set())),
             "amulette_identifiee": getattr(personnage, 'amulette_identifiee', False),
@@ -127,6 +128,8 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     personnage._fin = p.get("fin")
     personnage._escorte_active = p.get("escorte_active", False)
     personnage.jour = p.get("jour", 1)
+    personnage.compte_actif = True
+    personnage.factions_refusees = set(p.get("factions_refusees", []))
     personnage.pas_du_jour = p.get("pas_du_jour", 0)
     personnage.objets_examines = set(p.get("objets_examines", []))
     personnage.amulette_identifiee = p.get("amulette_identifiee", False)

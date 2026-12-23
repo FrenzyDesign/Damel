@@ -315,14 +315,14 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     afficher_etat_combat(personnage, monstre)
     afficher_separateur()
     afficher_lent("  TOUR 3 — UTILISER UN OBJET", Fore.YELLOW, delai=0.04)
-    afficher_lent("  Choix 3 = Utiliser un consommable.", Fore.WHITE, delai=0.03)
+    afficher_lent("  Choix 4 = Utiliser un consommable. (Le choix 3 est ta seconde capacité.)", Fore.WHITE, delai=0.03)
     afficher_lent("  ✦ NOUVEAU : tape le nom ou une partie du nom !", Fore.YELLOW, delai=0.03)
     afficher_lent("  Exemples : 'potion soin', 'potion', 'soin' — tout fonctionne.", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
-    afficher_lent("  ➤ Tape 3 ou UTILISER.", Fore.YELLOW, delai=0.04)
+    afficher_lent("  ➤ Tape 4 ou UTILISER.", Fore.YELLOW, delai=0.04)
     while True:
         cmd = demander_commande()
-        if cmd in ("3", "utiliser"):
+        if cmd in ("4", "utiliser"):
             afficher_lent("  Quel objet ? (nom ou partie du nom)", Fore.YELLOW, delai=0.025)
             inventaire.afficher(personnage.nom, personnage.or_pieces)
             saisie = demander_commande("Objet > ").lower()
@@ -339,7 +339,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
             else:
                 afficher_lent("  Objet introuvable. Essaie 'potion' ou 'soin'.", Fore.RED, delai=0.025)
         else:
-            afficher_message("  ✗ Tape 3 ou UTILISER.", Fore.RED)
+            afficher_message("  ✗ Tape 4 ou UTILISER.", Fore.RED)
     if monstre["pv"] <= 0:
         monstre["pv"] = 1
     _tour_monstre(monstre, personnage)
@@ -351,17 +351,17 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     afficher_etat_combat(personnage, monstre)
     afficher_separateur()
     afficher_lent("  TOUR 4 — FUIR", Fore.YELLOW, delai=0.04)
-    afficher_lent("  Choix 4 = Tenter de fuir.", Fore.WHITE, delai=0.03)
+    afficher_lent("  Choix 5 = Tenter de fuir.", Fore.WHITE, delai=0.03)
     if difficulte == "Initié":
         afficher_lent("  En Initié : la fuite est garantie. Tu quittes sans XP ni butin.", Fore.GREEN, delai=0.02)
     else:
         afficher_lent("  La fuite n'est pas garantie — selon ta difficulté.", Fore.YELLOW, delai=0.02)
     afficher_lent("  ⚠  La fuite est IMPOSSIBLE contre le boss final.", Fore.RED, delai=0.03)
     afficher_message("", Fore.WHITE)
-    afficher_lent("  ➤ Tape 4 ou FUIR.", Fore.YELLOW, delai=0.04)
+    afficher_lent("  ➤ Tape 5 ou FUIR.", Fore.YELLOW, delai=0.04)
     while True:
         cmd = demander_commande()
-        if cmd in ("4", "fuir"):
+        if cmd in ("5", "fuir"):
             arreter_musique()
             try:
                 from music import jouer_son; jouer_son("fuite")

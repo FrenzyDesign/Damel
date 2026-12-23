@@ -146,6 +146,12 @@ class Monde:
         from ui import afficher_lent
         from utils import FinDePartie
         if resultat == "mort_permanente":
+            try:
+                from music import arreter_musique, jouer_son
+                arreter_musique(300)
+                jouer_son("rire_demon", 0.9)
+            except Exception:
+                pass
             raise FinDePartie("mort")
         if resultat == "sauvegarde" and self.session:
             from sauvegarde import recharger_en_place, sauvegarde_existe

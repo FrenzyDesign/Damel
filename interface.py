@@ -104,7 +104,7 @@ class InterfaceJeu:
         self.frame_joueur = tk.Frame(barre, bg=C["barre_fond"])
         self.frame_joueur.pack(side=tk.RIGHT, padx=12)
         self._lbl = {}
-        for cle in ["nom", "pv_ic", "pv", "arme_ic", "arme", "or_ic", "or", "zone"]:
+        for cle in ["nom", "xp", "pv_ic", "pv", "arme_ic", "arme", "or_ic", "or", "zone"]:
             police_cle = ("Segoe UI Emoji", 10) if cle.endswith("_ic") else (POLICE, 10)
             self._lbl[cle] = tk.Label(self.frame_joueur, text="", bg=C["barre_fond"],
                                       fg=C["barre_or"], font=police_cle)
@@ -126,6 +126,11 @@ class InterfaceJeu:
         panneau = tk.Frame(corps, bg=C["fond_barre"], width=270)
         panneau.pack(side=tk.RIGHT, fill=tk.Y)
         panneau.pack_propagate(False)
+        # Jauge de charge, toujours visible en bas de la colonne
+        self._charge = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, height=46)
+        self._charge.pack(side=tk.BOTTOM, fill=tk.X)
+        self._charge.bind("<Configure>", lambda e: self._dessiner_charge())
+        self._charge_val = (0, 10)
         self._mini = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, cursor="hand2")
         self._mini.pack(fill=tk.BOTH, expand=True)
         self._mini.bind("<Configure>", lambda e: self._dessiner_mini())
@@ -468,6 +473,29 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    def _dessiner_charge(self):
+        cv = getattr(self, "_charge", None)
+        if cv is None:
+            return
+        try:
+            cv.delete("all")
+            poids, maxi = self._charge_val
+            maxi = max(1, int(maxi))
+            L = max(cv.winfo_width(), 120)
+            ratio = poids / maxi
+            couleur = "#C0392B" if ratio > 0.8 else ("#D4AC0D" if ratio > 0.5 else "#2E9E4F")
+            cv.create_text(10, 12, anchor="w", text=f"Charge : {poids}/{maxi}", fill=C["or"], font=(POLICE, 9, "bold"))
+            marge = 10
+            larg = (L - 2 * marge) / maxi
+            for i in range(maxi):
+                x0 = marge + i * larg + 1
+                x1 = marge + (i + 1) * larg - 2
+                plein = i < poids
+                cv.create_rectangle(x0, 24, x1, 38, outline=couleur if plein else C["or_dim"],
+                                    fill=couleur if plein else C["fond_barre"], width=1)
+        except Exception:
+            pass
+
     def mettre_a_jour_joueur(self, personnage, inventaire=None, monde=None):
         """Rafraîchit la barre joueur. Appelable depuis le thread de jeu."""
         if self._ferme or not personnage or not hasattr(self, "_lbl"):
@@ -482,7 +510,24 @@ class InterfaceJeu:
         except Exception:
             pass
 
+        if inventaire is not None:
+            self._charge_val = (getattr(inventaire, "poids_actuel", 0), getattr(inventaire, "poids_max", 10))
+        try:
+            seuils = personnage.XP_PAR_NIVEAU
+            haut = seuils.get(personnage.niveau)
+            bas = seuils.get(personnage.niveau - 1, 0)
+            if haut:
+                frac = max(0.0, min(1.0, (personnage.xp - bas) / max(1, haut - bas)))
+                pleins = int(round(frac * 8))
+                texte_xp = f"XP {personnage.xp}/{haut} " + "▮" * pleins + "▯" * (8 - pleins) + "  "
+            else:
+                texte_xp = f"XP {personnage.xp} (niveau max)  "
+        except Exception:
+            texte_xp = ""
+
         def _maj():
+            self._lbl["xp"].config(text=texte_xp)
+            self._dessiner_charge()
             sep = "  "
             self._lbl["nom"].config(text=f"{personnage.nom}{sep}{personnage.classe} {personnage.race} Niv.{personnage.niveau}{sep}")
             self._lbl["pv_ic"].config(text="💖")
@@ -493,7 +538,9 @@ class InterfaceJeu:
             try:
                 from temps import texte_bandeau, jours_restants
                 self._bandeau_jours.config(text=texte_bandeau(personnage))
-                if jours_restants(personnage) <= 2:
+                if not getattr(personnage, "compte_actif", False):
+                    self._bandeau_jours.config(bg="#2A1A05", fg="#FFD27A")
+                elif jours_restants(personnage) <= 2:
                     self._bandeau_jours.config(bg="#4A0F0F", fg="#FFB0B0")
                 else:
                     self._bandeau_jours.config(bg="#2A1A05", fg="#FFD27A")

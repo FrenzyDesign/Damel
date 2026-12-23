@@ -5,12 +5,12 @@ from ui import *
 
 
 CAPACITE = {
-    "Ceddo":          {"Ngor", "Teudd"},
-    "Griot":          {"Tasumay", "Xarala", "Waxtan"},
-    "Marabout":       {"Safara", "Doua"},
-    "Borom Xam-Xam":  {"Garrabou", "Dëkk bi"},
-    "Gaïndé":         {"Simb", "Boppam", "Wàll"},
-    "Tëgg":           {"Sëkël", "Tool"},
+    "Ceddo":          {"Fit", "Jëm", "Ngor"},
+    "Griot":          {"Woy", "Kagn", "Waxtaan"},
+    "Marabout":       {"Safara", "Ñaan", "Baraka"},
+    "Borom Xam-Xam":  {"Garab", "Setlou", "Gëstu"},
+    "Gaïndé":         {"Simb", "Khirou", "Jàmbaar"},
+    "Tëgg":           {"Door", "Weñ", "Dëgër"},
 }
 
 def choisir_nom():
@@ -28,8 +28,6 @@ def choisir_genre():
     pause(0.3)
     afficher_message("2. Femme", Fore.GREEN, mode="instant")
     pause(0.3)
-    afficher_message("   Le genre ne change aucune statistique : seuls quelques dialogues et réactions de PNJ diffèrent.", Fore.WHITE, mode="instant")
-    pause(0.5)
     while True:
         genre = demander_commande().lower()
         match genre:
@@ -40,78 +38,90 @@ def choisir_genre():
             case _:
                 afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
 
+
+RACES_TABLEAU = [
+    # nom,        stats,         atout,                          handicap
+    ("Wolof",     "CHR+2 SAG+1", "prix -10 %",                   "PV -2"),
+    ("Sérère",    "SAG+2 INT+1", "+2 dég. contre Rab/esprits",   "-1 dég. contre humains"),
+    ("Peul",      "DEX+2 CON+1", "fuite +15 %, animaux -25 %",   "charge max -1"),
+    ("Mandingue", "FOR+2 CON+2", "+1 dégât",                     "prix +10 %"),
+    ("Lébou",     "INT+2 CHR+1", "-25 % dégâts des Rab",         "prix +10 %"),
+    ("Soninké",   "INT+2 SAG+1", "potions de soin +50 %",        "PV -2"),
+    ("Diola",     "CON+2 DEX+1", "-1 dégât reçu par coup",       "prix +10 %"),
+]
+CLASSES_TABLEAU = [
+    # nom,            PV/dé,   actives,        passive,    handicap
+    ("Ceddo",         "20 d10", "Fit · Jëm",    "Ngor",     "Marabouts hostiles"),
+    ("Griot",         "16 d8",  "Woy · Kagn",   "Waxtaan",  "peu de PV"),
+    ("Marabout",      "16 d8",  "Safara · Ñaan", "Baraka",  "Demba hostile"),
+    ("Borom Xam-Xam", "12 d6",  "Garab · Setlou", "Gëstu",  "le plus fragile"),
+    ("Gaïndé",        "20 d10", "Simb · Khirou", "Jàmbaar", "peu de persuasion"),
+    ("Tëgg",          "16 d8",  "Door · Weñ",   "Dëgër",    "1 frappe de forge/combat"),
+]
+
+
+def _detail(nom, est_race):
+    if est_race:
+        t = Personnage.TRAITS_RACE[nom]
+        pour, contre = t["pour"], t["contre"]
+    else:
+        pour, contre = Personnage.TRAITS_CLASSE[nom]
+    afficher_message(f"  {nom}", Fore.YELLOW, mode="instant")
+    afficher_message(f"    ＋ {pour}", Fore.GREEN, mode="instant")
+    afficher_message(f"    － {contre}", Fore.RED, mode="instant")
+
+
 def choisir_race():
     afficher_lent("Choisissez une race", Fore.YELLOW, mode="lecture")
     pause(0.5)
-    lignes = [
-        ("1", "Wolof",     "CHR+2, SAG+1"),
-        ("2", "Sérère",    "SAG+2, INT+1"),
-        ("3", "Peul",      "DEX+2, CON+1"),
-        ("4", "Mandingue", "FOR+2, CON+2"),
-        ("5", "Lébou",     "INT+2, CHR+1"),
-        ("6", "Soninké",   "INT+2, SAG+1"),
-        ("7", "Diola",     "CON+2, DEX+1"),
-    ]
-    for num, nom, stats in lignes:
-        t = Personnage.TRAITS_RACE[nom]
-        afficher_message(f"{num}. {nom:<10} — {stats}", Fore.GREEN, mode="instant")
-        afficher_message(f"      ＋ {t['pour']}", Fore.GREEN, mode="instant")
-        afficher_message(f"      － {t['contre']}", Fore.RED, mode="instant")
-        pause(0.35)
+    afficher_message(f"  {'#':<2} {'Race':<10} {'Stats':<12} {'Atout':<27} Handicap", Fore.YELLOW, mode="instant")
+    for i, (nom, stats, atout, hand) in enumerate(RACES_TABLEAU, 1):
+        afficher_message(f"  {i:<2} {nom:<10} {stats:<12} {'＋ ' + atout:<27} － {hand}", Fore.GREEN, mode="instant")
+        pause(0.15)
+    afficher_message("  (Tape ? et un numéro pour le détail, ex. ?3)", Fore.WHITE, mode="instant")
+    noms = [r[0] for r in RACES_TABLEAU]
     while True:
         race = demander_commande().lower()
-        match race:
-            case "1" | "wolof":
-                return "Wolof"
-            case "2" | "sérère" | "serere":
-                return "Sérère"
-            case "3" | "peul":
-                return "Peul"
-            case "4" | "mandingue":
-                return "Mandingue"
-            case "5" | "lébou" | "lebou":
-                return "Lébou"
-            case "6" | "soninké" | "soninke":
-                return "Soninké"
-            case "7" | "diola":
-                return "Diola"
-            case _:
-                afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
+        if race.startswith("?"):
+            ref = race[1:].strip()
+            for i, n in enumerate(noms, 1):
+                if ref == str(i) or ref == n.lower():
+                    _detail(n, True)
+            continue
+        if race.isdigit() and 1 <= int(race) <= len(noms):
+            return noms[int(race) - 1]
+        for n in noms:
+            if race == n.lower() or race == n.lower().replace("é", "e").replace("è", "e"):
+                return n
+        afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
+
 
 def choisir_classe():
     afficher_lent("Choisissez une classe", Fore.YELLOW, mode="lecture")
     pause(0.5)
-    lignes = [
-        ("1", "Ceddo",         "d10  |  Ngor, Teudd"),
-        ("2", "Griot",         "d8   |  Tasumay, Xarala, Waxtan"),
-        ("3", "Marabout",      "d8   |  Safara, Doua"),
-        ("4", "Borom Xam-Xam", "d6   |  Garrabou, Dëkk bi"),
-        ("5", "Gaïndé",        "d10  |  Simb, Boppam, Wàll"),
-        ("6", "Tëgg",          "d8   |  Sëkël, Tool"),
-    ]
-    for num, nom, desc in lignes:
-        pour, contre = Personnage.TRAITS_CLASSE[nom]
-        afficher_message(f"{num}. {nom:<14} — {desc}", Fore.GREEN, mode="instant")
-        afficher_message(f"      ＋ {pour}", Fore.GREEN, mode="instant")
-        afficher_message(f"      － {contre}", Fore.RED, mode="instant")
-        pause(0.35)
+    afficher_message(f"  {'#':<2} {'Classe':<14} {'PV':<7} {'Actives':<16} {'Passive':<8} Handicap", Fore.YELLOW, mode="instant")
+    for i, (nom, pv, act, pas, hand) in enumerate(CLASSES_TABLEAU, 1):
+        afficher_message(f"  {i:<2} {nom:<14} {pv:<7} {act:<16} {pas:<8} － {hand}", Fore.GREEN, mode="instant")
+        pause(0.15)
+    afficher_message("  (Tape ? et un numéro pour le détail, ex. ?2)", Fore.WHITE, mode="instant")
+    noms = [c[0] for c in CLASSES_TABLEAU]
     while True:
         classe = demander_commande().lower()
-        match classe:
-            case "1" | "ceddo":
-                return "Ceddo"
-            case "2" | "griot":
-                return "Griot"
-            case "3" | "marabout":
-                return "Marabout"
-            case "4" | "borom xam-xam" | "borom":
-                return "Borom Xam-Xam"
-            case "5" | "gaïndé" | "gainde":
-                return "Gaïndé"
-            case "6" | "tëgg" | "tegg":
-                return "Tëgg"
-            case _:
-                afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
+        if classe.startswith("?"):
+            ref = classe[1:].strip()
+            for i, n in enumerate(noms, 1):
+                if ref == str(i) or ref == n.lower():
+                    _detail(n, False)
+            continue
+        if classe.isdigit() and 1 <= int(classe) <= len(noms):
+            return noms[int(classe) - 1]
+        alias = {"borom": "Borom Xam-Xam", "gainde": "Gaïndé", "tegg": "Tëgg"}
+        for n in noms:
+            if classe == n.lower():
+                return n
+        if classe in alias:
+            return alias[classe]
+        afficher_lent("Saisie invalide, Réessayez !", Fore.RED)
 
 def choisir_difficulte():
     afficher_lent("Choisissez la difficulté : ", Fore.YELLOW, mode="lecture")
@@ -247,21 +257,54 @@ def creer_personnage():
                 afficher_message("Tapez O pour confirmer ou N pour modifier.", Fore.RED)
 
 def afficher_prologue(personnage):
+    """Scène d'ouverture : la musique monte jusqu'à « …est mort. » (le coup tombe à 10 s)."""
+    import time
+    from ui import CARACTERES_PAR_SECONDE, VITESSE_TEXTE, FAST
+    try:
+        from music import jouer_musique, jouer_son, jouer_son_canal
+    except Exception:
+        jouer_musique = jouer_son = jouer_son_canal = lambda *a, **k: None
+    t0 = time.time()
+
+    def _jusqua(t):
+        """Attend (si le texte est à vitesse normale) que t secondes se soient écoulées."""
+        if FAST or VITESSE_TEXTE <= 0:
+            return
+        reste = t - (time.time() - t0)
+        if reste > 0:
+            time.sleep(reste)
+
+    def _duree(texte):
+        return len(texte) / CARACTERES_PAR_SECONDE * VITESSE_TEXTE
+
     afficher_separateur()
     afficher_message("", Fore.WHITE)
+    jouer_musique("scene_mort", volume=0.6, boucle=False, fondu=0, force=True)
+    t0 = time.time()
     afficher_lent(f"Le Cayor vous attend, {personnage.nom}.", Fore.YELLOW, delai=0.04)
     afficher_message("", Fore.WHITE)
+    _jusqua(3.2)
     afficher_lent("Cette nuit-là, vous étiez de garde.", Fore.YELLOW, delai=0.04)
-    afficher_lent("Cette nuit-là, le Damel Lat Soukabé est mort.", Fore.YELLOW, delai=0.04)
+    ligne = "Cette nuit-là, le Damel Lat Soukabé est mort."
+    _jusqua(10.0 - _duree(ligne))          # la fin de la phrase tombe sur le coup de la musique
+    afficher_lent(ligne, Fore.YELLOW, delai=0.04)
+    jouer_son_canal("couteau", canal=2, volume=0.9)
     afficher_lent("Et tous les regards se sont tournés vers vous.", Fore.YELLOW, delai=0.04)
     afficher_message("", Fore.WHITE)
+    jouer_son_canal("impact_sombre", canal=3, volume=0.9)
     afficher_lent("Vous avez sept jours.", Fore.YELLOW, delai=0.04)
+    try:
+        import temps
+        temps.annoncer_compte_a_rebours(personnage)
+    except Exception:
+        pass
     afficher_message("", Fore.WHITE)
+    _jusqua(17.0)
+    jouer_musique("intro_sombre", volume=0.5, fondu=1500)
     # ── FIX EXE : input() bloque silencieusement en mode GUI sans console.
-    # On passe par demander_commande() qui utilise l'interface Tkinter.
     afficher_lent("[ Appuyez sur Entrée pour commencer ]", Fore.GREEN, delai=0.04)
     afficher_message("", Fore.WHITE)
-    demander_commande()   # ← remplace input()
+    demander_commande()
     afficher_separateur()
 
 

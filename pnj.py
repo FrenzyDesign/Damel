@@ -60,6 +60,22 @@ class PNJ:
             journal = getattr(gq, "_journal", None)
             present = any(mot in i["texte"].lower() for i in journal.indices) if journal else False
             return present if cond.startswith("indice:") else not present
+        if cond.startswith("relation_min:"):
+            ordre = ["Inconnu", "Méfiant", "Neutre", "Confiant", "Allié"]
+            mini = cond.split(":", 1)[1]
+            return ordre.index(self.relation) >= ordre.index(mini) if self.relation in ordre else False
+        if cond == "sans_flag:tissu_achete":
+            return not getattr(personnage, "_tissu_samba_achete", False)
+        if cond == "trois_chefs_rencontres":
+            if gq and (gq.est_terminee("choisir_faction")):
+                return True
+            if gq and "choisir_faction" in gq.quetes_actives:
+                objs = gq.quetes_actives["choisir_faction"]["quete"]["objectifs"]
+                return all(o.get("complete") for o in objs[:3])
+            return False
+        if cond.startswith("offre_faction:"):
+            fac = cond.split(":", 1)[1]
+            return fac not in getattr(personnage, "factions_refusees", set())
         if cond == "histoire_a_ecouter":
             # Récit du Cayor : une fois seulement ; la demande de tissu n'est dite qu'une fois
             if gq and (gq.est_terminee("lore_cayor_1")):
@@ -130,6 +146,12 @@ class PNJ:
             if not est_permanent and not est_boutique:
                 if o["texte"] in utilisees:
                     continue
+            if o.get("apres_options"):
+                deja = set().union(*self.options_utilisees.values()) if self.options_utilisees else set()
+                if not all(x in deja for x in o["apres_options"]):
+                    continue
+            if o.get("par_conversation") and o["texte"] in getattr(self, "_utilisees_conv", set()):
+                continue
             resultat.append(o)
         return resultat
 
@@ -167,6 +189,8 @@ class PNJ:
                 deja = set().union(*self.options_utilisees.values()) if self.options_utilisees else set()
                 if not all(x in deja for x in o["apres_options"]):
                     continue
+            if o.get("par_conversation") and o["texte"] in getattr(self, "_utilisees_conv", set()):
+                continue
             normales.append(o)
 
         # Ordre logique : les « suites » (progression de la relation, dernière question)
@@ -290,12 +314,32 @@ class PNJ:
                     afficher_lent(f"  Il te faut {montant} pièces d'or.", Fore.RED, delai=0.03)
                 else:
                     personnage.or_pieces -= montant
-                    afficher_lent(f"  Tu remets {montant} pièces d'or. {self.nom} hoche la tête.", Fore.GREEN, delai=0.03)
+                    afficher_lent(f"  Tu remets {montant} pièces d'or.", Fore.GREEN, delai=0.03)
+                    afficher_lent(f"  {option.get('reaction') or self.nom + ' hoche la tête.'}", Fore.WHITE, delai=0.03)
+                    personnage._rafraichir_hud()
                     if gq and cq:
                         gq.completer_objectif(cq, ci)
 
             case "faction":
                 _gerer_choix_faction(option, personnage, inventaire, journal, gq)
+
+            case "duel_honneur":
+                from combat import combat as _lancer_combat
+                afficher_lent("  Demba Watt : \"Un Ceddo qui demande le Ngor ? Alors montre-moi ton cœur.\"", Fore.WHITE, 0.03)
+                afficher_lent("  Vous vous mesurez au corps à corps — jusqu'à ce que l'un des deux cède.", Fore.YELLOW, 0.03)
+                res = _lancer_combat(personnage, "duel_demba", inventaire)
+                if res == "victoire":
+                    afficher_lent("  Demba Watt s'essuie la bouche et sourit. \"Tu as du cœur, soldat.\"", Fore.GREEN, 0.03)
+                    if not getattr(personnage, "_duel_demba", False):
+                        personnage._duel_demba = True
+                        if journal:
+                            journal.ajouter_indice("Duel d'honneur gagné contre Demba Watt — il me respecte", self.zone)
+                        self.ameliorer_relation()
+                elif res == "duel_perdu":
+                    afficher_lent("  Demba Watt : \"Reviens quand tu auras plus de souffle. Le Ngor ne s'offre pas.\"", Fore.WHITE, 0.03)
+
+            case "refus_faction":
+                _refuser_faction(option, personnage, journal, gq)
 
             case "quete":
                 cle_quete = option.get("quete")
@@ -419,6 +463,8 @@ class PNJ:
         afficher_separateur()
 
         if self.est_hostile_a_classe(personnage):
+            if self.faction:
+                personnage.factions_refusees.add(self.faction)
             dialogue_hostile = self.dialogue_classe_hostile.get(personnage.classe, "")
             if dialogue_hostile:
                 afficher_lent(f"  {dialogue_hostile}", Fore.RED, delai=0.03)
@@ -437,6 +483,7 @@ class PNJ:
             self.relation = "Méfiant"
 
         relation_affichee = None
+        self._utilisees_conv = set()
         while True:
             dialogue = self.obtenir_dialogue_actuel()
             if not dialogue:
@@ -444,7 +491,12 @@ class PNJ:
                 break
 
             if self.relation != relation_affichee:
-                afficher_lent(dialogue["texte"], Fore.WHITE, 0.03)
+                texte_intro = dialogue["texte"]
+                for alt in dialogue.get("textes_alt", []):
+                    if self._evaluer_condition(alt, personnage, gq, monde, inventaire):
+                        texte_intro = alt["texte"]
+                        break
+                afficher_lent(texte_intro, Fore.WHITE, 0.03)
                 afficher_message("", Fore.WHITE)
                 relation_affichee = self.relation
 
@@ -484,6 +536,8 @@ class PNJ:
 
             resultat = self.appliquer_effet(option_choisie, personnage, inventaire, journal, gq, monde)
             self.marquer_option_utilisee(option_choisie, depuis_quete=depuis_quete)
+            if option_choisie.get("par_conversation"):
+                self._utilisees_conv.add(option_choisie["texte"])
 
             if resultat == "fin":
                 break
@@ -517,7 +571,7 @@ def _acheter_tissu_samba(personnage, inventaire, gq, pnj_mame):
     rep = demander_commande()
     if rep in ("o", "oui"):
         if personnage.or_pieces < cout:
-            afficher_lent("  Tu n'as pas assez d'or.", Fore.RED)
+            afficher_lent("  Mame Diarra : \"Sans pièces, pas de tissu. Reviens quand tu auras 5 or.\"", Fore.WHITE, 0.03)
             return
         personnage.or_pieces -= cout
         personnage._tissu_samba_achete = True
@@ -732,8 +786,8 @@ def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
     pause(6)
     afficher_message("", Fore.WHITE)
     afficher_lent(
-        "  \"Puis vint le premier Damel. Un homme de guerre, pas de palabres. "
-        "Il a unifié par le sabre ce que personne n'avait pu unifier par la parole.\"",
+        "  \"Puis vint Détié Fou Ndiogou : le dernier des Lamane, et le premier à porter le titre de Damel. "
+        "Un homme de guerre, pas de palabres.\"",
         Fore.WHITE, 0.03
     )
     pause(6)
@@ -750,34 +804,26 @@ def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
 
     afficher_message("", Fore.WHITE)
     afficher_lent(
-        "  \"Lat Dior Diop... voilà un nom qui mérite qu'on se lève.\"",
+        "  \"Amary Ngoné Sobel Fall... voilà un nom qui mérite qu'on se lève.\"",
         Fore.WHITE, 0.04
     )
     pause(3)
     afficher_message("", Fore.WHITE)
     afficher_lent(
-        "  \"Le plus grand des Damels. Pas parce qu'il a gagné toutes ses batailles — "
-        "il en a perdu. Mais parce qu'il n'a jamais plié.\"",
+        "  \"Le fils de Détié Fou Ndiogou. Le Djolof exigeait son tribut chaque année, "
+        "comme on tient un cheval en bride. Il a refusé de plier.\"",
         Fore.WHITE, 0.03
     )
     pause(6)
     afficher_message("", Fore.WHITE)
     afficher_lent(
-        "  \"Les Français voulaient construire un chemin de fer à travers le Cayor. "
-        "Lat Dior a dit non. Pas par ignorance — il savait ce qu'était le fer. "
-        "Il a dit non par dignité.\"",
+        "  \"À Danki, il y a plus de cent ans, il a vaincu le Buurba du Djolof et fait du Cayor "
+        "un royaume libre. Il a régné quarante-quatre ans.\"",
         Fore.WHITE, 0.03
     )
     pause(8)
     afficher_message("", Fore.WHITE)
-    afficher_lent(
-        "  \"Le 27 octobre 1886, à Dékhélé, il est mort les armes à la main "
-        "plutôt que de voir les rails traverser sa terre.\"",
-        Fore.WHITE, 0.03
-    )
-    pause(7)
-    afficher_message("", Fore.WHITE)
-    afficher_lent("  \"Un roi ne meurt pas couché.\"", Fore.WHITE, 0.05)
+    afficher_lent("  \"Un royaume né de la liberté ne s'achète pas.\"", Fore.WHITE, 0.05)
     pause(2)
 
     afficher_message("", Fore.WHITE)
@@ -840,8 +886,8 @@ def _samba_lore_2(personnage, journal, gq, pnj_samba):
     suspect_identifie = False
     if gq and "enquete_meurtre" in gq.quetes_actives:
         objs = gq.quetes_actives["enquete_meurtre"]["quete"]["objectifs"]
-        if len(objs) > 5 and objs[5].get("complete"):
-            suspect_identifie = True
+        import utils as _u
+        suspect_identifie = bool(_u.NOM_SOKHNA_CONNU)
 
     if not suspect_identifie:
         afficher_lent(
@@ -1157,13 +1203,57 @@ PROPOSITIONS_CAUSE = {
 }
 
 
+AVANTAGES_FACTION = {
+    "ceddos": ("l'armée marche avec toi ; Demba te reconnaît comme un des siens ; la route des armes (défi d'honneur).",
+               "Thierno Kounta et les Marabouts te ferment leur porte ; il te faudra la Lame de l'Ancêtre pour vaincre Sokhna."),
+    "marabouts": ("amulettes de protection offertes par Thierno ; la route de la prière pour briser le pacte.",
+                  "Demba Watt et les Ceddos te tourneront le dos."),
+    "sans_nom": ("Ndéye Fatou, héritière légitime, te fait confiance ; alliés cachés au palais ; la route de la vérité.",
+                 "ni armée, ni clergé derrière toi : un pouvoir fragile."),
+}
+
+
 def _presenter_cause(faction):
     for ligne in PROPOSITIONS_CAUSE.get(faction, []):
         afficher_lent("  " + ligne, Fore.YELLOW, delai=0.03)
+    av = AVANTAGES_FACTION.get(faction)
+    if av:
+        afficher_lent("  ＋ Ce que ça t'apporte : " + av[0], Fore.GREEN, delai=0.03)
+        afficher_lent("  － Ce que ça te coûte : " + av[1], Fore.RED, delai=0.03)
+
+
+CHEFS_FACTION = {"ceddos": "Demba Watt", "marabouts": "Thierno Kounta", "sans_nom": "Ndéye Fatou"}
+
+
+def _refuser_faction(option, personnage, journal, gq):
+    fac = option.get("faction")
+    refusees = personnage.factions_refusees
+    chef = CHEFS_FACTION.get(fac, "Le chef")
+    nom_fac = NOMS_FACTIONS.get(fac, fac)
+    afficher_lent(f"  Refuser {nom_fac} est IRRÉVERSIBLE : {chef} ne te proposera plus jamais de les rejoindre. (O/N)",
+                  Fore.YELLOW, delai=0.03)
+    if demander_commande() not in ("o", "oui"):
+        afficher_lent("  Tu réfléchis encore.", Fore.WHITE)
+        return
+    refusees.add(fac)
+    afficher_lent(f"  {chef} : \"Comme tu voudras. Ne viens pas pleurer à ma porte.\"", Fore.WHITE, delai=0.03)
+    if len(refusees) >= 3:
+        personnage.faction = None
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Les trois chefs ont entendu ta réponse : tu n'appartiens à personne.", Fore.YELLOW, delai=0.03)
+        if journal:
+            journal.ajouter_indice("Trois offres refusées — je marche seul. On dit que ceux qui n'appartiennent à personne "
+                                   "entendent parfois ce que les autres ne perçoivent pas.", "palais_royal")
+        if gq and gq.est_active("choisir_faction"):
+            gq.completer_objectif("choisir_faction", 3)
+    else:
+        reste = 3 - len(refusees)
+        afficher_message(f"  ({reste} offre(s) encore ouverte(s).)", Fore.YELLOW)
 
 
 def _rejoindre_faction(nouvelle_faction, personnage, gq):
     personnage.faction = nouvelle_faction
+    personnage.factions_refusees |= ({"ceddos", "marabouts", "sans_nom"} - {nouvelle_faction})
     nom_affiche = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
     afficher_lent(f"  ✦ Vous rejoignez {nom_affiche}.", Fore.YELLOW)
     lignes = {
@@ -1200,12 +1290,13 @@ def _ouvrir_boutique(option, personnage, inventaire):
     afficher_lent(f"  Or disponible : {personnage.or_pieces} pièces", Fore.YELLOW)
     afficher_message("", Fore.WHITE)
     disponibles = []
+    largeur_nom = max([len(cat[c]["nom"]) for c in catalogue_cles if c in cat] + [10]) + 2
     for i, cle in enumerate(catalogue_cles, 1):
         obj = cat.get(cle)
         if obj:
             p = prix.get(cle, obj.get("valeur_or", "?"))
             p = personnage.prix_ajuste(p)
-            afficher_lent(f"  {i}. {obj['nom']:<30} {p} or", Fore.GREEN, delai=0.02)
+            afficher_lent(f"  {i}. {obj['nom']:<{largeur_nom}} {p:>3} or", Fore.GREEN, delai=0.02)
             disponibles.append((cle, obj, p))
     afficher_lent(f"  {len(disponibles)+1}. Quitter la boutique", Fore.WHITE, delai=0.02)
     afficher_message("", Fore.WHITE)
@@ -1311,8 +1402,9 @@ def _ouvrir_vente(personnage, inventaire):
         afficher_lent("  Rien à vendre.", Fore.WHITE)
         afficher_separateur()
         return
+    largeur_vente = max(len(o["nom"]) for _, o, _ in vendables) + 2
     for i, (cle, obj, val) in enumerate(vendables, 1):
-        afficher_lent(f"  {i}. {obj['nom']:<30} → {val} or", Fore.GREEN, delai=0.02)
+        afficher_lent(f"  {i}. {obj['nom']:<{largeur_vente}} → {val:>3} or", Fore.GREEN, delai=0.02)
     afficher_lent(f"  {len(vendables)+1}. Quitter", Fore.WHITE, delai=0.02)
     while True:
         choix = demander_commande("Vendre > ")

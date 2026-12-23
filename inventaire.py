@@ -187,9 +187,8 @@ class Inventaire:
 
         afficher_message("", Fore.WHITE)
         afficher_lent(f"  Or : {or_pieces} pièces", Fore.YELLOW, delai=0.0)
-        largeur = 10
-        rempli = int((self.poids_actuel / self.poids_max) * largeur)
-        rempli = min(largeur, rempli)
+        largeur = max(1, int(self.poids_max))          # une case par place du sac
+        rempli = min(largeur, int(self.poids_actuel))
         barre = "▰" * rempli + "▱" * (largeur - rempli)
         afficher_lent(f"  Charge : {self.poids_actuel}/{self.poids_max}  {barre}", Fore.WHITE, delai=0.02)
         afficher_message("", Fore.WHITE)

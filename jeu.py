@@ -1,6 +1,7 @@
 from colorama import Fore
 from ui import (afficher_lent, afficher_message, afficher_separateur,
-                afficher_titre, effacer_ecran, demander_commande, afficher_aide, pause)
+                afficher_titre, effacer_ecran, demander_commande, afficher_aide, pause,
+                afficher_rapide)
 from personnage import Personnage
 from monde import Monde
 from inventaire import Inventaire
@@ -35,6 +36,7 @@ COMMANDES = {
     "vitesse": "vitesse",
     "repos": "repos", "dormir": "repos",
     "forger": "forger",
+    "factions": "factions", "faction": "factions",
     "copier": "copier",
     "aide": "aide", "a": "aide",
     "sauvegarder": "sauvegarder",
@@ -131,7 +133,7 @@ def initialiser_jeu(personnage, silencieux=False):
     afficher_lent("  ══ ACTE 1 — L'ENQUÊTE ══", Fore.YELLOW, delai=0.04)
     afficher_lent("  Tu as sept jours pour trouver le vrai coupable.", Fore.WHITE, delai=0.03)
     afficher_separateur()
-    for cle in ("enquete_meurtre", "choisir_faction", "lore_cayor_1"):
+    for cle in ("enquete_meurtre", "choisir_faction"):
         afficher_message(f"[ Nouvelle quête : {gq.quetes_actives[cle]['quete']['nom']} ]", Fore.YELLOW)
     afficher_message("  (Tape J pour ton journal, AIDE pour les commandes, CARTE pour la carte.)", Fore.WHITE)
     afficher_message("", Fore.WHITE)
@@ -287,66 +289,135 @@ def _forger(personnage, monde, inventaire, journal, gq):
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  SANCTUAIRE : SCÈNE FINALE (4 dénouements)
+#  SANCTUAIRE : SCÈNE FINALE (5 dénouements)
 # ══════════════════════════════════════════════════════════════════════════
 FINS = {
-    "armes": (
-        "LA LAME DE L'ANCÊTRE",
-        ["  Sokhna Diaw s'effondre. Les bougies s'éteignent une à une et les symboles Rab s'effacent des murs.",
-         "  Les Rab enchaînés se dispersent comme une brume. Le Cayor est délivré de son pacte.",
-         "  Mais en regardant son visage apaisé, tu te demandes si la justice qu'elle réclamait avait vraiment besoin de sang."]),
-    "parole": (
-        "LA PAROLE DU GRIOT",
-        ["  Samba Laobé raconte l'histoire du clan Diaw. Chaque mot dissout un enchantement.",
-         "  Sokhna Diaw s'agenouille. Les Rab quittent le sanctuaire en silence.",
-         "  Le Cayor retiendra ce jour : la mémoire a vaincu ce que le fer n'aurait pu abattre."]),
-    "priere": (
-        "LA VOIE DE LA FOI",
-        ["  La voix de Thierno Kounta s'élève dans la grotte. Les versets résonnent contre la roche noire.",
-         "  Le pacte se brise comme une corde trop tendue. Sokhna Diaw s'écroule, libérée et vide.",
-         "  L'Ordre veillera sur elle. Le Cayor est en paix — pour un temps."]),
-    "reconciliation": (
-        "LE RÈGNE DE NDÉYE FATOU",
-        ["  Tu poses la lettre scellée et les trois gris-gris aux pieds de Sokhna Diaw.",
-         "  Ndéye Fatou promet de rendre au clan Diaw les terres confisquées. Sokhna Diaw baisse enfin les mains.",
-         "  Le pacte est défait sans qu'une goutte de sang ne coule. Ndéye Fatou monte sur le trône de son père."]),
+    "ceddos": (1, "LE DAMEL DE FER", [
+        "  Devant la foule, la Lame de l'Ancêtre fend le Rab de Sokhna Diaw. Elle s'effondre ; les bougies s'éteignent une à une.",
+        "  Demba Watt lève le poing. Les Ceddos l'acclament : ce n'est pas une lignée qu'ils couronnent, c'est l'épée. Demba Watt est Damel.",
+        "  Ndéye Fatou est écartée du palais, les Marabouts chassés de Mbacké. Le Cayor est fort, craint — et divisé.",
+        "  On te nomme capitaine du Damel. Les griots chantent ton nom ; dans les mosquées, on murmure déjà la guerre qui viendra."]),
+    "marabouts": (2, "LE CAYOR DU LIVRE", [
+        "  La voix de Thierno Kounta s'élève dans la grotte. Le pacte se brise comme une corde trop tendue ; le Rab est banni.",
+        "  Sokhna Diaw, libérée et vide, est livrée vivante au jugement des sages.",
+        "  Thierno Kounta proclame que la lignée des Damel s'arrête là : le Cayor sera conduit par la loi du Livre, et lui-même le conduira.",
+        "  Tu deviens le protecteur de l'ordre. La paix règne — mais Demba Watt et ses Ceddos grondent derrière les murs."]),
+    "sans_nom": (3, "LE RÈGNE DE LA LINGUÈRE", [
+        "  Tu poses la lettre scellée et les trois gris-gris aux pieds de Sokhna Diaw. Face aux preuves, elle baisse enfin les mains.",
+        "  Elle est conduite devant le conseil, qui la condamne sans qu'une goutte de sang ne coule.",
+        "  Ndéye Fatou est proclamée Linguère. Le trône des Damel reste vide : elle gouverne en régente.",
+        "  Tu deviens son bras droit. Ni armée, ni clergé derrière vous : votre pouvoir ne tient qu'à la vérité — et c'est fragile."]),
+    "pacte": (4, "LE PACTE", [
+        "  Tu poses les trois gris-gris. Une voix sans corps monte de toute la grotte : Lat Soukabé avait rompu le pacte des ancêtres, et Sokhna Diaw n'était que leur main.",
+        "  Tu choisis d'écouter. Le pacte est rétabli : les Rab reconnaissent Ndéye Fatou, fille du Damel, comme leur Damel. Sokhna est libérée de leur emprise.",
+        "  Ndéye Fatou est couronnée, par le sang et par les ancêtres. Nul ne saura pourquoi le Cayor prospère.",
+        "  Tu es le Gardien du pacte : tu ne quitteras plus jamais le Cayor. Les Rab sont ton serment — et tu es le leur."]),
+    "seul": (5, "LE DAMEL SEUL", [
+        "  Sans héritière soutenue ni faction, le conseil se tourne vers toi : c'est toi qui as démasqué la meurtrière. Tu gardes la lettre scellée de Ndéye Fatou. Personne ne saura.",
+        "  Tu es acclamé Damel. Mais un Damel seul n'a ni armée, ni clergé, ni réseau. Ndéye Fatou, trahie, devient ton ennemie.",
+        "  Le Rab que tu as réduit au silence n'a pas pardonné. Chaque nuit, tu changes de chambre et tu dors avec ton arme à portée de main."]),
+}
+SORT_SOKHNA = {
+    "armes": "  La Lame de l'Ancêtre ouvre Sokhna Diaw. Elle s'effondre ; les symboles Rab s'effacent des murs.",
+    "parole": "  Samba Laobé raconte l'histoire du clan Diaw. Chaque mot dissout un enchantement ; Sokhna s'agenouille.",
+    "sceller": "  Tu scelles le Rab avec les trois gris-gris. La grotte se referme sur lui, et Sokhna Diaw s'effondre, vidée.",
 }
 
-def _terminer_aventure(personnage, monde, cle_fin):
-    titre, lignes = FINS[cle_fin]
+
+def _fichier_fins():
+    from utils import chemin_donnees_utilisateur
+    return chemin_donnees_utilisateur("fins.json")
+
+
+def _fins_vues():
+    try:
+        import json
+        with open(_fichier_fins(), encoding="utf-8") as f:
+            return set(json.load(f).get("vues", []))
+    except Exception:
+        return set()
+
+
+def _enregistrer_fin(cle):
+    vues = _fins_vues()
+    vues.add(cle)
+    try:
+        import json
+        with open(_fichier_fins(), "w", encoding="utf-8") as f:
+            json.dump({"vues": sorted(vues)}, f)
+    except Exception:
+        pass
+    return vues
+
+
+def _terminer_aventure(personnage, monde, cle_fin, methode=None):
+    numero, titre, lignes = FINS[cle_fin]
     personnage._fin = cle_fin
     zone = monde.obtenir_zone("sanctuaire_sokhna")
     if zone:
         zone["presents"] = []
     afficher_message("", Fore.WHITE)
     afficher_separateur()
-    afficher_lent(f"  ✦ FIN — {titre} ✦", Fore.YELLOW, delai=0.05)
+    afficher_lent(f"  ✦ FIN {numero} SUR 5 — {titre} ✦", Fore.YELLOW, delai=0.05)
     afficher_separateur()
+    if cle_fin == "seul" and methode in SORT_SOKHNA:
+        afficher_lent(SORT_SOKHNA[methode], Fore.WHITE, delai=0.03)
+        pause(0.5)
     for l in lignes:
         afficher_lent(l, Fore.WHITE, delai=0.03)
         pause(0.5)
     afficher_message("", Fore.WHITE)
     afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
+    vues = _enregistrer_fin(cle_fin)
+    noms = []
+    for cle, (n, t, _) in sorted(FINS.items(), key=lambda kv: kv[1][0]):
+        noms.append(f"{n}. {t if cle in vues else '???'}")
+    afficher_message("  Fins découvertes : " + "  ·  ".join(noms), Fore.CYAN)
     afficher_message("  (Tu peux continuer à explorer, ou taper QUITTER pour fermer le jeu.)", Fore.GREEN)
     afficher_separateur()
 
+
+def _conditions_pacte(personnage, inventaire, gq, gpnj):
+    """Fin secrète : les trois offres refusées, les gris-gris réunis, Ibou libéré et de confiance."""
+    if getattr(personnage, "faction", None):
+        return False
+    if len(getattr(personnage, "factions_refusees", set())) < 3:
+        return False
+    if not all(inventaire.possede(c) for c in ("gris_gris_1", "gris_gris_2", "gris_gris_3")):
+        return False
+    if not gq.est_terminee("liberer_ibou"):
+        return False
+    ibou = gpnj.pnj.get("prisonnier_ibou")
+    return bool(ibou and ibou.relation in ("Confiant", "Allié"))
+
+
 def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
-    from combat import combat as lancer_combat
+    from combat import combat as lancer_combat, get_sous_type_arme
     if getattr(personnage, "_fin", None):
         afficher_message("  Le sanctuaire est silencieux. Sokhna Diaw n'est plus là.", Fore.WHITE)
         return
+    faction = getattr(personnage, "faction", None)
+    pacte = _conditions_pacte(personnage, inventaire, gq, gpnj)
     afficher_message("", Fore.WHITE)
     afficher_lent("  Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux.", Fore.WHITE, 0.03)
     afficher_lent("  Sokhna Diaw : \"Tu es venu jusqu'ici. Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?\"", Fore.RED, 0.03)
+    if pacte:
+        afficher_lent("  Sous les murmures des bougies, une voix sans corps, venue de la roche, t'appelle par ton nom...", Fore.CYAN, 0.04)
 
     while True:
-        options = [("armes", "Affronter Sokhna Diaw par les armes.")]
-        if gq.est_active("acte3_samba"):
+        options = []
+        if faction in (None, "ceddos"):
+            options.append(("armes", "Affronter Sokhna Diaw par les armes."))
+        if faction is None and gq.est_active("acte3_samba"):
             options.append(("parole", "Laisser Samba Laobé parler. (La Parole du Griot)"))
-        if gq.est_active("acte3_marabout"):
+        if faction == "marabouts" and gq.est_active("acte3_marabout"):
             options.append(("priere", "Briser le pacte par la prière. (La Voie de la Foi)"))
-        if gq.est_active("acte3_reconciliation"):
-            options.append(("reconciliation", "Négocier avec le document scellé et les trois gris-gris."))
+        if faction == "sans_nom" and gq.est_active("acte3_reconciliation"):
+            options.append(("reconciliation", "Négocier avec la lettre scellée et les trois gris-gris."))
+        if faction is None and all(inventaire.possede(c) for c in ("gris_gris_1", "gris_gris_2", "gris_gris_3")):
+            options.append(("sceller", "SCELLER le Rab avec les trois gris-gris. (Irréversible)"))
+            if pacte:
+                options.append(("ecouter", "ÉCOUTER la voix des Rab. (Irréversible)"))
         options.append(("partir", "Quitter le sanctuaire pour l'instant."))
         afficher_message("", Fore.WHITE)
         for i, (_, txt) in enumerate(options, 1):
@@ -357,7 +428,7 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             cle = options[int(choix) - 1][0]
         else:
             for k, txt in options:
-                if choix and choix in txt.lower():
+                if len(choix) >= 3 and choix in txt.lower():
                     cle = k
                     break
         if cle is None:
@@ -369,23 +440,22 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             return
 
         if cle == "armes":
-            from combat import get_sous_type_arme
             if get_sous_type_arme(inventaire) != "anti_sokhna":
-                afficher_lent("  ⚠  Ton arme ne peut pas blesser Sokhna Diaw : seule la Lame de l'Ancêtre le peut", Fore.RED, 0.03)
-                afficher_lent("  (Glaive sacré + plumes de Rab, à forger chez Tëgg Moussa). Combattre quand même ? (O/N)", Fore.RED, 0.03)
-                if demander_commande() not in ("o", "oui"):
-                    continue
+                afficher_lent("  Ta lame traverse Sokhna Diaw comme de la fumée. Son Rab éclate de rire.", Fore.RED, 0.03)
+                afficher_lent("  ⚠  Seule la Lame de l'Ancêtre (Glaive sacré + plumes de Rab, forgée par Tëgg Moussa) peut la blesser. "
+                              "Équipe-la, ou trouve une autre voie.", Fore.RED, 0.03)
+                continue
             decalage = 0
             ibou = gpnj.pnj.get("prisonnier_ibou")
             if ibou and ibou.relation == "Allié":
                 afficher_lent("  Ibou surgit de l'ombre et frappe Sokhna Diaw avant même que tu ne bouges !", Fore.GREEN, 0.03)
                 decalage = 12
             afficher_lent("  Sokhna Diaw : \"Alors meurs, soldat.\"", Fore.RED, 0.03)
-            resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire,
-                                     degats_initiaux=decalage)
+            resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire, degats_initiaux=decalage)
             if resultat == "victoire":
-                gq.completer_objectif("acte3_ceddo", 2) if gq.est_active("acte3_ceddo") else None
-                _terminer_aventure(personnage, monde, "armes")
+                if gq.est_active("acte3_ceddo"):
+                    gq.completer_objectif("acte3_ceddo", 2)
+                _terminer_aventure(personnage, monde, "ceddos" if faction == "ceddos" else "seul", "armes")
                 return
             if _gerer_issue_combat(resultat, personnage, monde):
                 return
@@ -394,13 +464,13 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
         if cle == "parole":
             afficher_lent("  Samba Laobé s'avance, pose son tambour et commence à conter...", Fore.WHITE, 0.03)
             gq.completer_objectif("acte3_samba", 2)
-            _terminer_aventure(personnage, monde, "parole")
+            _terminer_aventure(personnage, monde, "seul", "parole")
             return
 
         if cle == "priere":
             afficher_lent("  Thierno Kounta lève les mains. \"Au nom d'Allah, que ce pacte soit brisé.\"", Fore.WHITE, 0.03)
             gq.completer_objectif("acte3_marabout", 2)
-            _terminer_aventure(personnage, monde, "priere")
+            _terminer_aventure(personnage, monde, "marabouts")
             return
 
         if cle == "reconciliation":
@@ -414,7 +484,16 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
                 afficher_lent("  Sokhna Diaw : \"Des mots ? Sans preuve ? Il te manque " + ", ".join(manque) + ".\"", Fore.RED, 0.03)
                 continue
             gq.completer_objectif("acte3_reconciliation", 3)
-            _terminer_aventure(personnage, monde, "reconciliation")
+            _terminer_aventure(personnage, monde, "sans_nom")
+            return
+
+        if cle in ("sceller", "ecouter"):
+            verbe = "sceller le Rab" if cle == "sceller" else "écouter les Rab"
+            afficher_lent(f"  Choisir de {verbe} est IRRÉVERSIBLE. Confirmer ? (O/N)", Fore.YELLOW, 0.03)
+            if demander_commande() not in ("o", "oui"):
+                continue
+            _terminer_aventure(personnage, monde, "pacte" if cle == "ecouter" else "seul",
+                               None if cle == "ecouter" else "sceller")
             return
 
 
@@ -459,9 +538,18 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 return "ok"
 
             if pnj_trouve:
+                if pnj_trouve == "prisonnier_ibou" and not gq.est_active("nourrir_ibou") and not gq.est_terminee("nourrir_ibou"):
+                    gq.activer_quete("nourrir_ibou")
+                zone_d = monde.obtenir_zone(personnage.zone_actuelle) or {}
+                avant = (tuple(zone_d.get("presents", [])), tuple(zone_d.get("objets", [])), personnage.acte)
                 _avant_dialogue(pnj_trouve, personnage, gq, gpnj)
                 gpnj.parler_a(pnj_trouve, personnage, inventaire, journal, gq)
                 _apres_dialogue(pnj_trouve, personnage, gq, gpnj)
+                zone_d = monde.obtenir_zone(personnage.zone_actuelle) or {}
+                apres = (tuple(zone_d.get("presents", [])), tuple(zone_d.get("objets", [])), personnage.acte)
+                if apres != avant:       # quelque chose a changé : on remontre la zone
+                    afficher_message("", Fore.WHITE)
+                    monde.afficher_zone(personnage.zone_actuelle)
             else:
                 afficher_message("  Cette personne n'est pas ici.", Fore.RED)
             return "ok"
@@ -609,9 +697,6 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                     return "ok"
                 if personnage.zone_actuelle == "quartier_forgerons" and gq.est_active("apprehender_suspect"):
                     gq.completer_objectif("apprehender_suspect", 0)
-                if personnage.zone_actuelle == "prison_royale":
-                    if not gq.est_active("nourrir_ibou") and not gq.est_terminee("nourrir_ibou"):
-                        gq.activer_quete("nourrir_ibou")
                 if personnage.zone_actuelle == "appartements_damel" and gq.est_active("trouver_document"):
                     gq.completer_objectif("trouver_document", 0)
                 if personnage.zone_actuelle == "sanctuaire_sokhna":
@@ -633,6 +718,9 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
 
         case "lexique":
             journal.afficher_lexique()
+
+        case "factions":
+            _afficher_factions(personnage, gq)
 
         case "carte":
             from carte import afficher_carte
@@ -733,6 +821,29 @@ def _apres_dialogue(cle_pnj, personnage, gq, gpnj):
         gq.completer_objectif("apprehender_suspect", 1)
 
 
+def _afficher_factions(personnage, gq):
+    from pnj import AVANTAGES_FACTION, CHEFS_FACTION, NOMS_FACTIONS
+    afficher_separateur()
+    afficher_lent("  Les trois camps du Cayor", Fore.YELLOW, delai=0.03)
+    afficher_separateur()
+    objs = []
+    if gq and "choisir_faction" in gq.quetes_actives:
+        objs = [o.get("complete") for o in gq.quetes_actives["choisir_faction"]["quete"]["objectifs"][:3]]
+    elif gq and gq.est_terminee("choisir_faction"):
+        objs = [True, True, True]
+    ordre = ["ceddos", "marabouts", "sans_nom"]
+    refus = getattr(personnage, "factions_refusees", set())
+    for i, fac in enumerate(ordre):
+        if i < len(objs) and objs[i]:
+            etat = "REFUSÉE" if fac in refus and personnage.faction != fac else ("TON CAMP" if personnage.faction == fac else "ouverte")
+            afficher_rapide(f"  {NOMS_FACTIONS.get(fac, fac)} — {CHEFS_FACTION[fac]} — {etat}", Fore.YELLOW)
+            afficher_rapide("    ＋ " + AVANTAGES_FACTION[fac][0], Fore.GREEN)
+            afficher_rapide("    － " + AVANTAGES_FACTION[fac][1], Fore.RED)
+        else:
+            afficher_rapide(f"  ??? — tu n'as pas encore rencontré le chef de ce camp.", Fore.WHITE)
+    afficher_message("  Choisir ou refuser une faction est IRRÉVERSIBLE.", Fore.YELLOW)
+
+
 def _cocher_faction_rencontree(cle_pnj, gq):
     mapping = {
         "demba_watt":     0,
@@ -740,7 +851,17 @@ def _cocher_faction_rencontree(cle_pnj, gq):
         "ndeye_fatou":    2,
     }
     if cle_pnj in mapping and gq.est_active("choisir_faction"):
+        objs = gq.quetes_actives["choisir_faction"]["quete"]["objectifs"]
+        avant = all(o.get("complete") for o in objs[:3])
         gq.completer_objectif("choisir_faction", mapping[cle_pnj])
+        objs = gq.quetes_actives["choisir_faction"]["quete"]["objectifs"]
+        if not avant and all(o.get("complete") for o in objs[:3]):
+            afficher_message("", Fore.WHITE)
+            afficher_lent("  ✦ Tu as rencontré les trois chefs : Demba Watt (Ceddos), Thierno Kounta (Marabouts) "
+                          "et Ndéye Fatou (Sans-nom).", Fore.YELLOW, delai=0.03)
+            afficher_lent("  Chacun peut maintenant t'accueillir, quand il te fera confiance. Tu peux aussi les refuser "
+                          "tous et marcher seul. Tout choix, comme tout refus, est IRRÉVERSIBLE.", Fore.YELLOW, delai=0.03)
+            afficher_message("  (Commande FACTIONS : avantages et inconvénients de chaque camp.)", Fore.GREEN)
 
 
 def afficher_commandes_bas():

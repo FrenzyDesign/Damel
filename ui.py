@@ -137,6 +137,8 @@ def _pause_apres(mode, texte, couleur):
     t = texte.strip()
     if mode == "instant":
         p = 0.0
+    elif mode == "zone":
+        p = 0.22              # REGARDER : ligne par ligne, rapidement
     elif mode == "fiche":
         p = 0.03
     elif mode == "reponse":
@@ -257,13 +259,13 @@ def barre_pv(nom, pv, pv_max):
 
 def afficher_zone(nom_zone, description, sorties, presents, objets, narratif=False):
     afficher_separateur()
-    afficher_message(f"[ {nom_zone.upper()} ]", Fore.YELLOW, mode="instant")
-    # En déplacement, la description s'écrit à la machine ; REGARDER l'affiche d'un coup.
-    afficher_message(f"{description}", Fore.YELLOW, mode="lecture" if narratif else "instant")
+    afficher_message(f"[ {nom_zone.upper()} ]", Fore.YELLOW, mode="zone")
+    # En déplacement, la description s'écrit à la machine ; REGARDER l'affiche ligne par ligne, vite.
+    afficher_message(f"{description}", Fore.YELLOW, mode="lecture" if narratif else "zone")
     afficher_message("", Fore.WHITE, mode="instant")
-    afficher_message(f"Sorties               : {', '.join(sorties.keys())}", Fore.YELLOW, mode="instant")
-    afficher_message(f"Présents dans la zone : {', '.join(presents) if presents else 'Personne.'}", Fore.YELLOW, mode="instant")
-    afficher_message(f"Objets                : {', '.join(objets) if objets else 'Rien.'}", Fore.YELLOW, mode="instant")
+    afficher_message(f"Sorties               : {', '.join(sorties.keys())}", Fore.YELLOW, mode="zone")
+    afficher_message(f"Présents dans la zone : {', '.join(presents) if presents else 'Personne.'}", Fore.YELLOW, mode="zone")
+    afficher_message(f"Objets                : {', '.join(objets) if objets else 'Rien.'}", Fore.YELLOW, mode="zone")
     afficher_separateur()
 
 def afficher_aide():
@@ -283,6 +285,7 @@ def afficher_aide():
     afficher_message("                 LAISSER [nom]        — abandonne un objet (⚠ définitif)", Fore.GREEN)
     afficher_message("                 FORGER               — chez Tëgg Moussa : Glaive sacré, Lame de l'Ancêtre", Fore.GREEN)
     afficher_message("", Fore.WHITE)
+    afficher_message("  Personnage   : FACTIONS             — avantages et inconvénients des camps du Cayor", Fore.GREEN)
     afficher_message("  Personnage   : STATS                — affiche tes statistiques", Fore.GREEN)
     afficher_message("                 JOURNAL (ou J)       — indices et quêtes", Fore.GREEN)
     afficher_message("                 LEXIQUE (ou L)       — mots wolof", Fore.GREEN)
@@ -290,7 +293,7 @@ def afficher_aide():
     afficher_message("", Fore.WHITE)
     afficher_message("  Discussion   : PARLER [nom]         — parle à un personnage (3 lettres mini pour un texte libre)", Fore.GREEN)
     afficher_message("", Fore.WHITE)
-    afficher_message("  Combat       : 1 = Attaquer  2 = Capacité  3 = Objet  4 = Fuir", Fore.GREEN)
+    afficher_message("  Combat       : 1 = Attaquer  2 = Capacité 1  3 = Capacité 2  4 = Objet  5 = Fuir", Fore.GREEN)
     afficher_message("                 (ou tape le mot : ATTAQUER, FUIR, etc.)", Fore.GREEN)
     afficher_message("", Fore.WHITE)
     afficher_message("  Général      : SAUVEGARDER  AIDE  QUITTER", Fore.GREEN)

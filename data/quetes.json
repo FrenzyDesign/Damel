@@ -23,10 +23,6 @@
       {
         "texte": "Donner à manger à Ibou et obtenir son témoignage",
         "complete": false
-      },
-      {
-        "texte": "Identifier le suspect principal",
-        "complete": false
       }
     ],
     "recompense_xp": 200,
@@ -76,7 +72,7 @@
   },
   "choisir_faction": {
     "nom": "Choisir ton camp",
-    "description": "Trois factions se disputent le trône. À toi de décider.",
+    "description": "Trois camps se disputent le trône. Rencontre d'abord leurs chefs, puis choisis : rejoindre l'un d'eux, ou les refuser tous.",
     "acte": 1,
     "objectifs": [
       {
@@ -92,7 +88,7 @@
         "complete": false
       },
       {
-        "texte": "Choisir une faction",
+        "texte": "Choisir une faction (ou les refuser toutes)",
         "complete": false
       }
     ],
@@ -479,19 +475,32 @@
   },
   "preuve_ndeye": {
     "nom": "Prouver ta valeur à Ndéye Fatou",
-    "description": "Ndéye Fatou se méfie des hommes. Montre-lui que tu mérites sa confiance.",
+    "description": "Ndéye Fatou se méfie des hommes. Montre-lui qui tu es en aidant celles qu'on oublie : la servante Rokhaya a peur et a besoin d'aide.",
     "acte": 1,
     "objectifs": [
       {
-        "texte": "Rendre visite au témoin à la prison royale",
+        "texte": "Aider la servante Rokhaya (lui donner 10 pièces d'or)",
         "complete": false
       },
       {
-        "texte": "Donner 10 pièces d'or aux familles des servantes",
+        "texte": "Dire à Ndéye Fatou que Rokhaya a été aidée",
         "complete": false
       }
     ],
     "recompense_xp": 100,
+    "recompense_or": 0
+  },
+  "remonter_a_sokhna": {
+    "nom": "Remonter jusqu'à celle qu'on ne nomme pas",
+    "description": "Témoins, gris-gris, silences du griot : tout désigne une femme dont personne ne prononce le nom. Rassemble de quoi la nommer.",
+    "acte": 2,
+    "objectifs": [
+      {
+        "texte": "Découvrir le nom du suspect principal",
+        "complete": false
+      }
+    ],
+    "recompense_xp": 200,
     "recompense_or": 0
   }
 }
