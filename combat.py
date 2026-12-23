@@ -23,12 +23,12 @@ CAPACITES_SECONDE = {         # seconde capacité active
     "Tëgg":          "Weñ",
 }
 CAPACITES_MAINS_NUES = {      # Ceddo sans arme : gestes de lutte à la place de Dagg / Rey
-    "Ceddo": ("Gagn", "Mbott"),
+    "Ceddo": ("Gaañ", "Mbott"),
 }
 
 
 def capacites_du_moment(personnage, inventaire):
-    """(capacité 1, capacité 2) : à mains nues, un Ceddo troque Dagg/Rey contre Gagn/Mbott."""
+    """(capacité 1, capacité 2) : à mains nues, un Ceddo troque Dagg/Rey contre Gaañ/Mbott."""
     c1 = CAPACITES_COMBAT.get(personnage.classe, "Capacité")
     c2 = CAPACITES_SECONDE.get(personnage.classe, "Capacité")
     if inventaire is not None and inventaire.arme_equipee is None and personnage.classe in CAPACITES_MAINS_NUES:
@@ -51,7 +51,7 @@ PASSIVES = {                  # capacité passive (toujours active)
 
 UTILISATIONS_MAX = {
     "dagg": 2, "rey": 1,
-    "gagn": 2, "mbott": 1,          # Ceddo à mains nues
+    "gaañ": 2, "mbott": 1,          # Ceddo à mains nues
     "tagg": 2, "xas": 2,
     "safara": 2, "ñaan": 1,
     "garab": 2, "setlou": 1,
@@ -388,10 +388,10 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
             else:
                 afficher_lent(f"  → Tu infliges {degats} {_pl(degats)}.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
 
-        case "gagn":
+        case "gaañ":
             degats = int(calculer_degats_joueur(personnage, inventaire, type_monstre) * 1.5)
             monstre["pv"] = max(0, monstre["pv"] - degats)
-            afficher_lent("  GAGN ! Ton poing part comme un bélier.", Fore.YELLOW, delai=0.04)
+            afficher_lent("  GAAÑ ! Ton poing part comme un bélier.", Fore.YELLOW, delai=0.04)
             pause(0.3)
             _son_attaque(inventaire)
             if degats == 0:
