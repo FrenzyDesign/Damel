@@ -5,7 +5,7 @@ Lancer :   python outils/banc_test.py        (depuis la racine du dépôt)
 
 Rien ici n'est inclus dans l'exe et ta sauvegarde n'est jamais touchée.
 À chaque choix : 0 = revenir en arrière.   Texte : mêmes pauses que le jeu, et une touche quelconque les saute (Windows) ;
-vitesse : texte instantané + pauses d'impact par défaut ; --rapide / --normale / --lecture = rythme du vrai jeu ; --sec = aucune pause
+vitesse : « rapide » par défaut ; --normale / --lecture = rythme du vrai jeu ; --instantane = texte d'un coup ; --sec = aucune pause
 
   1. COMBAT   : ennemi + classe + puissance du perso (minable … écrasant) + jour/nuit
   2. DIALOGUE : PNJ + classe, puis (option) relation et conditions qui changent la conversation
@@ -21,12 +21,12 @@ import traceback
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 os.chdir(RACINE)
-# Vitesse du texte : par défaut « instantanée » (le texte sort d'un coup) mais avec les petites pauses
-# d'impact des coups et la présentation posée du début de combat.
-#   --rapide / --normale / --lecture : niveaux de vitesse du vrai jeu      --sec : aucune pause du tout
+# Vitesse du texte : par défaut « rapide » (lisible sans traîner). Menus et barres de PV sans pauses,
+# petites pauses d'impact des coups, début de combat posé.
+#   --normale / --lecture : rythme du vrai jeu   --instantane : texte d'un coup   --sec : aucune pause
 RAPIDE = "--sec" in sys.argv
 VITESSE = ("lecture" if "--lecture" in sys.argv else "normale" if "--normale" in sys.argv
-           else "rapide" if "--rapide" in sys.argv else "instantanée")
+           else "instantanée" if "--instantane" in sys.argv else "rapide")
 if RAPIDE:
     os.environ["DAMEL_FAST"] = "1"
 
