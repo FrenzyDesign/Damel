@@ -9,20 +9,44 @@ import sys
 # ── Initialisation pygame différée ────────────────────────────────────────
 _pygame_ok = False
 
+def _log(msg):
+    """Diagnostic : écrit dans musique_log.txt à côté du jeu (ou du .exe)."""
+    try:
+        import time
+        base = os.path.dirname(sys.executable) if hasattr(sys, '_MEIPASS') else os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(base, "musique_log.txt"), "a", encoding="utf-8") as f:
+            f.write(time.strftime("%H:%M:%S ") + msg + "\n")
+    except Exception:
+        pass
+
 def _init_pygame():
     global _pygame_ok
     if _pygame_ok:
         return True
     try:
         import pygame
-        pygame.mixer.pre_init(frequency=44100, size=-16, channels=2, buffer=512)
-        pygame.mixer.init()
-        pygame.mixer.set_num_channels(8)
-        _pygame_ok = True
-        return True
     except Exception as e:
+        _log(f"import pygame impossible : {e!r}")
         print(f"[Musique] pygame indisponible : {e}")
         return False
+    essais = [dict(frequency=44100, size=-16, channels=2, buffer=512),
+              dict(frequency=44100, size=-16, channels=2, buffer=2048),
+              {}]
+    for params in essais:
+        try:
+            if pygame.mixer.get_init():
+                pygame.mixer.quit()
+            if params:
+                pygame.mixer.pre_init(**params)
+            pygame.mixer.init()
+            pygame.mixer.set_num_channels(8)
+            _pygame_ok = True
+            _log(f"mixer OK {pygame.mixer.get_init()} params={params} pygame={pygame.version.ver}")
+            return True
+        except Exception as e:
+            _log(f"mixer.init échoue avec {params} : {e!r}")
+    print("[Musique] aucune sortie audio disponible")
+    return False
 
 # ── Résolution des chemins À L'APPEL (pas à l'import) ────────────────────
 # C'est le correctif clé : sys._MEIPASS n'est disponible qu'après le
@@ -139,6 +163,7 @@ def jouer_musique(cle, volume=0.5, boucle=True, fondu=500, force=False):
         print(f"[Musique] Fichier introuvable : {chemin}")
         return
 
+    _log(f"lecture {cle} -> {chemin}")
     try:
         pygame.mixer.music.fadeout(800 if fondu else 0)
         pygame.mixer.music.load(chemin)
@@ -146,6 +171,7 @@ def jouer_musique(cle, volume=0.5, boucle=True, fondu=500, force=False):
         pygame.mixer.music.play(-1 if boucle else 0, fade_ms=fondu)
         _musique_actuelle = cle
     except Exception as e:
+        _log(f"ERREUR lecture {chemin} : {e!r}")
         print(f"[Musique] Erreur lecture : {e}")
 
 def arreter_musique(fondu=500):
