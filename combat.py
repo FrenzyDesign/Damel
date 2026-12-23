@@ -601,6 +601,7 @@ def _intro_combat(monstre, son_debut, fuite_impossible=False):
     attendre(1.0)
     ui.afficher_separateur()
     afficher_lent(f"      {monstre['nom'].upper()}", Fore.RED, delai=0.07)
+    attendre(0.5)
     afficher_lent(f"      {TYPES_AFFICHES.get(monstre.get('type'), monstre.get('type', '')).capitalize()} · {monstre['pv_max']} PV",
                   Fore.YELLOW, delai=0.03)
     ui.afficher_separateur()
