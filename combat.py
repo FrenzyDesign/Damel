@@ -593,13 +593,14 @@ def _intro_combat(monstre, son_debut, fuite_impossible=False):
         threading.Thread(target=jouer_musique, args=(cle_mus,), daemon=True).start()
     except Exception:
         pass
-    if son_debut:
-        bruitage(son_debut)
     afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.05)
     attendre(0.7)
+    if son_debut:                       # le bruitage accompagne « se dresse devant vous »
+        bruitage(son_debut)
     afficher_lent(f"  {sujet} se dresse devant vous !", Fore.RED, delai=0.04, mode="lecture")
     attendre(1.0)
     ui.afficher_separateur()
+    attendre(0.5)                       # courte respiration avant le nom
     afficher_lent(f"      {monstre['nom'].upper()}", Fore.RED, delai=0.07)
     attendre(0.5)
     afficher_lent(f"      {TYPES_AFFICHES.get(monstre.get('type'), monstre.get('type', '')).capitalize()} · {monstre['pv_max']} PV",
