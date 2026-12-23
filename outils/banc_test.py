@@ -517,12 +517,15 @@ def sous_menu_conditions(sc, pnj0, p, ctx, pnj, niv):
 
 # ── 3. FINS ──────────────────────────────────────────────────────────────────
 FINS_TEST = [
-    ("ceddos", "Fin 1 · Ceddos (avec la Lame)", dict(faction="ceddos", lame=True, refus=False, ibou=False)),
+    ("ceddos", "Fin 1 · Ceddos (avec la Lame, Demba à tes côtés)", dict(faction="ceddos", lame=True, refus=False, ibou=False)),
     ("ceddos_sans", "Fin 1 · Ceddos SANS la Lame (doit être refusée)", dict(faction="ceddos", lame=False, refus=False, ibou=False)),
     ("marabouts", "Fin 2 · Marabouts (prière)", dict(faction="marabouts", lame=False, refus=False, ibou=False)),
-    ("sans_nom", "Fin 3 · Sans-nom (réconciliation)", dict(faction="sans_nom", lame=False, refus=False, ibou=False)),
+    ("sans_nom", "Fin 3 · Sans-nom (réconciliation, lettre remise à la porte)", dict(faction="sans_nom", lame=False, refus=False, ibou=False)),
     ("pacte", "Fin 4 · Pacte (trois refus, Ibou libéré)", dict(faction=None, lame=False, refus=True, ibou=True)),
-    ("seul", "Fin 5 · Damel seul (voie libre + Lame)", dict(faction=None, lame=True, refus=True, ibou=False)),
+    ("seul", "Fin 5 · Damel seul (voie libre + Lame, tu gardes la lettre)", dict(faction=None, lame=True, refus=True, ibou=False)),
+    ("mains_vides", "Fin 6 · Mains vides (Lame, la lettre est chez Ndéye)", dict(faction=None, lame=True, refus=True, ibou=True, lettre="ndeye")),
+    ("mariage", "Fin 7 · Le Damel et la Linguère (Sans-nom, Ndéye Alliée, sauvetage fait)", dict(faction="sans_nom", lame=False, refus=False, ibou=False, mariage=True)),
+    ("sceller_refus", "Sceau refusé · Sokhna attaque (sans la Lame)", dict(faction=None, lame=False, refus=True, ibou=False)),
 ]
 
 
@@ -553,7 +556,14 @@ def menu_fin_test(mem):
         tous = {"ceddos", "marabouts", "sans_nom"}
         p.factions_refusees = tous if cfg["refus"] else (tous - {cfg["faction"]} if cfg["faction"] else set())
         for c in ("gris_gris_1", "gris_gris_2", "gris_gris_3", "lettre_scellee"):
+            if c == "lettre_scellee" and cfg.get("lettre") == "ndeye":
+                continue
             inv.ajouter(c)
+        if cfg.get("lettre") == "ndeye" or cfg.get("mariage"):
+            p.histoire = {"lettre_remise": True}
+        if cfg.get("mariage"):
+            gpnj.pnj["ndeye_fatou"].relation = "Allié"
+            p.histoire.update({"s1": True, "s2": True, "s3": True, "sauvetage": True})
         if cfg["lame"]:
             inv.ajouter("lame_ibou")
             inv.equiper("lame_ibou")

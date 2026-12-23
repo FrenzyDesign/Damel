@@ -37,6 +37,7 @@ COMMANDES = {
     "repos": "repos", "dormir": "repos",
     "boire": "boire", "manger": "manger", "besoins": "besoins", "etat": "besoins", "état": "besoins",
     "forger": "forger",
+    "remettre": "remettre",
     "factions": "factions", "faction": "factions",
     "copier": "copier",
     "aide": "aide", "a": "aide",
@@ -297,8 +298,9 @@ def _forger(personnage, monde, inventaire, journal, gq):
 # ══════════════════════════════════════════════════════════════════════════
 FINS = {
     "ceddos": (1, "LE DAMEL DE FER", [
-        "  Devant la foule, la Lame de l'Ancêtre fend le Rab de Sokhna Diaw. Elle s'effondre ; les bougies s'éteignent une à une.",
-        "  Demba Watt lève le poing. Les Ceddos l'acclament : ce n'est pas une lignée qu'ils couronnent, c'est l'épée. Demba Watt est Damel.",
+        "  Ta lame porte le dernier coup. Sokhna Diaw s'effondre ; les bougies s'éteignent une à une, le Rab se dissout dans la roche.",
+        "  Devant les Ceddos assemblés, tu t'agenouilles et tu jures le serment ceddo — Ngor, jusqu'à la mort. Puis tu déposes la Lame de l'Ancêtre aux pieds de Demba Watt.",
+        "  « Tu as juré de servir, pas de régner », dit-il. Il lève le poing ; les Ceddos l'acclament : ce n'est pas une lignée qu'ils couronnent, c'est l'épée. Demba Watt est Damel.",
         "  Ndéye Fatou est écartée du palais, les Marabouts chassés de Mbacké. Le Cayor est fort, craint — et divisé.",
         "  On te nomme capitaine du Damel. Les griots chantent ton nom ; dans les mosquées, on murmure déjà la guerre qui viendra."]),
     "marabouts": (2, "LE CAYOR DU LIVRE", [
@@ -307,25 +309,44 @@ FINS = {
         "  Thierno Kounta proclame que la lignée des Damel s'arrête là : le Cayor sera conduit par la loi du Livre, et lui-même le conduira.",
         "  Tu deviens le protecteur de l'ordre. La paix règne — mais Demba Watt et ses Ceddos grondent derrière les murs."]),
     "sans_nom": (3, "LE RÈGNE DE LA LINGUÈRE", [
-        "  Tu poses la lettre scellée et les trois gris-gris aux pieds de Sokhna Diaw. Face aux preuves, elle baisse enfin les mains.",
-        "  Elle est conduite devant le conseil, qui la condamne sans qu'une goutte de sang ne coule.",
-        "  Ndéye Fatou est proclamée Linguère. Le trône des Damel reste vide : elle gouverne en régente.",
-        "  Tu deviens son bras droit. Ni armée, ni clergé derrière vous : votre pouvoir ne tient qu'à la vérité — et c'est fragile."]),
+        "  Ndéye Fatou s'avance dans la grotte, la lettre scellée du Damel entre les mains, les trois gris-gris posés à tes pieds. Tu n'as pas dégainé : Sokhna Diaw est trop puissante pour qu'une lame suffise.",
+        "  Elle lit à voix haute. Le Damel y reconnaît son tort envers le clan Diaw : la terre volée sera rendue, le nom de Lat Soukabé lavé. Les gris-gris, rendus à leur lignée, privent le Rab de la rancœur qui le nourrissait.",
+        "  Sokhna Diaw baisse enfin les mains. On ne tue pas une promesse tenue. Elle est conduite devant le conseil, qui la condamne sans qu'une goutte de sang ne coule.",
+        "  Ndéye Fatou est proclamée Linguère ; le trône reste vide, elle gouverne en régente. Tu deviens son bras droit.",
+        "  Ni armée, ni clergé derrière vous : votre pouvoir ne tient qu'à la vérité. Le Cayor respire. Il ne dort pas."]),
     "pacte": (4, "LE PACTE", [
         "  Tu poses les trois gris-gris. Une voix sans corps monte de toute la grotte : Lat Soukabé avait rompu le pacte des ancêtres, et Sokhna Diaw n'était que leur main.",
         "  Tu choisis d'écouter. Le pacte est rétabli : les Rab reconnaissent Ndéye Fatou, fille du Damel, comme leur Damel. Sokhna est libérée de leur emprise.",
         "  Ndéye Fatou est couronnée, par le sang et par les ancêtres. Nul ne saura pourquoi le Cayor prospère.",
         "  Tu es le Gardien du pacte : tu ne quitteras plus jamais le Cayor. Les Rab sont ton serment — et tu es le leur."]),
     "seul": (5, "LE DAMEL SEUL", [
-        "  Sans héritière soutenue ni faction, le conseil se tourne vers toi : c'est toi qui as démasqué la meurtrière. Tu gardes la lettre scellée de Ndéye Fatou. Personne ne saura.",
-        "  Tu es acclamé Damel. Mais un Damel seul n'a ni armée, ni clergé, ni réseau. Ndéye Fatou, trahie, devient ton ennemie.",
-        "  Le Rab que tu as réduit au silence n'a pas pardonné. Chaque nuit, tu changes de chambre et tu dors avec ton arme à portée de main."]),
+        "  Sans faction ni héritière pour te contester, le conseil se tourne vers toi : c'est toi qui as démasqué la meurtrière. Tu gardes la lettre scellée du Damel ; sans preuve, Ndéye Fatou ne peut rien contre toi.",
+        "  Tu es acclamé Damel. Mais un Damel seul n'a ni armée, ni clergé, ni réseau. Ndéye Fatou, tenue à l'écart, devient ton ennemie.",
+        "  Le Rab que tu as réduit au silence n'a pas pardonné. Chaque nuit, tu changes de chambre et tu dors avec ton arme à portée de main.",
+        "  Tu as gardé la vérité, et il n'y avait personne à qui la dire."]),
+    "mains_vides": (6, "LES MAINS VIDES DU VAINQUEUR", [
+        "  Sokhna Diaw est tombée, et le Cayor n'a pas applaudi longtemps.",
+        "  Sans camp pour te porter, le conseil te désigne Damel — quelques jours. Puis Ndéye Fatou paraît, la lettre scellée du Damel à la main : la volonté du roi mort, noir sur blanc. Le conseil se retourne ; la garde, lasse, ne bouge pas.",
+        "  Tu es dépouillé du titre avant d'avoir porté la couronne. Tu quittes Mbacké avant l'aube, avec ta victoire — et rien dedans.",
+        "  Une victoire sans preuve se laisse reprendre par la première main qui ouvre la bonne porte."]),
+    "mariage": (7, "LE DAMEL ET LA LINGUÈRE", [
+        "  Sokhna Diaw baisse les mains devant la lettre et les gris-gris rendus. Le Rab se retire ; la grotte redevient pierre et silence.",
+        "  Ndéye Fatou lit la lettre devant le conseil, puis te cherche du regard. Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard qu'elle t'a noué dans la main, la ruelle où tu n'as pas hésité.",
+        "  Tu demandes sa main. Elle sourit, cette fois sans fatigue : « Je ne veux pas régner seule. »",
+        "  Le Cayor a un Damel et une Linguère. Le conseil, qui ne peut contester la lettre, s'incline. Nul ne dit que ce soit pour toujours.",
+        "  La paix est fragile ; elle tient à deux. Le Cayor respire. Il ne dort pas."]),
 }
+NB_FINS = 7
 SORT_SOKHNA = {
     "armes": "  La Lame de l'Ancêtre ouvre Sokhna Diaw. Elle s'effondre ; les symboles Rab s'effacent des murs.",
     "parole": "  Samba Laobé raconte l'histoire du clan Diaw. Chaque mot dissout un enchantement ; Sokhna s'agenouille.",
     "sceller": "  Tu scelles le Rab avec les trois gris-gris. La grotte se referme sur lui, et Sokhna Diaw s'effondre, vidée.",
 }
+
+
+def _fin_sans_faction(personnage, inventaire):
+    """Sans camp : tu gardes la lettre → fin 5 ; Ndéye l'a (remise, ou prise dans les appartements) → fin 6."""
+    return "seul" if inventaire.possede("lettre_scellee") else "mains_vides"
 
 
 def _fichier_fins():
@@ -354,7 +375,7 @@ def _enregistrer_fin(cle):
     return vues
 
 
-def _terminer_aventure(personnage, monde, cle_fin, methode=None):
+def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None):
     numero, titre, lignes = FINS[cle_fin]
     personnage._fin = cle_fin
     zone = monde.obtenir_zone("sanctuaire_sokhna")
@@ -373,12 +394,13 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None):
         jouer_musique("fin", volume=0.55, boucle=False, fondu=1500, force=True)   # refrain de fin
     except Exception:
         pass
-    afficher_lent(f"  ✦ FIN {numero} SUR 5 — {titre} ✦", Fore.YELLOW, delai=0.05)
+    afficher_lent(f"  ✦ FIN {numero} SUR {NB_FINS} — {titre} ✦", Fore.YELLOW, delai=0.05)
     afficher_separateur()
-    if cle_fin == "seul" and methode in SORT_SOKHNA:
+    if cle_fin in ("seul", "mains_vides") and methode in SORT_SOKHNA:
         afficher_lent(SORT_SOKHNA[methode], Fore.WHITE, delai=0.03)
         pause(0.5)
-    for l in lignes:
+    complement = list(extras or [])
+    for l in list(lignes[:-1]) + complement + [lignes[-1]]:
         afficher_lent(l, Fore.WHITE, delai=0.03)
         pause(0.5)
     afficher_message("", Fore.WHITE)
@@ -387,6 +409,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None):
     noms = []
     for cle, (n, t, _) in sorted(FINS.items(), key=lambda kv: kv[1][0]):
         noms.append(f"{n}. {t if cle in vues else '???'}")
+    noms.append("☠ " + ("Le Couronnement" if "couronnement" in vues else "???"))
     afficher_message("  Fins découvertes : " + "  ·  ".join(noms), Fore.CYAN)
     afficher_message("  (Tu peux continuer à explorer, ou taper QUITTER pour fermer le jeu.)", Fore.GREEN)
     afficher_separateur()
@@ -465,12 +488,22 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             if ibou and ibou.relation == "Allié":
                 afficher_lent("  Ibou surgit de l'ombre et frappe Sokhna Diaw avant même que tu ne bouges !", Fore.GREEN, 0.03)
                 decalage = 12
+            allies = None
+            if faction == "ceddos":
+                afficher_lent("  Demba Watt entre derrière toi, la main sur la poitrine : « Ngor. Je ne te laisserai pas seul avec elle. »", Fore.GREEN, 0.03)
+                allies = ["demba"]
+            else:
+                afficher_lent("  Personne ne se tient à tes côtés. Tu t'avances seul entre les bougies.", Fore.WHITE, 0.04)
             afficher_lent("  Sokhna Diaw : \"Alors meurs, soldat.\"", Fore.RED, 0.03)
-            resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire, degats_initiaux=decalage)
+            resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire, degats_initiaux=decalage, allies=allies)
             if resultat == "victoire":
                 if gq.est_active("acte3_ceddo"):
                     gq.completer_objectif("acte3_ceddo", 2)
-                _terminer_aventure(personnage, monde, "ceddos" if faction == "ceddos" else "seul", "armes")
+                if faction == "ceddos":
+                    _terminer_aventure(personnage, monde, "ceddos", "armes", extras=[
+                        "  Demba, couvert de poussière et de sang, t'a vu porter le coup qu'il ne pouvait pas porter lui-même. Il n'oubliera jamais ce qu'il te doit."])
+                else:
+                    _fin_arrivee(personnage, monde, inventaire, gq, "armes")
                 return
             if _gerer_issue_combat(resultat, personnage, monde):
                 return
@@ -479,7 +512,7 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
         if cle == "parole":
             afficher_lent("  Samba Laobé s'avance, pose son tambour et commence à conter...", Fore.WHITE, 0.03)
             gq.completer_objectif("acte3_samba", 2)
-            _terminer_aventure(personnage, monde, "seul", "parole")
+            _fin_arrivee(personnage, monde, inventaire, gq, "parole")
             return
 
         if cle == "priere":
@@ -489,8 +522,10 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             return
 
         if cle == "reconciliation":
+            import ndeye
+            histoire = ndeye.H(personnage)
             manque = []
-            if not inventaire.possede("lettre_scellee"):
+            if not histoire.get("lettre_remise") and not inventaire.possede("lettre_scellee"):
                 manque.append("la lettre scellée du Damel")
             for n, c in enumerate(("gris_gris_1", "gris_gris_2", "gris_gris_3"), 1):
                 if not inventaire.possede(c):
@@ -498,7 +533,17 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             if manque:
                 afficher_lent("  Sokhna Diaw : \"Des mots ? Sans preuve ? Il te manque " + ", ".join(manque) + ".\"", Fore.RED, 0.03)
                 continue
+            if not histoire.get("lettre_remise"):         # elle doit être entre les mains de Ndéye Fatou
+                inventaire.retirer("lettre_scellee")
+                histoire["lettre_remise"] = True
+                afficher_lent("  Avant d'entrer, tu as remis la lettre scellée à Ndéye Fatou, qui t'attendait à l'entrée du sanctuaire.", Fore.WHITE, 0.03)
             gq.completer_objectif("acte3_reconciliation", 3)
+            if ndeye.conditions_mariage(personnage, gpnj):
+                afficher_lent("  Sokhna Diaw s'est agenouillée. Ndéye Fatou te regarde, la lettre entre les mains.", Fore.WHITE, 0.03)
+                afficher_lent("  Demander la main de Ndéye Fatou ? (O/N)", Fore.YELLOW, 0.03)
+                if demander_commande().strip().lower() in ("o", "oui"):
+                    _terminer_aventure(personnage, monde, "mariage")
+                    return
             _terminer_aventure(personnage, monde, "sans_nom")
             return
 
@@ -506,10 +551,30 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             verbe = "sceller le Rab" if cle == "sceller" else "écouter les Rab"
             afficher_lent(f"  Choisir de {verbe} est IRRÉVERSIBLE. Confirmer ? (O/N)", Fore.YELLOW, 0.03)
             if demander_commande() not in ("o", "oui"):
+                if cle == "sceller":                  # reculer devant le sceau : Sokhna attaque, le combat se lance
+                    afficher_lent("  Sokhna Diaw : \"Tu hésites ? Alors tu n'as rien à faire dans ma grotte.\"", Fore.RED, 0.03)
+                    afficher_lent("  Les bougies se couchent d'un seul souffle. Elle se jette sur toi.", Fore.RED, 0.03)
+                    resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire)
+                    if resultat == "victoire":
+                        _fin_arrivee(personnage, monde, inventaire, gq, "armes")
+                        return
+                    if _gerer_issue_combat(resultat, personnage, monde):
+                        return
                 continue
-            _terminer_aventure(personnage, monde, "pacte" if cle == "ecouter" else "seul",
-                               None if cle == "ecouter" else "sceller")
+            if cle == "ecouter":
+                _terminer_aventure(personnage, monde, "pacte")
+            else:
+                _fin_arrivee(personnage, monde, inventaire, gq, "sceller")
             return
+
+
+def _fin_arrivee(personnage, monde, inventaire, gq, methode):
+    """Fin sans camp (parole, sceau, armes en solitaire) : 5 si tu gardes la lettre, 6 si Ndéye l'a."""
+    cle = _fin_sans_faction(personnage, inventaire)
+    extras = None
+    if cle == "mains_vides" and gq.est_terminee("liberer_ibou"):
+        extras = ["  Ibou, libéré, te regarde partir de loin. Il est le seul à lever la main."]
+    _terminer_aventure(personnage, monde, cle, methode, extras=extras)
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -611,6 +676,10 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
     action = COMMANDES.get(commande, None)
 
     if action is None:
+        if commande.startswith("remettre "):
+            import ndeye
+            ndeye.remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj)
+            return "ok"
         # ── PARLER ─────────────────────────────────────────────────────────
         if commande.startswith("parler "):
             nom_saisi = _norm(commande[7:].strip())
@@ -632,6 +701,8 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 _avant_dialogue(pnj_trouve, personnage, gq, gpnj)
                 gpnj.parler_a(pnj_trouve, personnage, inventaire, journal, gq)
                 _apres_dialogue(pnj_trouve, personnage, gq, gpnj)
+                import ndeye
+                ndeye.apres_dialogue(pnj_trouve, personnage, monde, inventaire, journal, gq, gpnj)
                 zone_d = monde.obtenir_zone(personnage.zone_actuelle) or {}
                 apres = (tuple(zone_d.get("presents", [])), tuple(zone_d.get("objets", [])), personnage.acte)
                 afficher_message("", Fore.WHITE)          # après toute conversation : on regarde autour de soi
@@ -780,6 +851,9 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                     gq.completer_objectif("apprehender_suspect", 0)
                 if personnage.zone_actuelle == "appartements_damel" and gq.est_active("trouver_document"):
                     gq.completer_objectif("trouver_document", 0)
+                if personnage.zone_actuelle != "sanctuaire_sokhna":
+                    import ndeye
+                    ndeye.verifier_evenements(personnage, monde, inventaire, journal, gq, gpnj)
                 if personnage.zone_actuelle == "sanctuaire_sokhna":
                     gq.synchroniser()
                     scene_finale(personnage, monde, inventaire, journal, gq, gpnj)
@@ -802,6 +876,10 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
 
         case "factions":
             _afficher_factions(personnage, gq)
+
+        case "remettre":
+            import ndeye
+            ndeye.remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj)
 
         case "carte":
             from carte import afficher_carte

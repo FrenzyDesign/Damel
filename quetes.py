@@ -110,7 +110,13 @@ class GestionnaireQuetes:
             if self.est_active("trouver_document"):
                 if visite("appartements_damel"):
                     self._tick("trouver_document", 0)
-                if inv.possede("lettre_scellee"):
+                try:
+                    import ndeye
+                    ndeye.signaux_lettre(p, inv)
+                    lettre_ok = ndeye.lettre_acquise_pour_quete(p, inv)
+                except Exception:
+                    lettre_ok = inv.possede("lettre_scellee")
+                if lettre_ok:
                     self._tick("trouver_document", 0)
                     self._tick("trouver_document", 1)
                     self._tick("trouver_document", 2)
@@ -149,7 +155,7 @@ class GestionnaireQuetes:
                     if visite("sanctuaire_sokhna"):
                         self._tick(q, 1)
             if self.est_active("acte3_reconciliation"):
-                if inv.possede("lettre_scellee"):
+                if inv.possede("lettre_scellee") or getattr(p, "histoire", {}).get("lettre_remise"):
                     self._tick("acte3_reconciliation", 0)
                 if all(inv.possede(c) for c in ("gris_gris_1", "gris_gris_2", "gris_gris_3")):
                     self._tick("acte3_reconciliation", 1)

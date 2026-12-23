@@ -63,6 +63,7 @@ def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, mond
             "factions_refusees": sorted(getattr(personnage, 'factions_refusees', set())),
             "objets_examines": sorted(getattr(personnage, 'objets_examines', set())),
             "amulette_identifiee": getattr(personnage, 'amulette_identifiee', False),
+            "histoire": getattr(personnage, 'histoire', {}),
             "acte":         personnage.acte,
             "zone_actuelle":personnage.zone_actuelle,
             "stats":        personnage.stats,
@@ -123,6 +124,7 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     utils.synchroniser_nom_sokhna(personnage)
     personnage._relations_trahies = set(p.get("relations_trahies", []))
     personnage._achats_gratuits_thierno = p.get("achats_gratuits_thierno", 0)
+    personnage.histoire = dict(p.get("histoire", {}))
     personnage._ingredients_achetes = p.get("ingredients_achetes", False)
     personnage._tissu_samba_achete = p.get("tissu_samba_achete", False)
     personnage._tissu_demande = p.get("tissu_demande", False)
@@ -171,7 +173,8 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
 
     journal.indices = save["journal"]["indices"]
     journal.quetes  = save["journal"]["quetes"]
-    journal.lexique = save["journal"]["lexique"]
+    from journal import Journal as _J
+    journal.lexique = {**_J().lexique, **save["journal"]["lexique"]}      # les mots ajoutés depuis la sauvegarde apparaissent aussi
 
     gq.quetes_actives = save["quetes_actives"]
 

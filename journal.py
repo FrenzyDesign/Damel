@@ -54,6 +54,21 @@ class Journal:
             "Thiéboudienne": "Plat national sénégalais — riz au poisson",
             "Pangool":       "Esprits ancestraux des Sérères",
             "Tëgg":          "Forgeron",
+            "Dogal":         "Sentence, arrêt du destin (technique de l'Exécuteur)",
+            "Poson":         "Poison",
+            "Feyu":          "Se venger, rendre le coup",
+            "Aar":           "Protéger (bouclier du Gardien)",
+            "Safara":        "Eau-talisman protectrice",
+            "Ndëpp":         "Rituel de possession par les Rab",
+            "Ndox":          "Eau",
+            "Woote":         "Appeler",
+            "Duma dee":      "Je ne mourrai pas",
+            "Jàpp":          "Saisir, retenir",
+            "Du la laal":    "Il ne te touchera pas",
+            "Bokk":          "Partager, ne faire qu'un",
+            "Deret":         "Sang",
+            "Tàng-xol":      "Cœur brûlant : la rage",
+            "Rab bu Ñuul":   "Le Rab noir",
         }
         self._gq = None
 

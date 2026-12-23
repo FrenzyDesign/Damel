@@ -311,13 +311,22 @@ def scene_couronnement(personnage, monde=None):
     for l in [
         "  Le septième jour s'achève. Les tambours résonnent dans tout Mbacké.",
         "  Sans preuve, sans coupable, le conseil couronne celui que l'on lui désigne :",
-        "  un Damel de paille, sans visage et sans volonté.",
+        "  Noble Amadou, un Damel de paille, sans visage et sans volonté.",
         "  Dans la foule, une silhouette en boubou indigo sourit. Les cauris tintent dans ses cheveux.",
-        "  Le Cayor a un nouveau Damel — et il appartient à celle qu'on ne nomme pas.",
+        "  Le Cayor a un nouveau Damel — et c'est elle, derrière lui, qui tient le pouvoir.",
     ]:
         afficher_message(l, Fore.WHITE, mode="lecture")
         pause(0.5)
     afficher_message("", Fore.WHITE)
+    try:
+        from jeu import _enregistrer_fin, _fins_vues, FINS
+        _enregistrer_fin("couronnement")
+        vues = _fins_vues()
+        noms = [f"{n}. {t if c in vues else '???'}" for c, (n, t, _) in sorted(FINS.items(), key=lambda kv: kv[1][0])]
+        noms.append("☠ Le Couronnement")
+        afficher_message("  Fins découvertes : " + "  ·  ".join(noms), Fore.CYAN)
+    except Exception:
+        pass
 
 
 def temps_ecoule(personnage, monde, inventaire, journal, gq, gpnj):

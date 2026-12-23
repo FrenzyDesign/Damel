@@ -466,5 +466,21 @@
     "valeur_or": 1,
     "objet_quete": false,
     "description": "Une calebasse d'eau fraîche. Calme la soif (-45)."
+  },
+  "bracelet_ndeye": {
+    "nom": "Bracelet de cauris",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un bracelet de cauris usé, noué d'un fil indigo. Il appartient à Ndéye Fatou : son père le lui avait offert."
+  },
+  "foulard_ndeye": {
+    "nom": "Foulard de Ndéye",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un foulard indigo que Ndéye Fatou t'a noué dans la main. Il sent encore l'ataya."
   }
 }

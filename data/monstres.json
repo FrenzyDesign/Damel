@@ -304,5 +304,38 @@
     "butin": [
       "or_5"
     ]
+  },
+  "rab_bu_nuul": {
+    "nom": "Rab bu Ñuul",
+    "type": "rab",
+    "pv": 14,
+    "pv_max": 14,
+    "defense": 12,
+    "attaque": 6,
+    "degats": 4,
+    "xp": 60,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [
+      "armes_normales"
+    ],
+    "butin": [],
+    "fuite_impossible": true,
+    "compagnon": true
+  },
+  "loup_appele": {
+    "nom": "Loup appelé",
+    "type": "animal",
+    "pv": 8,
+    "pv_max": 8,
+    "defense": 10,
+    "attaque": 4,
+    "degats": 3,
+    "xp": 15,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [],
+    "compagnon": true
   }
 }

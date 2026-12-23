@@ -1,3 +1,13 @@
+# Lot « Boss, combat à plusieurs, fins 6 et 7, Ndéye »
+- **Techniques des boss** (une tous les 4 tours, annoncée un tour avant, bruit d'ouverture rejoué) : Exécuteur **Dogal** (coup de grâce ×2 sous 50 % PV) + **Poson** ; Demba (duel) **Feyu** (esquive + riposte ×1,5) + **Ngor** (le duel s'arrête sous 15 % PV) ; Gardien **Aar** (bouclier 8) + **Safara** (1re capacité sans effet) ; Rab du Fleuve **Ndëpp** (tu perds un tour) + **Ndox** (20 % d'esquive) ; Loup-Garou **Woote** (appelle un loup) + **Duma dee** (se relève une fois : 20/35/50 % PV) ; Sokhna **Deret** et **Tàng-xol** (noms).
+- **État empoisonné** : −1 PV par tour (jamais mortel), affiché sous ta barre de PV, chassé par un soin ; dissipé en fin de combat.
+- **Combat à plusieurs** : listes d'ennemis et d'alliés, barres sans chiffres, « Quelle cible ? 1. … 2. … » seulement s'il y a plusieurs ennemis, chaque ennemi agit (35 % de viser un allié). Si l'ennemi principal tombe, le combat est fini. À plusieurs : fuite deux fois plus dure ; Loup-Garou : seconde vague 10 % quelle que soit la difficulté.
+- **Sokhna** appelle **Rab bu Ñuul** à son 2e tour (Ndëpp) et prend la moitié des dégâts tant qu'il vit. **Demba allié (fin 1 seulement)** : Jàpp, Du la laal (cri), Feyu, Bokk. Fin 5/6 : seul, avec la ligne d'isolement. Refuser de SCELLER lance le combat.
+- **Lettre** : Sans-nom → remise à Ndéye obligatoire (commande **REMETTRE**) ; les autres → lue ou prise (optionnelle). Sans camp : si tu la gardes → fin 5 ; si Ndéye l'a (remise, ou prise dans les appartements au début de l'acte 3) → fin 6.
+- **Ndéye Fatou** : 3 scènes (service discret, ataya de nuit, bracelet de cauris → Foulard) + sauvetage nocturne (en ville ou hors de la ville, combat à plusieurs).
+- **Fins** : 6 « Les mains vides du vainqueur », 7 « Le Damel et la Linguère » (mariage), « FIN n SUR 7 », « Le Couronnement » (Noble Amadou, Sokhna au pouvoir) compté à part. Textes des fins 1, 3, 5 réécrits.
+- Lexique : mots des techniques. Banc de test : fins 6, 7 et refus du sceau. Crédits : `CREDITS.md`.
+
 # Lot « Musique de fin »
 - **Musique de fin** : `music/fin.ogg` (refrain Suno, 2 min 38, niveau aligné sur les autres musiques) jouée une fois à l'affichage de chaque fin numérotée.
 

@@ -118,6 +118,7 @@ class Personnage:
         self.factions_refusees = set()
         self.evenements_jours = []
         self.objets_examines = set()
+        self.histoire = {}                  # drapeaux de l'histoire (lettre, Ndéye, fins)
         self.amulette_identifiee = False
         self.zone_actuelle = "palais_royal"
         self.stats = {
