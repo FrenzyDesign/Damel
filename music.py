@@ -75,7 +75,11 @@ MUSIQUES = {
     "menu":      "menu.mp3",
     "combat":    "combat.mp3",
     "tutoriel":  "tutoriel.mp3",
-    "boss":      "boss.mp3",
+    "boss":      "boss.mp3",          # Sokhna Diaw — Queen of Sorcery
+    "gardien":   "gardien.mp3",       # Gardien du gris-gris — Guardian's Awakening
+    "rab_fleuve": "rab_fleuve.mp3",   # Rab du Fleuve — The Storm's Final Breath
+    "executeur": "executeur.mp3",     # Exécuteur de la Guilde — The Executioner's March
+    "demba":     "demba.mp3",         # Demba Watt, duel d'honneur — The Noble Exchange
     "histoire":  "histoire.mp3",
     "ville":     "ville.mp3",    # Palais, Place du Marché, Auberge
     "tension":   "tension.mp3",  # Prison, Appartements du Damel

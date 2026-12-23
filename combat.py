@@ -577,6 +577,11 @@ TYPES_AFFICHES = {"humain": "humain", "animal": "animal", "rab": "Rab — esprit
                   "esprit": "esprit des hautes terres", "sokhna": "Sokhna"}
 
 
+# Musique des combats de boss (les autres ennemis : « combat »)
+MUSIQUE_BOSS = {"sokhna_diaw_boss": "boss", "rab_fleuve": "rab_fleuve", "executeur_guilde": "executeur",
+                "gardien_coffre": "gardien", "duel_demba": "demba"}
+
+
 def _intro_combat(monstre, son_debut, fuite_impossible=False):
     """Début de combat posé : bruit d'ouverture, « quelque chose se dresse devant vous », puis le nom
     de l'ennemi qui apparaît lentement. Une touche quelconque saute les pauses."""
@@ -590,7 +595,7 @@ def _intro_combat(monstre, son_debut, fuite_impossible=False):
     try:
         from music import jouer_musique, prechauffer
         prechauffer([son_debut] if son_debut else [])
-        cle_mus = "boss" if monstre.get("cle") == "sokhna_diaw_boss" or monstre.get("boss") else "combat"
+        cle_mus = MUSIQUE_BOSS.get(monstre.get("cle"), "combat")
         threading.Thread(target=jouer_musique, args=(cle_mus,), daemon=True).start()
     except Exception:
         pass
