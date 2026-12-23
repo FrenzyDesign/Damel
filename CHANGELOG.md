@@ -1,3 +1,12 @@
+# Lot « Vivres, début de partie, carte vivante, thème jour/nuit »
+- **Nourriture** (nouveaux objets, boutiques de Mariama, Mame Diarra, Ndèye) : Thieboudienne, Thiéré, Ataya, Soow, Bissap, Lakh, Kéthiakh, Gerte, Bouye, pain. `MANGER`/`BOIRE` choisissent l'objet le mieux adapté au besoin ; certains ont un effet secondaire (ataya, soow, lakh, bouye).
+- **Prologue** : le couteau tombe sur « …est mort. », respirations entre les lignes, musique atténuée sur « Vous avez sept jours. », le bandeau du couronnement clignote en rouge.
+- **Bandeau** : seulement « Couronnement dans N jours » (rouge à 2 jours) ; l'heure devient une petite horloge grise sur la carte.
+- **Carte minimale** (colonne de droite) : zoom fixe centré sur le curseur, zone actuelle + voisines (« ? » si inconnues), liens avec durée, anneau rouge qui pulse, glissement de 1,8 s avec trace rouge à chaque déplacement, apparition en fondu des zones découvertes, étoiles la nuit. Clic ou `M` : carte complète.
+- **Panneau « Tes besoins »** : Fatigue, Faim, Soif, Charge (vert < 50, jaune < 75, rouge ≥ 75).
+- **Thème progressif** : l'interface passe du vert sombre (jour) au noir (nuit) selon l'heure du jeu (aube 5h30–9h, crépuscule 16h–20h30).
+- **Tutoriel** : étape 7 « Le temps et tes besoins », menu de combat corrigé (5 = Fuir).
+
 # Lot « Combats : seconde vague, duel, équipement, musiques de boss »
 - **Seconde vague** (Guerrier/Damel) : le combat continue sans intro ni coupure de musique. Humains : « se relève, plus furieux » (PV max ×2, dégâts +40 %). Autres : « Un autre ennemi surgit de l'ombre ! ». Butin/XP de chaque ennemi abattu.
 - **Duel d'honneur** : objets interdits, fuite impossible (affiché dans le menu). Ceddo à mains nues : Gaañ (poing lourd ×1,5, 2 usages) et Mbott (saisie ×2, 1 usage, 40 % d'étourdir) à la place de Dagg/Rey.

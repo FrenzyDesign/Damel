@@ -408,7 +408,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
             if monstre["pv"] <= 0:
                 _fin_combat_victoire(monstre, personnage, inventaire)
                 return
-        afficher_message("  ✗ Pour ce tutoriel, tape 4 ou FUIR.", Fore.RED)
+        afficher_message("  ✗ Pour ce tutoriel, tape 5 ou FUIR.", Fore.RED)
     try:
         jouer_musique("menu")
     except Exception:
@@ -453,6 +453,28 @@ def _fin_combat_victoire(monstre, personnage, inventaire):
     except Exception:
         pass
 
+# ── Étape 7 — Le temps et tes besoins ─────────────────────────────────────
+def etape_besoins(personnage, monde, inventaire, journal, gq, gpnj):
+    titre_etape("ÉTAPE 7 — LE TEMPS ET TES BESOINS")
+    L = lambda t, c=Fore.WHITE: afficher_lent(t, c, delai=0.02, mode="lecture")
+    L("  Le jeu a une horloge : tout déplacement coûte des minutes (affichées sur les liens de la carte).")
+    L("  Le bandeau en haut compte les jours avant le couronnement ; l'heure est en petit sur la carte.")
+    L("  La nuit tombe : l'écran s'assombrit, et dehors le voyage use davantage.", Fore.GREEN)
+    afficher_message("", Fore.WHITE)
+    L("  Trois besoins montent avec le temps (panneau TES BESOINS, en bas à droite) :", Fore.YELLOW)
+    L("    • Fatigue → DORMIR (lit à l'auberge, ou chez toi)", Fore.GREEN)
+    L("    • Faim    → MANGER", Fore.GREEN)
+    L("    • Soif    → BOIRE", Fore.GREEN)
+    L("  Barre verte sous 50, jaune sous 75, rouge au-delà : tu perds alors des forces.")
+    L("  MANGER et BOIRE choisissent tout seuls, dans ton sac, ce qui convient le mieux.")
+    afficher_message("", Fore.WHITE)
+    L("  Où trouver à manger ? Achète d'abord (PARLER, puis « boutique »), puis MANGER / BOIRE :", Fore.YELLOW)
+    L("    • Auberge, Mariama : Thieboudienne (12 or, copieux), Thiéré (3), Ataya (2), eau (1)", Fore.GREEN)
+    L("    • Marché, Mame Diarra : Pain, Soow, Lakh, Bissap, Bouye, Gerte, eau", Fore.GREEN)
+    L("    • Village lébou, Ndèye : Kéthiakh (poisson fumé), Gerte, Bouye — bon pour la route", Fore.GREEN)
+    L("  Ta CHARGE compte aussi : trop porter te ralentit. Pense à emporter des vivres avant de partir.")
+    pause_ok()
+
 
 # ── Lancement principal ────────────────────────────────────────────────────
 def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
@@ -472,6 +494,7 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
         "4": lambda: etape_inventaire(personnage, monde, inventaire, journal, gq, gpnj),
         "5": lambda: etape_journal(personnage, monde, inventaire, journal, gq, gpnj),
         "6": lambda: etape_combat(personnage, inventaire, diff),
+        "7": lambda: etape_besoins(personnage, monde, inventaire, journal, gq, gpnj),
     }
 
     afficher_message("", Fore.WHITE)
@@ -495,7 +518,8 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_lent("    3. Parler aux PNJ", Fore.GREEN, delai=0.02)
     afficher_lent("    4. Inventaire — Équiper / Utiliser / Laisser par nom", Fore.GREEN, delai=0.02)
     afficher_lent("    5. Journal (J) et Lexique (L)", Fore.GREEN, delai=0.02)
-    afficher_lent("    6. Combat — fuite probabiliste selon difficulté", Fore.GREEN, delai=0.02)
+    afficher_lent("    6. Combat — 1 Attaquer, 2/3 capacités, 4 objet/équiper, 5 Fuir", Fore.GREEN, delai=0.02)
+    afficher_lent("    7. Le temps, la nuit, et tes besoins (DORMIR / MANGER / BOIRE)", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
     afficher_lent("  Tes PV sont restaurés. Tu es prêt pour le Cayor.", Fore.YELLOW, delai=0.04)
 
@@ -510,14 +534,14 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
             pause_ok()
             break
         elif rep in ("n", "non"):
-            afficher_lent("  Quelle étape veux-tu refaire ? (1 à 6)", Fore.YELLOW, delai=0.03)
+            afficher_lent("  Quelle étape veux-tu refaire ? (1 à 7)", Fore.YELLOW, delai=0.03)
             afficher_lent("    1-Déplacement   2-Examiner/Prendre   3-Parler", Fore.GREEN, delai=0.02)
-            afficher_lent("    4-Inventaire    5-Journal            6-Combat", Fore.GREEN, delai=0.02)
+            afficher_lent("    4-Inventaire    5-Journal            6-Combat   7-Besoins", Fore.GREEN, delai=0.02)
             num = demander_commande()
             if num in ETAPES:
                 ETAPES[num]()
             else:
-                afficher_message("  Numéro invalide (1 à 6).", Fore.RED)
+                afficher_message("  Numéro invalide (1 à 7).", Fore.RED)
         else:
             afficher_message("  Tape O ou N.", Fore.RED)
 
