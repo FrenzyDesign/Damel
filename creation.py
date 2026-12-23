@@ -256,6 +256,12 @@ def afficher_prologue(personnage):
     def _duree(texte):
         return len(texte) / CARACTERES_PAR_SECONDE * VITESSE_TEXTE
 
+    def _respirer(sec):
+        if FAST or VITESSE_TEXTE <= 0:
+            return
+        import ui
+        ui._attendre(sec)
+
     afficher_separateur()
     afficher_message("", Fore.WHITE)
     jouer_musique("scene_mort", volume=0.6, boucle=False, fondu=0, force=True)
@@ -266,11 +272,21 @@ def afficher_prologue(personnage):
     afficher_lent("Cette nuit-là, vous étiez de garde.", Fore.YELLOW, delai=0.04)
     ligne = "Cette nuit-là, le Damel Lat Soukabé est mort."
     _jusqua(10.0 - _duree(ligne))          # la fin de la phrase tombe sur le coup de la musique
+    # le coup de couteau part sur les derniers mots (« …est mort. »), pas après la phrase
+    import threading
+    threading.Timer(max(0.0, _duree(ligne) - 0.7), lambda: jouer_son_canal("couteau", canal=2, volume=1.0)).start()
     afficher_lent(ligne, Fore.YELLOW, delai=0.04)
-    jouer_son_canal("couteau", canal=2, volume=0.9)
+    _respirer(1.8)                           # silence : on laisse l'impact retomber
     afficher_lent("Et tous les regards se sont tournés vers vous.", Fore.YELLOW, delai=0.04)
     afficher_message("", Fore.WHITE)
-    jouer_son_canal("impact_sombre", canal=3, volume=0.9)
+    _respirer(0.8)
+    try:                                     # la musique s'efface un instant : le coup sombre domine
+        from music import volume_musique
+        volume_musique(0.15)
+        threading.Timer(3.0, lambda: volume_musique(0.6)).start()
+    except Exception:
+        pass
+    jouer_son_canal("impact_sombre", canal=3, volume=1.0)
     afficher_lent("Vous avez sept jours.", Fore.YELLOW, delai=0.04)
     try:
         import temps

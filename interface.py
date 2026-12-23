@@ -3,6 +3,8 @@ interface.py — Interface graphique DAMEL, style Silverbrook
 """
 
 import tkinter as tk
+import math
+import random
 import threading
 from utils import masquer_nom
 import time
@@ -69,6 +71,18 @@ class InterfaceJeu:
         self._ferme = False
         self.historique = []
         self.index_historique = -1
+        # carte minimale, thème selon l'heure, bandeau
+        self._pal = None                     # palette courante (theme.palette) ; None = couleurs de départ
+        self._heure = 9.0
+        self._minute_theme = None
+        self._horloge_txt = ""
+        self._anim = None                    # glissement du curseur : {"de":(x,y), "vers":(x,y), "t0":s, "dur":s}
+        self._pos_prec = None
+        self._decouverte = {}                # cle -> instant de découverte (apparition en fondu)
+        self._vus = set()
+        self._boucle_active = False
+        self._clignote = False
+        self._etoiles = None
 
         self._construire()
         self.root.protocol("WM_DELETE_WINDOW", self._fermer)
@@ -126,19 +140,17 @@ class InterfaceJeu:
         panneau = tk.Frame(corps, bg=C["fond_barre"], width=270)
         panneau.pack(side=tk.RIGHT, fill=tk.Y)
         panneau.pack_propagate(False)
-        # Jauge de charge, toujours visible en bas de la colonne
-        self._charge = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, height=46)
-        self._charge.pack(side=tk.BOTTOM, fill=tk.X)
-        self._charge.bind("<Configure>", lambda e: self._dessiner_charge())
+        # Panneau « Tes besoins » (fatigue, faim, soif, charge), en bas à droite
+        self._charge = None
         self._charge_val = (0, 10)
-        # Besoins (fatigue, faim, soif), juste au-dessus de la charge
-        self._besoins = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, height=58)
+        self._besoins = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, height=124)
         self._besoins.pack(side=tk.BOTTOM, fill=tk.X)
         self._besoins.bind("<Configure>", lambda e: self._dessiner_besoins())
         self._besoins_val = (0, 0, 0)
         self._mini = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, cursor="hand2")
         self._mini.pack(fill=tk.BOTH, expand=True)
         self._mini.bind("<Configure>", lambda e: self._dessiner_mini())
+        self.root.after(200, self._boucle_carte)
         self._mini.bind("<Button-1>", lambda e: self._ouvrir_grande_carte())
         self._donnees_mini = None
 
@@ -444,64 +456,191 @@ class InterfaceJeu:
             self._donnees_carte = self._donnees_mini
             self._afficher_fenetre_carte()
 
+    # Icône de chaque zone (police symboles)
+    ICONES = {"palais_royal": "♛", "appartements_damel": "●", "prison_royale": "⛓", "quartier_nobles": "♜",
+              "place_marche": "✦", "auberge": "⌂", "mosquee": "☪", "route_thies": "≈", "foret_thies": "♣",
+              "hautes_terres": "▲", "bords_fleuve": "≋", "quartier_forgerons": "⚒", "port_dakar": "⚓",
+              "village_lebou": "⌂", "falaises_dakar": "▲", "sanctuaire_sokhna": "☠"}
+    PAS_CARTE = 70.0                  # distance entre deux zones (unités du monde)
+    LARGEUR_VUE = 264.0               # largeur du monde visible : zoom FIXE de la carte minimale
+    DUREE_GLISSE = 1.8                # secondes : calé sur le bruit de pas
+
+    def _couleurs(self):
+        if self._pal is None:
+            from theme import palette
+            return palette(self._heure)
+        return self._pal
+
+    def _boucle_carte(self):
+        """Une seule boucle : anneau qui pulse, glissement du curseur, étoiles. Rythme lent au repos."""
+        if self._ferme:
+            return
+        try:
+            self._dessiner_mini()
+        except Exception:
+            pass
+        actif = self._anim is not None
+        try:
+            self.root.after(33 if actif else 110, self._boucle_carte)
+        except Exception:
+            pass
+
+    def _champ_etoiles(self):
+        if self._etoiles is None:
+            rnd = random.Random(20260101)
+            self._etoiles = [(-140 + rnd.random() * 500, -140 + rnd.random() * 860, 0.4 + rnd.random() * 0.6,
+                              0.25 + rnd.random() * 0.55, rnd.random() < 0.18, 2.5 + rnd.random() * 3.5,
+                              rnd.random() * 6.28) for _ in range(520)]
+        return self._etoiles
+
     def _dessiner_mini(self):
         cv = getattr(self, "_mini", None)
         d = getattr(self, "_donnees_mini", None)
         if cv is None:
             return
+        from theme import melange, facteur_nuit
+        pal = self._couleurs()
+        now = time.time()
         try:
+            cv.configure(bg=pal["map"])
             cv.delete("all")
             L = max(cv.winfo_width(), 100); H = max(cv.winfo_height(), 100)
-            cv.create_text(L / 2, 14, text="CARTE  ·  clic ou M = agrandir", fill=C["or_dim"], font=(POLICE, 8))
+            ech = L / self.LARGEUR_VUE
             if not d:
                 cv.create_text(L / 2, H / 2, text="(la carte apparaît\nau début de la partie)",
-                               fill=C["or_dim"], font=(POLICE, 9), justify="center")
+                               fill=pal["dim"], font=(POLICE, 9), justify="center")
                 return
-            noeuds = d["noeuds"]
-            xs = [n["x"] for n in noeuds]; ys = [n["y"] for n in noeuds]
-            nx = max(xs) - min(xs) + 1; ny = max(ys) - min(ys) + 1
-            marge_h, marge_b = 28, 24
-            cw = (L - 12) / nx; ch = (H - marge_h - marge_b) / ny
-            bw = cw * 0.88; bh = min(ch * 0.7, 30)
-            def centre(n):
-                return (6 + (n["x"] - min(xs) + 0.5) * cw, marge_h + (n["y"] - min(ys) + 0.5) * ch)
-            par_cle = {n["cle"]: n for n in noeuds}
-            connu = lambda n: n["etat"] in ("actuelle", "visitee")
-            for a, b in d["liens"]:
-                na, nb = par_cle[a], par_cle[b]
-                if connu(na) or connu(nb):               # pas de route révélée vers l'inconnu lointain
-                    (x1, y1), (x2, y2) = centre(na), centre(nb)
-                    cv.create_line(x1, y1, x2, y2, fill=C["vert_dim"], width=1)
-            couleurs = {"actuelle": (C["or"], "#2A2410", C["or"]), "visitee": (C["vert"], "#0D1A0D", C["blanc"])}
-            for n in noeuds:
-                x, y = centre(n)
-                if connu(n):
-                    bord, fond, txt = couleurs[n["etat"]]
-                    cv.create_rectangle(x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2,
-                                        outline=bord, fill=fond, width=2 if n["etat"] == "actuelle" else 1)
-                    cv.create_text(x, y, text=n.get("court", n["nom"]), fill=txt, width=bw - 2,
-                                   font=(POLICE, 7, "bold" if n["etat"] == "actuelle" else "normal"))
-                else:                                     # zone inconnue : simple point (grisé si verrouillé)
-                    col = "#3A2222" if n["etat"] == "acte" else "#555555"
-                    cv.create_oval(x - 3, y - 3, x + 3, y + 3, outline=col, fill=col)
-            cv.create_text(L / 2, H - 12, text=f"Acte {d['acte']}  ·  ★ = vous", fill=C["or_dim"], font=(POLICE, 8))
+            noeuds = {n["cle"]: n for n in d["noeuds"]}
+            actuelle = next((n for n in d["noeuds"] if n["etat"] == "actuelle"), None)
+            if actuelle is None:
+                return
+            S = self.PAS_CARTE
+            monde = lambda n: (n["x"] * S, n["y"] * S)
+            # curseur (glissement) et caméra
+            cx, cy = monde(actuelle)
+            prev = None
+            if self._anim:
+                u = min(1.0, (now - self._anim["t0"]) / self._anim["dur"])
+                e = 4 * u ** 3 if u < .5 else 1 - (-2 * u + 2) ** 3 / 2
+                ax, ay = self._anim["de"]; bx, by = self._anim["vers"]
+                cx, cy = ax + (bx - ax) * e, ay + (by - ay) * e
+                prev = self._anim["de"]
+                if u >= 1.0:
+                    self._anim = None
+            else:
+                u = 1.0
+            ecran = lambda wx, wy: ((wx - cx) * ech + L / 2, (wy - cy) * ech + H / 2)
+            # ciel de nuit : étoiles fixes dans le monde + lune
+            nf = facteur_nuit(self._heure)
+            if nf > 0.02:
+                for (sx, sy, r, base, scint, per, ph) in self._champ_etoiles():
+                    x, y = ecran(sx, sy)
+                    if -2 <= x <= L + 2 and -2 <= y <= H + 2:
+                        op = base * (0.55 + 0.45 * math.sin(now / per * 6.28 + ph)) if scint else base
+                        col = melange(pal["map"], "#e4ecff", op * nf)
+                        rr = r * ech
+                        cv.create_oval(x - rr, y - rr, x + rr, y + rr, fill=col, outline="")
+                lx, ly = L * 0.88, H * 0.12
+                cv.create_oval(lx - 4, ly - 4, lx + 4, ly + 4, fill=melange(pal["map"], "#aab4cc", nf), outline="")
+            # zones montrées : la zone actuelle, ses voisines, et celle d'où l'on vient pendant le glissement
+            liens = d["liens"]
+            def voisines(k):
+                return [b if a == k else a for a, b in liens if k in (a, b)]
+            montre = {actuelle["cle"], *voisines(actuelle["cle"])}
+            if self._anim and self._pos_prec in noeuds:
+                montre |= {self._pos_prec, *voisines(self._pos_prec)}
+            # liens
+            from temps import duree_trajet
+            for a, b in liens:
+                if a in montre and b in montre:
+                    x1, y1 = ecran(*monde(noeuds[a])); x2, y2 = ecran(*monde(noeuds[b]))
+                    connu = noeuds[a]["etat"] != "inconnue" and noeuds[b]["etat"] != "inconnue"
+                    cv.create_line(x1, y1, x2, y2, fill=pal["ink"] if connu else pal["dim"], dash=(5, 4), width=1)
+                    if connu and (actuelle["cle"] in (a, b) or (self._anim and self._pos_prec in (a, b))):
+                        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+                        vert = abs(x1 - x2) < 1
+                        txt = f"{duree_trajet(a, b)} min"
+                        cv.create_text(mx + (6 if vert else 0), my + (3 if vert else -8), text=txt,
+                                       anchor="w" if vert else "center", fill=pal["acc"], font=(POLICE, 7))
+            # trace rouge derrière le curseur pendant le glissement
+            if self._anim and prev:
+                x1, y1 = ecran(*prev); x2, y2 = ecran(cx, cy)
+                cv.create_line(x1, y1, x2, y2, fill="#d03030", width=2)
+            # zones
+            for k in montre:
+                n = noeuds[k]
+                x, y = ecran(*monde(n))
+                if n["etat"] == "inconnue":
+                    cv.create_text(x, y, text="?", fill=pal["dim"], font=(POLICE, 13, "bold"))
+                    continue
+                t0 = self._decouverte.get(k)
+                alpha = 1.0 if t0 is None else max(0.0, min(1.0, (now - t0) / 0.6))
+                col = melange(pal["map"], pal["acc"], alpha)
+                cv.create_text(x, y - 1, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", 15))
+                cv.create_text(x, y + 17, text=n.get("court", n["nom"]), fill=col, font=(POLICE, 7))
+            # curseur : anneau rouge qui pulse, centré sur l'icône + flèches de sortie
+            px, py = ecran(cx, cy)
+            r = 15 + 2.5 * (0.5 + 0.5 * math.sin(now * 3.5))
+            cv.create_oval(px - r, py - r, px + r, py + r, outline="#d03030", width=2)
+            if not self._anim:
+                for k in voisines(actuelle["cle"]):
+                    dx, dy = noeuds[k]["x"] - actuelle["x"], noeuds[k]["y"] - actuelle["y"]
+                    ax, ay = px + dx * 24, py + dy * 24
+                    if dx:
+                        pts = [ax, ay - 4, ax, ay + 4, ax + 6 * dx, ay]
+                    else:
+                        pts = [ax - 4, ay, ax + 4, ay, ax, ay + 6 * dy]
+                    cv.create_polygon(*pts, fill="#d03030", outline="")
+            # horloge : petite, grise, discrète
+            if self._horloge_txt:
+                cv.create_text(L - 5, 9, anchor="e", text=self._horloge_txt, fill=melange(pal["map"], "#8a8a8a", 0.7),
+                               font=(POLICE, 7))
+            cv.create_text(L / 2, H - 8, text="clic ou M : carte complète", fill=pal["dim"], font=(POLICE, 7))
         except Exception:
             pass
+
+    def _noter_deplacement(self, d):
+        """(thread Tk) Détecte un changement de zone : lance le glissement et les apparitions en fondu."""
+        actuelle = next((n for n in d["noeuds"] if n["etat"] == "actuelle"), None)
+        if actuelle is None:
+            return
+        S = self.PAS_CARTE
+        par = {n["cle"]: n for n in d["noeuds"]}
+        for n in d["noeuds"]:
+            if n["etat"] != "inconnue" and n["cle"] not in self._vus:
+                self._vus.add(n["cle"])
+                if self._pos_prec is not None:
+                    self._decouverte[n["cle"]] = time.time() + self.DUREE_GLISSE * 0.8
+        if self._pos_prec and self._pos_prec != actuelle["cle"] and self._pos_prec in par:
+            a = par[self._pos_prec]
+            if abs(a["x"] - actuelle["x"]) + abs(a["y"] - actuelle["y"]) == 1:          # zones voisines
+                self._anim = {"de": (a["x"] * S, a["y"] * S), "vers": (actuelle["x"] * S, actuelle["y"] * S),
+                              "t0": time.time(), "dur": self.DUREE_GLISSE}
+        if self._pos_prec != actuelle["cle"]:
+            self._pos_prec = actuelle["cle"]
 
     def _dessiner_besoins(self):
         cv = getattr(self, "_besoins", None)
         if cv is None:
             return
         try:
+            pal = self._couleurs()
+            cv.configure(bg=pal["panel"])
             cv.delete("all")
             L = max(cv.winfo_width(), 120)
-            for i, (nom, v) in enumerate(zip(("Fatigue", "Faim", "Soif"), self._besoins_val)):
-                y = 8 + i * 17
-                col = "#C0392B" if v >= 75 else ("#D4AC0D" if v >= 50 else "#2E9E4F")
-                cv.create_text(10, y, anchor="w", text=nom, fill=C["or"], font=(POLICE, 8, "bold"))
-                x0, x1 = 70, L - 12
-                cv.create_rectangle(x0, y - 5, x1, y + 5, outline="#444444", fill="#1A1A1A")
+            cv.create_text(10, 11, anchor="w", text="TES BESOINS", fill=pal["acc"], font=(POLICE, 8, "bold"))
+            poids, maxi = self._charge_val
+            maxi = max(1, int(maxi))
+            lignes = [(n, v, f"{int(v)}/100", v) for n, v in zip(("Fatigue", "Faim", "Soif"), self._besoins_val)]
+            lignes.append(("Charge", poids / maxi * 100, f"{poids}/{maxi}", poids / maxi * 100))
+            for i, (nom, v, txt, niveau) in enumerate(lignes):
+                y = 32 + i * 21
+                col = "#C0392B" if niveau >= 75 else ("#D4AC0D" if niveau >= 50 else "#2E9E4F")
+                cv.create_text(10, y, anchor="w", text=nom, fill=pal["fg"], font=(POLICE, 8))
+                x0, x1 = 66, L - 50
+                cv.create_rectangle(x0, y - 5, x1, y + 5, outline="#2a2a2a", fill="#000000")
                 cv.create_rectangle(x0, y - 5, x0 + (x1 - x0) * min(100, v) / 100.0, y + 5, outline=col, fill=col)
+                cv.create_text(L - 8, y, anchor="e", text=txt, fill=pal["dim"], font=(POLICE, 8))
         except Exception:
             pass
 
@@ -509,30 +648,82 @@ class InterfaceJeu:
         """Appelée par l'inventaire à chaque changement de poids."""
         self._charge_val = (poids, maxi)
         try:
-            self.root.after(0, self._dessiner_charge)
+            self.root.after(0, self._dessiner_besoins)
         except Exception:
             pass
 
     def _dessiner_charge(self):
-        cv = getattr(self, "_charge", None)
-        if cv is None:
-            return
+        self._dessiner_besoins()
+
+    # ── Thème selon l'heure ─────────────────────────────────────────────────
+
+    def _appliquer_theme(self, heure):
+        """(thread Tk) Recolore l'interface : vert sombre le jour, noir la nuit, transitions douces."""
+        from theme import palette, melange
+        self._heure = heure
+        pal = palette(heure)
+        self._pal = pal
+        bases = {C["fond"]: pal["bg"], C["fond_saisie"]: melange(pal["bg"], "#000000", 0.45),
+                 C["fond_barre"]: pal["panel"], C["barre_fond"]: melange(pal["panel"], "#000000", 0.3)}
+        def _parcours(w):
+            for opt in ("bg", "troughcolor"):
+                try:
+                    cur = str(w.cget(opt))
+                except Exception:
+                    continue
+                if opt == "bg" and w is getattr(self, "_mini", None):
+                    continue
+                for base, neuf in bases.items():
+                    if cur.lower() == base.lower() or getattr(w, "_theme_base_" + opt, None) == base:
+                        setattr(w, "_theme_base_" + opt, base)
+                        try:
+                            w.configure(**{opt: neuf})
+                        except Exception:
+                            pass
+                        break
+            for e in w.winfo_children():
+                _parcours(e)
+        self.root.configure(bg=pal["bg"])
+        _parcours(self.root)
         try:
-            cv.delete("all")
-            poids, maxi = self._charge_val
-            maxi = max(1, int(maxi))
-            L = max(cv.winfo_width(), 120)
-            ratio = poids / maxi
-            couleur = "#C0392B" if ratio > 0.8 else ("#D4AC0D" if ratio > 0.5 else "#2E9E4F")
-            cv.create_text(10, 12, anchor="w", text=f"Charge : {poids}/{maxi}", fill=C["or"], font=(POLICE, 9, "bold"))
-            marge = 10
-            larg = (L - 2 * marge) / maxi
-            for i in range(maxi):
-                x0 = marge + i * larg + 1
-                x1 = marge + (i + 1) * larg - 2
-                plein = i < poids
-                cv.create_rectangle(x0, 24, x1, 38, outline=couleur if plein else C["or_dim"],
-                                    fill=couleur if plein else C["fond_barre"], width=1)
+            self.zone.configure(bg=pal["bg"])
+        except Exception:
+            pass
+        self._dessiner_besoins()
+
+    def _couleur_bandeau(self, personnage):
+        pal = self._couleurs()
+        try:
+            from theme import melange
+            from temps import jours_restants
+            if getattr(personnage, "compte_actif", False) and jours_restants(personnage) <= 2:
+                return "#4A0F0F", "#FFB0B0"
+            return melange(pal["panel"], "#000000", 0.25), pal["acc"]
+        except Exception:
+            return "#2A1A05", "#FFD27A"
+
+    def clignoter_bandeau(self, personnage, duree=3.0):
+        """Le bandeau clignote (rouge) sur « Vous avez sept jours. »"""
+        def _go():
+            fin = time.time() + duree
+            self._clignote = True
+            def _pas(on=True):
+                if self._ferme:
+                    return
+                if time.time() >= fin:
+                    self._clignote = False
+                    bg, fg = self._couleur_bandeau(personnage)
+                    self._bandeau_jours.config(bg=bg, fg=fg)
+                    return
+                if on:
+                    self._bandeau_jours.config(bg="#8A1C1C", fg="#FFFFFF")
+                else:
+                    bg, fg = self._couleur_bandeau(personnage)
+                    self._bandeau_jours.config(bg=bg, fg=fg)
+                self.root.after(280, lambda: _pas(not on))
+            _pas(True)
+        try:
+            self.root.after(250, _go)
         except Exception:
             pass
 
@@ -579,16 +770,17 @@ class InterfaceJeu:
             if arme is not None:
                 self._lbl["arme"].config(text=f"{arme}{sep}")
             try:
-                from temps import texte_bandeau, jours_restants
-                self._bandeau_jours.config(text=texte_bandeau(personnage))
-                if not getattr(personnage, "compte_actif", False):
-                    self._bandeau_jours.config(bg="#2A1A05", fg="#FFD27A")
-                elif jours_restants(personnage) <= 2:
-                    self._bandeau_jours.config(bg="#4A0F0F", fg="#FFB0B0")
-                elif __import__("temps").est_nuit(personnage):
-                    self._bandeau_jours.config(bg="#10182E", fg="#B8C8FF")
-                else:
-                    self._bandeau_jours.config(bg="#2A1A05", fg="#FFD27A")
+                import temps as _t
+                self._bandeau_jours.config(text=_t.texte_bandeau(personnage))
+                if not self._clignote:
+                    bg, fg = self._couleur_bandeau(personnage)
+                    self._bandeau_jours.config(bg=bg, fg=fg)
+                self._horloge_txt = f"J{_t.jour_de(personnage)} · {_t.texte_heure(personnage)}"
+                h = (_t.minutes_de(personnage) % 1440) / 60.0
+                mn = int(h * 60)
+                if mn != self._minute_theme:
+                    self._minute_theme = mn
+                    self._appliquer_theme(h)
             except Exception:
                 pass
             self._lbl["or_ic"].config(text="◉")
@@ -614,6 +806,7 @@ class InterfaceJeu:
             from carte import donnees_carte
             d = donnees_carte(monde, personnage)
             self._donnees_mini = d
+            self.root.after(0, lambda: self._noter_deplacement(d))
             self.root.after(0, self._dessiner_mini)
             if getattr(self, "_fenetre_carte", None) is not None:
                 self._donnees_carte = d

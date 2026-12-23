@@ -123,6 +123,13 @@ def annoncer_compte_a_rebours(personnage):
         personnage._rafraichir_hud()
     except Exception:
         pass
+    try:                                   # le bandeau clignote ~3 s sur « Vous avez sept jours. »
+        from ui import get_interface
+        itf = get_interface()
+        if itf is not None and hasattr(itf, "clignoter_bandeau"):
+            itf.clignoter_bandeau(personnage, 3.0)
+    except Exception:
+        pass
 
 
 def texte_bandeau(personnage):
@@ -134,7 +141,7 @@ def texte_bandeau(personnage):
     alertes = [n for b, n in (("fatigue", "fatigue"), ("faim", "faim"), ("soif", "soif"))
                if getattr(personnage, b, 0) >= 75]
     fin = ("  ·  ⚠ " + ", ".join(alertes) + " critique") if alertes else ""
-    return f"⏳  {quand}  ·  Jour {j}  ·  {texte_heure(personnage)}  ·  {moment_de(personnage)}{fin}"
+    return f"⏳  {quand}{fin}"
 
 
 # ── Durée d'un trajet, horaires ───────────────────────────────────────────────
