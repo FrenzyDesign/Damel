@@ -5,7 +5,7 @@ Lancer :   python outils/banc_test.py        (depuis la racine du dépôt)
 
 Rien ici n'est inclus dans l'exe et ta sauvegarde n'est jamais touchée.
 À chaque choix : 0 = revenir en arrière.   Texte : mêmes pauses que le jeu, et une touche quelconque les saute (Windows) ;
-ajoute  --rapide  pour tout afficher d'un coup :  python outils/banc_test.py --rapide
+vitesse : texte instantané + pauses d'impact par défaut ; --rapide / --normale / --lecture = rythme du vrai jeu ; --sec = aucune pause
 
   1. COMBAT   : ennemi + classe + puissance du perso (minable … écrasant) + jour/nuit
   2. DIALOGUE : PNJ + classe, puis (option) relation et conditions qui changent la conversation
@@ -21,7 +21,12 @@ import traceback
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 os.chdir(RACINE)
-RAPIDE = "--rapide" in sys.argv
+# Vitesse du texte : par défaut « instantanée » (le texte sort d'un coup) mais avec les petites pauses
+# d'impact des coups et la présentation posée du début de combat.
+#   --rapide / --normale / --lecture : niveaux de vitesse du vrai jeu      --sec : aucune pause du tout
+RAPIDE = "--sec" in sys.argv
+VITESSE = ("lecture" if "--lecture" in sys.argv else "normale" if "--normale" in sys.argv
+           else "rapide" if "--rapide" in sys.argv else "instantanée")
 if RAPIDE:
     os.environ["DAMEL_FAST"] = "1"
 
@@ -561,10 +566,21 @@ def menu_depart_libre(mem):
     dans_le_fil_du_jeu(lambda: boucle_jeu(p, *ctx))
 
 
+def _regler_vitesse():
+    """Impose la vitesse du banc (sans toucher à reglages.json du jeu)."""
+    import ui
+    ui.charger_reglages = lambda: None
+    ui._sauver_reglages = lambda: None
+    niveaux = dict(ui._NIVEAUX_VITESSE)
+    if VITESSE in niveaux:
+        ui.VITESSE_TEXTE = niveaux[VITESSE]
+
+
 def main():
     mem = {}
     _proteger_sauvegarde()
-    print("\n════════ BANC DE TEST DAMEL ════════" + ("  (mode rapide)" if RAPIDE else ""))
+    _regler_vitesse()
+    print("\n════════ BANC DE TEST DAMEL ════════" + ("  (sans aucune pause)" if RAPIDE else f"  (vitesse {VITESSE})"))
     while True:
         choix = choisir("MENU PRINCIPAL", [
             ("combat", "Combats"), ("dialogue", "Dialogues"),

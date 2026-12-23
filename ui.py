@@ -254,19 +254,27 @@ def pause(secondes=0.5):
         return
     time.sleep(min(secondes, 1.5) * PAUSE_FACTEUR * VITESSE_TEXTE)
 
+def impact(secondes=0.25):
+    """Courte respiration juste après un coup, pour sentir l'impact. Indépendante de la vitesse du texte
+    (même à « instantanée »), sautée par une touche, ignorée en mode FAST."""
+    if FAST:
+        return
+    _attendre(min(secondes, 0.5))
+
+
 def afficher_separateur():
     if _interface:
         _interface.ecrire("════════════════════════════════════════════", tag="or")
     else:
         print(f"{Fore.YELLOW}════════════════════════════════════════════{Style.RESET_ALL}")
 
-def barre_pv(nom, pv, pv_max):
+def barre_pv(nom, pv, pv_max, mode=None):
     largeur = 16
     rempli = int((pv / pv_max) * largeur)
     vide = largeur - rempli
     barre = "■" * rempli + " " * vide
     texte = f"{nom:<20} PV {barre}  {pv}/{pv_max}"
-    afficher_lent(texte, Fore.WHITE, delai=0.01)
+    afficher_lent(texte, Fore.WHITE, delai=0.01, mode=mode)
 
 def afficher_zone(nom_zone, description, sorties, presents, objets, narratif=False):
     afficher_separateur()

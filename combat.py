@@ -3,7 +3,7 @@ import random
 import time
 from colorama import Fore
 from music import arreter_musique, jouer_son
-from ui import afficher_statut as afficher_lent, afficher_message, barre_pv, demander_commande, pause
+from ui import afficher_statut as afficher_lent, afficher_message, barre_pv, demander_commande, pause, impact
 from utils import chemin_ressource
 
 CAPACITES_COMBAT = {          # première capacité active
@@ -496,12 +496,9 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
     return "ok"
 
 def afficher_etat_combat(personnage, monstre):
-    afficher_message("", Fore.WHITE)
-    pause(0.3)
-    barre_pv(personnage.nom, personnage.pv, personnage.pv_max)
-    pause(0.3)
-    barre_pv(monstre["nom"], monstre["pv"], monstre["pv_max"])
-    pause(0.5)
+    afficher_message("", Fore.WHITE, mode="instant")
+    barre_pv(personnage.nom, personnage.pv, personnage.pv_max, mode="fiche")
+    barre_pv(monstre["nom"], monstre["pv"], monstre["pv_max"], mode="fiche")
 
 def menu_combat(personnage, utilisations, fuite_impossible=False):
     capacite = CAPACITES_COMBAT.get(personnage.classe, "Capacité")
@@ -515,21 +512,15 @@ def menu_combat(personnage, utilisations, fuite_impossible=False):
 
     while True:
         afficher_message("", Fore.WHITE)
-        afficher_lent("  Que faites-vous ?", Fore.YELLOW, delai=0.04)
-        pause(0.3)
-        afficher_lent("  1. Attaquer", Fore.GREEN, delai=0.03)
-        pause(0.2)
-        afficher_lent(f"  2. {capacite}{suffix}", couleur_cap, delai=0.03)
-        pause(0.2)
-        afficher_lent(f"  3. {capacite2}{suffix2}", couleur_cap2, delai=0.03)
-        pause(0.2)
-        afficher_lent("  4. Utiliser objet", Fore.GREEN, delai=0.03)
-        pause(0.2)
+        afficher_lent("  Que faites-vous ?", Fore.YELLOW, delai=0.04, mode="fiche")
+        afficher_lent("  1. Attaquer", Fore.GREEN, delai=0.03, mode="fiche")
+        afficher_lent(f"  2. {capacite}{suffix}", couleur_cap, delai=0.03, mode="fiche")
+        afficher_lent(f"  3. {capacite2}{suffix2}", couleur_cap2, delai=0.03, mode="fiche")
+        afficher_lent("  4. Utiliser objet", Fore.GREEN, delai=0.03, mode="fiche")
         if fuite_impossible:
-            afficher_lent("  5. Fuir [IMPOSSIBLE]", Fore.RED, delai=0.03)
+            afficher_lent("  5. Fuir [IMPOSSIBLE]", Fore.RED, delai=0.03, mode="fiche")
         else:
-            afficher_lent("  5. Fuir", Fore.GREEN, delai=0.03)
-        pause(0.2)
+            afficher_lent("  5. Fuir", Fore.GREEN, delai=0.03, mode="fiche")
         choix = demander_commande()
         if isinstance(choix, str) and choix.strip().isdigit():
             choix = str(int(choix.strip()))
@@ -586,24 +577,26 @@ TYPES_AFFICHES = {"humain": "humain", "animal": "animal", "rab": "Rab — esprit
 
 
 def _intro_combat(monstre, son_debut, fuite_impossible=False):
-    """Début de combat posé : le bruit d'ouverture, puis le nom de l'ennemi qui apparaît lentement.
-    Une touche quelconque saute les pauses."""
+    """Début de combat posé : bruit d'ouverture, « quelque chose se dresse devant vous », puis le nom
+    de l'ennemi qui apparaît lentement. Une touche quelconque saute les pauses."""
     import ui
     attendre = (lambda t: None) if getattr(ui, "FAST", False) else ui._attendre
-    afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.06)
+    sujet = {"humain": "Un adversaire", "animal": "Une bête", "rab": "Une présence",
+             "esprit": "Une présence", "sokhna": "Une silhouette"}.get(monstre.get("type"), "Un adversaire")
+    afficher_lent("\n⚔  COMBAT DÉCLENCHÉ  ⚔", Fore.RED, delai=0.05)
     if son_debut:
         bruitage(son_debut)
-    attendre(0.8)
+    attendre(0.7)
+    afficher_lent(f"  {sujet} se dresse devant vous !", Fore.RED, delai=0.04)
+    attendre(1.0)
     ui.afficher_separateur()
     afficher_lent(f"      {monstre['nom'].upper()}", Fore.RED, delai=0.07)
     afficher_lent(f"      {TYPES_AFFICHES.get(monstre.get('type'), monstre.get('type', '')).capitalize()} · {monstre['pv_max']} PV",
                   Fore.YELLOW, delai=0.03)
     ui.afficher_separateur()
-    attendre(1.6)
-    afficher_lent(f"  {monstre['nom']} se dresse devant vous !", Fore.RED, delai=0.04)
     if fuite_impossible:
         afficher_lent("  ⚠  La fuite est impossible ici !", Fore.RED, delai=0.025)
-    attendre(0.9)
+    attendre(1.2)
 
 
 def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, degats_initiaux=0):
@@ -649,9 +642,9 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 texte = decrire_attaque_joueur(degats, monstre["nom"], arme=_nom_arme(inventaire))
                 maj_barre_joueur(personnage, inventaire)
                 afficher_lent(f"  → {texte}", Fore.GREEN, delai=0.025)
-                pause(0.7)
+                impact(0.15)
                 afficher_lent(f"  → Tu infliges {degats} dégâts.", Fore.GREEN, delai=0.025)
-            pause(1.3)
+            impact(0.2)
             if monstre["pv"] == 0:
                 resultat = "victoire"
 
@@ -708,7 +701,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         # ── Tour du monstre ────────────────────────────────────────────────
         if monstre["pv"] > 0 and resultat is None:
             afficher_message("", Fore.WHITE)
-            pause(0.5)
+            pause(0.3)
 
             if monstre.get("voleur") and monstre.get("a_vole") and monstre.get("paralyse", 0) <= 0 \
                     and random.random() < CHANCE_FUITE_VOLEUR.get(diff, 0.4):
@@ -734,9 +727,9 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 personnage.prendre_degats(degats)
                 texte = decrire_attaque_monstre(degats, monstre["nom"])
                 afficher_lent(f"  → {texte}", Fore.RED, delai=0.025)
-                pause(0.7)
+                impact(0.15)
                 afficher_lent(f"  → Tu reçois {degats} dégâts.", Fore.RED, delai=0.025)
-                pause(1.3)
+                impact(0.2)
 
                 maj_barre_joueur(personnage, inventaire)
                 if not personnage.est_vivant():
