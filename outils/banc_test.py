@@ -52,6 +52,61 @@ ANSI = {"or": "\033[33m", "vert": "\033[32m", "rouge": "\033[31m", "blanc": "\03
 RESET = "\033[0m"
 BACK = object()          # « revenir en arrière »
 
+# ── Session copiable : tout ce qui s'affiche (et ce que tu tapes) est gardé en mémoire ──────────
+import re as _re
+_SESSION = []
+
+
+class _Tee:
+    def __init__(self, sortie):
+        self._sortie = sortie
+
+    def write(self, texte):
+        _SESSION.append(texte)
+        return self._sortie.write(texte)
+
+    def flush(self):
+        self._sortie.flush()
+
+    def __getattr__(self, nom):
+        return getattr(self._sortie, nom)
+
+
+_ANSI_RE = _re.compile("\x1b\\[[0-9;]*m")
+
+
+def _noter_saisie(prompt, reponse):
+    _SESSION.append(_ANSI_RE.sub("", str(prompt)) + str(reponse) + "\n")
+
+
+def copier_session():
+    """Copie toute la session du banc dans le presse-papiers (sinon : fichier session_banc.txt)."""
+    texte = _ANSI_RE.sub("", "".join(_SESSION)).replace("\r", "")
+    ok = False
+    try:
+        import subprocess
+        subprocess.run(["clip"], input=texte.encode("utf-16"), check=True)
+        ok = True
+    except Exception:
+        try:
+            import tkinter
+            r = tkinter.Tk()
+            r.withdraw()
+            r.clipboard_clear()
+            r.clipboard_append(texte)
+            r.update()
+            r.destroy()
+            ok = True
+        except Exception:
+            pass
+    if ok:
+        print(f"\n  ✔ Session copiée dans le presse-papiers ({len(texte)} caractères). Colle-la avec Ctrl+V.")
+    else:
+        chemin = os.path.join(RACINE, "session_banc.txt")
+        with open(chemin, "w", encoding="utf-8") as f:
+            f.write(texte)
+        print(f"\n  Presse-papiers indisponible : session enregistrée dans {chemin}")
+
 
 def _touche_pressee():
     """True si le joueur a appuyé sur une touche (Windows : n'importe laquelle ; ailleurs : Entrée)."""
@@ -122,10 +177,16 @@ class InterfaceConsole:
             _touche_pressee()                          # vide les touches tapées pendant l'animation
         except Exception:
             pass
-        try:
-            return input(ANSI["cyan"] + prompt + RESET)
-        except (EOFError, KeyboardInterrupt):
-            raise EOFError
+        while True:
+            try:
+                r = input(ANSI["cyan"] + prompt + RESET)
+            except (EOFError, KeyboardInterrupt):
+                raise EOFError
+            _noter_saisie(prompt, r)
+            if r.strip().lower() in ("copier", "copy"):
+                copier_session()
+                continue
+            return r
 
     def __getattr__(self, nom):                    # barres, carte… : rien à faire ici
         if nom.startswith("__"):
@@ -161,12 +222,17 @@ def dans_le_fil_du_jeu(fonction, *args):
 
 # ── saisies (0 = retour) ─────────────────────────────────────────────────────
 def lire(prompt, defaut=None):
-    try:
-        r = input(f"\033[36m{prompt}\033[0m ").strip()
-    except (EOFError, KeyboardInterrupt):
-        print()
-        raise SystemExit
-    return r if r else defaut
+    while True:
+        try:
+            r = input(f"\033[36m{prompt}\033[0m ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            raise SystemExit
+        _noter_saisie(prompt + " ", r)
+        if r.lower() in ("copier", "copy"):
+            copier_session()
+            continue
+        return r if r else defaut
 
 
 def choisir(titre, options, defaut=0, colonnes=1):
@@ -624,6 +690,8 @@ def _regler_vitesse():
 def main():
     global SAUT
     mem = {}
+    if not isinstance(sys.stdout, _Tee):
+        sys.stdout = _Tee(sys.stdout)
     _etape("démarrage Python")
     _proteger_sauvegarde()
     _etape("jeu chargé")
@@ -631,6 +699,7 @@ def main():
         import music
         music.prechauffer(["debut_animal_3", "debut_humain_epee", "attaque", "degats", "capacite", "equip"],
                           ["combat", "boss", "gardien", "rab_fleuve", "executeur", "demba", "loup_garou"])
+        music.prechauffer(["loup_hurlement", "cri_demba"], [])
         _etape("audio prêt")
     except Exception:
         pass
@@ -644,6 +713,7 @@ def main():
             ("fin", "Les fins du sanctuaire"), ("libre", "Départ libre dans le vrai jeu"),
             ("vitesse", f"Vitesse du texte : {ui.nom_vitesse()}  (changer)"),
             ("saut", f"Une touche saute les pauses : {'OUI' if SAUT else 'NON'}  (changer)"),
+            ("copier", "Copier toute ma session (presse-papiers)  —  tape aussi « copier » à n'importe quelle invite"),
             ("quitter", "Quitter")], 0)
         if choix in ("quitter", BACK):
             return
@@ -653,6 +723,9 @@ def main():
             continue
         if choix == "saut":
             SAUT = not SAUT
+            continue
+        if choix == "copier":
+            copier_session()
             continue
         try:
             {"combat": menu_combat_test, "dialogue": menu_dialogue_test,

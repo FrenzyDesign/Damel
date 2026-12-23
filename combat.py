@@ -244,7 +244,7 @@ SONS_COMBAT = {
     "serpent_venimeux": ("debut_animal_4", None, "debut_animal_4"),
     "aigle_falaise":    ("debut_aigle", "fin_aigle", "debut_aigle"),
     "singe_agressif":   ("debut_singe", "ecroulement_corps", "debut_singe"),
-    "loup_garou":       _A,
+    "loup_garou":       ("loup_hurlement", "fin_animal_2", "debut_animal_1"),
     "hyene":            ("debut_animal_2", "fin_animal_2", "debut_animal_2"),
     "chien_errant":     ("debut_animal_5", "fin_animal_2", "debut_animal_5"),
     "rab_mauvais":      ("debut_rab", "fin_rab", "debut_rab"),
@@ -690,6 +690,20 @@ ANNONCES = {
     "rab_fleuve":       "  L'eau se tait autour du Rab… il prépare NDËPP.",
     "loup_garou":       "  Le Loup-Garou lève le museau vers la lune… il prépare WOOTE.",
 }
+CADENCES = {"gardien_coffre": 3}          # le Gardien dresse son bouclier plus souvent (défense lourde)
+BOUCLIER_AAR = 8
+BOUCLIER_MAX = 24                         # cumulable, jusqu'à 24
+
+
+def _alerte(texte):
+    """Préparation d'une technique spéciale : impossible à manquer."""
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  ⚠ ⚠ ⚠   A T T E N T I O N   ⚠ ⚠ ⚠", Fore.RED, delai=0.03)
+    afficher_lent("  ⚠  " + texte.strip(), Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+    afficher_lent("  ⚠  Prépare-toi : le prochain tour sera dangereux !", Fore.RED, delai=0.02)
+    impact(0.25)
+
+
 SURVIE_DUMA_DEE = {"Initié": 0.20, "Guerrier": 0.35, "Damel": 0.50}
 TECHNIQUES_DEMBA = ("Jàpp", "Du la laal", "Feyu", "Bokk")
 
@@ -781,10 +795,10 @@ def afficher_etat_combat(personnage, monstre, ennemis=None, allies=None):
         afficher_message(f"  ☠ Empoisonné ({personnage._poison} tour(s)) : −1 PV par tour", Fore.MAGENTA, mode="instant")
     for a in allies:
         barre_pv(a["nom"] + (" (à terre)" if a["tombe"] else ""), max(0, a["pv"]), a["pv_max"], mode="fiche",
-                 largeur_nom=larg + 10, chiffres=False)
+                 largeur_nom=larg + 10)
     for e in ennemis:
         if e["pv"] > 0 or e is ennemis[0]:
-            barre_pv(e["nom"], max(0, e["pv"]), e["pv_max"], mode="fiche", largeur_nom=larg, chiffres=not multi)
+            barre_pv(e["nom"], max(0, e["pv"]), e["pv_max"], mode="fiche", largeur_nom=larg)
     if getattr(ennemis[0], "get", None) and ennemis[0].get("bouclier", 0) > 0:
         afficher_message(f"  ◈ {ennemis[0]['nom']} : bouclier AAR ({ennemis[0]['bouclier']})", Fore.YELLOW, mode="instant")
 
@@ -930,11 +944,16 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
 
         # Annonce un tour avant la technique
         special = False
+        cad = CADENCES.get(cle, CADENCE_SPECIALE)
         if cle in SPECIAUX:
-            if t % CADENCE_SPECIALE == CADENCE_SPECIALE - 1:
-                afficher_lent(ANNONCES[cle], Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
-            elif t % CADENCE_SPECIALE == 0:
+            if t % cad == cad - 1:
+                _alerte(ANNONCES[cle])
+            elif t % cad == 0:
                 special = True
+        if cle == "rab_bu_nuul" and t % 4 == 3:
+            _alerte("Rab bu Ñuul gonfle ses ombres… il prépare NDËPP.")
+        if cle == "sokhna_diaw_boss" and (m.get("tour_boss", 0) + 1) % 3 == 2:
+            _alerte("Sokhna Diaw lève lentement les mains, le sang pulse dans ses veines… elle prépare DERET (dégâts doublés).")
         if cle == "rab_bu_nuul" and t % 4 == 0:                      # Ndëpp du petit Rab
             personnage._possede = 1
             bruitage("debut_rab")
@@ -962,8 +981,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 afficher_lent("  FEYU ! Demba se fait léger comme l'air : son prochain coup ne t'atteindra pas.", Fore.YELLOW, delai=0.04)
                 return
             elif cle == "gardien_coffre":
-                m["bouclier"] = 8
-                afficher_lent("  AAR ! Le gris-gris du Gardien s'illumine : un bouclier l'entoure (8).", Fore.YELLOW, delai=0.04)
+                m["bouclier"] = min(BOUCLIER_MAX, m.get("bouclier", 0) + BOUCLIER_AAR)
+                afficher_lent(f"  AAR ! Le gris-gris du Gardien s'illumine : le bouclier s'épaissit (total {m['bouclier']}).", Fore.YELLOW, delai=0.04)
                 return
             elif cle == "rab_fleuve":
                 personnage._possede = 1
