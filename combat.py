@@ -698,6 +698,7 @@ BOUCLIER_MAX = 24                         # cumulable, jusqu'à 24
 def _alerte(texte):
     """Préparation d'une technique spéciale : impossible à manquer."""
     afficher_message("", Fore.WHITE)
+    bruitage("alerte")
     afficher_lent("  ⚠ ⚠ ⚠   A T T E N T I O N   ⚠ ⚠ ⚠", Fore.RED, delai=0.03)
     afficher_lent("  ⚠  " + texte.strip(), Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
     afficher_lent("  ⚠  Prépare-toi : le prochain tour sera dangereux !", Fore.RED, delai=0.02)
@@ -741,30 +742,35 @@ def _protegee(cible, ennemis):
         e.get("cle") == "rab_bu_nuul" and e["pv"] > 0 for e in ennemis)
 
 
-def _ajuster_perte(cible, pv_avant, ennemis):
-    """Après un coup du joueur (ou d'un allié) : applique le bouclier Aar et la protection de Rab bu Ñuul."""
-    perte = pv_avant - cible["pv"]
-    if perte <= 0:
+def _appliquer_brut(cible, brut, ennemis):
+    """Applique des dégâts BRUTS (non plafonnés par les PV restants) : le bouclier Aar les absorbe d'abord,
+    puis Rab bu Ñuul amortit de moitié ce qui reste pour Sokhna. Retourne les PV réellement perdus."""
+    if brut <= 0:
         return 0
+    perte = brut
+    detail = False
     if cible.get("bouclier", 0) > 0:
         absorbe = min(cible["bouclier"], perte)
         cible["bouclier"] -= absorbe
         perte -= absorbe
+        detail = True
         afficher_lent(f"  → Le bouclier de {cible['nom']} absorbe {absorbe} {_pl(absorbe)}.", Fore.YELLOW, delai=0.02)
         if cible["bouclier"] == 0:
             afficher_lent("  → AAR se brise !", Fore.YELLOW, delai=0.02)
     if perte > 0 and _protegee(cible, ennemis):
         perte = max(1, (perte + 1) // 2)
+        detail = True
         afficher_lent("  → Sokhna est protégée par Rab bu Ñuul : le coup est amorti de moitié.", Fore.MAGENTA, delai=0.02)
-    cible["pv"] = max(0, pv_avant - perte)
+    cible["pv"] = max(0, cible["pv"] - perte)
+    if detail:
+        afficher_lent(f"  → Au final, {cible['nom']} perd {perte} PV." if perte else f"  → {cible['nom']} ne perd aucun PV.",
+                      Fore.GREEN, delai=0.02)
     return perte
 
 
 def _frappe_directe(cible, degats, ennemis):
     """Dégâts infligés par un allié ou une riposte (ignorent les immunités, respectent bouclier et protection)."""
-    avant = cible["pv"]
-    cible["pv"] = max(0, avant - degats)
-    return _ajuster_perte(cible, avant, ennemis)
+    return _appliquer_brut(cible, degats, ennemis)
 
 
 def _survie_boss(m, diff):
@@ -1098,14 +1104,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             elif cible.get("cle") == "rab_fleuve" and random.random() < 0.20:
                 afficher_lent("  → NDOX ! Le Rab se dissout dans l'eau : ton coup passe à travers.", Fore.YELLOW, delai=0.025, mode="reponse")
             else:
-                avant = cible["pv"]
-                cible["pv"] = max(0, avant - degats)
-                reel = _ajuster_perte(cible, avant, ennemis)
-                etat["dernier_degats"] = reel
-                texte = decrire_attaque_joueur(reel, cible["nom"], arme=_nom_arme(inventaire))
+                texte = decrire_attaque_joueur(degats, cible["nom"], arme=_nom_arme(inventaire))
                 maj_barre_joueur(personnage, inventaire)
                 afficher_lent(f"  → {texte}", Fore.GREEN, delai=0.025, mode="reponse")
-                afficher_lent(f"  → Tu infliges {reel} {_pl(reel)}.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
+                afficher_lent(f"  → Tu infliges {degats} {_pl(degats)}.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
+                etat["dernier_degats"] = _appliquer_brut(cible, degats, ennemis)
             impact(0.2)
 
         elif choix in ("2", capacite.lower(), "3", capacite2.lower()):
@@ -1117,11 +1120,13 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 afficher_lent(f"  SAFARA ! Le gris-gris du Gardien repousse {nom_cap.upper()} : la première capacité est sans effet.",
                               Fore.YELLOW, delai=0.03)
             else:
-                avant = cible["pv"]
+                base = cible["pv"]
+                cible["pv"] = base + 1000            # les dégâts bruts ne sont pas plafonnés par les PV restants
                 effet = appliquer_capacite(personnage, cible, nom_cap, inventaire, utilisations)
-                if cible["pv"] < avant:
-                    reel = _ajuster_perte(cible, avant, ennemis)
-                    etat["dernier_degats"] = reel
+                brut = (base + 1000) - cible["pv"]
+                cible["pv"] = base
+                if brut > 0:
+                    etat["dernier_degats"] = _appliquer_brut(cible, brut, ennemis)
                 if effet == "fuite":
                     resultat = "fuite"
 

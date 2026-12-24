@@ -6,6 +6,7 @@
 - **Lettre** : Sans-nom → remise à Ndéye obligatoire (commande **REMETTRE**) ; les autres → lue ou prise (optionnelle). Sans camp : si tu la gardes → fin 5 ; si Ndéye l'a (remise, ou prise dans les appartements au début de l'acte 3) → fin 6.
 - **Ndéye Fatou** : 3 scènes (service discret, ataya de nuit, bracelet de cauris → Foulard) + sauvetage nocturne (en ville ou hors de la ville, combat à plusieurs).
 - **Fins** : 6 « Les mains vides du vainqueur », 7 « Le Damel et la Linguère » (mariage), « FIN n SUR 7 », « Le Couronnement » (Noble Amadou, Sokhna au pouvoir) compté à part. Textes des fins 1, 3, 5 réécrits.
+- Alerte sonore (`sounds/alerte.wav`) ; bouclier Aar calculé sur les dégâts bruts ; banc : choix « seul / avec Demba » contre Sokhna.
 - Lexique : mots des techniques. Banc de test : fins 6, 7 et refus du sceau. Crédits : `CREDITS.md`.
 
 # Lot « Musique de fin »

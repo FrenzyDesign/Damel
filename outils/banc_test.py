@@ -353,12 +353,28 @@ def menu_combat_test(mem):
     mons = donnees("monstres.json")
     sc = mem.setdefault("combat", {"puissance": "egal", "moment": "jour", "classe": "Ceddo"})
 
+    def e_allie(s):
+        a = choisir("CONTRE SOKHNA DIAW : avec qui ?", [
+            ("seul", "Seul (fins 5 et 6 : personne à tes côtés)"),
+            ("demba", "Avec Demba Watt à tes côtés (fin 1 : Jàpp, Du la laal, Feyu, Bokk)")],
+            1 if s.get("allie") == "demba" else 0)
+        if a is not BACK:
+            s["allie"] = a
+        return a
+
     def e_ennemi(s):
-        r = choisir("ENNEMI", [(k, f"{v['nom']:<28} {v['type']:<8} {v['pv']:>3} PV") for k, v in mons.items()],
-                    list(mons).index(s["cle"]) if s.get("cle") in mons else 0)
-        if r is not BACK:
+        while True:
+            r = choisir("ENNEMI", [(k, f"{v['nom']:<28} {v['type']:<8} {v['pv']:>3} PV") for k, v in mons.items()],
+                        list(mons).index(s["cle"]) if s.get("cle") in mons else 0)
+            if r is BACK:
+                return r
             s["cle"] = r
-        return r
+            if r == "sokhna_diaw_boss":
+                if e_allie(s) is BACK:
+                    continue                      # retour à la liste des ennemis
+            else:
+                s["allie"] = "seul"
+            return r
 
     def e_puiss(s):
         r = choisir("Puissance de ton personnage face à cet ennemi", [(x[0], x[1]) for x in PUISSANCES],
@@ -372,11 +388,14 @@ def menu_combat_test(mem):
         return
     while True:
         m = mons[sc["cle"]]
-        print(f"\n▶ {m['nom']} | {sc['classe']} | {sc['puissance']} | {sc['moment']}")
-        r = lire("[Entrée] lancer · [e] ennemi · [k] classe · [p] puissance · [j] jour/nuit · [0] menu :", "")
+        print(f"\n▶ {m['nom']} | {sc['classe']} | {sc['puissance']} | {sc['moment']}"
+              + ((" | " + ("avec Demba" if sc.get("allie") == "demba" else "seul")) if sc["cle"] == "sokhna_diaw_boss" else ""))
+        r = lire("[Entrée] lancer · [e] ennemi · [k] classe · [p] puissance · [j] jour/nuit"
+                 + (" · [a] seul / avec Demba" if sc["cle"] == "sokhna_diaw_boss" else "") + " · [0] menu :", "")
         if r == "0":
             return
-        fn = {"e": e_ennemi, "k": etape_classe, "p": e_puiss, "j": etape_jour_nuit}.get(r.lower())
+        fn = {"e": e_ennemi, "k": etape_classe, "p": e_puiss, "j": etape_jour_nuit,
+              "a": (e_allie if sc["cle"] == "sokhna_diaw_boss" else None)}.get(r.lower())
         if fn:
             fn(sc)
             continue
@@ -385,13 +404,13 @@ def menu_combat_test(mem):
         print(f"   Arme équipée : {arme}")
         print(f"   Ton perso : {p.pv}/{p.pv_max} PV, FOR {p.stats['FOR']}, {sum(1 for o in ctx[1].objets if 'potion' in o['nom'].lower())} potion(s)")
         pv0 = p.pv
-        res = dans_le_fil_du_jeu(_lancer_combat, p, ctx, sc["cle"])
+        res = dans_le_fil_du_jeu(_lancer_combat, p, ctx, sc["cle"], ["demba"] if sc.get("allie") == "demba" else None)
         print(f"\n■ RÉSULTAT : {res} | PV {p.pv}/{p.pv_max} (début {pv0}) | or {p.or_pieces}")
 
 
-def _lancer_combat(p, ctx, cle):
+def _lancer_combat(p, ctx, cle, allies=None):
     from combat import combat
-    return combat(p, cle, ctx[1], cle == "sokhna_diaw_boss")
+    return combat(p, cle, ctx[1], cle == "sokhna_diaw_boss", allies=allies)
 
 
 # ── 2. DIALOGUE ──────────────────────────────────────────────────────────────
