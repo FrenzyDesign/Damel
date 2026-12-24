@@ -742,6 +742,7 @@ def _intro_combat(monstre, son_debut, fuite_impossible=False):
         bruitage(son_debut)
     afficher_lent(f"  {sujet} se dresse devant vous !", Fore.RED, delai=0.04, mode="lecture", cps=36)
     attendre(1.0)
+    print()                                                           # ligne vide avant l'en-tête
     type_txt = f"{TYPES_COURTS.get(monstre.get('type'), 'Adversaire')} · {monstre['pv_max']} PV"
     titre = monstre.get("titre", "")
     if monstre.get("cle") == "sokhna_diaw_boss":                      # seule Sokhna garde la bannière encadrée
