@@ -690,9 +690,9 @@ ANNONCES = {
     "rab_fleuve":       "  L'eau se tait autour du Rab… il prépare NDËPP.",
     "loup_garou":       "  Le Loup-Garou lève le museau vers la lune… il prépare WOOTE.",
 }
-CADENCES = {"gardien_coffre": 3}          # le Gardien dresse son bouclier plus souvent (défense lourde)
-BOUCLIER_AAR = 8
-BOUCLIER_MAX = 24                         # cumulable, jusqu'à 24
+CADENCES = {"gardien_coffre": (3, 2)}    # (période, tour de départ) : Aar dès son 2e tour, puis tous les 3 tours
+BOUCLIER_AAR = 10
+BOUCLIER_MAX = 30                         # cumulable, jusqu'à 30
 
 
 def _alerte(texte):
@@ -786,7 +786,7 @@ def _survie_boss(m, diff):
 
 
 def _nouvel_allie_demba():
-    return {"nom": "Demba Watt", "pv": 30, "pv_max": 30, "degats": 4, "protege": False, "feyu": False,
+    return {"nom": "Demba Watt", "pv": 90, "pv_max": 90, "degats": 4, "protege": False, "feyu": False,
             "bokk_fait": False, "tombe": False, "tour": 0}
 
 
@@ -800,8 +800,9 @@ def afficher_etat_combat(personnage, monstre, ennemis=None, allies=None):
     if getattr(personnage, "_poison", 0) > 0:
         afficher_message(f"  ☠ Empoisonné ({personnage._poison} tour(s)) : −1 PV par tour", Fore.MAGENTA, mode="instant")
     for a in allies:
-        barre_pv(a["nom"] + (" (à terre)" if a["tombe"] else ""), max(0, a["pv"]), a["pv_max"], mode="fiche",
-                 largeur_nom=larg + 10)
+        barre_pv(a["nom"], max(0, a["pv"]), a["pv_max"], mode="fiche", largeur_nom=larg)
+        if a["tombe"]:
+            afficher_message(f"  ↳ {a['nom']} est à terre.", Fore.YELLOW, mode="instant")
     for e in ennemis:
         if e["pv"] > 0 or e is ennemis[0]:
             barre_pv(e["nom"], max(0, e["pv"]), e["pv_max"], mode="fiche", largeur_nom=larg)
@@ -950,11 +951,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
 
         # Annonce un tour avant la technique
         special = False
-        cad = CADENCES.get(cle, CADENCE_SPECIALE)
+        cad, decalage = CADENCES.get(cle, (CADENCE_SPECIALE, 0))
         if cle in SPECIAUX:
-            if t % cad == cad - 1:
+            if t % cad == (decalage - 1) % cad:
                 _alerte(ANNONCES[cle])
-            elif t % cad == 0:
+            elif t % cad == decalage:
                 special = True
         if cle == "rab_bu_nuul" and t % 4 == 3:
             _alerte("Rab bu Ñuul gonfle ses ombres… il prépare NDËPP.")
@@ -989,7 +990,6 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             elif cle == "gardien_coffre":
                 m["bouclier"] = min(BOUCLIER_MAX, m.get("bouclier", 0) + BOUCLIER_AAR)
                 afficher_lent(f"  AAR ! Le gris-gris du Gardien s'illumine : le bouclier s'épaissit (total {m['bouclier']}).", Fore.YELLOW, delai=0.04)
-                return
             elif cle == "rab_fleuve":
                 personnage._possede = 1
                 afficher_lent("  NDËPP ! Le Rab du Fleuve s'engouffre en toi : tu ne contrôles plus tes membres.", Fore.MAGENTA, delai=0.04)
