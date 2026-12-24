@@ -59,3 +59,11 @@
 - **Dialogues** : conditions `relation_min`, `offre_faction`, `par_conversation`, `textes_alt`, etc. ; nouvelle quête `remonter_a_sokhna`.
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
+
+## Banc de test : campagne + Gardien plus agressif
+- Gardien Aar : bouclier de 6 PV tous les 2 tours (cumulable, plafond 24), il attaque aussi pendant l'incantation.
+- Banc de test : nouveau mode « Campagne » (menu 2). Les combats choisis s'enchaînent, avec un bilan à la fin.
+  - Sélection : tous, boss spéciaux, un type (humain, rab, animal, esprit), choix à la main, ou parcours de l'histoire.
+  - Ordre : histoire, PV croissants, PV décroissants, par type, aléatoire.
+  - Réglages : classe, puissance, jour/nuit, Sokhna seul ou avec Demba, enchaînement automatique ou avec pause.
+

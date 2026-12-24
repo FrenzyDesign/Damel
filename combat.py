@@ -690,9 +690,9 @@ ANNONCES = {
     "rab_fleuve":       "  L'eau se tait autour du Rab… il prépare NDËPP.",
     "loup_garou":       "  Le Loup-Garou lève le museau vers la lune… il prépare WOOTE.",
 }
-CADENCES = {"gardien_coffre": (3, 2)}    # (période, tour de départ) : Aar dès son 2e tour, puis tous les 3 tours
-BOUCLIER_AAR = 10
-BOUCLIER_MAX = 30                         # cumulable, jusqu'à 30
+CADENCES = {"gardien_coffre": (2, 0)}    # (période, tour de départ) : Aar tous les 2 tours (dès le 2e)
+BOUCLIER_AAR = 6
+BOUCLIER_MAX = 24                         # cumulable, jusqu'à 30
 
 
 def _alerte(texte):

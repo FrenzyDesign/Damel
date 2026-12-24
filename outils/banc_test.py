@@ -53,6 +53,7 @@ RESET = "\033[0m"
 BACK = object()          # « revenir en arrière »
 
 # ── Session copiable : tout ce qui s'affiche (et ce que tu tapes) est gardé en mémoire ──────────
+import random
 import re as _re
 _SESSION = []
 
@@ -408,6 +409,148 @@ def menu_combat_test(mem):
         print(f"\n■ RÉSULTAT : {res} | PV {p.pv}/{p.pv_max} (début {pv0}) | or {p.or_pieces}")
 
 
+# ── 1 bis. CAMPAGNE : plusieurs ennemis à la suite ─────────────────────────────────────────────
+HISTOIRE = ["chien_errant", "singe_agressif", "serpent_venimeux", "hyene", "bandit", "sbire_guilde", "soldat_ronde",
+            "garde_palais", "aigle_falaise", "cultiste", "homme_main_guilde", "lion_foret", "rab_mauvais",
+            "executeur_guilde", "duel_demba", "gardien_coffre", "rab_fleuve", "loup_garou", "sokhna_diaw_boss"]
+BOSS_SPECIAUX = ["executeur_guilde", "duel_demba", "gardien_coffre", "rab_fleuve", "loup_garou", "sokhna_diaw_boss"]
+
+
+def menu_campagne_test(mem):
+    """Enchaîne les combats choisis : quand l'un se termine (victoire, défaite, fuite), le suivant démarre."""
+    mons = donnees("monstres.json")
+    jouables = [k for k, v in mons.items() if not v.get("compagnon")]       # sans Rab bu Ñuul ni le loup appelé
+    sc = mem.setdefault("campagne", {"puissance": "egal", "moment": "jour", "classe": "Ceddo",
+                                     "selection": "tous", "ordre": "histoire", "allie": "seul", "pause": "auto"})
+
+    def e_selection(s):
+        r = choisir("QUELS ENNEMIS ?", [
+            ("tous", f"Tous ({len(jouables)} ennemis)"),
+            ("boss", "Les boss à techniques spéciales (Exécuteur, Demba, Gardien, Rab du Fleuve, Loup-Garou, Sokhna)"),
+            ("type", "Un type : humains, rabs, animaux, esprit…"),
+            ("main", "Je les choisis un par un (numéros séparés par des virgules)"),
+            ("histoire", "Le parcours de l'histoire : des bêtes aux boss, jusqu'à Sokhna")], 0)
+        if r is BACK:
+            return r
+        if r == "type":
+            types = sorted({mons[k]["type"] for k in jouables})
+            t = choisir("QUEL TYPE ?", [(t, f"{t} ({sum(1 for k in jouables if mons[k]['type'] == t)})") for t in types])
+            if t is BACK:
+                return t
+            s["type"] = t
+        if r == "main":
+            print("\n── ENNEMIS ──")
+            for i, k in enumerate(jouables, 1):
+                print(f"  {i:>2}. {mons[k]['nom']:<28} {mons[k]['type']:<8} {mons[k]['pv']:>3} PV")
+            saisie = lire("Numéros (ex : 6,9,14) :", "")
+            idx = [int(x) for x in saisie.replace(" ", "").split(",") if x.isdigit() and 1 <= int(x) <= len(jouables)]
+            if not idx:
+                return BACK
+            s["liste"] = [jouables[i - 1] for i in idx]
+        s["selection"] = r
+        return r
+
+    def e_ordre(s):
+        r = choisir("DANS QUEL ORDRE ?", [
+            ("histoire", "Progression de l'histoire (du plus banal au boss final)"),
+            ("pv_asc", "PV croissants (les plus fragiles d'abord)"),
+            ("pv_desc", "PV décroissants (les plus coriaces d'abord)"),
+            ("type", "Regroupés par type (humains, rabs, animaux…)"),
+            ("alea", "Aléatoire"),
+            ("liste", "Ordre de la liste (ou de ta saisie)")], 0)
+        if r is not BACK:
+            s["ordre"] = r
+        return r
+
+    def e_puiss(s):
+        r = choisir("Puissance de ton personnage face à CHAQUE ennemi (personnage neuf à chaque combat)",
+                    [(x[0], x[1]) for x in PUISSANCES], [x[0] for x in PUISSANCES].index(s["puissance"]))
+        if r is not BACK:
+            s["puissance"] = r
+        return r
+
+    def e_rythme(s):
+        r = choisir("ENTRE DEUX COMBATS", [("auto", "Enchaîner tout de suite"),
+                                            ("pause", "Attendre Entrée (et pouvoir arrêter avec q)")], 0)
+        if r is not BACK:
+            s["pause"] = r
+        return r
+
+    def e_allie(s):
+        a = choisir("CONTRE SOKHNA DIAW : avec qui ?", [("seul", "Seul"), ("demba", "Avec Demba Watt")], 0)
+        if a is not BACK:
+            s["allie"] = a
+        return a
+
+    def construire(s):
+        sel = s["selection"]
+        if sel == "tous":
+            liste = list(jouables)
+        elif sel == "boss":
+            liste = list(BOSS_SPECIAUX)
+        elif sel == "type":
+            liste = [k for k in jouables if mons[k]["type"] == s["type"]]
+        elif sel == "histoire":
+            liste = list(HISTOIRE)
+        else:
+            liste = list(s.get("liste", []))
+        o = s["ordre"]
+        if o == "histoire":
+            liste.sort(key=lambda k: (HISTOIRE.index(k) if k in HISTOIRE else 99, mons[k]["pv"]))
+        elif o == "pv_asc":
+            liste.sort(key=lambda k: mons[k]["pv"])
+        elif o == "pv_desc":
+            liste.sort(key=lambda k: -mons[k]["pv"])
+        elif o == "type":
+            liste.sort(key=lambda k: (mons[k]["type"], mons[k]["pv"]))
+        elif o == "alea":
+            random.shuffle(liste)
+        return liste
+
+    if not assistant([e_selection, e_ordre, etape_classe, e_puiss, etape_jour_nuit, e_rythme], sc):
+        return
+    while True:
+        liste = construire(sc)
+        if "sokhna_diaw_boss" in liste and not sc.get("allie_demande"):
+            if e_allie(sc) is not BACK:
+                sc["allie_demande"] = True
+        print(f"\n▶ CAMPAGNE : {len(liste)} combats | {sc['classe']} | {sc['puissance']} | {sc['moment']}"
+              + (f" | Sokhna {'avec Demba' if sc['allie'] == 'demba' else 'seul'}" if "sokhna_diaw_boss" in liste else ""))
+        for i, k in enumerate(liste, 1):
+            print(f"   {i:>2}. {mons[k]['nom']:<28} {mons[k]['type']:<8} {mons[k]['pv']:>3} PV")
+        r = lire("[Entrée] lancer · [s] sélection · [o] ordre · [k] classe · [p] puissance · [j] jour/nuit · [r] rythme · [0] menu :", "")
+        if r == "0":
+            return
+        fn = {"s": e_selection, "o": e_ordre, "k": etape_classe, "p": e_puiss, "j": etape_jour_nuit, "r": e_rythme}.get(r.lower())
+        if fn:
+            fn(sc)
+            continue
+        if not liste:
+            print("  Aucun ennemi dans la campagne.")
+            continue
+        bilan = []
+        for n, cle in enumerate(liste, 1):
+            m = mons[cle]
+            print(f"\n{'═' * 60}\n  COMBAT {n}/{len(liste)} : {m['nom']}\n{'═' * 60}")
+            c = dict(sc, cle=cle)
+            p, ctx = nouvel_etat(c)
+            arme = regler_perso_pour(p, ctx[1], m, sc["puissance"])
+            print(f"   Arme équipée : {arme} | Ton perso : {p.pv}/{p.pv_max} PV, FOR {p.stats['FOR']}")
+            pv0 = p.pv
+            allies = ["demba"] if (cle == "sokhna_diaw_boss" and sc.get("allie") == "demba") else None
+            res = dans_le_fil_du_jeu(_lancer_combat, p, ctx, cle, allies)
+            print(f"\n■ RÉSULTAT : {res} | PV {p.pv}/{p.pv_max} (début {pv0})")
+            bilan.append((m["nom"], str(res), p.pv, pv0))
+            if n < len(liste) and sc["pause"] == "pause":
+                if lire("[Entrée] combat suivant · [q] arrêter la campagne :", "").lower() == "q":
+                    break
+        print(f"\n{'═' * 60}\n  BILAN DE LA CAMPAGNE\n{'═' * 60}")
+        for i, (nom, res, pv, pv0) in enumerate(bilan, 1):
+            print(f"  {i:>2}. {nom:<28} {res:<14} PV {pv}/{pv0}")
+        vict = sum(1 for b in bilan if b[1] == "victoire")
+        print(f"  → {vict} victoire(s) sur {len(bilan)} combat(s).  (Tape « copier » pour copier toute la session.)")
+
+
 def _lancer_combat(p, ctx, cle, allies=None):
     from combat import combat
     return combat(p, cle, ctx[1], cle == "sokhna_diaw_boss", allies=allies)
@@ -728,7 +871,8 @@ def main():
     while True:
         import ui
         choix = choisir("MENU PRINCIPAL", [
-            ("combat", "Combats"), ("dialogue", "Dialogues"),
+            ("combat", "Combats (un ennemi)"), ("campagne", "Campagne : plusieurs ennemis à la suite"),
+            ("dialogue", "Dialogues"),
             ("fin", "Les fins du sanctuaire"), ("libre", "Départ libre dans le vrai jeu"),
             ("vitesse", f"Vitesse du texte : {ui.nom_vitesse()}  (changer)"),
             ("saut", f"Une touche saute les pauses : {'OUI' if SAUT else 'NON'}  (changer)"),
@@ -747,7 +891,7 @@ def main():
             copier_session()
             continue
         try:
-            {"combat": menu_combat_test, "dialogue": menu_dialogue_test,
+            {"combat": menu_combat_test, "campagne": menu_campagne_test, "dialogue": menu_dialogue_test,
              "fin": menu_fin_test, "libre": menu_depart_libre}[choix](mem)
         except SystemExit:
             return
