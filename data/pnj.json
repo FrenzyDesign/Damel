@@ -1236,6 +1236,12 @@
             "note": "Quelque chose brille au fond du fleuve entre deux rochers — Alioune accepte de montrer l'endroit"
           },
           {
+            "texte": "\"Qui est ce Rab dont tu parles ?\"",
+            "effet": "info",
+            "info": "On l'appelle Mbayang. Les anciens disent qu'elle était là avant le premier village. Nous ne jetons jamais un filet sans lui laisser un peu de poisson sur la rive. Ceux qui l'oublient la sentent, la nuit. Une main froide aux chevilles, et le fleuve qui monte… Ceux-là ne reviennent pas toujours. Si tu vas là-bas, ne lui tourne jamais le dos.",
+            "note": "Mbayang, la Rab du Fleuve : on lui laisse du poisson sur la rive, et on ne lui tourne jamais le dos — Alioune"
+          },
+          {
             "texte": "\"Mangi dem.\"",
             "effet": "quitter"
           }

@@ -152,6 +152,8 @@ class InterfaceConsole:
 
     def ecrire(self, texte, couleur=None, tag=None, **k):
         self._t_ecrit = time.time()
+        import ui
+        texte = ui.symboles_surs(texte)              # cmd classique : symboles que sa police sait afficher
         if "\x1e" in texte or "\x1f" in texte:      # ligne multicolore
             morceaux = [m.split("\x1f", 1) if "\x1f" in m else [tag or "blanc", m] for m in texte.split("\x1e")]
             print("".join(ANSI.get(t, "") + s + RESET for t, s in morceaux), flush=True)
@@ -159,6 +161,8 @@ class InterfaceConsole:
             print(ANSI.get(tag, "") + texte + RESET, flush=True)
 
     def ecrire_lent(self, texte, tag=None, duree=None, delai=None, **k):
+        import ui
+        texte = ui.symboles_surs(texte)
         if RAPIDE or not texte:
             return self.ecrire(texte, tag=tag)
         pas = (duree / len(texte)) if duree else (delai or 0.02)
@@ -334,6 +338,8 @@ def regler_perso_pour(p, inv, monstre, puissance):
     cle, _, ratio, force, potions = next(x for x in PUISSANCES if x[0] == puissance)
     base = max(14, round(monstre["pv"] * 1.5))
     p.pv_max = p.pv = max(5, round(base * ratio))
+    if monstre.get("type") == "sokhna":                  # 60–80 PV : le combat doit se jouer à la limite, pas à 225 PV
+        p.pv_max = p.pv = max(5, round(80 * ratio))
     p.stats["FOR"] = force
     for _ in range(potions):
         inv.ajouter("potion_soin")
@@ -861,7 +867,7 @@ def main():
         import music
         music.prechauffer(["debut_animal_3", "debut_humain_epee", "attaque", "degats", "capacite", "equip"],
                           ["combat", "boss", "gardien", "rab_fleuve", "executeur", "demba", "loup_garou"])
-        music.prechauffer(["loup_hurlement", "cri_demba"], [])
+        music.prechauffer(["loup_hurlement", "cri_demba", "cri_rage_sokhna", "alerte"], [])
         _etape("audio prêt")
     except Exception:
         pass

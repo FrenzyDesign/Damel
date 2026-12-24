@@ -9,6 +9,18 @@ _interface = None
 # ── Réglages de fluidité ──────────────────────────────────────────────────
 # DAMEL_FAST=1 (tests automatiques) : aucune attente.
 FAST = bool(os.environ.get("DAMEL_FAST"))
+
+# Console Windows classique (cmd) : sa police n'a pas ⚠ ⚔ ☠ ✦ ✔… On les remplace par des symboles qu'elle sait
+# afficher. Windows Terminal (variable WT_SESSION) ou DAMEL_UNICODE=1 : on garde les vrais symboles.
+SYMBOLES_SURS = (os.name == "nt" and not os.environ.get("WT_SESSION") and not os.environ.get("DAMEL_UNICODE"))
+_TABLE_SYMBOLES = str.maketrans({"⚠": "▲", "⚔": "♦", "☠": "☻", "✦": "*", "✔": "√", "✓": "√", "✗": "×",
+                                 "◈": "◊", "↳": "└", "➤": ">", "★": "*", "✧": "*", "▶": "►", "✚": "+", "✖": "x"})
+
+
+def symboles_surs(texte):
+    """Texte adapté à la console Windows classique ; inchangé ailleurs (Tkinter, Windows Terminal, Linux)."""
+    return texte.translate(_TABLE_SYMBOLES) if SYMBOLES_SURS else texte
+
 # Outils de développement : bouton « Copier » + commande COPIER (à passer à False à la fin du dev).
 MODE_DEV = True
 
@@ -176,6 +188,7 @@ def afficher_message(texte, couleur=None, mode=None):
             m = "info"
         _presenter(texte, couleur, m)
     else:
+        texte = symboles_surs(texte)
         print(f"{couleur}{texte}{Style.RESET_ALL}" if couleur else texte)
 
 
@@ -187,7 +200,7 @@ def afficher_segments(segments, mode="liste"):
         _interface.ecrire(payload, tag="or")
         _attendre(_pause_apres(mode, plain, segments[0][1]))
     else:
-        print("".join(f"{c or ''}{t}{Style.RESET_ALL}" for t, c in segments))
+        print("".join(f"{c or ''}{symboles_surs(t)}{Style.RESET_ALL}" for t, c in segments))
 
 
 def afficher_rapide(texte, couleur=None):
@@ -234,7 +247,7 @@ def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None, cps=None):
         _presenter(texte, couleur, m, cps)      # cps : débit de la machine à écrire (défaut 16 car/s)
     else:
         print(couleur, end="", flush=True)
-        for lettre in texte:
+        for lettre in symboles_surs(texte):
             print(lettre, end="", flush=True)
             if not FAST:
                 time.sleep(delai)
@@ -268,13 +281,15 @@ def afficher_separateur():
     else:
         print(f"{Fore.YELLOW}════════════════════════════════════════════{Style.RESET_ALL}")
 
-def barre_pv(nom, pv, pv_max, mode=None, largeur_nom=20, chiffres=True):
+def barre_pv(nom, pv, pv_max, mode=None, largeur_nom=20, chiffres=True, couleur=Fore.WHITE, suffixe=""):
     largeur = 16
     rempli = max(0, min(largeur, int((pv / pv_max) * largeur)))
+    if pv > 0:
+        rempli = max(1, rempli)               # tant que l'on vit, il reste au moins un carré
     vide = largeur - rempli
     barre = "■" * rempli + " " * vide
-    texte = f"{nom:<{largeur_nom}} PV {barre}" + (f"  {pv}/{pv_max}" if chiffres else "")
-    afficher_lent(texte, Fore.WHITE, delai=0.01, mode=mode)
+    texte = f"{nom:<{largeur_nom}} PV {barre}" + (f"  {pv}/{pv_max}" if chiffres else "") + suffixe
+    afficher_lent(texte, couleur, delai=0.01, mode=mode)
 
 def afficher_zone(nom_zone, description, sorties, presents, objets, narratif=False):
     afficher_separateur()

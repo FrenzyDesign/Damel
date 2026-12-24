@@ -1,3 +1,15 @@
+# Lot « Combats : paroles, techniques, noms, affichage »
+- **Noms** : Rab du Fleuve = **Mbayang** (féminin), Exécuteur = **Malal**, Gardien = **Maodo Ka** (champ `titre` affiché à l'ouverture ; champ `genre` pour les accords : « paralysée », « affaiblie »…).
+- **Capacités de classe** : textes réécrits (Dagg, Rey, Simb, Khirou, Door, Weñ) ; Marabout / Borom Xam-Xam / Griot **récitent une incantation** (« … » — NOM !). Plancher de dégâts (≥ moitié du dé) pour Dagg, Rey, Gaañ, Mbott, Simb. **Xas** : un humain humilié passe son tour et frappe moins fort 2 tours ; rab/esprit : 3 dégâts + affaibli 2 tours.
+- **Tëgg à mains nues** : **Moytu** (esquive sûre puis une chance sur deux) et **Loxo-weñ** (+3 dégâts).
+- **Passifs** : message une fois par combat (Ngor, Jàmbaar, Dëgër, Baraka). Waxtaan et Gëstu n'ont pas encore d'effet codé.
+- **Boss** : cartes-titres (`───  N O M  ·  DESCRIPTION  ───`), annonces ⚠ aérées, dialogues par phase (début, 50 %, mort ; Sokhna : 25/50/75 %, variantes Demba / Marabout / Sans-nom / seule), tous dans `textes_combat.py`. Mbayang et le Loup-Garou lancent leur technique à leur 3e action. Aigle : 25 % d'esquive.
+- **Gardien** : **Aar** tous les 3 tours, voile de 14 PV qui dure 2 tours, 6 répliques quand il se brise ; **Tëj** remplace son Safara. Rab bu Ñuul : **Lëndëm**.
+- **Sokhna** rappelle Rab bu Ñuul (3 apparitions max, 2 tours après sa chute, tour d'incantation sans attaque) ; **Tàng-xol** s'accompagne d'un cri (`sounds/cri_rage_sokhna.wav`).
+- **Demba allié** : tours impairs = technique (Jàpp, Feyu, Du la laal, Bokk une fois), tours pairs = coup 6–8 ; Du la laal dit une seule fois ; **soin** : Utiliser → « demba » (1 potion par combat, 2 contre Sokhna ; relève à 30 % s'il est tombé).
+- **Affichage** : toi en blanc, alliés en vert, ligne « contre », ennemis en rouge ; poison à côté de ta barre ; Sokhna en format encadré ; symboles remplacés sur la console Windows classique ; barre jamais vide tant qu'on vit.
+- **Corrections** : un seul « Butin : » et un seul « +XP » après une seconde vague ; fin du duel de Demba plus noble. Alioune parle de Mbayang. Banc : Sokhna à 80 PV.
+
 # Lot « Boss, combat à plusieurs, fins 6 et 7, Ndéye »
 - **Techniques des boss** (une tous les 4 tours, annoncée un tour avant, bruit d'ouverture rejoué) : Exécuteur **Dogal** (coup de grâce ×2 sous 50 % PV) + **Poson** ; Demba (duel) **Feyu** (esquive + riposte ×1,5) + **Ngor** (le duel s'arrête sous 15 % PV) ; Gardien **Aar** (bouclier 8) + **Safara** (1re capacité sans effet) ; Rab du Fleuve **Ndëpp** (tu perds un tour) + **Ndox** (20 % d'esquive) ; Loup-Garou **Woote** (appelle un loup) + **Duma dee** (se relève une fois : 20/35/50 % PV) ; Sokhna **Deret** et **Tàng-xol** (noms).
 - **État empoisonné** : −1 PV par tour (jamais mortel), affiché sous ta barre de PV, chassé par un soin ; dissipé en fin de combat.

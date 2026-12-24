@@ -69,6 +69,11 @@ class Journal:
             "Deret":         "Sang",
             "Tàng-xol":      "Cœur brûlant : la rage",
             "Rab bu Ñuul":   "Le Rab noir",
+            "Tëj":           "Fermer, sceller (technique du Gardien)",
+            "Lëndëm":        "L'obscurité (technique de Rab bu Ñuul)",
+            "Moytu":         "Faire attention, se garder (esquive du Tëgg)",
+            "Loxo-weñ":      "Main de fer (poings durcis du Tëgg)",
+            "Mbayang":       "La Rab du Fleuve",
         }
         self._gq = None
 

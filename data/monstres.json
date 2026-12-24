@@ -16,7 +16,7 @@
     ]
   },
   "executeur_guilde": {
-    "nom": "Exécuteur de la Guilde",
+    "nom": "Malal",
     "type": "humain",
     "pv": 20,
     "pv_max": 20,
@@ -30,7 +30,8 @@
     "butin": [
       "or_15",
       "couteau_jet"
-    ]
+    ],
+    "titre": "Exécuteur de la Guilde"
   },
   "garde_palais": {
     "nom": "Garde du Palais",
@@ -67,7 +68,7 @@
     ]
   },
   "rab_fleuve": {
-    "nom": "Rab du Fleuve",
+    "nom": "Mbayang",
     "type": "rab",
     "pv": 22,
     "pv_max": 22,
@@ -85,7 +86,9 @@
       "plumes_rab"
     ],
     "fuite_impossible": true,
-    "note": "Gardien du troisième gris-gris. Seul l'arme de l'Ancêtre ou Safara Marabout sont efficaces."
+    "note": "Gardien du troisième gris-gris. Seul l'arme de l'Ancêtre ou Safara Marabout sont efficaces.",
+    "titre": "Rab du Fleuve",
+    "genre": "f"
   },
   "loup_garou": {
     "nom": "Loup-Garou des Hautes Terres",
@@ -138,7 +141,7 @@
     ]
   },
   "gardien_coffre": {
-    "nom": "Gardien du gris-gris",
+    "nom": "Maodo Ka",
     "type": "humain",
     "pv": 28,
     "pv_max": 28,
@@ -151,7 +154,8 @@
     "immunites": [],
     "butin": [
       "or_12"
-    ]
+    ],
+    "titre": "Gardien du gris-gris"
   },
   "lion_foret": {
     "nom": "Lion de la Forêt",
@@ -195,7 +199,9 @@
     "paralyse": 0,
     "maudit": 0,
     "immunites": [],
-    "butin": []
+    "butin": [],
+    "esquive": 0.25,
+    "esquive_texte": "L'aigle plonge de côté : ton coup frappe l'air."
   },
   "singe_agressif": {
     "nom": "Singe agressif",
@@ -227,7 +233,8 @@
       "armes_anti_rab"
     ],
     "butin": [],
-    "fuite_impossible": true
+    "fuite_impossible": true,
+    "genre": "f"
   },
   "duel_demba": {
     "nom": "Demba Watt",

@@ -1,0 +1,177 @@
+# -*- coding: utf-8 -*-
+"""Tous les textes des combats : capacités des classes, techniques des boss, annonces, dialogues.
+
+Rien ici ne calcule quoi que ce soit : combat.py choisit le moment, ce module fournit les mots.
+Les mots wolof (Dogal, Aar, Tëj, Lëndëm, Moytu…) sont à faire valider par un locuteur.
+"""
+
+# ── Capacités de classe ─────────────────────────────────────────────────────────────────────────
+# Guerriers : une action narrée. Incantations (Marabout, Borom Xam-Xam, Griot) : une parole, puis le nom.
+NARRATION = {
+    "dagg":     "DAGG ! D'un seul geste net, tu tailles l'ennemi de l'épaule à la hanche !",
+    "rey":      "REY ! Tu ne retiens plus rien : ce coup est fait pour tuer !",
+    "gaañ":     "GAAÑ ! Ton poing part comme un bélier.",
+    "mbott":    "MBOTT ! Tu saisis ton adversaire et le projettes au sol !",
+    "simb":     "SIMB ! Tel un lion, tu bondis sur ta proie sans un bruit !",
+    "khirou":   "KHIROU ! Tu rugis comme le gaynde : la peur saisit l'ennemi.",
+    "khirou_esprit": "KHIROU ! Tu rugis… mais les esprits ne craignent pas un rugissement.",
+    "door":     "DOOR ! Tu frappes comme on bat le fer : un seul coup, de toute ta force !",
+    "weñ":      "WEÑ ! Tu resserres ta prise, tu sens le métal vibrer comme sur l'enclume : ton arme pèsera plus lourd à chaque coup.",
+    "moytu":    "MOYTU ! Tu plies les genoux, l'œil rivé sur chaque geste de ton adversaire : le prochain coup ne te touchera pas.",
+    "loxo-weñ": "LOXO-WEÑ ! Tu serres les poings jusqu'à les sentir durcir comme le fer : chaque coup pèsera plus lourd.",
+}
+
+INCANTATIONS = {     # (parole, nom de la technique)
+    "safara_soin":   ("Au nom du Très-Haut, Celui qui guérit et qui apaise : que cette eau bénie referme mes plaies !", "SAFARA"),
+    "safara_rab":    ("Par le Nom que les rabs redoutent, que cette eau bénie vous consume, vous qui hantez les eaux et les nuits !", "SAFARA"),
+    "safara_sokhna": ("Par le Nom du Très-Haut, Celui qui voit ce qui se cache : ombre qui la tiens captive, lâche ta proie ou brûle sous l'eau sainte !", "SAFARA"),
+    "ñaan":   ("Seigneur, Maître des mondes, étends ton voile sur ton serviteur : que nul fer ni nul souffle mauvais ne franchisse ta protection !", "ÑAAN"),
+    "garab":  ("Par la racine et par la feuille, par la sève que les anciens m'ont confiée : que le mal quitte ce corps !", "GARAB"),
+    "setlou": ("Par la calebasse percée et le fleuve qui s'enfuit : que ta force coule hors de toi comme l'eau d'entre les doigts !", "SETLOU"),
+    "tagg":   ("Je chante mon nom et mes aïeux s'en souviennent : le sang des braves ne s'éteint pas !", "TAGG"),
+    "xas":    ("Tout ton lignage rougit de toi, et jusqu'aux enfants de ton village savent ta honte !", "XAS"),
+}
+
+PASSIFS = {
+    "ngor":    "NGOR ! L'honneur du Ceddo refuse de plier : mourir debout vaut mieux que reculer !",
+    "jambaar": "JÀMBAAR ! Le courage du lion guide ton bras.",
+    "degher":  "DËGËR ! Tes mains de forgeron ont connu pire : le coup glisse sur toi.",
+    "baraka":  "BARAKA ! La bénédiction du Très-Haut rend ton soin plus fort.",
+}
+
+# ── Techniques des boss : (parole ou narration, nom, description) ───────────────────────────────
+# parole=True : entre guillemets, dite par le boss ; False : narrée (les rabs ne parlent pas).
+TECHNIQUES = {
+    "dogal":    ("La Guilde a rendu sa sentence : ta vie s'arrête ici !", "Dogal", "La sentence", True),
+    "poson":    ("Cette lame boit le venin de la Guilde : il est déjà dans ta chair !", "Poson", "Le venin", True),
+    "aar":      ("Esprits de mes pères, couvrez-moi de votre ombre !", "Aar", "Le voile des ancêtres", True),
+    "tej":      ("Ce qui s'ouvre, je le referme : ta première force m'est interdite !", "Tëj", "Le sceau", True),
+    "ndepp":    ("Le fleuve se referme sur tes chevilles, monte le long de tes jambes, entre dans ta bouche…",
+                 "Ndëpp", "L'emprise du fleuve", False),
+    "lendem":   ("Une ombre te couvre les yeux, plus noire que la nuit sans lune.", "Lëndëm", "Les ténèbres", False),
+    "woote":    ("Un hurlement déchire la nuit : un loup surgit du taillis à son appel.", "Woote", "L'appel de la meute", False),
+    "feyu":     ("Demba se fait léger comme l'air : le prochain coup que tu lui porteras te sera rendu.",
+                 "Feyu", "L'esquive qui riposte", False),
+    "duma":     ("Le Loup-Garou s'écroule… puis se redresse en grondant : « DUMA DEE ! » (je ne mourrai pas)",
+                 "Duma dee", "Le refus de mourir", False),
+    "deret":    ("Que ton sang me réponde !", "Deret", "Malédiction du sang", True),
+    "tang_xol": ("Vous voulez ma colère ? Alors goûtez-la !", "Tàng-xol", "La rage", True),
+}
+
+# ── Annonces (un tour avant) : (ce qu'on voit, ce qu'on sent venir) ─────────────────────────────
+ANNONCES = {
+    "executeur_guilde": ("Malal lève sa lame, le regard fixé sur ta gorge… il prépare DOGAL.",
+                         "Celui qui chancelle ne se relèvera pas."),
+    "duel_demba":       ("Demba ralentit son souffle, ses pieds glissent sans bruit sur le sol… il prépare FEYU.",
+                         "Un coup mal placé te sera rendu."),
+    "gardien_coffre":   ("Maodo Ka embrasse son gris-gris, les perles se mettent à luire… il prépare AAR.",
+                         "Quelque chose se dresse entre vous."),
+    "rab_fleuve":       ("L'eau se tait. Plus un clapotis. Tu sens quelque chose te saisir les chevilles… Mbayang prépare NDËPP.",
+                         "Ton corps ne t'appartiendra bientôt plus."),
+    "loup_garou":       ("Le Loup-Garou lève le museau vers la lune : tout le taillis retient son souffle… il prépare WOOTE.",
+                         "Des yeux brillent dans l'ombre."),
+    "rab_bu_nuul":      ("Les ombres se tendent vers toi comme des mains… Rab bu Ñuul prépare LËNDËM.",
+                         "Tes membres se font lourds."),
+    "sokhna_diaw_boss": ("Sokhna Diaw lève lentement les mains, le sang pulse dans ses veines… elle prépare DERET.",
+                         "Elle ne vise pas ta chair, mais ton sang."),
+}
+
+# ── Gardien : le bouclier se brise (alternance, jamais deux fois la même d'affilée) ──────────────
+BOUCLIER_BRISE = [
+    "Mon sceau ! Tu oses déchirer ce que les anciens ont tissé !",
+    "Impossible… le voile des pères ne cède jamais !",
+    "Les ancêtres me tournent le dos…",
+    "Tu brises le voile, mais pas ma garde !",
+    "Encore ! Je le refermerai autant de fois qu'il faudra.",
+    "Le fer d'un impie… les pères sont en colère !",
+]
+
+# ── Sokhna rappelle Rab bu Ñuul (3 incantations en rotation) ────────────────────────────────────
+APPEL_RAB = [
+    "Ombre sans visage, toi qui dors dans la pierre et bois la lumière des vivants : éveille-toi ! Rab bu Ñuul… viens !",
+    "Par le sang de mes pères et la nuit qui m'obéit : Rab bu Ñuul, sors de ton sommeil et dévore-les !",
+    "Ce que le jour refuse, la nuit me le donne : Rab bu Ñuul, mon ombre, mon bouclier… viens !",
+]
+
+# ── Dialogues de combat ─────────────────────────────────────────────────────────────────────────
+# Un événement = liste de (qui, texte). qui = nom du locuteur ; None = narration.
+# Un événement peut être un dict de variantes : demba / marabouts / sans_nom / seul.
+DIALOGUES = {
+    "executeur_guilde": {
+        "debut":  [("Malal", "La Guilde a un nom pour chaque homme. Le tien vient d'être gravé sur ma lame.")],
+        "50":     [("Malal", "Tu te bats bien. Dommage : la Guilde paie pour des cadavres.")],
+        "releve": [("Malal", "Tu crois m'avoir fini ? La Guilde ne meurt pas.")],
+        "mort":   [("Malal", "…La Guilde… n'oublie jamais…")],
+    },
+    "duel_demba": {
+        "debut": [("Demba", "Pas d'arme, pas de témoin : toi, moi et notre honneur. Montre-moi ce que vaut un homme du Cayor !")],
+        "50":    [("Demba", "Tu as du cœur. Encore !")],
+    },
+    "gardien_coffre": {
+        "debut": [("Maodo Ka", "Le coffre ne s'ouvre qu'à celui que les ancêtres ont jugé. Tu n'es pas de ceux-là.")],
+        "50":    [("Maodo Ka", "Mes pères me protègent. Ton fer n'est qu'un souffle de vent !")],
+        "mort":  [("Maodo Ka", "Les pères… m'ont abandonné…")],
+    },
+    "rab_fleuve": {
+        "debut": [(None, "L'eau s'immobilise, noire comme un miroir. Quelque chose t'observe depuis le fond.")],
+        "50":    [(None, "Le fleuve gronde. Les rives tremblent.")],
+        "mort":  [(None, "L'eau se retire en un long soupir. Le fleuve retrouve son murmure.")],
+    },
+    "loup_garou": {
+        "debut": [(None, "Sous la lune, l'homme a disparu : il ne reste que la bête.")],
+        "50":    [(None, "Le loup halète, la gueule écumante, les yeux fous.")],
+        "mort":  [(None, "Le loup s'effondre. Sous la fourrure, un visage d'homme, enfin en paix.")],
+    },
+    "rab_bu_nuul": {
+        "mort":  [(None, "L'ombre se déchire en un cri muet.")],
+    },
+    "sokhna_diaw_boss": {
+        "debut": {
+            "demba": [("Demba", "Ce n'est pas la première fois que ton sang goûte à la terre du Cayor, Sokhna. Ce sera la dernière."),
+                      ("Sokhna", "Demba Watt… le chien des Ceddos, fidèle jusqu'à la tombe.")],
+            "marabouts": [("Sokhna", "Un marabout… Tu portes les versets du Très-Haut comme un bouclier de paille. "
+                                     "Ici, ces mots ne brûleront que ta langue !")],
+            "sans_nom": [("Sokhna", "Les Sans-nom… les oubliés, les sans-père, les sans-terre. Même eux se dressent contre moi ? "
+                                    "Alors le Cayor est plus malade que je le croyais.")],
+            "seul": [("Sokhna", "Seul devant Sokhna Diaw ? Le courage a un goût amer, étranger. Tu en connaîtras bientôt la fin.")],
+        },
+        "rab_mort": [("Sokhna", "Mon rab… Tu me le paieras !")],
+        "75":  [("Sokhna", "Tu saignes mon sol, et tu crois déjà tenir la victoire ?")],
+        "50":  [("Sokhna", "Les anciens m'avaient prévenue : le Cayor engendre des têtus. Voyons ton sang.")],
+        "25":  [("Sokhna", "Non… pas ici… pas devant ces gens !")],
+        "demba_tombe": [("Sokhna", "Voilà ton chien couché. Seras-tu le prochain ?"),
+                        ("Demba", "Je ne suis… pas fini. Ngor.")],
+        "mort": {
+            "demba": [("Sokhna", "Le Cayor… ne se laissera pas… tenir…"), ("Demba", "C'est fini, Sokhna.")],
+            "seul":  [("Sokhna", "Le Cayor… ne se laissera pas… tenir…")],
+        },
+    },
+}
+
+# ── Demba, allié ────────────────────────────────────────────────────────────────────────────────
+DEMBA = {
+    "jàpp":       "Demba saisit {cible} à bras-le-corps : il ne peut plus bouger. (Jàpp)",
+    "feyu":       "Demba glisse hors de portée, les poings prêts : le prochain coup, il le rendra. (Feyu)",
+    "feyu_riposte": "Demba esquive et riposte : {n} {deg} à {cible}. (Feyu)",
+    "bokk":       "Demba et toi frappez d'un seul élan : le coup de deux hommes s'abat sur {cible}. (Bokk)",
+    "du_la_laal": "« DU LA LAAL ! » Demba se jette entre {agresseur} et toi, et encaisse le coup.",
+    "frappe":     "Demba frappe {cible} : {n} {deg}.",
+    "soin_ok":    "Tu lui tends la potion. Demba la boit d'un trait : « Je te dois une vie, frère. »",
+    "soin_refus": "Demba : « Garde-la pour toi, frère. Je tiens encore. »",
+    "soin_quota": "Demba repousse ta main : « Tu m'as déjà soigné. Ménage tes forces. »",
+    "relever":    "Demba se redresse, essoufflé : « Ce n'est pas fini. »",
+}
+
+# ── Duel d'honneur avec Demba : la fin (Ngor) ──────────────────────────────────────────────────
+NGOR_VICTOIRE = ("Demba pose un genou, essuie sa lèvre et sourit : « Ce coup, je l'ai senti jusqu'aux ancêtres. "
+                 "Le duel est à toi, Ceddo. Ngor. »")
+NGOR_DEFAITE = "Demba baisse les poings : « Un Ceddo ne frappe pas un homme à terre. Relève-toi, on se mesurera encore. »"
+
+# ── Alioune parle de Mbayang (dialogue hors combat) ────────────────────────────────────────────
+ALIOUNE_MBAYANG = [
+    "On l'appelle Mbayang. Les anciens disent qu'elle était là avant le premier village. "
+    "Nous ne jetons jamais un filet sans lui laisser un peu de poisson sur la rive.",
+    "Ceux qui l'oublient la sentent, la nuit. Une main froide aux chevilles, et le fleuve qui monte… "
+    "Ceux-là ne reviennent pas toujours.",
+    "Si tu vas là-bas, ne lui tourne jamais le dos.",
+]
