@@ -253,11 +253,26 @@ def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None, cps=None):
                 time.sleep(delai)
         print(Style.RESET_ALL, flush=True)
 
+def vider_clavier():
+    """Jette les touches tapées pendant l'animation : elles ne doivent pas partir comme commande."""
+    try:
+        if os.name == "nt":
+            import msvcrt
+            while msvcrt.kbhit():
+                msvcrt.getwch()
+        else:
+            import sys, termios
+            termios.tcflush(sys.stdin, termios.TCIFLUSH)
+    except Exception:
+        pass
+
+
 def demander_commande(prompt="> ", garder_casse=False):
     if _interface:
         commande = _interface.obtenir_commande(prompt)
         return commande if garder_casse else commande.lower().strip()
     else:
+        vider_clavier()
         commande = input(f"{Fore.GREEN}{prompt}{Style.RESET_ALL}")
         return commande.strip() if garder_casse else commande.strip().lower()
 

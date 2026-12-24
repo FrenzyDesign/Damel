@@ -25,6 +25,8 @@ def liste_possible(personnage, zone_data):
     diff = getattr(personnage, "difficulte", "Guerrier")
     spawns = (zone_data or {}).get("ennemis_aleatoires", {})
     base = list(spawns.get(diff) or spawns.get(_cle_diff(diff)) or [])
+    if not temps.est_nuit(personnage):               # le Loup-Garou ne sort que la nuit
+        base = [(m, p) for m, p in base if m != "loup_garou"]
     hors_ville = personnage.zone_actuelle not in temps.VILLE
     if hors_ville and temps.est_nuit(personnage):
         hausse = 1.0 + HAUSSE_NUIT.get(diff, 0.5)

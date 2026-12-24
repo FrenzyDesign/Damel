@@ -106,7 +106,8 @@
     ],
     "butin": [
       "or_10"
-    ]
+    ],
+    "titre": "Le Maudit de la pleine lune"
   },
   "cultiste": {
     "nom": "Cultiste de Sokhna",
@@ -234,7 +235,8 @@
     ],
     "butin": [],
     "fuite_impossible": true,
-    "genre": "f"
+    "genre": "f",
+    "titre": "Sorcière du Cayor"
   },
   "duel_demba": {
     "nom": "Demba Watt",
@@ -249,7 +251,8 @@
     "maudit": 0,
     "immunites": [],
     "butin": [],
-    "duel": true
+    "duel": true,
+    "titre": "Duel d'honneur"
   },
   "bandit": {
     "nom": "Bandit de grand chemin",
@@ -328,7 +331,8 @@
     ],
     "butin": [],
     "fuite_impossible": true,
-    "compagnon": true
+    "compagnon": true,
+    "titre": "Ombre de Sokhna"
   },
   "loup_appele": {
     "nom": "Loup appelé",

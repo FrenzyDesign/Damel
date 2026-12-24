@@ -381,6 +381,16 @@ class InterfaceJeu:
         self._file.put(cmd)
 
     def obtenir_commande(self, prompt="> "):
+        while not self._file.empty():                # touches validées pendant l'animation : jetées
+            try:
+                self._file.get_nowait()
+            except Exception:
+                break
+        try:
+            self.root.after(0, lambda: self.saisie.delete(0, tk.END))
+        except Exception:
+            pass
+        self._skip = False
         self._attend = True
         try:
             self.root.after(0, self.saisie.focus_set)

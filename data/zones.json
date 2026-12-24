@@ -311,7 +311,7 @@
   },
   "hautes_terres": {
     "nom": "Hautes Terres",
-    "description": "Un plateau balayé par le vent. La végétation se raréfie. La nuit, des Rab errants attaquent sans prévenir. Sois prêt.",
+    "description": "Un plateau balayé par le vent. La végétation se raréfie. La nuit, des Rab errants attaquent sans prévenir, et l'on murmure que sous la lune, un homme-loup rôde. Sois prêt.",
     "sorties": {
       "sud": "foret_thies",
       "ouest": "bords_fleuve"

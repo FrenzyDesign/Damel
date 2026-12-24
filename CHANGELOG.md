@@ -1,3 +1,12 @@
+# Lot « Combats : mise en scène, noms, menu Objets »
+- **En-tête sur une ligne** (`⚔  MALAL  —  Exécuteur de la Guilde  —  Humain · 40 PV`) pour tous les combats ; seule **Sokhna Diaw** garde la bannière encadrée (titre « Sorcière du Cayor »). Titres : Loup-Garou « Le Maudit de la pleine lune », Demba « Duel d'honneur », Rab bu Ñuul « Ombre de Sokhna ».
+- **Statut** : toi en blanc, alliés en vert, ligne « contre » (rouge quand une technique est annoncée ou que Sokhna est enragée), ennemis en rouge ; `▲` = technique préparée, `◈` = voile ou protection ; « LE COMBAT CHANGE » à la rage de Sokhna, « FIN DU COMBAT ».
+- **Cartes-titres** : carte espacée puis ligne vide ; **Deret** passe au format carte (« Sang des vivants, sang des morts… »). « Sokhna Diaw » et « Demba Watt » devant leurs répliques.
+- **Le joueur réagit** (narration, jamais de réplique à sa place) : après une annonce, voile brisé, rage de Sokhna, chute de Demba, victoire d'un boss.
+- **Menu** : `1. Attaquer   2. …   3. …   4. Utiliser un objet   5. Fuir` sur une ligne ; **Utiliser un objet** liste les objets utilisables (numéros ou noms), avec « Tendre une potion à Demba » (quota affiché) et `0. Retour` (ne coûte pas le tour).
+- **Clavier** : les touches tapées pendant une animation sont jetées avant chaque saisie (console et fenêtre).
+- **Loup-Garou : la nuit seulement** (indice dans la description des Hautes Terres). **Jàpp** accordé (« elle ne peut plus bouger »). Bokk affiche ses dégâts.
+
 # Lot « Combats : paroles, techniques, noms, affichage »
 - **Noms** : Rab du Fleuve = **Mbayang** (féminin), Exécuteur = **Malal**, Gardien = **Maodo Ka** (champ `titre` affiché à l'ouverture ; champ `genre` pour les accords : « paralysée », « affaiblie »…).
 - **Capacités de classe** : textes réécrits (Dagg, Rey, Simb, Khirou, Door, Weñ) ; Marabout / Borom Xam-Xam / Griot **récitent une incantation** (« … » — NOM !). Plancher de dégâts (≥ moitié du dé) pour Dagg, Rey, Gaañ, Mbott, Simb. **Xas** : un humain humilié passe son tour et frappe moins fort 2 tours ; rab/esprit : 3 dégâts + affaibli 2 tours.

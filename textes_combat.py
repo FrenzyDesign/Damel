@@ -54,7 +54,8 @@ TECHNIQUES = {
                  "Feyu", "L'esquive qui riposte", False),
     "duma":     ("Le Loup-Garou s'écroule… puis se redresse en grondant : « DUMA DEE ! » (je ne mourrai pas)",
                  "Duma dee", "Le refus de mourir", False),
-    "deret":    ("Que ton sang me réponde !", "Deret", "Malédiction du sang", True),
+    "deret":    ("Sang des vivants, sang des morts, entends ma voix : tourne-toi contre celui qui te porte !",
+                 "Deret", "Malédiction du sang", True),
     "tang_xol": ("Vous voulez ma colère ? Alors goûtez-la !", "Tàng-xol", "La rage", True),
 }
 
@@ -104,8 +105,8 @@ DIALOGUES = {
         "mort":   [("Malal", "…La Guilde… n'oublie jamais…")],
     },
     "duel_demba": {
-        "debut": [("Demba", "Pas d'arme, pas de témoin : toi, moi et notre honneur. Montre-moi ce que vaut un homme du Cayor !")],
-        "50":    [("Demba", "Tu as du cœur. Encore !")],
+        "debut": [("Demba Watt", "Pas d'arme, pas de témoin : toi, moi et notre honneur. Montre-moi ce que vaut un homme du Cayor !")],
+        "50":    [("Demba Watt", "Tu as du cœur. Encore !")],
     },
     "gardien_coffre": {
         "debut": [("Maodo Ka", "Le coffre ne s'ouvre qu'à celui que les ancêtres ont jugé. Tu n'es pas de ceux-là.")],
@@ -127,33 +128,33 @@ DIALOGUES = {
     },
     "sokhna_diaw_boss": {
         "debut": {
-            "demba": [("Demba", "Ce n'est pas la première fois que ton sang goûte à la terre du Cayor, Sokhna. Ce sera la dernière."),
-                      ("Sokhna", "Demba Watt… le chien des Ceddos, fidèle jusqu'à la tombe.")],
-            "marabouts": [("Sokhna", "Un marabout… Tu portes les versets du Très-Haut comme un bouclier de paille. "
+            "demba": [("Demba Watt", "Ce n'est pas la première fois que ton sang goûte à la terre du Cayor, Sokhna. Ce sera la dernière."),
+                      ("Sokhna Diaw", "Demba Watt… le chien des Ceddos, fidèle jusqu'à la tombe.")],
+            "marabouts": [("Sokhna Diaw", "Un marabout… Tu portes les versets du Très-Haut comme un bouclier de paille. "
                                      "Ici, ces mots ne brûleront que ta langue !")],
-            "sans_nom": [("Sokhna", "Les Sans-nom… les oubliés, les sans-père, les sans-terre. Même eux se dressent contre moi ? "
+            "sans_nom": [("Sokhna Diaw", "Les Sans-nom… les oubliés, les sans-père, les sans-terre. Même eux se dressent contre moi ? "
                                     "Alors le Cayor est plus malade que je le croyais.")],
-            "seul": [("Sokhna", "Seul devant Sokhna Diaw ? Le courage a un goût amer, étranger. Tu en connaîtras bientôt la fin.")],
+            "seul": [("Sokhna Diaw", "Seul devant Sokhna Diaw ? Le courage a un goût amer, étranger. Tu en connaîtras bientôt la fin.")],
         },
-        "rab_mort": [("Sokhna", "Mon rab… Tu me le paieras !")],
-        "75":  [("Sokhna", "Tu saignes mon sol, et tu crois déjà tenir la victoire ?")],
-        "50":  [("Sokhna", "Les anciens m'avaient prévenue : le Cayor engendre des têtus. Voyons ton sang.")],
-        "25":  [("Sokhna", "Non… pas ici… pas devant ces gens !")],
-        "demba_tombe": [("Sokhna", "Voilà ton chien couché. Seras-tu le prochain ?"),
-                        ("Demba", "Je ne suis… pas fini. Ngor.")],
+        "rab_mort": [("Sokhna Diaw", "Mon rab… Tu me le paieras !")],
+        "75":  [("Sokhna Diaw", "Tu saignes mon sol, et tu crois déjà tenir la victoire ?")],
+        "50":  [("Sokhna Diaw", "Les anciens m'avaient prévenue : le Cayor engendre des têtus. Voyons ton sang.")],
+        "25":  [("Sokhna Diaw", "Non… pas ici… pas devant ces gens !")],
+        "demba_tombe": [("Sokhna Diaw", "Voilà ton chien couché. Seras-tu le prochain ?"),
+                        ("Demba Watt", "Je ne suis… pas fini. Ngor.")],
         "mort": {
-            "demba": [("Sokhna", "Le Cayor… ne se laissera pas… tenir…"), ("Demba", "C'est fini, Sokhna.")],
-            "seul":  [("Sokhna", "Le Cayor… ne se laissera pas… tenir…")],
+            "demba": [("Sokhna Diaw", "Le Cayor… ne se laissera pas… tenir…"), ("Demba Watt", "C'est fini, Sokhna.")],
+            "seul":  [("Sokhna Diaw", "Le Cayor… ne se laissera pas… tenir…")],
         },
     },
 }
 
 # ── Demba, allié ────────────────────────────────────────────────────────────────────────────────
 DEMBA = {
-    "jàpp":       "Demba saisit {cible} à bras-le-corps : il ne peut plus bouger. (Jàpp)",
+    "jàpp":       "Demba saisit {cible} à bras-le-corps : {pron} ne peut plus bouger. (Jàpp)",
     "feyu":       "Demba glisse hors de portée, les poings prêts : le prochain coup, il le rendra. (Feyu)",
     "feyu_riposte": "Demba esquive et riposte : {n} {deg} à {cible}. (Feyu)",
-    "bokk":       "Demba et toi frappez d'un seul élan : le coup de deux hommes s'abat sur {cible}. (Bokk)",
+    "bokk":       "Demba et toi frappez d'un seul élan : le coup de deux hommes s'abat sur {cible} : {n} {deg}. (Bokk)",
     "du_la_laal": "« DU LA LAAL ! » Demba se jette entre {agresseur} et toi, et encaisse le coup.",
     "frappe":     "Demba frappe {cible} : {n} {deg}.",
     "soin_ok":    "Tu lui tends la potion. Demba la boit d'un trait : « Je te dois une vie, frère. »",
@@ -175,3 +176,17 @@ ALIOUNE_MBAYANG = [
     "Ceux-là ne reviennent pas toujours.",
     "Si tu vas là-bas, ne lui tourne jamais le dos.",
 ]
+
+
+# ── Le joueur réagit (narration à la 2e personne, jamais de réplique à sa place) ───────────────
+REACTION_ANNONCE = "Tu serres ton arme : quelque chose va s'abattre sur toi."
+REACTION_VOILE = "Le voile se déchire sous ton coup : la voie est ouverte."
+REACTION_RAGE = "Un frisson te traverse : ce qui se tient devant toi n'est plus tout à fait humain."
+REACTION_DEMBA_TOMBE = "Tu vois Demba s'effondrer : il ne faut pas rester seul."
+REACTION_VICTOIRE = "Tu reprends ton souffle. Le silence retombe."
+REACTION_VICTOIRE_SOKHNA = "Tu reprends ton souffle. Le silence retombe sur le sanctuaire."
+EFFET_DERET = "Ton propre sang se retourne contre toi."
+
+# Technique préparée par chaque boss (affichée dans la barre de l'ennemi)
+PREPARE = {"executeur_guilde": "DOGAL", "duel_demba": "FEYU", "gardien_coffre": "AAR", "rab_fleuve": "NDËPP",
+           "loup_garou": "WOOTE", "rab_bu_nuul": "LËNDËM", "sokhna_diaw_boss": "DERET"}
