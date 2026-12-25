@@ -786,6 +786,7 @@ def jet_moral(monstre):
         return False                      # les boss se battent jusqu'au bout (seul Demba, en duel, s'incline)
     if monstre["pv"] <= monstre["pv_max"] * 0.25:
         if random.randint(1, 20) < 8:
+            monstre["_capitule"] = True               # il part : pas de bruit de chute à la victoire
             if monstre.get("type") == "humain":
                 bruitage("fuite")                                     # il jette l'arme et détale
                 afficher_lent(f"\n  {monstre['nom']} capitule !", Fore.YELLOW, delai=0.025)
@@ -908,7 +909,9 @@ VOIX_LOCUTEUR = {"Malal": "voix_malal_hmm", "Maodo Ka": "voix_maodo_souffle", "D
                  "Sokhna Diaw": "voix_sokhna_rire", "Mbayang": "voix_rab", "Rab bu Ñuul": "voix_rab"}
 
 
-VOIX_EVENEMENT = {("sokhna_diaw_boss", "25"): "voix_sokhna_colere"}   # réplique de colère : son dédié
+VOIX_EVENEMENT = {("sokhna_diaw_boss", "25"): "voix_sokhna_colere",       # « Non… pas ici… »
+                  ("sokhna_diaw_boss", "rab_mort"): "voix_sokhna_colere",  # « Mon rab… Tu me le paieras ! »
+                  ("sokhna_diaw_boss", "mort"): "detresse_sokhna"}         # dernières paroles : son de sa défaite
 
 
 def _parole(qui, texte, couleur=Fore.RED, voix=True, son=None):
@@ -1449,7 +1452,10 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             a["tour"] += 1
             rab = [e for e in _vivants(ennemis) if e.get("cle") == "rab_bu_nuul"]
             cible = rab[0] if rab else _vivants(ennemis)[0]        # le Rab d'abord : il protège Sokhna de moitié
-            if a["tour"] % 2 == 0:                                   # tours pairs : coup ordinaire
+            _i = a["n_tech"]
+            _prochaine = TECHNIQUES_DEMBA[_i] if _i < len(TECHNIQUES_DEMBA) else ROTATION_DEMBA[(_i - len(TECHNIQUES_DEMBA)) % len(ROTATION_DEMBA)]
+            bokk_reporte = _prochaine == "Bokk" and cible.get("type") != "sokhna"   # Bokk : seulement sur Sokhna elle-même
+            if a["tour"] % 2 == 0 or bokk_reporte:                   # tours pairs : coup ordinaire
                 n = random.randint(6, 8)
                 _sep()
                 bruitage("coup_poing")
@@ -1793,8 +1799,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     afficher_message("", Fore.WHITE)
     if resultat == "victoire":
         arreter_musique()
-        if son_fin:
-            bruitage(son_fin)
+        if son_fin and not monstre.get("_capitule") and cle_monstre != "sokhna_diaw_boss":
+            bruitage(son_fin)                      # (Sokhna : son joué avec ses dernières paroles)
             pause(0.5)
         if monstre["pv"] <= 0:
             _dialogue("mort")                      # dernières paroles, avant la victoire
