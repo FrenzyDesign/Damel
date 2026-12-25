@@ -126,7 +126,7 @@ def apres_dialogue(cle_pnj, personnage, monde, inventaire, journal, gq, gpnj):
         afficher_message("", Fore.WHITE)
         afficher_lent("  Tu lui tends le bracelet de cauris. Ses doigts tremblent.", Fore.WHITE, delai=0.03)
         afficher_lent("  Ndéye Fatou : « Mon père me l'avait noué au poignet le jour de mes sept ans… Tiens. »", Fore.CYAN, delai=0.03)
-        afficher_lent("  Elle dénoue son foulard, le glisse dans ta main : un foulard indigo, encore tiède.", Fore.WHITE, delai=0.03)
+        afficher_lent("  Elle dénoue son foulard indigo et le glisse dans ta main : « Garde-le. Là où il y a ce tissu, tu as un abri chez moi. »", Fore.WHITE, delai=0.03)
         inventaire.ajouter("foulard_ndeye")
         if n.relation != "Allié":
             n.ameliorer_relation()
@@ -145,7 +145,7 @@ def apres_dialogue(cle_pnj, personnage, monde, inventaire, journal, gq, gpnj):
         h["s2"] = True
         afficher_message("", Fore.WHITE)
         afficher_lent("  La nuit est tombée sur le palais. Ndéye Fatou verse l'ataya, trois fois, comme le veut la coutume.", Fore.WHITE, delai=0.03)
-        afficher_lent("  Ndéye Fatou : « Le premier verre est amer comme la vie, le deuxième doux comme l'amour, le troisième léger comme la mort. »", Fore.CYAN, delai=0.03)
+        afficher_lent("  Ndéye Fatou : « Le premier verre est amer comme la vie, le deuxième doux comme l'amitié, le troisième léger comme la mort. »", Fore.CYAN, delai=0.03)
         afficher_lent("  Elle parle de son père, qui la voyait en secret par le couloir des cuisines, et du clan Diaw dont on a pris la terre.", Fore.WHITE, delai=0.03)
         afficher_lent("  « Je ne veux pas le trône par vengeance. Je le veux pour qu'on cesse de se cacher. »", Fore.CYAN, delai=0.03)
         for k, v in (("fatigue", 25), ("soif", 30)):
@@ -223,8 +223,18 @@ def verifier_evenements(personnage, monde, inventaire, journal, gq, gpnj):
 # ══════════════════════════════════════════════════════════════════════════
 #  LE MARIAGE (fin 7)
 # ══════════════════════════════════════════════════════════════════════════
-def conditions_mariage(personnage, gpnj):
+def _lien_ndeye(personnage, gpnj):
     h = H(personnage)
     n = gpnj.pnj.get("ndeye_fatou")
-    return bool(getattr(personnage, "genre", "") == "Homme" and getattr(personnage, "faction", None) == "sans_nom" and n is not None and n.relation == "Allié"
+    return bool(getattr(personnage, "faction", None) == "sans_nom" and n is not None and n.relation == "Allié"
                 and h.get("sauvetage") and not h.get("blessee") and nb_rapprochements(personnage) >= 3)
+
+
+def conditions_mariage(personnage, gpnj):
+    """Fin 7 du héros : Le Damel et la Linguère."""
+    return getattr(personnage, "genre", "") != "Femme" and _lien_ndeye(personnage, gpnj)
+
+
+def conditions_garde(personnage, gpnj):
+    """Fin 7 de l'héroïne : La Garde de la Linguère (même lien avec Ndéye Fatou, sans romance)."""
+    return getattr(personnage, "genre", "") == "Femme" and _lien_ndeye(personnage, gpnj)

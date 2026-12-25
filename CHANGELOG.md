@@ -96,6 +96,13 @@
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
 
+## Lot « Une fin 7 pour chaque genre »
+- Fin 7 du héros : « Le Damel et la Linguère » (inchangée, réservée aux hommes). Fin 7 de l'héroïne : **« La Garde de la Linguère »** (même lien avec Ndéye Fatou, sans romance : serment de sœurs d'armes, tu deviens générale de sa garde). Chacun voit 7 fins sur 7.
+- Chaîne de Ndéye neutre pour tous : foulard offert comme gage d'abri, ataya « doux comme l'amitié ».
+- Les 6 premières fins et leurs épilogues sont féminisés pour une héroïne (guerrière, protectrice, Gardienne, acclamée, nommée…).
+- Écran « Fins découvertes » : deux colonnes avec ✔/✘, message « À savoir » sur la fin 7, menu « Et maintenant, que fais-tu ? » détaillé et invite « Tape ce que tu veux faire ». Les fins vues restent dans `fins.json` (jamais dans `sauvegarde.json`).
+- Banc : nouvelle entrée « Fin 7 · La Garde de la Linguère » (FEMME).
+
 ## Lot « Les fins, plus longues et plus cruelles (ou plus douces) »
 - Nouveau `textes_fins.py` : chaque fin a maintenant une scène de dialogues et de narration dans la grotte (avant le titre), puis un long épilogue. Sokhna ouvre la scène par une réplique propre à ta voie (Ceddos, Marabouts, Sans-nom, sans camp, pacte).
 - Demande en mariage jouée en scène (narration + dialogue), réservée au personnage masculin.

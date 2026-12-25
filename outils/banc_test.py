@@ -766,7 +766,8 @@ FINS_TEST = [
     ("pacte", "Fin 4 · Pacte (trois refus, Ibou libéré)", dict(faction=None, lame=False, refus=True, ibou=True)),
     ("seul", "Fin 5 · Damel seul (voie libre + Lame, tu gardes la lettre)", dict(faction=None, lame=True, refus=True, ibou=False)),
     ("mains_vides", "Fin 6 · Mains vides (Lame, la lettre est chez Ndéye)", dict(faction=None, lame=True, refus=True, ibou=True, lettre="ndeye")),
-    ("mariage", "Fin 7 · Le Damel et la Linguère (Sans-nom, Ndéye Alliée, sauvetage fait)", dict(faction="sans_nom", lame=False, refus=False, ibou=False, mariage=True)),
+    ("mariage", "Fin 7 · Le Damel et la Linguère (HOMME : Sans-nom, Ndéye Alliée, sauvetage fait)", dict(faction="sans_nom", lame=False, refus=False, ibou=False, mariage=True, genre="Homme")),
+    ("garde", "Fin 7 · La Garde de la Linguère (FEMME : Sans-nom, Ndéye Alliée, sauvetage fait)", dict(faction="sans_nom", lame=False, refus=False, ibou=False, mariage=True, genre="Femme")),
     ("sceller_refus", "Sceau refusé · Sokhna attaque (sans la Lame)", dict(faction=None, lame=False, refus=True, ibou=False)),
 ]
 
@@ -802,6 +803,8 @@ def menu_fin_test(mem):
         p, ctx = nouvel_etat(sc, zone="sanctuaire_sokhna")
         musique_sanctuaire()                     # comme en jeu : la musique du sanctuaire dès l'arrivée
         monde, inv, j, gq, gpnj = ctx
+        if cfg.get("genre"):
+            p.genre = cfg["genre"]
         p.acte = 3
         p.faction = cfg["faction"]
         tous = {"ceddos", "marabouts", "sans_nom"}

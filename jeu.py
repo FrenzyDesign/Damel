@@ -330,6 +330,11 @@ FINS = {
         "  Sans camp pour te porter, le conseil te désigne Damel — quelques jours. Puis Ndéye Fatou paraît, la lettre scellée du Damel à la main : la volonté du roi mort, noir sur blanc. Le conseil se retourne ; la garde, lasse, ne bouge pas.",
         "  Tu es dépouillé du titre avant d'avoir porté la couronne. Tu quittes Mbacké avant l'aube, avec ta victoire — et rien dedans.",
         "  Une victoire sans preuve se laisse reprendre par la première main qui ouvre la bonne porte."]),
+    "garde": (7, "LA GARDE DE LA LINGUÈRE", [
+        "  Sokhna Diaw baisse les mains devant la lettre et les gris-gris rendus. Le Rab se retire ; la grotte redevient pierre et silence.",
+        "  Ndéye Fatou lit la lettre devant le conseil, puis te cherche du regard. Tu offres ton épée ; elle t'offre un serment de sœur : générale de sa garde.",
+        "  Le Cayor a une Linguère et une générale. Le conseil, qui ne peut contester la lettre, s'incline.",
+        "  La paix est fragile ; elle tient à deux. Le Cayor respire. Il ne dort pas."]),
     "mariage": (7, "LE DAMEL ET LA LINGUÈRE", [
         "  Sokhna Diaw baisse les mains devant la lettre et les gris-gris rendus. Le Rab se retire ; la grotte redevient pierre et silence.",
         "  Ndéye Fatou lit la lettre devant le conseil, puis te cherche du regard. Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard qu'elle t'a noué dans la main, la ruelle où tu n'as pas hésité.",
@@ -376,6 +381,10 @@ def _enregistrer_fin(cle):
     return vues
 
 
+_GENRE_FIN = {"soldat": ("soldat", "guerrière"), "protecteur": ("protecteur", "protectrice"),
+              "Gardien": ("Gardien", "Gardienne"), "le_seul": ("le seul", "la seule")}
+
+
 def _jouer_texte_fin(items, personnage, pause_n=0.55):
     """Joue une scène de fin (voir textes_fins.py) : narration, dialogues, pauses ; les conditions filtrent."""
     drapeaux = getattr(personnage, "_flags_fin", set())
@@ -383,7 +392,10 @@ def _jouer_texte_fin(items, personnage, pause_n=0.55):
     nom = getattr(personnage, "nom", "")
 
     def fmt(t):
-        return t.replace("{nom}", nom).replace("{e}", "e" if femme else "")
+        t = t.replace("{nom}", nom).replace("{e}", "e" if femme else "")
+        for cle, (h, f) in _GENRE_FIN.items():
+            t = t.replace("{" + cle + "}", f if femme else h)
+        return t
 
     for it in items:
         if len(it) > 3 or (it[0] != "d" and len(it) > 2):
@@ -476,27 +488,45 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
     pause(0.8)
     vues = _enregistrer_fin(cle_fin)
+    _afficher_fins_decouvertes(vues, personnage)
+
+
+def _fins_du_personnage(personnage):
+    """Les 7 fins visibles pour ce personnage : les 6 communes + la fin 7 de son genre."""
+    exclue = "mariage" if getattr(personnage, "genre", "") == "Femme" else "garde"
+    return sorted(((k, v) for k, v in FINS.items() if k != exclue), key=lambda kv: kv[1][0])
+
+
+def _afficher_fins_decouvertes(vues, personnage):
+    rang = _fins_du_personnage(personnage)
+    nb = sum(1 for k, _ in rang if k in vues)
     afficher_separateur()
-    afficher_message(f"  FINS DÉCOUVERTES : {len([c for c in FINS if c in vues])} sur {NB_FINS}", Fore.CYAN)
-    moitie = (len(FINS) + 1) // 2
-    rang = sorted(FINS.items(), key=lambda kv: kv[1][0])
+    afficher_message(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN)
+    afficher_message("", Fore.WHITE, mode="instant")
+    moitie = (len(rang) + 1) // 2
+
+    def cellule(kv):
+        k, (num, titre, _) = kv
+        return f"{'✔' if k in vues else '✘'} {num}. {titre if k in vues else '???'}"
+
     for i in range(moitie):
-        g = rang[i]
-        gauche = f"{g[1][0]}. {g[1][1] if g[0] in vues else '???'}"
-        droite = ""
-        if i + moitie < len(rang):
-            d = rang[i + moitie]
-            droite = f"{d[1][0]}. {d[1][1] if d[0] in vues else '???'}"
-        afficher_message(f"    {gauche:<34}{droite}", Fore.CYAN, mode="instant")
+        gauche = cellule(rang[i])
+        droite = cellule(rang[i + moitie]) if i + moitie < len(rang) else ""
+        afficher_message(f"    {gauche:<38}{droite}", Fore.CYAN, mode="instant")
     afficher_message("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, mode="instant")
-    afficher_message("", Fore.WHITE)
+    afficher_message("", Fore.WHITE, mode="instant")
+    afficher_message("    ✘ = pas encore découverte", Fore.WHITE, mode="instant")
+    afficher_message("", Fore.WHITE, mode="instant")
+    afficher_message("  ✦ À savoir : les fins 1 à 6 sont les mêmes pour tous les joueurs.", Fore.YELLOW, mode="instant")
+    afficher_message("    La fin 7 dépend de ton personnage : un homme et une femme", Fore.YELLOW, mode="instant")
+    afficher_message("    n'ont pas la même. Elle ne se débloque que sous certaines conditions.", Fore.YELLOW, mode="instant")
     afficher_separateur()
     afficher_message("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW, mode="instant")
-    afficher_message("", Fore.WHITE)
+    afficher_message("", Fore.WHITE, mode="instant")
     afficher_message("    recommencer   Une nouvelle aventure. Tes fins découvertes sont conservées.", Fore.GREEN, mode="instant")
     afficher_message("    charger       Reprendre une partie sauvegardée.", Fore.GREEN, mode="instant")
     afficher_message("    quitter       Fermer le jeu.", Fore.GREEN, mode="instant")
-    afficher_message("", Fore.WHITE)
+    afficher_message("", Fore.WHITE, mode="instant")
     afficher_message("  Tu peux aussi continuer d'explorer le Cayor.", Fore.WHITE, mode="instant")
     afficher_message("  ➜ Tape ce que tu veux faire : recommencer, charger ou quitter.", Fore.YELLOW, mode="instant")
     afficher_separateur()
@@ -635,6 +665,14 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
                     _terminer_aventure(personnage, monde, "mariage", scene="mariage_demande")
                     return
                 afficher_lent("  Tu te tais. Elle te regarde un instant de plus, puis détourne les yeux, et la lettre redevient ce qu'elle est : un papier.", Fore.WHITE, 0.03)
+            if ndeye.conditions_garde(personnage, gpnj):
+                afficher_message("", Fore.WHITE)
+                afficher_lent("  Ndéye Fatou te regarde, la lettre entre les mains. Autour de vous, personne ne respire.", Fore.WHITE, 0.03)
+                afficher_lent("  Offrir ton épée à Ndéye Fatou et jurer le serment de sœurs d'armes ? (O/N)", Fore.YELLOW, 0.03)
+                if demander_commande().strip().lower() in ("o", "oui"):
+                    _terminer_aventure(personnage, monde, "garde", scene="garde_serment")
+                    return
+                afficher_lent("  Tu gardes ton épée au fourreau. Elle te regarde un instant de plus, puis hoche la tête : elle n'insistera pas.", Fore.WHITE, 0.03)
             _terminer_aventure(personnage, monde, "sans_nom", scene="reconciliation_fin")
             return
 

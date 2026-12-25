@@ -5,6 +5,7 @@ Un élément est :
     ("d", qui, texte)           dialogue (qui : « Sokhna Diaw », « Thierno Kounta »…)
     ("p", texte)                pause dramatique (ligne vide + texte court), facultatif
 Un 3e champ optionnel est une CONDITION : elle doit être dans l'ensemble de drapeaux de la partie.
+Placeholders genrés : {soldat} {protecteur} {Gardien} {le_seul}.
 Drapeaux : combat, sans_combat, femme, homme, samba, ibou, ndeye_allie, lettre_ndeye.
 Dans les textes : {nom} = nom du personnage, {e} = « e » si le personnage est une femme.
 """
@@ -25,7 +26,7 @@ OUVERTURE = {
               "Elle renifle l'air comme un chien de chasse."),
         ("d", "Sokhna Diaw", "Je sens la poussière des Ceddos sur tes épaules et le fer de Demba Watt dans ton ombre. "
                              "Il t'envoie finir ce que son roi n'a jamais osé commencer ?"),
-        ("d", "Sokhna Diaw", "Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, soldat ?"),
+        ("d", "Sokhna Diaw", "Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, {soldat} ?"),
     ],
     "marabouts": [
         ("n", "Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. "
@@ -158,7 +159,7 @@ SCENES["reconciliation_negocie"] = [   # Sans-nom : première partie, avant la d
 
 SCENES["mariage_demande"] = [        # après la demande : réponse de Ndéye
     ("n", "Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. "
-          "Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard qu'elle t'a noué dans la main, "
+          "Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard qu'elle t'a glissé dans la main, "
           "la ruelle où tu n'as pas hésité."),
     ("d", "{nom}", "Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. Mais je ne veux pas être ailleurs que là où tu es. "
                    "Veux-tu de moi ?"),
@@ -167,6 +168,22 @@ SCENES["mariage_demande"] = [        # après la demande : réponse de Ndéye
     ("n", "Quelqu'un parmi les gardes rit, étouffé, et le rire se propage, soulagé, jusqu'au fond de la grotte. "
           "Même Sokhna Diaw, à genoux, esquisse un sourire, le premier depuis vingt ans."),
     ("d", "Sokhna Diaw", "Vous avez de la chance. Moi, j'ai perdu quelqu'un avant de le lui dire."),
+]
+
+SCENES["garde_serment"] = [          # fin 7 de l'héroïne : le serment de sœurs d'armes
+    ("n", "Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. "
+          "Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard indigo qu'elle t'a glissé dans la main, "
+          "la ruelle où tu n'as pas hésité."),
+    ("d", "{nom}", "Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. "
+                   "Prends mon épée."),
+    ("n", "Un silence. Elle regarde la lettre, le conseil, la grotte, toi. Puis elle tire de sa ceinture un petit couteau de cérémonie, "
+          "s'entaille la paume, et te tend la lame."),
+    ("d", "Ndéye Fatou", "Ma mère n'a pas eu de sœur. Mon père n'a pas eu d'armée à lui. Je ne veux pas régner entre des courtisans."),
+    ("d", "Ndéye Fatou", "Je te nomme générale de la garde de la Linguère. Si quelqu'un lève la main sur toi, c'est sur moi qu'il la lève."),
+    ("n", "Tu prends la lame, tu t'entailles la paume à ton tour, et vos mains se referment, serrées, sur le foulard indigo. "
+          "Quelqu'un parmi les gardes frappe le sol de sa lance, puis un autre, puis tous : le bruit roule jusqu'au fond de la grotte."),
+    ("d", "Demba Watt", "Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi."),
+    ("d", "Sokhna Diaw", "Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne."),
 ]
 
 SCENES["reconciliation_fin"] = [     # Sans-nom sans mariage
@@ -216,7 +233,7 @@ EPILOGUES["ceddos"] = [
     ("d", "Thierno Kounta", "Tu as choisi la lance, {nom}. Sache que la lance se retourne toujours contre celui qui la tend. Nous attendrons.", "combat"),
     ("n", "On te nomme capitaine du Damel. Les griots chantent ton nom ; les enfants rejouent la bataille de la grotte avec des bâtons. "
           "Chaque soir, on t'invite à la table des chefs, et chaque soir tu cherches, parmi les convives, un visage qui n'y est pas."),
-    ("d", "Demba Watt", "Le Cayor est fort. Il est craint. C'est le prix de la paix, soldat : on ne la fabrique pas avec des mots."),
+    ("d", "Demba Watt", "Le Cayor est fort. Il est craint. C'est le prix de la paix, {soldat} : on ne la fabrique pas avec des mots."),
     ("n", "Dans les mosquées, on murmure déjà la guerre qui viendra. Dans la nuit, quelque part, un tambour de griot cesse de jouer."),
 ]
 
@@ -230,9 +247,9 @@ EPILOGUES["marabouts"] = [
     ("d", "Thierno Kounta", "La lignée des Damel s'arrête ici. Elle s'est bâtie sur un mensonge, et ce mensonge a tué un roi. "
                             "Le Cayor sera conduit par la loi du Livre, et je le conduirai."),
     ("n", "Personne ne proteste. La peur de l'invisible a laissé les gens las, prêts à obéir à qui promet que cela ne recommencera pas. "
-          "Tu reçois la charge de protecteur de l'ordre : ta lame sert désormais la sentence des sages."),
+          "Tu reçois la charge de {protecteur} de l'ordre : ta lame sert désormais la sentence des sages."),
     ("n", "À la porte de la place, Demba Watt, les poings serrés, a tout vu. Ses Ceddos sont derrière lui, tendus comme des cordes."),
-    ("d", "Demba Watt", "Un roi sans couronne, un marabout sans partage… Le Cayor n'est pas fait pour s'agenouiller. Je ne t'en veux pas, soldat. "
+    ("d", "Demba Watt", "Un roi sans couronne, un marabout sans partage… Le Cayor n'est pas fait pour s'agenouiller. Je ne t'en veux pas, {soldat}. "
                         "Mais un jour, je reviendrai."),
     ("d", "Ndéye Fatou", "Il l'a prise en pitié, lui, la meurtrière de mon père. Et moi ? Il ne m'a même pas regardée. "
                          "Ils ont fait un tribunal de mon deuil.", "sans_combat"),
@@ -267,7 +284,7 @@ EPILOGUES["pacte"] = [
           "marchant vers l'est. Elle ne se retourne pas. Dans sa main, un seul cauri."),
     ("n", "Les récoltes sont abondantes cette année-là, et la suivante. Les puits ne tarissent pas. Les fièvres reculent. "
           "Nul ne sait pourquoi le Cayor prospère, et Ndéye Fatou garde le secret comme on garde une dette."),
-    ("n", "Tu es nommé{e} Gardien du pacte. Tu ne quitteras plus jamais le Cayor : à chaque fois que tu franchis la frontière, "
+    ("n", "Tu es nommé{e} {Gardien} du pacte. Tu ne quitteras plus jamais le Cayor : à chaque fois que tu franchis la frontière, "
           "une soif étrange te prend la gorge, et tu rentres. Les Rab sont ton serment — et tu es le leur."),
     ("d", "Voix des Rab", "Nous ne t'avons pas pris. Nous t'avons reconnu."),
     ("p", "Le Cayor prospère. Quelque part, une terre se tait, et personne ne demande pourquoi."),
@@ -277,15 +294,15 @@ EPILOGUES["seul"] = [
     ("n", "Le conseil se réunit dans la nuit, à la hâte, comme on réunit des hommes autour d'un cadavre. Personne ne veut décider, "
           "et quelqu'un doit le faire. Les regards se tournent vers toi."),
     ("d", "Conseil de Mbacké", "C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. "
-                               "Tu es le seul à qui personne ne peut rien reprocher."),
-    ("n", "Tu gardes la lettre scellée du Damel ; sans preuve, Ndéye Fatou ne peut rien contre toi. Tu es acclamé Damel."),
+                               "Tu es {le_seul} à qui personne ne peut rien reprocher."),
+    ("n", "Tu gardes la lettre scellée du Damel ; sans preuve, Ndéye Fatou ne peut rien contre toi. Tu es acclamé{e} Damel."),
     ("n", "La nuit même, tu dors mal. Tu changes de chambre trois fois avant l'aube. Un Damel seul n'a ni armée, ni clergé, ni réseau, "
           "et chaque ombre, dans les couloirs, ressemble à une main qui cherche ta gorge."),
     ("d", "Ndéye Fatou", "Tu as gardé la lettre. Je sais ce qu'elle dit, {nom}. Je sais ce qu'il aurait voulu. Tu m'as volé mon père une seconde fois.", "combat"),
     ("d", "Ndéye Fatou", "Tu aurais pu me parler. Tu as préféré la lame. Je ne l'oublierai pas.", "combat"),
     ("n", "Ndéye Fatou, tenue à l'écart, devient ton ennemie. Elle ne lève pas d'armée : elle écrit, elle parle, elle attend. Mbacké l'écoute.", "sans_combat"),
     ("n", "Samba Laobé a quitté la ville à l'aube. Sa maison est fermée, son tambour parti avec lui. Aucun griot ne chante plus ton nom : "
-          "on ne chante pas un homme que personne ne suit.", "samba"),
+          "on ne chante pas quelqu'un que personne ne suit.", "samba"),
     ("n", "Le Rab que tu as réduit au silence n'a pas pardonné. Chaque nuit, tu l'entends gratter sous le sol de ta chambre, "
           "faible, patient. Tu dors avec ton arme à portée de la main."),
     ("d", "{nom}", "J'ai gagné. J'ai gagné, et il n'y a personne à qui le dire."),
@@ -298,7 +315,7 @@ EPILOGUES["mains_vides"] = [
     ("n", "Puis Ndéye Fatou paraît à l'aube, la lettre scellée du Damel à la main : la volonté du roi mort, noir sur blanc. "
           "Elle n'élève pas la voix. Elle n'en a pas besoin."),
     ("d", "Ndéye Fatou", "Je n'ai pas demandé cette couronne. Je ne la voulais pas. Mais mon père avait écrit. Et tu n'avais rien."),
-    ("n", "Le conseil se retourne ; la garde, lasse, ne bouge pas. Tu es dépouillé du titre avant d'avoir porté la couronne."),
+    ("n", "Le conseil se retourne ; la garde, lasse, ne bouge pas. Tu es dépouillé{e} du titre avant d'avoir porté la couronne."),
     ("d", "Ndéye Fatou", "Tu as tué pour moi, {nom}. Je ne te l'avais pas demandé. J'aurais voulu parler à Sokhna, la regarder, comprendre. "
                          "Tu m'as laissé un cadavre et une couronne.", "combat"),
     ("n", "Samba Laobé est parti avant l'aube. Il n'a pas laissé de message. Sa maison, au fond de l'impasse, a la porte ouverte et les murs nus.", "samba"),
@@ -317,6 +334,24 @@ EPILOGUES["mariage"] = [
     ("d", "Demba Watt", "Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye "
                         "blessée. Je sais reconnaître quelqu'un que quelque chose retient."),
     ("n", "La paix est fragile ; elle tient à deux. Chaque soir, vous retrouvez la terrasse, l'ataya, le foulard noué sur ta main. "
+          "Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."),
+    ("d", "Ndéye Fatou", "Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.", "sans_combat"),
+    ("n", "Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : "
+          "AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé."),
+    ("p", "Le Cayor respire. Il ne dort pas."),
+]
+
+EPILOGUES["garde"] = [
+    ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a une Linguère et une générale de sa garde. Quarante jours de fête, "
+          "de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants sur la nuit de la grotte, et aucun ne la raconte pareil."),
+    ("n", "Les premiers temps, on jase : une femme sans sang royal à la tête de la garde de la Linguère. Puis, quand vous refusez le premier tribut, "
+          "quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent."),
+    ("n", "Le foulard indigo est taillé en quatre. Un quart reste à ton poignet ; les trois autres deviennent les fanions de la garde, "
+          "et on dit dans les casernes qu'il porte chance à ceux qui jurent devant lui."),
+    ("d", "Ndéye Fatou", "J'avais peur de régner. J'ai appris une chose : on ne règne pas seule quand quelqu'un tient la porte."),
+    ("d", "Demba Watt", "Une Linguère et sa générale… Les Ceddos grondent, je ne te le cache pas. Mais ils t'ont vue tenir la ruelle. "
+                        "Ils ne grondent pas fort."),
+    ("n", "La paix est fragile ; elle tient à deux. Chaque nuit, tu fais le tour des remparts avant de retrouver la terrasse et l'ataya de Ndéye. "
           "Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."),
     ("d", "Ndéye Fatou", "Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.", "sans_combat"),
     ("n", "Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : "

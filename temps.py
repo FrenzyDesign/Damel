@@ -319,10 +319,10 @@ def scene_couronnement(personnage, monde=None):
         pause(0.5)
     afficher_message("", Fore.WHITE)
     try:
-        from jeu import _enregistrer_fin, _fins_vues, FINS
+        from jeu import _enregistrer_fin, _fins_vues, _fins_du_personnage
         _enregistrer_fin("couronnement")
         vues = _fins_vues()
-        noms = [f"{n}. {t if c in vues else '???'}" for c, (n, t, _) in sorted(FINS.items(), key=lambda kv: kv[1][0])]
+        noms = [f"{n}. {t if c in vues else '???'}" for c, (n, t, _) in _fins_du_personnage(personnage)]
         noms.append("☠ Le Couronnement")
         afficher_message("  Fins découvertes : " + "  ·  ".join(noms), Fore.CYAN)
     except Exception:
