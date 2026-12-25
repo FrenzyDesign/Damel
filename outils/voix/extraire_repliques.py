@@ -1,0 +1,86 @@
+"""Extrait toutes les répliques parlées de textes_fins.py dans repliques.csv (une ligne par réplique et par variante de genre).
+
+Usage (depuis la racine du projet) :  python outils/voix/extraire_repliques.py
+
+Identifiant d'une réplique : <section>_<NN>[_h|_f]
+  section : OUV_<voie> (ouverture de Sokhna), SC_<scène>, EP_<fin>
+  NN      : rang de la réplique parmi les répliques de la section (conditions ignorées)
+  _h / _f : version homme / femme quand le texte change (terminaisons, « guerrière »…)
+Le joueur ({nom}) ne parle pas : ses répliques sont listées sans voix (colonne voix vide) ; le prénom est retiré des autres.
+"""
+import csv, os, re, sys
+RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, RACINE)
+import textes_fins as T
+
+GENRE = {"soldat": ("soldat", "guerrière"), "protecteur": ("protecteur", "protectrice"),
+         "Gardien": ("Gardien", "Gardienne"), "le_seul": ("le seul", "la seule")}
+
+# Voix : fichier de référence attendu dans voix_refs/<voix>.wav
+VOIX = {
+    "Sokhna Diaw": "sokhna",        # femme mûre, voix rauque, fatiguée
+    "Thierno Kounta": "thierno",    # homme âgé, voix grave et posée
+    "Ndéye Fatou": "ndeye",         # jeune femme, voix claire et tendue
+    "Demba Watt": "demba",          # homme grave, puissant
+    "Samba Laobé": "samba",         # homme, voix de griot
+    "Ibou": "ibou",                 # homme
+    "Voix des Rab": "rab",          # voix caverneuse (ralentie / grave)
+    "Garde": "figurant_h",
+    "Conseil de Mbacké": "figurant_h",
+}
+
+
+def variantes(texte):
+    """Retourne (texte_homme, texte_femme) avec les marques de genre résolues et le prénom du joueur retiré."""
+    def resolu(t, femme):
+        t = t.replace("{e}", "e" if femme else "")
+        for k, (h, f) in GENRE.items():
+            t = t.replace("{" + k + "}", f if femme else h)
+        t = re.sub(r"\{nom\}\s*,\s*", "", t)          # « {nom}, tiens la lampe » -> « tiens la lampe »
+        t = re.sub(r"\s*,\s*\{nom\}", "", t)          # « n'oublie pas, {nom} : » -> « n'oublie pas : »
+        t = t.replace("{nom}", "")
+        return re.sub(r"\s+", " ", t).strip()
+    return resolu(texte, False), resolu(texte, True)
+
+
+def sections():
+    for voie, items in T.OUVERTURE.items():
+        if items:
+            yield f"OUV_{voie or 'sans_camp'}", items
+    yield "OUV_pacte", T.OUVERTURE_PACTE
+    for cle, items in T.SCENES.items():
+        yield f"SC_{cle}", items
+    for cle, items in T.EPILOGUES.items():
+        yield f"EP_{cle}", items
+
+
+def principal():
+    lignes = []
+    for nom, items in sections():
+        n = 0
+        for it in items:
+            if it[0] != "d":
+                continue
+            n += 1
+            qui, texte = it[1], it[2]
+            h, f = variantes(texte)
+            voix = "" if qui == "{nom}" else VOIX.get(qui, "figurant_h")
+            intense = qui == "Voix des Rab" or "!" in texte or (qui == "Sokhna Diaw" and "…" in texte and len(texte) < 70)
+            ex, cfg = ("0.7", "0.3") if intense else ("0.5", "0.5")
+            if h == f:
+                lignes.append((f"{nom}_{n:02d}", qui, voix, ex, cfg, h))
+            else:
+                lignes.append((f"{nom}_{n:02d}_h", qui, voix, ex, cfg, h))
+                lignes.append((f"{nom}_{n:02d}_f", qui, voix, ex, cfg, f))
+    chemin = os.path.join(os.path.dirname(__file__), "repliques.csv")
+    with open(chemin, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter=";")
+        w.writerow(["id", "personnage", "voix", "exaggeration", "cfg_weight", "texte"])
+        w.writerows(lignes)
+    voix = sorted({l[2] for l in lignes if l[2]})
+    print(f"{len(lignes)} lignes écrites dans {chemin}")
+    print("Voix de référence à fournir (voix_refs/<nom>.wav) :", ", ".join(voix))
+
+
+if __name__ == "__main__":
+    principal()

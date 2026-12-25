@@ -1,0 +1,111 @@
+id;personnage;voix;exaggeration;cfg_weight;texte
+OUV_sans_camp_01_h;Sokhna Diaw;sokhna;0.5;0.5;Personne ne vient jusqu'ici sans que le Rab l'ait laissé venir. Tu n'as ni bannière, ni prière, ni roi derrière toi. Seul devant moi… Tu sais au moins ce que tu es venu chercher ?
+OUV_sans_camp_01_f;Sokhna Diaw;sokhna;0.5;0.5;Personne ne vient jusqu'ici sans que le Rab l'ait laissé venir. Tu n'as ni bannière, ni prière, ni roi derrière toi. Seule devant moi… Tu sais au moins ce que tu es venue chercher ?
+OUV_sans_camp_02;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, toi ?"
+OUV_ceddos_01;Sokhna Diaw;sokhna;0.5;0.5;Je sens la poussière des Ceddos sur tes épaules et le fer de Demba Watt dans ton ombre. Il t'envoie finir ce que son roi n'a jamais osé commencer ?
+OUV_ceddos_02_h;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, soldat ?"
+OUV_ceddos_02_f;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, guerrière ?"
+OUV_marabouts_01;Sokhna Diaw;sokhna;0.5;0.5;De l'encens… et du papier sacré. J'en ai le goût de cendre sur la langue.
+OUV_marabouts_02;Sokhna Diaw;sokhna;0.5;0.5;Thierno Kounta t'a mis son Livre dans la main, et c'est toi qu'on m'envoie pour me demander pardon ?
+OUV_marabouts_03_h;Sokhna Diaw;sokhna;0.5;0.5;Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie un inconnu avec des versets plein les poches.
+OUV_marabouts_03_f;Sokhna Diaw;sokhna;0.5;0.5;Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie une inconnue avec des versets plein les poches.
+OUV_marabouts_04;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?"
+OUV_sans_nom_01;Sokhna Diaw;sokhna;0.5;0.5;Tu portes la lettre du Damel… et trois gris-gris qui ne sont pas à toi. Les gris-gris de mon clan. Qui t'a dit que tu pouvais les toucher ?
+OUV_sans_nom_02;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Parle. Je n'ai plus beaucoup de patience."
+OUV_pacte_01_h;Voix des Rab;rab;0.7;0.3;Nous t'avons suivi de la fosse au fleuve, de la forge à la falaise. Tu n'as dit oui à personne. Nous savons pourquoi.
+OUV_pacte_01_f;Voix des Rab;rab;0.7;0.3;Nous t'avons suivie de la fosse au fleuve, de la forge à la falaise. Tu n'as dit oui à personne. Nous savons pourquoi.
+SC_armes_ceddos_01;Sokhna Diaw;sokhna;0.5;0.5;Aïssatou… c'était ma mère. Elle s'appelait Aïssatou. Quelqu'un doit savoir qu'elle avait un nom.
+SC_armes_ceddos_02;Demba Watt;demba;0.5;0.5;Je le dirai. Je le dirai aux griots. Mais il n'y aura pas de grâce, Sokhna. Pas pour celle qui a tué le roi.
+SC_armes_ceddos_03;Sokhna Diaw;sokhna;0.5;0.5;Un roi… qui a pris un champ à une veuve pour agrandir son verger. Vous les appelez comme vous voulez, vos rois.
+SC_armes_ceddos_04;Demba Watt;demba;0.5;0.5;Je n'aurais pas pu porter ce coup. Ni mon poing, ni mon honneur ne l'auraient porté. Toi, si.
+SC_armes_seul_01;Sokhna Diaw;sokhna;0.5;0.5;Tu ne dis rien… C'est bien. Ceux qui parlent après avoir tué mentent toujours.
+SC_armes_seul_02;Sokhna Diaw;sokhna;0.5;0.5;Écoute : ma mère s'appelait Aïssatou. Le Damel avait un verger, et elle avait un champ. Voilà toute l'histoire.
+SC_armes_seul_03_h;Sokhna Diaw;sokhna;0.5;0.5;Tu es seul. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. Quelqu'un finit toujours par demander ce que cela a coûté.
+SC_armes_seul_03_f;Sokhna Diaw;sokhna;0.5;0.5;Tu es seule. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. Quelqu'un finit toujours par demander ce que cela a coûté.
+SC_parole_01;Samba Laobé;samba;0.5;0.5;Je ne te chante pas la gloire, Sokhna Diaw. Je te chante ce que tu as perdu. Écoute-moi.
+SC_parole_02;Sokhna Diaw;sokhna;0.7;0.3;…Arrête.
+SC_parole_03;Samba Laobé;samba;0.5;0.5;Je ne peux pas. Une histoire dite à moitié est un mensonge. Elle regardait. Elle avait neuf ans. Elle a juré de ne plus jamais regarder sans agir.
+SC_parole_04;Sokhna Diaw;sokhna;0.5;0.5;Personne n'a jamais raconté ça. Personne. Même pas moi.
+SC_parole_05;Samba Laobé;samba;0.5;0.5;Je t'ai servi parce que la vérité devait être dite. Elle l'est. Mais un griot ne chante pas celui que personne ne suit. Ne m'en veux pas. Je ne reste pas.
+SC_sceller_01;Sokhna Diaw;sokhna;0.5;0.5;Tu ne sais pas ce que tu fais. Ce sont les os de mon clan. Si tu les assembles, tu enfermes aussi ce qu'il y a en moi.
+SC_sceller_02;Sokhna Diaw;sokhna;0.5;0.5;Tu me tuerais, de cette façon ? Lentement ? Sans même une lame ?
+SC_sceller_03;Voix des Rab;rab;0.7;0.3;Ne… ne fais pas ça… Elle nous a nourris. Elle nous a gardés. Nous n'avons que… elle…
+SC_priere_01;Sokhna Diaw;sokhna;0.5;0.5;Un marabout dans la maison des Rab ? Thierno Kounta… Tes pères ont brûlé mes pères.
+SC_priere_02;Thierno Kounta;thierno;0.5;0.5;Mes pères ont eu tort de brûler. Et moi, j'ai eu tort de te laisser seule vingt ans avec ta rancœur. Mais ce que tu portes n'est plus de la rancœur, Sokhna. C'est un pacte. Et il te dévore.
+SC_priere_03;Sokhna Diaw;sokhna;0.5;0.5;Le Damel m'a pris ma terre, mon nom, mon clan. Le Rab, lui, m'a tout rendu.
+SC_priere_04;Thierno Kounta;thierno;0.5;0.5;Il t'a rendu la colère. Regarde tes mains.
+SC_priere_05;Sokhna Diaw;sokhna;0.7;0.3;…Je ne sens plus le froid. Je ne sens plus rien depuis longtemps.
+SC_priere_06;Thierno Kounta;thierno;0.5;0.5;tiens la lampe. Et quoi qu'elle dise, quoi qu'elle fasse, ne lâche pas la lumière.
+SC_priere_07;Sokhna Diaw;sokhna;0.5;0.5;Qu'est-ce que tu cherches, toi ? Un trône ? Une place à l'ombre de quelqu'un ?
+SC_priere_08;{nom};;0.5;0.5;Je cherche la fin. Pour toi, pour Ndéye Fatou, pour le Cayor. Je n'ai pas d'autre raison.
+SC_priere_09;Thierno Kounta;thierno;0.5;0.5;Alors laisse-moi te rendre ce que tu as perdu : le froid, la faim, le sommeil. Le droit de pleurer.
+SC_priere_10;Sokhna Diaw;sokhna;0.7;0.3;Non… pas lui… Il est tout ce qui me reste…
+SC_priere_11;Thierno Kounta;thierno;0.5;0.5;Il n'est pas ce qui te reste. Il est ce qui t'a pris le reste.
+SC_priere_12;Voix des Rab;rab;0.7;0.3;Elle est à nous. Elle nous a appelés quand personne ne répondait.
+SC_priere_13;Thierno Kounta;thierno;0.5;0.5;Elle vous a appelés parce qu'on ne l'entendait pas. C'est fini.
+SC_priere_14;Sokhna Diaw;sokhna;0.7;0.3;Mère… Aïssatou… Je n'ai pas su garder ton champ…
+SC_priere_15;Thierno Kounta;thierno;0.5;0.5;Au nom d'Allah, que ce pacte soit brisé.
+SC_priere_16;Sokhna Diaw;sokhna;0.7;0.3;…Dis-leur que ma mère s'appelait Aïssatou. Que c'était notre terre.
+SC_priere_17;Thierno Kounta;thierno;0.5;0.5;Je le dirai devant le conseil. Je te le jure sur le Livre.
+SC_reconciliation_negocie_01;Ndéye Fatou;ndeye;0.5;0.5;Sokhna Diaw. Je suis la fille de l'homme que tu as tué. Je ne viens pas te demander ta vie. Je viens te donner ce qu'on t'a volé.
+SC_reconciliation_negocie_02;Sokhna Diaw;sokhna;0.5;0.5;Une fille de roi qui me parle de justice. Comme c'est commode.
+SC_reconciliation_negocie_03;Ndéye Fatou;ndeye;0.5;0.5;Lis. Pas à haute voix, si tu ne veux pas. Lis.
+SC_reconciliation_negocie_04;Ndéye Fatou;ndeye;0.5;0.5;Il avait écrit. Un an avant sa mort. Il reconnaît ton clan, la terre prise, le nom d'Aïssatou. Il demande pardon. Il ne l'a jamais envoyée parce qu'il avait peur.
+SC_reconciliation_negocie_05;Sokhna Diaw;sokhna;0.7;0.3;…Peur. Lui qui n'avait jamais peur des autres.
+SC_reconciliation_negocie_06;Sokhna Diaw;sokhna;0.5;0.5;On ne tue pas une promesse tenue. Je… je ne savais pas qu'il y en avait une.
+SC_mariage_demande_01;{nom};;0.5;0.5;Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. Mais je ne veux pas être ailleurs que là où tu es. Veux-tu de moi ?
+SC_mariage_demande_02;Ndéye Fatou;ndeye;0.5;0.5;Je ne veux pas régner seule. Je l'ai su dès la nuit de l'ataya. Je n'osais pas te le dire.
+SC_mariage_demande_03;Sokhna Diaw;sokhna;0.5;0.5;Vous avez de la chance. Moi, j'ai perdu quelqu'un avant de le lui dire.
+SC_garde_serment_01;{nom};;0.5;0.5;Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée.
+SC_garde_serment_02;Ndéye Fatou;ndeye;0.5;0.5;Ma mère n'a pas eu de sœur. Mon père n'a pas eu d'armée à lui. Je ne veux pas régner entre des courtisans.
+SC_garde_serment_03;Ndéye Fatou;ndeye;0.5;0.5;Je te nomme générale de la garde de la Linguère. Si quelqu'un lève la main sur toi, c'est sur moi qu'il la lève.
+SC_garde_serment_04;Demba Watt;demba;0.5;0.5;Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi.
+SC_garde_serment_05;Sokhna Diaw;sokhna;0.5;0.5;Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne.
+SC_reconciliation_fin_01;Ndéye Fatou;ndeye;0.5;0.5;Voilà la parole du Damel. Voilà ce qu'il avait écrit, et ce que nous n'avons pas voulu lire.
+SC_reconciliation_fin_02;{nom};;0.5;0.5;Elle mérite d'être entendue.
+SC_reconciliation_fin_03;Ndéye Fatou;ndeye;0.5;0.5;Elle le sera. Et nous aussi.
+SC_ecouter_01;Voix des Rab;rab;0.7;0.3;Lat Soukabé avait rompu le pacte des ancêtres. Il avait promis à la terre ce qu'il avait ensuite donné à ses vergers. Nous avons réclamé notre dû. Sokhna Diaw n'était que notre main.
+SC_ecouter_02;Sokhna Diaw;sokhna;0.7;0.3;Ce n'est pas vrai… je n'étais pas une main… J'avais une mère…
+SC_ecouter_03;Voix des Rab;rab;0.7;0.3;Tu avais une mère, enfant. Nous avons pleuré avec toi. Mais c'est nous qui avons rempli ta colère.
+SC_ecouter_04;Voix des Rab;rab;0.7;0.3;. Tu as refusé trois camps. Tu n'as juré fidélité à personne. C'est pour cela que nous te parlons.
+SC_ecouter_05;Voix des Rab;rab;0.7;0.3;Rétablis le pacte. Donne-nous une Damel que nous reconnaissons : la fille du roi mort, qui porte son sang et son remords. En échange, la terre se tait. Le Cayor mange. Plus aucun roi ne mourra sans raison.
+SC_ecouter_06;{nom};;0.5;0.5;J'accepte. Mais Sokhna est libérée de vous.
+SC_ecouter_07;Voix des Rab;rab;0.7;0.3;Elle l'est déjà.
+SC_ecouter_08;Sokhna Diaw;sokhna;0.5;0.5;Merci. Même si je ne sais pas si je dois te maudire.
+EP_ceddos_01;Demba Watt;demba;0.5;0.5;Tu as juré de servir, pas de régner. C'est pour cela que je peux te confier ma vie.
+EP_ceddos_02;Ndéye Fatou;ndeye;0.5;0.5;J'aurais pu lui parler. Je le voulais. Elle m'aurait écoutée, à la fin. Tu as tué là où je voulais parler.
+EP_ceddos_03;Ndéye Fatou;ndeye;0.5;0.5;Tu ne m'as pas demandé mon avis. Personne ne me le demande plus, maintenant.
+EP_ceddos_04;Thierno Kounta;thierno;0.5;0.5;Tu as choisi la lance. Sache que la lance se retourne toujours contre celui qui la tend. Nous attendrons.
+EP_ceddos_05_h;Demba Watt;demba;0.5;0.5;Le Cayor est fort. Il est craint. C'est le prix de la paix, soldat : on ne la fabrique pas avec des mots.
+EP_ceddos_05_f;Demba Watt;demba;0.5;0.5;Le Cayor est fort. Il est craint. C'est le prix de la paix, guerrière : on ne la fabrique pas avec des mots.
+EP_marabouts_01;Thierno Kounta;thierno;0.5;0.5;Elle s'appelait Aïssatou, la mère de cette femme. Elle avait un champ, au bord du fleuve. Le Damel le lui a pris. Que ceux qui ont ri à l'époque s'en souviennent.
+EP_marabouts_02;Thierno Kounta;thierno;0.5;0.5;La sentence est l'exil sur la terre de ses pères, sous la garde des marabouts. Elle vivra. C'est tout ce que nous lui devons, et c'est tout ce que nous lui laissons.
+EP_marabouts_03;Thierno Kounta;thierno;0.5;0.5;La lignée des Damel s'arrête ici. Elle s'est bâtie sur un mensonge, et ce mensonge a tué un roi. Le Cayor sera conduit par la loi du Livre, et je le conduirai.
+EP_marabouts_04;Thierno Kounta;thierno;0.5;0.5;Tu as tenu la lumière quand je n'avais plus de voix. Le Livre n'oublie pas ces choses-là.
+EP_marabouts_05_h;Demba Watt;demba;0.5;0.5;Un roi sans couronne, un marabout sans partage… Le Cayor n'est pas fait pour s'agenouiller. Je ne t'en veux pas, soldat. Mais un jour, je reviendrai.
+EP_marabouts_05_f;Demba Watt;demba;0.5;0.5;Un roi sans couronne, un marabout sans partage… Le Cayor n'est pas fait pour s'agenouiller. Je ne t'en veux pas, guerrière. Mais un jour, je reviendrai.
+EP_marabouts_06;Ndéye Fatou;ndeye;0.5;0.5;Il l'a prise en pitié, lui, la meurtrière de mon père. Et moi ? Il ne m'a même pas regardée. Ils ont fait un tribunal de mon deuil.
+EP_marabouts_07;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu me laisser dehors, comme les autres. Je ne l'oublierai pas. Mais je ne suis pas sûre que ce qu'ils ont bâti ici ait encore besoin de moi.
+EP_marabouts_08;Garde;figurant_h;0.5;0.5;Ils attendent. Ils attendent toujours.
+EP_marabouts_09;Thierno Kounta;thierno;0.5;0.5;Une vérité dite à voix haute vaut mieux qu'une victoire. Mais n'oublie pas : on peut aussi étouffer un pays sous une vérité trop bien gardée.
+EP_sans_nom_01;Ndéye Fatou;ndeye;0.5;0.5;Tu es mon bras droit. Mais je te demande une chose : ne me demande jamais de choisir entre la loi et mon père.
+EP_sans_nom_02;Ndéye Fatou;ndeye;0.5;0.5;Tu as posé ton épée, quand tu pouvais la tirer. Je n'oublierai pas ce que cela signifie.
+EP_sans_nom_03;Demba Watt;demba;0.5;0.5;Une Linguère sans épée, une loi sans poing… Je vous laisse un an. Ensuite, nous reparlerons du Cayor.
+EP_sans_nom_04;Ndéye Fatou;ndeye;0.5;0.5;Tu crois qu'il m'aurait aimée, mon père, s'il avait osé envoyer la lettre ?
+EP_sans_nom_05;{nom};;0.5;0.5;Je crois qu'il a aimé ce qu'il n'a pas su dire. C'est peut-être la même chose.
+EP_pacte_01;Ndéye Fatou;ndeye;0.5;0.5;Je ne comprends pas ce qu'ils attendent de moi. Ils ne me parlent pas, et pourtant je les entends.
+EP_pacte_02;{nom};;0.5;0.5;Ils attendent que tu régnes comme si chaque décision pesait sur la terre elle-même. Parce que c'est vrai.
+EP_pacte_03;Voix des Rab;rab;0.7;0.3;Nous ne t'avons pas pris. Nous t'avons reconnu.
+EP_seul_01_h;Conseil de Mbacké;figurant_h;0.5;0.5;C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. Tu es le seul à qui personne ne peut rien reprocher.
+EP_seul_01_f;Conseil de Mbacké;figurant_h;0.5;0.5;C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. Tu es la seule à qui personne ne peut rien reprocher.
+EP_seul_02;Ndéye Fatou;ndeye;0.5;0.5;Tu as gardé la lettre. Je sais ce qu'elle dit. Je sais ce qu'il aurait voulu. Tu m'as volé mon père une seconde fois.
+EP_seul_03;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu me parler. Tu as préféré la lame. Je ne l'oublierai pas.
+EP_seul_04;{nom};;0.5;0.5;J'ai gagné. J'ai gagné, et il n'y a personne à qui le dire.
+EP_mains_vides_01;Ndéye Fatou;ndeye;0.5;0.5;Je n'ai pas demandé cette couronne. Je ne la voulais pas. Mais mon père avait écrit. Et tu n'avais rien.
+EP_mains_vides_02;Ndéye Fatou;ndeye;0.5;0.5;Tu as tué pour moi. Je ne te l'avais pas demandé. J'aurais voulu parler à Sokhna, la regarder, comprendre. Tu m'as laissé un cadavre et une couronne.
+EP_mariage_01;Ndéye Fatou;ndeye;0.5;0.5;J'avais peur de régner. J'ai appris une chose : on n'a pas peur à deux.
+EP_mariage_02;Demba Watt;demba;0.5;0.5;Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye blessée. Je sais reconnaître quelqu'un que quelque chose retient.
+EP_mariage_03;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.
+EP_garde_01;Ndéye Fatou;ndeye;0.5;0.5;J'avais peur de régner. J'ai appris une chose : on ne règne pas seule quand quelqu'un tient la porte.
+EP_garde_02;Demba Watt;demba;0.5;0.5;Une Linguère et sa générale… Les Ceddos grondent, je ne te le cache pas. Mais ils t'ont vue tenir la ruelle. Ils ne grondent pas fort.
+EP_garde_03;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.
