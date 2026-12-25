@@ -43,3 +43,6 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | `sounds/tech_dogal.wav` | « Hard Heavy Impact » de Dragon-Studio (Pixabay), normalisé |
 | `sounds/voix_sokhna_colere.wav` | « Grunting » de Kuzu420 (Pixabay), normalisé (à vérifier : voix à confirmer à l'oreille) |
 | `ecroulement_corps`, `ecroulement_renforce`, `voix_malal_hmm` | volume relevé (renormalisation) |
+| `sounds/arme_enfonce.wav` | « Sword stab flesh demo » de Olivia Parker (Pixabay), coupé et normalisé |
+| `sounds/carte_sort.wav` | « Horror impact hit » de Universfield (Pixabay), coupé et normalisé |
+| `sounds/carte_coup.wav` | « Boom impact » de Soundreality (Pixabay), coupé et normalisé |
