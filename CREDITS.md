@@ -36,3 +36,10 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | voix_demba_non | u_r1kct1ziin – oh noo (Pixabay probable, à vérifier) |
 | voix_demba_hmph | hmph-women-hahaha (fichier fourni par l'auteur du jeu, passage « hmph » 0,2–0,7 s ; provenance à noter) |
 | voix_demba_ha_japp, voix_demba_ha_dll | ale-batec – Male Fight Grunts (Freesound 511023, CC0), grognements n° 13 et n° 1 découpés |
+
+## Ajouts du 25/12/2026
+| Fichier | Origine |
+|---|---|
+| `sounds/tech_dogal.wav` | « Hard Heavy Impact » de Dragon-Studio (Pixabay), normalisé |
+| `sounds/voix_sokhna_colere.wav` | « Grunting » de Kuzu420 (Pixabay), normalisé (à vérifier : voix à confirmer à l'oreille) |
+| `ecroulement_corps`, `ecroulement_renforce`, `voix_malal_hmm` | volume relevé (renormalisation) |
