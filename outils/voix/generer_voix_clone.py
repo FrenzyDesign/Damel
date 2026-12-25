@@ -33,16 +33,22 @@ def principal():
     ap.add_argument("--sortie", default="voix_sortie")
     ap.add_argument("--refaire", action="store_true")
     ap.add_argument("--redessiner", nargs="*", default=[], help="voix à redessiner (supprime leur référence puis la recrée)")
+    ap.add_argument("--echanger", nargs=2, metavar=("A", "B"), help="échange les voix de référence de deux personnages (ex. thierno demba)")
+    ap.add_argument("--voix", nargs="*", default=[], help="ne régénère que les répliques de ces personnages (ex. thierno demba)")
     a = ap.parse_args()
     os.makedirs(a.refs, exist_ok=True)
     os.makedirs(a.sortie, exist_ok=True)
+    if a.echanger:
+        pa, pb = (os.path.join(a.refs, n + ".wav") for n in a.echanger)
+        os.replace(pa, pa + ".tmp"); os.replace(pb, pa); os.replace(pa + ".tmp", pb)
+        print("Voix échangées :", a.echanger)
     for n in a.redessiner:
         p = os.path.join(a.refs, n + ".wav")
         if os.path.exists(p):
             os.remove(p)
 
     with open(a.csv, encoding="utf-8", newline="") as fh:
-        lignes = [l for l in csv.DictReader(fh, delimiter=";") if l["voix"] and any(l["id"].startswith(f) for f in a.filtre)]
+        lignes = [l for l in csv.DictReader(fh, delimiter=";") if l["voix"] and any(l["id"].startswith(f) for f in a.filtre) and (not a.voix or l["voix"] in a.voix)]
     a_faire = [l for l in lignes if a.refaire or not os.path.exists(os.path.join(a.sortie, l["id"] + ".ogg"))]
     print(f"{len(lignes)} répliques demandées, {len(a_faire)} à générer")
     if not a_faire:
