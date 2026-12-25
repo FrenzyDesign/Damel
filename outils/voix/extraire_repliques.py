@@ -6,7 +6,7 @@ Identifiant d'une réplique : <section>_<NN>[_h|_f]
   section : OUV_<voie> (ouverture de Sokhna), SC_<scène>, EP_<fin>
   NN      : rang de la réplique parmi les répliques de la section (conditions ignorées)
   _h / _f : version homme / femme quand le texte change (terminaisons, « guerrière »…)
-Le joueur ({nom}) ne parle pas : ses répliques sont listées sans voix (colonne voix vide) ; le prénom est retiré des autres.
+Narration : <section>_N<NNN> (voix « narrateur »). Joueur ({nom}) : <section>_<NN>_h / _f (voix joueur_h / joueur_f). Le prénom du joueur est retiré des textes lus.
 """
 import csv, os, re, sys
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -58,14 +58,28 @@ def sections():
 def principal():
     lignes = []
     for nom, items in sections():
-        n = 0
+        n = k = 0
         for it in items:
+            if it[0] == "n" or it[0] == "p":              # narration (texte blanc) et phrases-titres : voix du narrateur
+                k += 1
+                h, f = variantes(it[1])
+                ident = f"{nom}_N{k:03d}"
+                if h == f:
+                    lignes.append((ident, "Narrateur", "narrateur", "0.5", "0.5", h))
+                else:
+                    lignes.append((ident + "_h", "Narrateur", "narrateur", "0.5", "0.5", h))
+                    lignes.append((ident + "_f", "Narrateur", "narrateur", "0.5", "0.5", f))
+                continue
             if it[0] != "d":
                 continue
             n += 1
             qui, texte = it[1], it[2]
             h, f = variantes(texte)
-            voix = "" if qui == "{nom}" else VOIX.get(qui, "figurant_h")
+            if qui == "{nom}":                              # le joueur : sa voix d'homme / de femme
+                lignes.append((f"{nom}_{n:02d}_h", "Joueur", "joueur_h", "0.5", "0.5", h))
+                lignes.append((f"{nom}_{n:02d}_f", "Joueur", "joueur_f", "0.5", "0.5", f))
+                continue
+            voix = VOIX.get(qui, "figurant_h")
             intense = qui == "Voix des Rab" or "!" in texte or (qui == "Sokhna Diaw" and "…" in texte and len(texte) < 70)
             ex, cfg = ("0.7", "0.3") if intense else ("0.5", "0.5")
             if h == f:
