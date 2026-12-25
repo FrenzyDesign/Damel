@@ -53,3 +53,23 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | `sounds/foule_chant.wav` | « Audience cheer into rhythmic chant » de MorganFilm (Pixabay), coupé et normalisé |
 | `sounds/voix_simb.wav` | « Lion roar sound effect » de Dragon-Studio (Pixabay), coupé et normalisé |
 | `sounds/voix_khirou.wav` | « The fierce roar of a lion » de pwlpl (Pixabay), normalisé |
+
+## Ajouts du 25/12/2026 (soir) — sons des fins
+| Fichier | Origine |
+|---|---|
+| `sounds/ambiance_grotte.wav` | « Cave water dripping » de zenosounds (Pixabay), bouclé (fondu enchaîné) et normalisé |
+| `sounds/vent_grotte.wav` | « Haunting wind » de Dragon-Studio (Pixabay), bouclé et normalisé |
+| `sounds/bougie_souffle.wav` | « Blowing out candle » de freesound_community (Pixabay), coupé et normalisé |
+| `sounds/livre_pages.wav` | « Book page turning » de freesound_community (Pixabay), coupé et normalisé |
+| `sounds/chapelet.wav` | « Rosary beads » de dobcommunications (Pixabay), normalisé |
+| `sounds/sokhna_pleure.wav` | « Female fake crying » de freesound_community (Pixabay), coupé et normalisé (fichier envoyé en double) |
+| `sounds/muezzin.wav` | « Call to prayer at Tripoli » de freesound_community (Pixabay), extrait de 16 s, assourdi (effet « au loin ») et normalisé |
+| `sounds/kora.wav` | « Kora » de adinkra_audio (Pixabay), extrait de 14 s, normalisé |
+| `sounds/plaque_metal.wav` | « Eco metal plate » de freesound_community (Pixabay), coupé et normalisé |
+| `sounds/ataya_verse.wav` | « Pouring coffee » de freesound_community (Pixabay), normalisé |
+| `sounds/etoffe.wav` | « Heavy cloth rustle » de freesound_community (Pixabay), normalisé |
+| `sounds/rire_soulage.wav` | « Group laughter and audience chuckle » de haruudu (Pixabay), extrait de 6 s, normalisé |
+| `sounds/ambiance_savane.wav` | « African savanna 2 » de freesound_community (Pixabay), extrait de 40 s, bouclé et normalisé |
+| `sounds/sabots.wav` | « Clatter of hooves » de freesound_community (Pixabay), coupé et normalisé |
+
+Licences : Pixabay Content License (usage commercial autorisé, sans attribution obligatoire) — à reconfirmer sur chaque page avant la sortie commerciale.
