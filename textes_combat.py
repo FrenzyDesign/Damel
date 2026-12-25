@@ -225,3 +225,33 @@ EFFET_DERET = "Ton propre sang se retourne contre toi."
 # Technique préparée par chaque boss (affichée dans la barre de l'ennemi)
 PREPARE = {"executeur_guilde": "DOGAL", "duel_demba": "FEYU", "gardien_coffre": "AAR", "rab_fleuve": "NDËPP",
            "loup_garou": "WOOTE", "rab_bu_nuul": "LËNDËM", "sokhna_diaw_boss": "DERET"}
+
+
+# ── Fuite ────────────────────────────────────────────────────────────────────────────────────
+# Quand tu tentes de fuir un boss : sa réplique (qui, texte), dite avant le jet de fuite.
+FUITE_TENTATIVE = {
+    "executeur_guilde": ("Malal", "Fuir ? La Guilde a un nom pour chaque homme, et le tien est déjà gravé sur ma lame. "
+                                  "Personne ne quitte la Guilde, Ceddo : on y entre vivant, on en sort en silence."),
+    "gardien_coffre":   ("Maodo Ka", "Fuir ? Le sceau que je porte garde ce lieu depuis plus longtemps que ta lignée. "
+                                     "Ce qui entre ici ne ressort que si le coffre y consent."),
+    "rab_fleuve":       ("Mbayang", "Le fleuve ne lâche pas ce qu'il a goûté. Cours, si tu veux : l'eau est déjà dans tes pas, "
+                                    "et elle est patiente."),
+    "duel_demba":       ("Demba Watt", "On ne tourne pas le dos à un duel d'honneur, Ceddo. Reste. Si tu dois tomber, tombe en face."),
+    "sokhna_diaw_boss": ("Sokhna Diaw", "Où irais-tu, petit ? Les murs de ce sanctuaire ont déjà bu le sang de ceux qui voulaient partir. "
+                                        "Tu es venu jusqu'ici : finis ce que tu as commencé."),
+    "rab_bu_nuul":      (None, "L'ombre se referme autour de toi : on n'échappe pas aux ténèbres."),
+    "loup_garou":       (None, "Le loup montre les crocs : sous la lune, on n'échappe pas à la meute."),
+}
+
+# Quand ta fuite réussit contre un ennemi ordinaire : sa réplique (qui ou None, texte), puis ta ligne.
+FUITE_REUSSIE = {
+    "bandit":            ("{nom}", "Cours, mouton ! Le chemin te connaît, lui !"),
+    "sbire_guilde":      ("{nom}", "La Guilde n'oublie pas les fuyards."),
+    "homme_main_guilde": ("{nom}", "La Guilde n'oublie pas les fuyards."),
+    "soldat_ronde":      ("{nom}", "Déserteur ! Le Commandant Ibrahima entendra parler de ta fuite."),
+    "garde_palais":      ("{nom}", "Déserteur ! Le Commandant Ibrahima entendra parler de ta fuite."),
+    "cultiste":          ("{nom}", "Fuis… la nuit finira par te retrouver."),
+    "rab_mauvais":       ("{nom}", "Le rab rit dans ton dos : les eaux te rappelleront."),
+}
+FUITE_REUSSIE_ANIMAL = "La bête te suit du regard, mais ne te poursuit pas."
+FUITE_REUSSIE_TOI = "Tu cours sans te retourner."

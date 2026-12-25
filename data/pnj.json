@@ -563,7 +563,11 @@
               "ataya",
               "calebasse_eau",
               "potion_soin",
-              "potion_grands_soins"
+              "potion_grands_soins",
+              "potion_force",
+              "potion_garde",
+              "racine_garab",
+              "corde_kora"
             ],
             "prix": {
               "thieboudienne": 12,
@@ -571,7 +575,11 @@
               "ataya": 2,
               "calebasse_eau": 1,
               "potion_soin": 10,
-              "potion_grands_soins": 30
+              "potion_grands_soins": 30,
+              "potion_force": 18,
+              "potion_garde": 18,
+              "racine_garab": 25,
+              "corde_kora": 25
             },
             "permanent": true
           },
@@ -1322,13 +1330,21 @@
               "amulette_coran",
               "amulette_protection_forte",
               "potion_soin",
-              "potion_grands_soins"
+              "potion_grands_soins",
+              "potion_force",
+              "potion_garde",
+              "chapelet_beni",
+              "bande_forge"
             ],
             "prix": {
               "amulette_coran": 15,
               "amulette_protection_forte": 35,
               "potion_soin": 10,
-              "potion_grands_soins": 30
+              "potion_grands_soins": 30,
+              "potion_force": 18,
+              "potion_garde": 18,
+              "chapelet_beni": 25,
+              "bande_forge": 25
             },
             "permanent": true
           },

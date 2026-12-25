@@ -183,6 +183,36 @@ class Inventaire:
                 personnage._bouclier = getattr(personnage, '_bouclier', 0) + prot
                 self.retirer(cle_effective)
                 afficher_message(f"  Vous utilisez {objet['nom']} — prochain coup réduit de {prot}.", Fore.GREEN)
+            elif effet in ("buff_force", "buff_garde", "buff_forge", "charge_classe"):
+                if not getattr(personnage, "_en_combat", False):
+                    afficher_message("  À garder pour un combat : l'effet ne dure pas.", Fore.YELLOW)
+                    return
+                if objet.get("classe") and personnage.classe != objet["classe"]:
+                    afficher_message(f"  Réservé aux {objet['classe']}s : tu ne sais pas t'en servir.", Fore.RED)
+                    return
+                try:
+                    from music import jouer_son
+                    jouer_son("soin")
+                except Exception:
+                    pass
+                val, tours = objet["valeur_effet"], objet.get("tours", 3)
+                if effet == "buff_force":
+                    personnage._buff_force, personnage._buff_force_tours = val, tours
+                    afficher_message(f"  Vous buvez {objet['nom']} — +{val} dégâts pendant {tours} tours.", Fore.GREEN)
+                elif effet == "buff_garde":
+                    personnage._buff_garde, personnage._buff_garde_tours = val, tours
+                    afficher_message(f"  Vous utilisez {objet['nom']} — coups reçus réduits de {val} pendant {tours} tours.", Fore.GREEN)
+                elif effet == "buff_forge":
+                    personnage._bonus_combat = getattr(personnage, "_bonus_combat", 0) + val
+                    personnage._buff_garde, personnage._buff_garde_tours = val, tours
+                    afficher_message(f"  Vous serrez {objet['nom']} — +{val} dégâts pour le combat, coups reçus réduits de {val} pendant {tours} tours.", Fore.GREEN)
+                else:
+                    charges = getattr(personnage, "_charges", None)
+                    if charges is None:
+                        charges = personnage._charges = set()
+                    charges.add(objet["charge"])
+                    afficher_message(f"  Vous préparez {objet['nom']} — ta prochaine technique de classe sera renforcée.", Fore.GREEN)
+                self.retirer(cle_effective)
             else:
                 afficher_message("  Cet objet ne peut pas être utilisé directement.", Fore.RED)
         elif objet["type"] in ("arme", "armure"):

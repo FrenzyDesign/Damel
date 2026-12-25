@@ -1,3 +1,10 @@
+# Lot « Fuite, objets de classe, volumes, équilibrage des boss »
+- **Fuite** : chaque boss répond quand tu tentes de fuir (Malal, Maodo Ka, Mbayang, Demba, Sokhna, Rab bu Ñuul, Loup-Garou) ; un ennemi ordinaire te lance une réplique quand ta fuite réussit (le Commandant Ibrahima remplace le Damel, mort) ; ta ligne « Tu cours sans te retourner. ».
+- **Capitulation** : un humain qui capitule joue le bruitage de fuite ; une bête « s'enfuit en geignant ».
+- **Objets** : potion de force (+3 dégâts, 3 tours), potion de garde (−2 dégâts reçus, 3 tours), chapelet béni (Marabout : Safara/Ñaan +4), racine de Garab (Borom Xam-Xam : Garab +5 PV ou Setlou +2 tours), bandes de forge (Tëgg : +2 dégâts et −2 reçus), corde de kora (Griot : Tagg +4 PV ou Xas +4). Utilisables en combat seulement ; en vente chez Mourtada et Mariama.
+- **Équilibrage des boss** : Bokk plafonné à 15 % des PV max d'un boss ; Rey n'ajoute que +25 % sur un boss affaibli (+50 % sur les autres).
+- **Sons** : Dogal remplacé par un coup lourd ; colère de Sokhna sur « Non… pas ici… » ; voix, techniques, cris et chutes jouées à 100 % ; volumes de 43 bruitages relevés.
+
 # Lot « Combats : voix, sons de techniques, états, équilibrage »
 - **Sons** : chaque réplique de boss joue la voix de son locuteur (Malal, Maodo Ka, Demba, Sokhna, rabs) ; chaque technique joue sa voix, une pause réglable (`PAUSE_TECHNIQUE` = 0,6 s dans `combat.py`), puis le son de son nom (`SONS_TECH`). Chute des ennemis renforcée. Appel de l'ombre : incantation, pause, impact.
 - **Demba** : ses 4 techniques en cartes (réplique, titre espacé, narration) ; il frappe le Rab tant qu'il vit ; cri de mort quand il encaisse un coup pour toi ; ligne vide entre tes actes et les siens.

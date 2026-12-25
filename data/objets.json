@@ -482,5 +482,75 @@
     "valeur_or": 0,
     "objet_quete": true,
     "description": "Un foulard indigo que Ndéye Fatou t'a noué dans la main. Il sent encore l'ataya."
+  },
+  "potion_force": {
+    "nom": "Potion de force",
+    "type": "consommable",
+    "effet": "buff_force",
+    "valeur_effet": 3,
+    "poids": 1,
+    "valeur_or": 18,
+    "objet_quete": false,
+    "description": "Une décoction amère de racines rouges. +3 dégâts pendant 3 tours (en combat).",
+    "tours": 3
+  },
+  "potion_garde": {
+    "nom": "Potion de garde",
+    "type": "consommable",
+    "effet": "buff_garde",
+    "valeur_effet": 2,
+    "poids": 1,
+    "valeur_or": 18,
+    "objet_quete": false,
+    "description": "Une pâte de karité et d'écorce. Les coups reçus sont réduits de 2 pendant 3 tours (en combat).",
+    "tours": 3
+  },
+  "chapelet_beni": {
+    "nom": "Chapelet béni",
+    "type": "consommable",
+    "effet": "charge_classe",
+    "valeur_effet": 4,
+    "poids": 1,
+    "valeur_or": 25,
+    "objet_quete": false,
+    "description": "Réservé aux Marabouts. Le prochain Safara ou Ñaan gagne +4 (dégâts sacrés, soin ou voile).",
+    "classe": "Marabout",
+    "charge": "sacre"
+  },
+  "racine_garab": {
+    "nom": "Racine de Garab",
+    "type": "consommable",
+    "effet": "charge_classe",
+    "valeur_effet": 5,
+    "poids": 1,
+    "valeur_or": 25,
+    "objet_quete": false,
+    "description": "Réservée aux Borom Xam-Xam. Le prochain Garab soigne 5 PV de plus, ou Setlou dure 2 tours de plus.",
+    "classe": "Borom Xam-Xam",
+    "charge": "herbe"
+  },
+  "bande_forge": {
+    "nom": "Bandes de forge",
+    "type": "consommable",
+    "effet": "buff_forge",
+    "valeur_effet": 2,
+    "poids": 1,
+    "valeur_or": 25,
+    "objet_quete": false,
+    "description": "Réservées aux Tëgg. +2 dégâts pour tout le combat et coups reçus réduits de 2 pendant 3 tours.",
+    "classe": "Tëgg",
+    "tours": 3
+  },
+  "corde_kora": {
+    "nom": "Corde de kora",
+    "type": "consommable",
+    "effet": "charge_classe",
+    "valeur_effet": 4,
+    "poids": 1,
+    "valeur_or": 25,
+    "objet_quete": false,
+    "description": "Réservée aux Griots. Le prochain Tagg soigne 4 PV de plus, ou Xas gagne +4 au jet de honte.",
+    "classe": "Griot",
+    "charge": "kora"
   }
 }

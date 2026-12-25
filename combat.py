@@ -133,6 +133,7 @@ def calculer_degats_joueur(personnage, inventaire, type_monstre="humain", planch
         jet = max(jet, (de_arme + 1) // 2)
     degats = jet + personnage.calculer_modificateur(stat)
     degats += getattr(personnage, "_bonus_combat", 0)          # Weñ
+    degats += getattr(personnage, "_buff_force", 0)            # potion de force
     try:
         import besoins
         if besoins.fatigue_critique(personnage):                # épuisé : gestes ralentis
@@ -229,11 +230,34 @@ def reduction_defensive(personnage, inventaire):
             if objet["nom"] == inventaire.armure_equipee:
                 reduc += (objet.get("defense", 0) + 1) // 2
                 break
+    reduc += getattr(personnage, "_buff_garde", 0)             # potion de garde, bandes de forge
     bouclier = getattr(personnage, "_bouclier", 0)
     if bouclier:
         reduc += bouclier
         personnage._bouclier = 0
     return reduc
+
+def _charge(personnage, nom):
+    """Objet de classe préparé : vrai une seule fois, puis la charge est consommée."""
+    ch = getattr(personnage, "_charges", None)
+    if ch and nom in ch:
+        ch.discard(nom)
+        return True
+    return False
+
+
+def _tick_buffs(personnage):
+    """Fin de tour : les potions de force et de garde s'usent."""
+    for k in ("_buff_force", "_buff_garde"):
+        t = getattr(personnage, k + "_tours", 0)
+        if t > 0:
+            t -= 1
+            setattr(personnage, k + "_tours", t)
+            if t == 0:
+                setattr(personnage, k, 0)
+                afficher_lent("  L'effet de la potion " + ("de force" if k == "_buff_force" else "de garde") + " se dissipe.",
+                              Fore.YELLOW, delai=0.02)
+
 
 def maj_barre_joueur(personnage, inventaire):
     """Met à jour la barre joueur (PV, arme, or) de la fenêtre, si elle existe."""
@@ -245,15 +269,27 @@ def maj_barre_joueur(personnage, inventaire):
     except Exception:
         pass
 
+def _volume_son(son):
+    """Voix, techniques, cris et chutes à pleine puissance ; les autres bruitages de combat bien présents."""
+    if son.startswith(("voix_", "tech_", "cri_", "ecroulement")):
+        return 1.0
+    return 0.9
+
+
 def bruitage(son):
     try:
         if son == "ecroulement_corps":                 # chute des ennemis : l'ancien son, renforcé
-            jouer_son("ecroulement_corps", 0.9)
-            jouer_son("ecroulement_renforce", 0.8)
+            jouer_son("ecroulement_corps", 1.0)
+            jouer_son("ecroulement_renforce", 1.0)
         else:
-            jouer_son(son)
+            jouer_son(son, _volume_son(son))
     except Exception:
         pass
+
+
+def _est_boss(m):
+    """Boss : Sokhna, les boss à musique, le Loup-Garou (pas le duel de Demba)."""
+    return m.get("type") == "sokhna" or m.get("cle") in (set(MUSIQUE_BOSS) | {"loup_garou"})
 
 
 # ── Voix et sons des techniques : la voix à la réplique, une pause, puis le son du nom ─────────
@@ -525,7 +561,7 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
             degats = calculer_degats_joueur(personnage, inventaire, type_monstre, plancher=True) * 2
             achevage = degats > 0 and monstre.get("_pv_reel", monstre["pv"]) <= monstre["pv_max"] * 0.4
             if achevage:
-                degats = int(degats * 1.5)                       # Rey achève : +50 % sur un ennemi affaibli
+                degats = int(degats * (1.25 if _est_boss(monstre) else 1.5))   # Rey achève : +50 % (+25 % sur un boss)
             monstre["pv"] = max(0, monstre["pv"] - degats)
             afficher_lent(f"  {T.NARRATION['rey']}", Fore.YELLOW, delai=0.04, mode="lecture", cps=40)
             pause(0.3)
@@ -567,7 +603,7 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
                                   Fore.GREEN, delai=0.025)
 
         case "tagg":
-            soin = random.randint(2, 7)
+            soin = random.randint(2, 7) + (4 if _charge(personnage, "kora") else 0)
             bruitage("soin")
             personnage.soigner(soin)
             _incantation("tagg")
@@ -575,13 +611,14 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
             afficher_lent(f"  → Tu récupères {soin} PV.", Fore.GREEN, delai=0.025)
 
         case "ñaan":
-            personnage._bouclier = getattr(personnage, "_bouclier", 0) + 5
+            vb = 5 + (4 if _charge(personnage, "sacre") else 0)
+            personnage._bouclier = getattr(personnage, "_bouclier", 0) + vb
             bruitage("sort")
             _incantation("ñaan")
-            afficher_lent("  → Un voile de protection t'enveloppe : le prochain coup sera amorti de 5 points.", Fore.GREEN, delai=0.025)
+            afficher_lent(f"  → Un voile de protection t'enveloppe : le prochain coup sera amorti de {vb} points.", Fore.GREEN, delai=0.025)
 
         case "garab":
-            soin = random.randint(3, 10)
+            soin = random.randint(3, 10) + (5 if _charge(personnage, "herbe") else 0)
             bruitage("soin")
             personnage.soigner(soin)
             _incantation("garab")
@@ -639,7 +676,7 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
 
         case "xas":
             # Xas : la parole du griot humilie, et un ennemi humilié frappe moins fort (2 tours)
-            jet = random.randint(1, 20) + personnage.calculer_modificateur("CHR")
+            jet = random.randint(1, 20) + personnage.calculer_modificateur("CHR") + (4 if _charge(personnage, "kora") else 0)
             bruitage("capacite")
             _incantation("xas")
             pause(0.5)
@@ -674,14 +711,14 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
         case "safara":
             if type_monstre in ("rab", "esprit", "sokhna"):
                 mult = 2 if type_monstre == "sokhna" else 1       # contre Sokhna, Safara est encore plus puissant
-                degats = random.randint(2, 12) * mult
+                degats = random.randint(2, 12) * mult + (4 if _charge(personnage, "sacre") else 0)
                 monstre["pv"] = max(0, monstre["pv"] - degats)
                 bruitage("sort")
                 _incantation("safara_sokhna" if type_monstre == "sokhna" else "safara_rab")
                 pause(0.3)
                 afficher_lent(f"  → L'eau bénite brûle {nom} : {degats} {_pl(degats)} sacrés.", Fore.GREEN, delai=0.025)
             else:
-                soin = random.randint(1, 8)
+                soin = random.randint(1, 8) + (4 if _charge(personnage, "sacre") else 0)
                 bruitage("soin")
                 personnage.soigner(soin)
                 _incantation("safara_soin")
@@ -691,11 +728,12 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
                 _passif(personnage, "baraka") if personnage.classe == "Marabout" else None
 
         case "setlou":
-            monstre["maudit"] = 3
+            _dur = 3 + (2 if _charge(personnage, "herbe") else 0)
+            monstre["maudit"] = _dur
             bruitage("sort")
             _incantation("setlou")
             pause(0.3)
-            afficher_lent(f"  → {nom} est {_acc(monstre, 'affaibli', 'affaiblie')} pour 3 tours — dégâts réduits de moitié.", Fore.GREEN, delai=0.025)
+            afficher_lent(f"  → {nom} est {_acc(monstre, 'affaibli', 'affaiblie')} pour {_dur} tours — dégâts réduits de moitié.", Fore.GREEN, delai=0.025)
 
         case "simb":
             degats = (max(4, random.randint(1, 10)) + personnage.calculer_modificateur("DEX")) * 2
@@ -748,7 +786,11 @@ def jet_moral(monstre):
         return False                      # les boss se battent jusqu'au bout (seul Demba, en duel, s'incline)
     if monstre["pv"] <= monstre["pv_max"] * 0.25:
         if random.randint(1, 20) < 8:
-            afficher_lent(f"\n  {monstre['nom']} capitule !", Fore.YELLOW, delai=0.025)
+            if monstre.get("type") == "humain":
+                bruitage("fuite")                                     # il jette l'arme et détale
+                afficher_lent(f"\n  {monstre['nom']} capitule !", Fore.YELLOW, delai=0.025)
+            else:
+                afficher_lent(f"\n  {monstre['nom']} s'enfuit en geignant !", Fore.YELLOW, delai=0.025)
             return True
     return False
 
@@ -866,8 +908,13 @@ VOIX_LOCUTEUR = {"Malal": "voix_malal_hmm", "Maodo Ka": "voix_maodo_souffle", "D
                  "Sokhna Diaw": "voix_sokhna_rire", "Mbayang": "voix_rab", "Rab bu Ñuul": "voix_rab"}
 
 
-def _parole(qui, texte, couleur=Fore.RED, voix=True):
-    if voix and qui in VOIX_LOCUTEUR:
+VOIX_EVENEMENT = {("sokhna_diaw_boss", "25"): "voix_sokhna_colere"}   # réplique de colère : son dédié
+
+
+def _parole(qui, texte, couleur=Fore.RED, voix=True, son=None):
+    if voix and son:
+        bruitage(son)
+    elif voix and qui in VOIX_LOCUTEUR:
         bruitage(VOIX_LOCUTEUR[qui])                 # un bruit de voix à chaque réplique
     afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=40)
 
@@ -1063,6 +1110,10 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         monstre["pv"] = max(1, monstre["pv"] - degats_initiaux)
 
     personnage._bonus_combat = 0
+    personnage._buff_force = personnage._buff_garde = 0
+    personnage._buff_force_tours = personnage._buff_garde_tours = 0
+    personnage._charges = set()
+    personnage._en_combat = True
     personnage._poison = 0
     personnage._possede = 0
     personnage._esquives = []
@@ -1124,7 +1175,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             elif qui == "Demba Watt":
                 _parole("Demba Watt", texte, Fore.GREEN)
             elif qui == "Sokhna Diaw":
-                _parole("Sokhna Diaw", texte, Fore.RED)
+                _parole("Sokhna Diaw", texte, Fore.RED, son=VOIX_EVENEMENT.get((m.get("cle"), evt)))
             else:
                 _parole(qui, texte, Fore.RED)
         afficher_message("", Fore.WHITE)
@@ -1423,6 +1474,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 _sep()
                 a["bokk_fait"] = True
                 extra = max(4, etat["dernier_degats"])
+                if _est_boss(cible):
+                    extra = max(4, min(extra, int(cible["pv_max"] * 0.15)))   # contre un boss : au plus 15 % de ses PV max
                 _demba_carte("bokk", T.DEMBA["bokk"].format(cible=cible["nom"], n=extra, deg=_pl(extra)))
                 _frappe_directe(cible, extra, ennemis)
 
@@ -1535,7 +1588,19 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             for i, e in enumerate(lignes, 1):
                 o = e["objet"]
                 if o["type"] == "consommable":
-                    note = f"(+{o['valeur_effet']} PV)" if o.get("effet", "soin") == "soin" else f"({o.get('description', '')[:38]})"
+                    _e = o.get("effet", "soin")
+                    if _e == "soin":
+                        note = f"(+{o['valeur_effet']} PV)"
+                    elif _e == "buff_force":
+                        note = f"(+{o['valeur_effet']} dégâts · {o.get('tours', 3)} tours)"
+                    elif _e == "buff_garde":
+                        note = f"(−{o['valeur_effet']} dégâts reçus · {o.get('tours', 3)} tours)"
+                    elif _e == "buff_forge":
+                        note = f"({o.get('classe', '')} : +{o['valeur_effet']} dégâts, −{o['valeur_effet']} reçus)"
+                    elif _e == "charge_classe":
+                        note = f"({o.get('classe', '')} : renforce ta technique)"
+                    else:
+                        note = f"({o.get('description', '')[:38]})"
                 else:
                     note = "(équiper : prend ton tour)"
                 qte = f"  x{e['n']}" if e["n"] > 1 else ""
@@ -1608,6 +1673,14 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 afficher_lent("  Objet introuvable.", Fore.RED, delai=0.025)
 
         elif choix in ("5", "fuir"):
+            _tent = T.FUITE_TENTATIVE.get(cle_monstre)
+            if _tent:                                  # le boss répond à ta tentative
+                afficher_message("", Fore.WHITE)
+                if _tent[0]:
+                    _parole(_tent[0], _tent[1], Fore.RED)
+                else:
+                    afficher_lent(f"  {_tent[1]}", Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+                afficher_message("", Fore.WHITE)
             if fuite_impossible:
                 afficher_lent("  Tu ne peux pas fuir ce combat !", Fore.RED, delai=0.025)
             else:
@@ -1615,6 +1688,14 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 if len(_vivants(ennemis)) > 1 or cle_monstre == "loup_garou":
                     proba *= 0.5                      # à plusieurs, la fuite est deux fois plus dure
                 if random.random() <= proba:
+                    if not _tent:                      # ennemi ordinaire : il te regarde partir
+                        _l = T.FUITE_REUSSIE.get(cle_monstre)
+                        afficher_message("", Fore.WHITE)
+                        if _l:
+                            _parole(_l[0].format(nom=monstre["nom"]), _l[1], Fore.RED, voix=False)
+                        elif monstre.get("type") == "animal":
+                            afficher_lent(f"  {T.FUITE_REUSSIE_ANIMAL}", Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+                    afficher_lent(f"  {T.FUITE_REUSSIE_TOI}", Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
                     afficher_lent("  Vous fuyez le combat !", Fore.YELLOW, delai=0.025)
                     resultat = "fuite"
                 else:
@@ -1632,6 +1713,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         _ngor()
         _surveiller()
 
+        if resultat is None:
+            _tick_buffs(personnage)
         try:
             import temps
             temps.passer(personnage, "combat_tour")
@@ -1775,5 +1858,8 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     try:
         return _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible, degats_initiaux, allies, compagnons)
     finally:
+        personnage._en_combat = False
+        for _k in ("_buff_force", "_buff_garde", "_buff_force_tours", "_buff_garde_tours"):
+            setattr(personnage, _k, 0)
         if duel and inventaire is not None:
             inventaire.arme_equipee = arme_avant
