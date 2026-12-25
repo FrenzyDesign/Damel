@@ -80,7 +80,7 @@ def _installer_saisies(B):
                 pass
             return rep
         if AUTO:
-            print(_CYAN + prompt + _FIN + "1", flush=True)
+            print(_CYAN + prompt + _FIN + "1  (auto)", flush=True)
             return "1"
         return orig(self, prompt)
 

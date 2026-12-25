@@ -101,32 +101,143 @@ def acte1_suite():
     ]
 
 
-def acte1_faction_ceddos():
+CHEFS = {
+    "ndeye":   ("sans_nom",   "parler ndeye",   "palais_royal",    "Ndéye Fatou, la Linguère", 2, "Ndéye Fatou, la fille cachée du Damel (camp des Sans-nom)", "rejoindre votre cause"),
+    "thierno": ("marabouts",  "parler thierno", "mosquee",         "Thierno Kounta, le Marabout", 1, "Thierno Kounta, chef des Marabouts, à la mosquée", "rejoindre l'ordre des marabouts"),
+    "demba":   ("ceddos",     "parler demba",   "quartier_nobles", "Demba Watt, le chef des Ceddos", 0, "Demba Watt, chef des Ceddos, au Quartier des Nobles", "rejoindre les ceddos"),
+}
+NOMS_FACTION = {"ceddos": "les Ceddos", "marabouts": "les Marabouts", "sans_nom": "les Sans-nom"}
+
+
+def acte1_faction(faction):
+    """Rencontrer les trois chefs ; le chef de `faction` en dernier, pour le rejoindre."""
     A1 = "ACTE 1 · L'ENQUÊTE"
+    autres = [k for k, v in CHEFS.items() if v[0] != faction]
+    chef = next(k for k, v in CHEFS.items() if v[0] == faction)
+    scenes = []
+    for k in autres + [chef]:
+        fac, commande, zone, titre, idx, desc, rejoindre = CHEFS[k]
+        dernier = k == chef
+        voulus = [("relation", "Confiant"), rejoindre] if dernier else ([("relation", "Confiant")] if k == "ndeye" else [])
+        objectifs = [("Rencontrer " + titre.split(",")[0], f"objectif_complete:choisir_faction:{idx}")]
+        if dernier:
+            objectifs.append((f"Rejoindre {NOMS_FACTION[faction]}", f"faction:{faction}"))
+        scenes.append(S(A1, titre,
+            "Quête « Choisir ton camp » : trois chefs se disputent le trône ; il faut les rencontrer tous avant de choisir. "
+            + ("Dernier chef : " if dernier else "Rencontre de ") + desc + ".",
+            "Tu rejoins " + ("le lieu où " if True else "") + "il t'attend" + (" ; il te propose de marcher avec lui." if dernier else "."),
+            [aller(zone), cmd(commande, voulus, ["o"] if dernier else [])],
+            objectifs,
+            bilan="Les quêtes de l'Acte 1 sont terminées : le jeu passe à l'Acte 2." if dernier else None))
+    return scenes
+
+
+def acte1_faction_ceddos():
+    return acte1_faction("ceddos")
+
+
+def acte2(lame=True):
+    A2 = "ACTE 2 · LA VÉRITÉ CACHÉE"
+    scenes = [
+        S(A2, "Le document caché",
+          "Acte 2. Ndéye Fatou affirme que le Damel l'avait reconnue dans un document scellé : "
+          "elle te demande de le retrouver (quête « Trouver le document scellé »).",
+          "Après ton engagement chez les Ceddos, tu repasses au palais ; Ndéye Fatou te parle du document.",
+          [aller("palais_royal"), cmd("parler ndeye", [("relation", "Confiant"), "je vais le trouver"])],
+          [("Quête « Trouver le document scellé » ouverte", "quete_active:trouver_document")]),
+        S(A2, "La lettre scellée",
+          "La quête du document mène aux appartements du Damel, que la clé d'Ibrahima t'ouvre.",
+          "Tu retournes dans la chambre du Damel et fouilles ce que la première visite avait laissé de côté.",
+          [aller("appartements_damel"), cmd("examiner lettre"), cmd("prendre lettre")],
+          [("Trouver la lettre scellée", "possede:lettre_scellee")]),
+        S(A2, "Le pêcheur du fleuve",
+          "Le troisième gris-gris repose au fond du fleuve : seul Alioune, le pêcheur, sait où chercher.",
+          "Tu quittes la ville par la route de Thiès, traverses la forêt et les Hautes Terres jusqu'aux bords du fleuve.",
+          [aller("bords_fleuve"), cmd("parler alioune", ["etrange dans ce fleuve", "qui est ce rab"])],
+          [("Apprendre où brille le gris-gris", "indice:brille au fond")]),
+        S(A2, "Ibou demande sa liberté",
+          "Ibou a parlé, mais il est toujours enfermé. À Ibou : « Je vais essayer de te faire libérer » ouvre la quête « La liberté d'Ibou ».",
+          "Tu retournes à la prison. Ibou, qui a mangé, te supplie de plaider sa cause auprès d'Ibrahima.",
+          [aller("prison_royale"), cmd("parler ibou", ["tu en es certain", "que savais-tu", "pourquoi ibrahima", "essayer de te faire liberer"])],
+          [("Quête « La liberté d'Ibou » ouverte", "quete_active:liberer_ibou")]),
+        S(A2, "La condition d'Ibrahima",
+          "La quête d'Ibou renvoie à Ibrahima : il lèvera l'ordre de détention si tu arrêtes d'abord un agitateur "
+          "au Quartier des Forgerons (quête « Appréhender le suspect »).",
+          "Tu retournes au palais plaider pour Ibou. Ibrahima t'explique ses conditions, en quatre échanges.",
+          [aller("palais_royal"), cmd("parler ibrahima", ["libères ibou", ("relation", "Allié")], ["1", "1", "1", "1"])],
+          [("Quête « Appréhender le suspect » ouverte", "quete_active:apprehender_suspect")]),
+        S(A2, "Le suspect du Quartier des Forgerons",
+          "Piste d'Ibrahima : les rumeurs ont commencé au Quartier des Forgerons. Il faut interroger les présents (Tëgg Moussa, Birane), puis démasquer le suspect.",
+          "Tu traverses la place du Marché jusqu'au Quartier des Forgerons. Moussa te parle de Birane ; Birane nie, puis tire son arme.",
+          [aller("quartier_forgerons"),
+           ("etat", lambda p, ctx: ctx[3].completer_objectif("apprehender_suspect", 0)),
+           _niveau(30),
+           cmd("parler moussa", [("relation", "Neutre")]),
+           cmd("parler birane", ["demasquer"])],
+          [("Démasquer et vaincre Birane", "objectif_complete:apprehender_suspect:2")]),
+        S(A2, "Ibrahima lève l'ordre",
+          "Birane est arrêté : Ibrahima a promis de libérer Ibou à ton retour.",
+          "Tu rapportes l'arrestation au Commandant, puis tu vas annoncer la bonne nouvelle à Ibou.",
+          [aller("palais_royal"), cmd("parler ibrahima"), aller("prison_royale"), cmd("parler ibou", [("relation", "Confiant")])],
+          [("Ibrahima informé de l'arrestation", "objectif_complete:apprehender_suspect:3"),
+           ("Annoncer la liberté à Ibou", "relation:prisonnier_ibou:Confiant")]),
+        S(A2, "Ibou connaît le secret du Glaive",
+          "Les armes ordinaires ne blessent pas les Rab. Ibou, qui a déjà mangé, connaît le secret d'un glaive béni.",
+          "Tu reviens à la prison royale et gagnes la confiance d'Ibou.",
+          [aller("prison_royale"), cmd("parler ibou", [("relation", "Confiant"), "comment tuer un rab"])],
+          [("Quête « Le Glaive sacré » ouverte", "quete_active:forger_arme_rab")]),
+        S(A2, "Le fer sacré et l'eau du fleuve",
+          "La quête « Le Glaive sacré » demande un fragment de fer sacré (Hautes Terres) "
+          "et de l'eau sacrée du fleuve.",
+          "Tu remontes vers les Hautes Terres ramasser le fer sacré, puis tu descends au fleuve puiser l'eau.",
+          [aller("hautes_terres"), cmd("prendre fragment"), aller("bords_fleuve"), cmd("prendre eau")],
+          [("Fragment de fer sacré", "possede:fragment_fer_sacre"), ("Eau du fleuve sacrée", "possede:eau_fleuve_sacree")]),
+        S(A2, "Tëgg Moussa forge le Glaive sacré",
+          "Fer sacré et eau en main, il ne reste qu'à confier le travail au forgeron Tëgg Moussa.",
+          "Tu rejoins le Quartier des Forgerons. Moussa travaille jusqu'à l'aube.",
+          [aller("quartier_forgerons"), cmd("forger"), cmd("equiper glaive")],
+          [("Glaive sacré forgé", "possede:glaive_rab")]),
+        S(A2, "Le gardien du gris-gris de Thiès",
+          "Quête « Récupérer les trois gris-gris » : le deuxième repose dans la Forêt de Thiès, gardé par un homme-gardien (Maodo Ka).",
+          "Tu reprends la route de Thiès. Dans la forêt, une énergie sombre émane de la statuette.",
+          [_niveau(60), aller("foret_thies"), cmd("examiner gris", [], ["o"])],
+          [("Deuxième gris-gris", "possede:gris_gris_2")]),
+        S(A2, "Le Rab du fleuve",
+          "Troisième gris-gris, au fond du fleuve ; le Rab qui le garde ne se laisse pas surprendre.",
+          "Armé du Glaive sacré, tu retournes au fleuve et plonges. Une masse sombre surgit : Mbayang.",
+          [_niveau(80), aller("bords_fleuve"), cmd("examiner gris", [], ["o"])],
+          [("Troisième gris-gris", "possede:gris_gris_3"), ("Plumes du Rab vaincu", "possede:plumes_rab")],
+          bilan="Les deux quêtes de l'Acte 2 sont terminées : le jeu passe à l'Acte 3 (si le document est aussi trouvé)."),
+        S(A2, "La Lame de l'Ancêtre",
+          "Avec les plumes du Rab vaincu, Ibou peut t'apprendre à forger la Lame de l'Ancêtre, seule arme qui blesse Sokhna.",
+          "Tu rapportes les plumes à la prison, puis au forgeron.",
+          [aller("prison_royale"), cmd("parler ibou", [("relation", "Confiant"), "lame de l'ancetre"]),
+           aller("quartier_forgerons"), cmd("forger"), cmd("equiper lame")],
+          [("Lame de l'Ancêtre forgée", "possede:lame_ibou"), ("Acte 3 atteint", "acte:3")]),
+    ]
+    return scenes if lame else scenes[:-1]
+
+
+def acte3_ceddos():
+    A3 = "ACTE 3 · LE SANCTUAIRE"
     return [
-        S(A1, "Ndéye Fatou, la Linguère",
-          "Quête « Choisir ton camp » : trois chefs se disputent le trône. Il faut les rencontrer tous les trois "
-          "avant de choisir. Première rencontre : Ndéye Fatou, la fille cachée du Damel (camp des Sans-nom).",
-          "Tu retournes au palais, où Ndéye Fatou t'attend à l'écart des gardes.",
-          [aller("palais_royal"), cmd("parler ndeye", [("relation", "Confiant")])],
-          [("Rencontrer Ndéye Fatou", "objectif_complete:choisir_faction:2")]),
-        S(A1, "Thierno Kounta, le Marabout",
-          "Deuxième chef à rencontrer : Thierno Kounta, chef des Marabouts, à la mosquée.",
-          "Tu traverses la place du Marché et pousses la porte de la mosquée.",
-          [aller("mosquee"), cmd("parler thierno")],
-          [("Rencontrer Thierno Kounta", "objectif_complete:choisir_faction:1")]),
-        S(A1, "Demba Watt, le chef des Ceddos",
-          "Dernier chef à rencontrer : Demba Watt, au Quartier des Nobles. Les trois chefs rencontrés, tu peux choisir ton camp.",
-          "Tu rejoins le Quartier des Nobles. Demba te jauge, puis te propose de marcher avec les Ceddos.",
-          [aller("quartier_nobles"), cmd("parler demba", [("relation", "Confiant"), "rejoindre les ceddos"], ["o"])],
-          [("Rencontrer Demba Watt", "objectif_complete:choisir_faction:0"),
-           ("Rejoindre les Ceddos", "faction:ceddos")],
-          bilan="Les quêtes de l'Acte 1 sont terminées : le jeu passe à l'Acte 2."),
+        S(A3, "Marcher avec Demba",
+          "Acte 3. Quête « Marche des Ceddos » : Demba, devenu ton allié, t'attend pour marcher sur le sanctuaire.",
+          "Tu retournes au Quartier des Nobles, où Demba t'attend, les poings serrés.",
+          [aller("quartier_nobles"), cmd("parler demba", [("relation", "Allié"), "marchons sur le sanctuaire"])],
+          [("Quête « Marche des Ceddos » ouverte", "quete_active:acte3_ceddo")]),
+        S(A3, "Le sanctuaire de Sokhna Diaw",
+          "La quête mène aux Falaises de Dakar, puis au sanctuaire. Sokhna Diaw t'attend au centre de la grotte.",
+          "Vous traversez le Port de Dakar et descendez les Falaises ; Demba se tient à ton côté.",
+          [_niveau(80), aller("falaises_dakar"), aller("sanctuaire_sokhna"),
+           ("etat", lambda p, ctx: setattr(p, "_allie_demba", True)),
+           cmd("parler sokhna", [], ["1"])],
+          [("Affronter Sokhna Diaw : la fin 1 est atteinte", "fin:ceddos")]),
     ]
 
 
 def fin_ceddos():
-    return acte1_commun() + acte1_suite() + acte1_faction_ceddos()
+    return acte1_commun() + acte1_suite() + acte1_faction_ceddos() + acte2() + acte3_ceddos()
 
 
 FINS_HISTOIRE = {

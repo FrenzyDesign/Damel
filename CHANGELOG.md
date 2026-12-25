@@ -96,6 +96,11 @@
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
 
+## Banc de test : campagne d'histoire (Fin 1 · Ceddos)
+- Nouveau menu « Histoire : suivre une fin de A à Z » (`outils/banc_histoire.py`, `outils/histoire_scripts.py`).
+- Pilote le vrai moteur : les discussions sont celles du jeu ; chaque scène affiche l'origine, l'« entre-temps », puis vérifie ses objectifs. Tant qu'ils ne sont pas remplis, on ne passe pas à la suite (nouvelles tentatives automatiques, sinon blocage signalé). Pause entre chaque discussion ; combats joués à la main.
+- Fin 1 (Ceddos) : 25 scènes validées de bout en bout. Les autres fins viendront ensuite.
+
 ## Banc de test : campagne + Gardien plus agressif
 - Gardien Aar : bouclier de 6 PV tous les 2 tours (cumulable, plafond 24), il attaque aussi pendant l'incantation.
 - Banc de test : nouveau mode « Campagne » (menu 2). Les combats choisis s'enchaînent, avec un bilan à la fin.

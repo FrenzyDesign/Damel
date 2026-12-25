@@ -879,6 +879,7 @@ def main():
         choix = choisir("MENU PRINCIPAL", [
             ("combat", "Combats (un ennemi)"), ("campagne", "Campagne : plusieurs ennemis à la suite"),
             ("dialogue", "Dialogues"),
+            ("histoire", "Histoire : suivre une fin de A à Z (discussions, objectifs, combats)"),
             ("fin", "Les fins du sanctuaire"), ("libre", "Départ libre dans le vrai jeu"),
             ("vitesse", f"Vitesse du texte : {ui.nom_vitesse()}  (changer)"),
             ("saut", f"Une touche saute les pauses : {'OUI' if SAUT else 'NON'}  (changer)"),
@@ -895,6 +896,14 @@ def main():
             continue
         if choix == "copier":
             copier_session()
+            continue
+        if choix == "histoire":
+            try:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import banc_histoire
+                banc_histoire.menu_histoire(mem, sys.modules[__name__])
+            except SystemExit:
+                return
             continue
         try:
             {"combat": menu_combat_test, "campagne": menu_campagne_test, "dialogue": menu_dialogue_test,
