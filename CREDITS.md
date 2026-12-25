@@ -20,9 +20,9 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | tech_feyu | dragon-studio – whoosh cinematic |
 | tech_du_la_laal | universfield – ground impact |
 | tech_deret | universfield – blood splatter |
-| tech_lendem | creatorshome – sharp riser |
+| tech_lendem | diogodasilvasimoes – dune percussion antigroove |
 | tech_ndepp | freesound_community – ritual |
-| tech_duma_dee | diogodasilvasimoes – dune percussion antigroove |
+| tech_duma_dee | creatorshome – sharp riser |
 | tech_woote | virtual_vibes – wolf howl hd |
 | tech_appel_ombre_incantation | yodguard – necromancer spell 3 |
 | tech_appel_ombre_impact | tanweraman – horror entry sound reverb |
