@@ -98,7 +98,7 @@
 
 ## Lot « Les fins, plus longues et plus cruelles (ou plus douces) »
 - Nouveau `textes_fins.py` : chaque fin a maintenant une scène de dialogues et de narration dans la grotte (avant le titre), puis un long épilogue. Sokhna ouvre la scène par une réplique propre à ta voie (Ceddos, Marabouts, Sans-nom, sans camp, pacte).
-- Demande en mariage jouée en scène (narration + dialogue) ; elle fonctionne aussi pour un personnage féminin (texte adapté).
+- Demande en mariage jouée en scène (narration + dialogue), réservée au personnage masculin.
 - Samba ne reste pas auprès de toi dans les fins sans camp : il part à l'aube (Damel seul, Mains vides).
 - Si tu as choisi le combat, Ndéye Fatou réagit (elle voulait régler cela autrement) ; si tu as évité le combat, elle le reconnaît.
 - Carte de fin : fins découvertes en deux colonnes et commandes `recommencer`, `charger`, `quitter`. Nouvelles commandes `recommencer`/`charger`/`menu` : retour à l'écran de départ (nouvelle partie ou chargement).

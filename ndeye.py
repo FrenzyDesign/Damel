@@ -226,5 +226,5 @@ def verifier_evenements(personnage, monde, inventaire, journal, gq, gpnj):
 def conditions_mariage(personnage, gpnj):
     h = H(personnage)
     n = gpnj.pnj.get("ndeye_fatou")
-    return bool(getattr(personnage, "faction", None) == "sans_nom" and n is not None and n.relation == "Allié"
+    return bool(getattr(personnage, "genre", "") == "Homme" and getattr(personnage, "faction", None) == "sans_nom" and n is not None and n.relation == "Allié"
                 and h.get("sauvetage") and not h.get("blessee") and nb_rapprochements(personnage) >= 3)

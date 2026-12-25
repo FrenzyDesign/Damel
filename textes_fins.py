@@ -311,10 +311,8 @@ EPILOGUES["mains_vides"] = [
 EPILOGUES["mariage"] = [
     ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a un Damel et une Linguère. Quarante jours de fête, de tambours, "
           "d'ataya versé sur toutes les places. Les griots composent vingt chants différents sur la nuit de la grotte, et chacun la raconte autrement."),
-    ("n", "Les premiers temps, on jase. Une Linguère mariée à une femme : on chuchote aux marchés, et l'on rit entre les étals, "
-          "puis les rires cessent quand on voit comme vous marchez côte à côte. Au bout d'une saison, plus personne ne s'étonne.", "femme"),
     ("n", "Les premiers temps, on jase : un soldat sans sang royal épouse la fille du roi. Puis, quand vous refusez le premier tribut, "
-          "quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent.", "homme"),
+          "quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent."),
     ("d", "Ndéye Fatou", "J'avais peur de régner. J'ai appris une chose : on n'a pas peur à deux."),
     ("d", "Demba Watt", "Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye "
                         "blessée. Je sais reconnaître quelqu'un que quelque chose retient."),
