@@ -39,7 +39,8 @@ def variantes(texte):
         t = re.sub(r"\{nom\}\s*,\s*", "", t)          # « {nom}, tiens la lampe » -> « tiens la lampe »
         t = re.sub(r"\s*,\s*\{nom\}", "", t)          # « n'oublie pas, {nom} : » -> « n'oublie pas : »
         t = t.replace("{nom}", "")
-        return re.sub(r"\s+", " ", t).strip()
+        t = re.sub(r"\s+", " ", t).strip()
+        return t[:1].upper() + t[1:]
     return resolu(texte, False), resolu(texte, True)
 
 
