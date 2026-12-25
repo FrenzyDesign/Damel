@@ -490,11 +490,14 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
         return t
 
     # Identifiants des répliques (même numérotation que outils/voix/extraire_repliques.py : toutes les « d » de la liste d'origine)
-    ids_voix, _k = {}, 0
+    ids_voix, _k, _kn = {}, 0, 0
     for it in items:
         if it[0] == "d":
             _k += 1
             ids_voix[id(it)] = f"{prefixe}_{_k:02d}" if prefixe else None
+        elif it[0] in ("n", "p"):                      # narration : voix du narrateur, <section>_N<NNN>
+            _kn += 1
+            ids_voix[id(it)] = f"{prefixe}_N{_kn:03d}" if prefixe else None
     ancien = _ui.DUREE_MAX_LIGNE
     _ui.DUREE_MAX_LIGNE = 24.0
     depuis_coupure = 0                           # éléments joués depuis la dernière coupure « Entrée »
@@ -525,8 +528,15 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
             genre = it[0]
             if genre == "n":
                 texte = fmt(it[1])
+                ident = ids_voix.get(id(it))
+                chemin_voix = _chemin_voix(ident, femme) if ident else None
+                _voix_replique(chemin_voix)
                 afficher_lent("  " + texte, Fore.WHITE, delai=0.03, mode="lecture", cps=22)
-                _respire(1.2 + len(texte) / 90)
+                if chemin_voix:
+                    _attendre_fin_voix()
+                    _respire(0.5)
+                else:
+                    _respire(1.2 + len(texte) / 90)
             elif genre == "d":
                 qui, texte = fmt(it[1]), fmt(it[2])
                 if qui == "Sokhna Diaw":
@@ -547,7 +557,11 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
             elif genre == "p":
                 afficher_message("", Fore.WHITE, mode="instant")
                 _respire(1.6)
+                chemin_voix = _chemin_voix(ids_voix.get(id(it)), femme) if ids_voix.get(id(it)) else None
+                _voix_replique(chemin_voix)
                 afficher_lent("  " + fmt(it[1]), Fore.YELLOW, delai=0.05, mode="lecture", cps=16)
+                if chemin_voix:
+                    _attendre_fin_voix()
                 _respire(3.0)
             depuis_coupure += 1
             suite = next((x for x in visibles[n + 1:] if x[0] not in ("s", "a", "v", "x")), None)
