@@ -46,3 +46,8 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | `sounds/arme_enfonce.wav` | « Sword stab flesh demo » de Olivia Parker (Pixabay), coupé et normalisé |
 | `sounds/carte_sort.wav` | « Horror impact hit » de Universfield (Pixabay), coupé et normalisé |
 | `sounds/carte_coup.wav` | « Boom impact » de Soundreality (Pixabay), coupé et normalisé |
+| `sounds/foule_acclame.wav` | « Crowd cheer and applause » de Dragon-Studio (Pixabay), coupé et normalisé |
+| `sounds/foule_stupeur.wav` | « Crowd shocked reaction » de Universfield (Pixabay), coupé et normalisé |
+| `sounds/foule_murmure.wav` | « Crowd murmuring » de freesound_community (Pixabay), bouclé et normalisé |
+| `sounds/foule_tambours.wav` | « Atmospheric drums » de Dragon-Studio (Pixabay), coupé et normalisé |
+| `sounds/foule_chant.wav` | « Audience cheer into rhythmic chant » de MorganFilm (Pixabay), coupé et normalisé |
