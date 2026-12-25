@@ -1,3 +1,11 @@
+# Lot « Combats : voix, sons de techniques, états, équilibrage »
+- **Sons** : chaque réplique de boss joue la voix de son locuteur (Malal, Maodo Ka, Demba, Sokhna, rabs) ; chaque technique joue sa voix, une pause réglable (`PAUSE_TECHNIQUE` = 0,6 s dans `combat.py`), puis le son de son nom (`SONS_TECH`). Chute des ennemis renforcée. Appel de l'ombre : incantation, pause, impact.
+- **Demba** : ses 4 techniques en cartes (réplique, titre espacé, narration) ; il frappe le Rab tant qu'il vit ; cri de mort quand il encaisse un coup pour toi ; ligne vide entre tes actes et les siens.
+- **Défaites** : tu tombes, le vainqueur parle (Malal, Maodo Ka, Mbayang, loup, Demba en duel, Sokhna seule ou avec Demba), puis l'écroulement.
+- **Affichage** : marge de 2 espaces pour toi et tes alliés ; « [INTERDIT EN DUEL] » et « [IMPOSSIBLE] » en rouge ; états en icônes (☠ poison, ⛨ bouclier, ⛓ figé, ⇣ affaibli, ◈ protégée) avec repli pour la console Windows ; « Tu serres ton arme » supprimé ; l'Appel de l'ombre a une ligne d'avertissement au lieu d'un ATTENTION.
+- **Équilibrage** : Rey +50 % sur un ennemi à 40 % de PV ou moins ; Mbayang 32 PV ; seconde vague ×1,5 PV pour les ennemis ordinaires (×2 pour les boss) ; le loup appelé s'enfuit quand le Loup-Garou tombe.
+- **Correction** : si Demba (ou le poison) achevait le combat, la victoire ou la défaite n'était pas déclarée.
+
 # Lot « Combats : mise en scène, noms, menu Objets »
 - **En-tête sur une ligne** (`⚔  MALAL  —  Exécuteur de la Guilde  —  Humain · 40 PV`) pour tous les combats ; seule **Sokhna Diaw** garde la bannière encadrée (titre « Sorcière du Cayor »). Titres : Loup-Garou « Le Maudit de la pleine lune », Demba « Duel d'honneur », Rab bu Ñuul « Ombre de Sokhna ».
 - **Statut** : toi en blanc, alliés en vert, ligne « contre » (rouge quand une technique est annoncée ou que Sokhna est enragée), ennemis en rouge ; `▲` = technique préparée, `◈` = voile ou protection ; « LE COMBAT CHANGE » à la rage de Sokhna, « FIN DU COMBAT ».

@@ -151,11 +151,11 @@ DIALOGUES = {
 
 # ── Demba, allié ────────────────────────────────────────────────────────────────────────────────
 DEMBA = {
-    "jàpp":       "Demba saisit {cible} à bras-le-corps : {pron} ne peut plus bouger. (Jàpp)",
-    "feyu":       "Demba glisse hors de portée, les poings prêts : le prochain coup, il le rendra. (Feyu)",
+    "jàpp":       "Demba saisit {cible} à bras-le-corps : {pron} ne peut plus bouger.",
+    "feyu":       "Demba glisse hors de portée, les poings prêts : le prochain coup, il le rendra.",
     "feyu_riposte": "Demba esquive et riposte : {n} {deg} à {cible}. (Feyu)",
-    "bokk":       "Demba et toi frappez d'un seul élan : le coup de deux hommes s'abat sur {cible} : {n} {deg}. (Bokk)",
-    "du_la_laal": "« DU LA LAAL ! » Demba se jette entre {agresseur} et toi, et encaisse le coup.",
+    "bokk":       "Demba et toi frappez d'un seul élan : le coup de deux hommes s'abat sur {cible} : {n} {deg}.",
+    "du_la_laal": "Demba se jette entre {agresseur} et toi, et encaisse le coup.",
     "frappe":     "Demba frappe {cible} : {n} {deg}.",
     "soin_ok":    "Tu lui tends la potion. Demba la boit d'un trait : « Je te dois une vie, frère. »",
     "soin_refus": "Demba : « Garde-la pour toi, frère. Je tiens encore. »",
@@ -164,6 +164,41 @@ DEMBA = {
 }
 
 # ── Duel d'honneur avec Demba : la fin (Ngor) ──────────────────────────────────────────────────
+# Techniques de Demba (allié) : (réplique, nom, description) — carte : réplique, titre espacé, narration
+DEMBA_TECH = {
+    "jàpp":       ("Reste là !", "Jàpp", "L'étreinte"),
+    "feyu":       ("Frappe-moi, si tu l'oses !", "Feyu", "L'esquive"),
+    "du_la_laal": ("DU LA LAAL ! Pas lui !", "Du la laal", "Le bouclier"),
+    "bokk":       ("Ensemble, Ceddo ! Un seul élan, une seule lance !", "Bokk", "Le coup à deux"),
+}
+
+# Avertissement avant l'Appel de l'ombre (pas un ▲ ATTENTION : ce n'est pas un coup)
+AVERTISSEMENT_APPEL = "Sokhna Diaw recule d'un pas, ses lèvres murmurent dans une langue morte…"
+
+# Le loup appelé s'enfuit quand le Loup-Garou tombe
+LOUP_FUIT = "Le loup appelé gémit, la queue basse, et s'enfuit dans les fourrés."
+
+# Ta défaite : (voix, locuteur ou None, réplique ou narration, narration de fin)
+DEFAITES = {
+    "executeur_guilde": ("voix_malal_hmm", "Malal",
+                         "Tu as reçu ta sentence. La Guilde t'avait nommé : désormais, ce nom est rayé.", None),
+    "gardien_coffre":   ("voix_maodo_souffle", "Maodo Ka",
+                         "Le coffre garde son secret. Que les ancêtres te jugent.", None),
+    "rab_fleuve":       ("voix_rab", "Mbayang", "Reste avec moi… dans le fleuve.",
+                         "L'eau se referme sur toi, sans un bruit."),
+    "loup_garou":       ("loup_hurlement", None,
+                         "Le hurlement s'éteint dans ta tête. Il ne reste que la lune.", None),
+    "duel_demba":       ("voix_demba_hmph", "Demba Watt",
+                         "Relève-toi, Ceddo. Reviens quand ton cœur sera prêt.", None),
+}
+CHUTE_JOUEUR = "Tes jambes cèdent. Le sol vient à ta rencontre."
+SOKHNA_DEFAITE_SEUL = ("Voilà ce que vaut le fer des Ceddos contre le sang du Cayor. Tu croyais porter la lumière ? "
+                       "Les ancêtres m'ont donné la nuit, et la nuit ne perd jamais. Dors, têtu : le sanctuaire "
+                       "garde les siens… et il gardera ton nom.")
+SOKHNA_DEFAITE_DEMBA = ("Et toi, chien des Ceddos, tu verras tomber ton compagnon avant de rejoindre la terre. "
+                        "Le Cayor m'appartient. Dormez, têtus : nul ne m'a jamais défiée deux fois.")
+DEMBA_DEFAITE_SOKHNA = "Ceddo ! … Non…"
+
 NGOR_VICTOIRE = ("Demba pose un genou, essuie sa lèvre et sourit : « Ce coup, je l'ai senti jusqu'aux ancêtres. "
                  "Le duel est à toi, Ceddo. Ngor. »")
 NGOR_DEFAITE = "Demba baisse les poings : « Un Ceddo ne frappe pas un homme à terre. Relève-toi, on se mesurera encore. »"

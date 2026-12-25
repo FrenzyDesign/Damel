@@ -247,9 +247,39 @@ def maj_barre_joueur(personnage, inventaire):
 
 def bruitage(son):
     try:
-        jouer_son(son)
+        if son == "ecroulement_corps":                 # chute des ennemis : l'ancien son, renforcé
+            jouer_son("ecroulement_corps", 0.9)
+            jouer_son("ecroulement_renforce", 0.8)
+        else:
+            jouer_son(son)
     except Exception:
         pass
+
+
+# ── Voix et sons des techniques : la voix à la réplique, une pause, puis le son du nom ─────────
+PAUSE_TECHNIQUE = 0.6                      # secondes entre la réplique et l'annonce du nom (à régler ici)
+SONS_TECH = {                              # clé : (voix de la réplique, son du nom)
+    "dogal":  ("voix_malal_hmm", "tech_dogal"),
+    "poson":  ("voix_malal_hmm", None),
+    "tej":    ("voix_maodo_souffle", "tech_tej"),
+    "aar":    ("voix_maodo_souffle", "tech_aar"),
+    "ndepp":  ("voix_rab", "tech_ndepp"),
+    "lendem": ("voix_rab", "tech_lendem"),
+    "woote":  ("grognement_loup", "tech_woote"),
+    "duma":   ("grognement_loup", "tech_duma_dee"),
+    "deret":  ("voix_sokhna_rire", "tech_deret"),
+    "feyu":   ("voix_demba_hmph", "tech_feyu"),
+    "jàpp":   ("voix_demba_ha_japp", "tech_japp"),
+    "du_la_laal": ("voix_demba_ha_dll", "tech_du_la_laal"),
+    "bokk":   ("voix_demba_hmph", "tech_bokk"),
+}
+
+
+def _pause_tech(duree=None):
+    import ui
+    if getattr(ui, "FAST", False):
+        return
+    ui._attendre(PAUSE_TECHNIQUE if duree is None else duree)
 
 
 # (début de combat, ennemi vaincu, joueur vaincu) — None = silence
@@ -260,7 +290,7 @@ SONS_COMBAT = {
     "serpent_venimeux": ("debut_animal_4", None, "debut_animal_4"),
     "aigle_falaise":    ("debut_aigle", "fin_aigle", "debut_aigle"),
     "singe_agressif":   ("debut_singe", "ecroulement_corps", "debut_singe"),
-    "loup_garou":       ("loup_hurlement", "fin_animal_2", "debut_animal_1"),
+    "loup_garou":       ("loup_hurlement", "fin_animal_2", "loup_hurlement"),
     "hyene":            ("debut_animal_2", "fin_animal_2", "debut_animal_2"),
     "chien_errant":     ("debut_animal_5", "fin_animal_2", "debut_animal_5"),
     "rab_mauvais":      ("debut_rab", "fin_rab", "debut_rab"),
@@ -410,6 +440,47 @@ def _titre_technique(nom, description, couleur=Fore.RED, saut=True):
         afficher_message("", Fore.WHITE)
 
 
+def _demba_carte(cle, narration, couleur=Fore.GREEN):
+    """Technique de Demba : voix + réplique, pause, carte-titre avec son du nom, puis la narration."""
+    rep, nom, desc = T.DEMBA_TECH[cle]
+    voix, son_nom = SONS_TECH[cle]
+    bruitage(voix)
+    _parole("Demba Watt", rep, couleur, voix=False)
+    _pause_tech()
+    bruitage(son_nom)
+    _titre_technique(nom, desc, couleur)
+    afficher_lent("  " + narration, couleur, delai=0.03, mode="lecture", cps=40)
+
+
+def _scene_defaite(monstre, allies):
+    """Ta défaite : tu tombes, le vainqueur parle (voix, réplique), puis l'écroulement renforcé."""
+    cle = monstre.get("cle")
+    if monstre.get("type") == "sokhna":
+        afficher_lent("  " + T.CHUTE_JOUEUR, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+        demba = [a for a in allies if a.get("nom", "").startswith("Demba") and not a.get("tombe")]
+        if demba:
+            bruitage("voix_demba_non")
+            _parole("Demba Watt", T.DEMBA_DEFAITE_SOKHNA, Fore.GREEN, voix=False)
+            pause(0.5)
+        _parole("Sokhna Diaw", T.SOKHNA_DEFAITE_DEMBA if demba else T.SOKHNA_DEFAITE_SEUL, Fore.RED)
+    elif cle in T.DEFAITES:
+        voix, qui, texte, fin = T.DEFAITES[cle]
+        afficher_lent("  " + T.CHUTE_JOUEUR, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+        if qui:
+            bruitage(voix)
+            _parole(qui, texte, Fore.GREEN if qui == "Demba Watt" else Fore.RED, voix=False)
+        else:
+            bruitage(voix)
+            afficher_lent("  " + texte, Fore.RED, delai=0.03, mode="lecture", cps=40)
+        if fin:
+            afficher_lent("  " + fin, Fore.RED, delai=0.03, mode="lecture", cps=40)
+    else:
+        return
+    pause(0.5)
+    bruitage("ecroulement_renforce")
+    pause(0.6)
+
+
 def _passif(personnage, cle):
     """Message d'une capacité passive, une seule fois par combat (jamais hors combat, jamais au tutoriel)."""
     if not getattr(personnage, "_passifs_actifs", False):
@@ -452,6 +523,9 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
 
         case "rey":
             degats = calculer_degats_joueur(personnage, inventaire, type_monstre, plancher=True) * 2
+            achevage = degats > 0 and monstre.get("_pv_reel", monstre["pv"]) <= monstre["pv_max"] * 0.4
+            if achevage:
+                degats = int(degats * 1.5)                       # Rey achève : +50 % sur un ennemi affaibli
             monstre["pv"] = max(0, monstre["pv"] - degats)
             afficher_lent(f"  {T.NARRATION['rey']}", Fore.YELLOW, delai=0.04, mode="lecture", cps=40)
             pause(0.3)
@@ -460,6 +534,8 @@ def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
                 afficher_lent(f"  → {decrire_attaque_joueur(0, nom, inefficace=True)}", Fore.RED, delai=0.025, mode="reponse")
             else:
                 afficher_lent(f"  → Le coup s'enfonce : {nom} est touché{'e' if _fem(monstre) else ''} à mort.", Fore.GREEN, delai=0.025, mode="reponse")
+                if achevage:
+                    afficher_lent(f"  → {nom} chancelle déjà : tu l'achèves avec une force redoublée.", Fore.GREEN, delai=0.025, mode="reponse")
                 afficher_lent(f"  → Tu infliges {degats} {_pl(degats)}.", Fore.GREEN, delai=0.025, mode="lecture", cps=45)
 
         case "gaañ":
@@ -649,11 +725,17 @@ def menu_combat(personnage, utilisations, fuite_impossible=False, duel=False, in
     suffix2 = f" [{uses2}x]" if uses2 > 0 else " [épuisé]"
 
     while True:
-        objet = "4. Utiliser un objet [INTERDIT EN DUEL]" if duel else "4. Utiliser un objet"
-        fuite = "5. Fuir [IMPOSSIBLE]" if (fuite_impossible or duel) else "5. Fuir"
         afficher_message("", Fore.WHITE)
-        afficher_lent(f"  1. Attaquer   2. {capacite}{suffix}   3. {capacite2}{suffix2}   {objet}   {fuite}",
-                      Fore.GREEN, delai=0.02, mode="zone")
+        from ui import afficher_segments
+        tag_o = " [INTERDIT EN DUEL]"
+        tag_f = " [IMPOSSIBLE]"
+        segs = [(f"  1. Attaquer   2. {capacite}{suffix}   3. {capacite2}{suffix2}   4. Utiliser un objet", Fore.GREEN)]
+        if duel:
+            segs.append((tag_o, Fore.RED))
+        segs.append(("   5. Fuir", Fore.GREEN))
+        if fuite_impossible or duel:
+            segs.append((tag_f, Fore.RED))
+        afficher_segments(segs, mode="zone")
         choix = demander_commande()
         if isinstance(choix, str) and choix.strip().isdigit():
             choix = str(int(choix.strip()))
@@ -780,18 +862,30 @@ MAX_APPARITIONS_RAB = 3            # Rab bu Ñuul rappelé par Sokhna : 3 appari
 ATTENTE_RAB = 2                    # tours de Sokhna entre sa mort et le rappel
 
 
-def _parole(qui, texte, couleur=Fore.RED):
+VOIX_LOCUTEUR = {"Malal": "voix_malal_hmm", "Maodo Ka": "voix_maodo_souffle", "Demba Watt": "voix_demba_hmph",
+                 "Sokhna Diaw": "voix_sokhna_rire", "Mbayang": "voix_rab", "Rab bu Ñuul": "voix_rab"}
+
+
+def _parole(qui, texte, couleur=Fore.RED, voix=True):
+    if voix and qui in VOIX_LOCUTEUR:
+        bruitage(VOIX_LOCUTEUR[qui])                 # un bruit de voix à chaque réplique
     afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=40)
 
 
 def _carte_technique(boss, cle, couleur=Fore.RED, saut=True):
-    """Technique d'un boss : parole (ou narration), carte-titre, puis une ligne vide."""
+    """Technique d'un boss : voix + réplique (ou narration), pause, puis carte-titre avec son du nom."""
     rep, nom, desc, parole = T.TECHNIQUES[cle]
+    voix, son_nom = SONS_TECH.get(cle, (None, None))
+    if voix:
+        bruitage(voix)
     if rep:
         if parole:
-            _parole(boss, rep, couleur)
+            _parole(boss, rep, couleur, voix=False)
         else:
             afficher_lent(f"  {rep}", couleur, delai=0.03, mode="lecture", cps=40)
+    if son_nom:
+        _pause_tech()
+        bruitage(son_nom)
     _titre_technique(nom, desc, couleur, saut)
 
 
@@ -803,7 +897,6 @@ def _alerte(annonce):
     vu, sens = annonce
     afficher_lent("  " + vu, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
     afficher_lent("  " + sens, Fore.RED, delai=0.03, mode="lecture", cps=40)
-    afficher_lent("  " + T.REACTION_ANNONCE, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
     afficher_message("", Fore.WHITE)
     impact(0.5)
 
@@ -920,11 +1013,16 @@ def afficher_etat_combat(personnage, monstre, ennemis=None, allies=None):
     enragee = bool(principal.get("enragee"))
     afficher_message("", Fore.WHITE, mode="instant")
     n_poison = getattr(personnage, "_poison", 0)
-    suffixe = f"  ☠ −1 ({n_poison} t.)" if n_poison > 0 else ""
-    barre_pv(personnage.nom, personnage.pv, personnage.pv_max, mode="fiche", largeur_nom=larg + 2,
+    etats = []
+    if n_poison > 0:
+        etats.append(f"☠ {n_poison}")                                   # poison : tours restants
+    if getattr(personnage, "_possede", 0) > 0:
+        etats.append("⛓ 1")                                             # figé : perd son prochain tour
+    suffixe = ("   " + "  ".join(etats)) if etats else ""
+    barre_pv("  " + personnage.nom, personnage.pv, personnage.pv_max, mode="fiche", largeur_nom=larg + 4,
              couleur=Fore.WHITE, suffixe=suffixe)
     for a in allies:
-        barre_pv(a["nom"], max(0, a["pv"]), a["pv_max"], mode="fiche", largeur_nom=larg + 2, couleur=Fore.GREEN)
+        barre_pv("  " + a["nom"], max(0, a["pv"]), a["pv_max"], mode="fiche", largeur_nom=larg + 4, couleur=Fore.GREEN)
         if a["tombe"]:
             afficher_message(f"  ↳ {a['nom']} est à terre.", Fore.YELLOW, mode="instant")
         elif a.get("protege"):
@@ -935,15 +1033,23 @@ def afficher_etat_combat(personnage, monstre, ennemis=None, allies=None):
                      Fore.RED if (danger or enragee) else Fore.YELLOW, mode="instant")
     for e in ennemis:
         if e["pv"] > 0 or e is principal:
-            note = ""
             marque = "  "
+            parts = []
             if e.get("prepare"):
-                marque, note = "▲ ", f"   prépare {e['prepare']}"
-            elif e.get("bouclier", 0) > 0:
-                marque, note = "◈ ", f"   voile {e['bouclier']} PV · {e.get('bouclier_tours', 0)} tour(s)"
+                marque = "▲ "
+                parts.append(f"prépare {e['prepare']}")
+            if e.get("bouclier", 0) > 0:
+                marque = marque if e.get("prepare") else "◈ "
+                parts.append(f"⛨ {e['bouclier']} PV · {e.get('bouclier_tours', 0)} t.")
             elif _protegee(e, ennemis):
-                marque, note = "◈ ", "   protégée : −50 %"
-            barre_pv(marque + e["nom"], max(0, e["pv"]), e["pv_max"], mode="fiche", largeur_nom=larg + 2,
+                marque = marque if e.get("prepare") else "◈ "
+                parts.append("◈ −50 %")
+            if e.get("paralyse", 0) > 0:
+                parts.append(f"⛓ {e['paralyse']}")
+            if e.get("affaibli", 0) > 0 or e.get("maudit", 0) > 0:
+                parts.append(f"⇣ {max(e.get('affaibli', 0), e.get('maudit', 0))}")
+            note = ("   " + "  ".join(parts)) if parts else ""
+            barre_pv(marque + e["nom"], max(0, e["pv"]), e["pv_max"], mode="fiche", largeur_nom=larg + 4,
                      couleur=Fore.RED, suffixe=note)
 
 
@@ -1070,7 +1176,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         if type_monstre == "humain":
             afficher_lent(f"  {monstre['nom']} se relève, plus furieux que jamais !", Fore.RED, delai=0.04, mode="lecture", cps=36)
             _dialogue("releve")
-            monstre["pv_max"] = monstre["pv_max"] * 2
+            monstre["pv_max"] = int(monstre["pv_max"] * (2 if monstre.get("cle") in MUSIQUE_BOSS else 1.5))
             monstre["pv"] = monstre["pv_max"]
             monstre["degats"] = max(monstre["degats"] + 1, int(monstre["degats"] * 1.4))
             monstre["paralyse"] = 0
@@ -1172,8 +1278,12 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                     ennemis[:] = [e for e in ennemis if e.get("cle") != "rab_bu_nuul" or e["pv"] > 0]
                     neuf["cle"] = "rab_bu_nuul"
                     ennemis.append(neuf)
+                    afficher_message("", Fore.WHITE)
+                    afficher_lent("  " + T.AVERTISSEMENT_APPEL, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
                     _parole("Sokhna Diaw", T.APPEL_RAB[app % len(T.APPEL_RAB)])
-                    _titre_technique("L'appel", "de l'ombre", Fore.RED) if False else None
+                    bruitage("tech_appel_ombre_incantation")
+                    _pause_tech(max(PAUSE_TECHNIQUE, 1.0))
+                    bruitage("tech_appel_ombre_impact")
                     afficher_lent("        ───  L ' A P P E L  D E  L ' O M B R E  ───", Fore.RED, delai=0.02)
                     afficher_message("", Fore.WHITE)
                     bruitage(_son_ouverture({"cle": "rab_mauvais", "type": "rab"}))
@@ -1257,8 +1367,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 if a.get("protege"):
                     a["protege"] = False
                     cible_allie = a
-                    bruitage("cri_demba")
-                    afficher_lent("  " + T.DEMBA["du_la_laal"].format(agresseur=m["nom"]), Fore.GREEN, delai=0.04, mode="lecture", cps=40)
+                    _demba_carte("du_la_laal", T.DEMBA["du_la_laal"].format(agresseur=m["nom"]))
+                    bruitage("cri_mort_demba")
                     break
             if cible_allie is None and random.random() >= 0.65:
                 cible_allie = random.choice(allie_debout)
@@ -1275,13 +1385,22 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             resultat = "defaite"
 
     def _tour_allies():
+        sep = {"fait": False}
+
+        def _sep():                                              # ligne vide entre tes actes et ceux de Demba
+            if not sep["fait"]:
+                sep["fait"] = True
+                afficher_message("", Fore.WHITE)
+
         for a in allies:
             if a["tombe"] or not _vivants(ennemis):
                 continue
             a["tour"] += 1
-            cible = _vivants(ennemis)[0]
+            rab = [e for e in _vivants(ennemis) if e.get("cle") == "rab_bu_nuul"]
+            cible = rab[0] if rab else _vivants(ennemis)[0]        # le Rab d'abord : il protège Sokhna de moitié
             if a["tour"] % 2 == 0:                                   # tours pairs : coup ordinaire
                 n = random.randint(6, 8)
+                _sep()
                 bruitage("coup_poing")
                 afficher_lent("  " + T.DEMBA["frappe"].format(cible=cible["nom"], n=n, deg=_pl(n)), Fore.GREEN, delai=0.03)
                 _frappe_directe(cible, n, ennemis)
@@ -1289,23 +1408,22 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             i = a["n_tech"]                                          # tours impairs : technique, en rotation
             a["n_tech"] += 1
             tech = TECHNIQUES_DEMBA[i] if i < len(TECHNIQUES_DEMBA) else ROTATION_DEMBA[(i - len(TECHNIQUES_DEMBA)) % len(ROTATION_DEMBA)]
-            rab = [e for e in _vivants(ennemis) if e.get("cle") == "rab_bu_nuul"]
             if tech == "Jàpp":
-                c = rab[0] if rab else cible
+                _sep()
                 bruitage("coup_poing")
-                c["paralyse"] = max(c.get("paralyse", 0), 1)
-                afficher_lent("  " + T.DEMBA["jàpp"].format(cible=c["nom"], pron=_acc(c, "il", "elle")), Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+                cible["paralyse"] = max(cible.get("paralyse", 0), 1)
+                _demba_carte("jàpp", T.DEMBA["jàpp"].format(cible=cible["nom"], pron=_acc(cible, "il", "elle")))
             elif tech == "Du la laal":
                 a["protege"] = True                                  # annoncé seulement quand il encaisse le coup
             elif tech == "Feyu":
-                bruitage("attaque")
+                _sep()
                 a["feyu"] = True
-                afficher_lent("  " + T.DEMBA["feyu"], Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+                _demba_carte("feyu", T.DEMBA["feyu"])
             elif tech == "Bokk":
+                _sep()
                 a["bokk_fait"] = True
-                bruitage("capacite")
                 extra = max(4, etat["dernier_degats"])
-                afficher_lent("  " + T.DEMBA["bokk"].format(cible=cible["nom"], n=extra, deg=_pl(extra)), Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+                _demba_carte("bokk", T.DEMBA["bokk"].format(cible=cible["nom"], n=extra, deg=_pl(extra)))
                 _frappe_directe(cible, extra, ennemis)
 
     def _ngor():
@@ -1314,10 +1432,13 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         if not duel or resultat is not None:
             return
         if monstre["pv"] <= monstre["pv_max"] * 0.15:
+            bruitage("voix_demba_hmph")
             afficher_lent("  " + T.NGOR_VICTOIRE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
             resultat = "victoire"
         elif personnage.pv <= personnage.pv_max * 0.15:
+            bruitage("voix_demba_hmph")
             afficher_lent("  " + T.NGOR_DEFAITE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
+            etat["ngor_dit"] = True
             resultat = "defaite"
 
     while personnage.est_vivant() and monstre["pv"] > 0 and resultat is None:
@@ -1371,10 +1492,12 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 afficher_lent(f"  → {nom_cap.upper()} se perd dans le sceau : ta première capacité est sans effet.", Fore.YELLOW, delai=0.03)
             else:
                 base = cible["pv"]
+                cible["_pv_reel"] = base
                 cible["pv"] = base + 1000            # les dégâts bruts ne sont pas plafonnés par les PV restants
                 effet = appliquer_capacite(personnage, cible, nom_cap, inventaire, utilisations)
                 brut = (base + 1000) - cible["pv"]
                 cible["pv"] = base
+                cible.pop("_pv_reel", None)
                 if brut > 0:
                     etat["dernier_degats"] = _appliquer_brut(cible, brut, ennemis)
                 if effet == "fuite":
@@ -1538,6 +1661,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             if jet_moral(monstre):
                 resultat = "victoire"
 
+    if resultat is None:                      # le boss tombe sous les coups de Demba, ou toi sous le poison
+        if monstre["pv"] <= 0:
+            resultat = "victoire"
+        elif not personnage.est_vivant():
+            resultat = "defaite"
     personnage._poison = 0
     personnage._possede = 0
     personnage._esquives = []
@@ -1550,6 +1678,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     if monstre.get("duel"):
         afficher_message("", Fore.WHITE)
         if resultat == "defaite":
+            if not etat.get("ngor_dit"):
+                _scene_defaite(monstre, allies)
             if son_defaite:
                 bruitage(son_defaite)
             personnage.pv = max(1, personnage.pv_max // 4)
@@ -1585,6 +1715,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             pause(0.5)
         if monstre["pv"] <= 0:
             _dialogue("mort")                      # dernières paroles, avant la victoire
+        if monstre.get("cle") == "loup_garou" and any(e.get("cle") == "loup_appele" and e["pv"] > 0 for e in ennemis):
+            afficher_lent("  " + T.LOUP_FUIT, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
         est_boss = monstre.get("cle") in MUSIQUE_BOSS or monstre.get("type") == "sokhna"
         if monstre.get("type") == "sokhna":
             afficher_lent("────────────────  FIN DU COMBAT  ────────────────", Fore.GREEN, delai=0.02)
@@ -1604,6 +1736,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             distribuer_butin(monstre, personnage, inventaire, entete=False)
 
     elif resultat == "defaite":
+        _scene_defaite(monstre, allies)
         _butin_perdu(monstre)
         code = gerer_defaite(personnage, diff, son_defaite)
         try:

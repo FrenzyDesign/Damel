@@ -14,7 +14,7 @@ FAST = bool(os.environ.get("DAMEL_FAST"))
 # afficher. Windows Terminal (variable WT_SESSION) ou DAMEL_UNICODE=1 : on garde les vrais symboles.
 SYMBOLES_SURS = (os.name == "nt" and not os.environ.get("WT_SESSION") and not os.environ.get("DAMEL_UNICODE"))
 _TABLE_SYMBOLES = str.maketrans({"⚠": "▲", "⚔": "♦", "☠": "☻", "✦": "*", "✔": "√", "✓": "√", "✗": "×",
-                                 "◈": "◊", "↳": "└", "➤": ">", "★": "*", "✧": "*", "▶": "►", "✚": "+", "✖": "x"})
+                                 "◈": "◊", "⛨": "◘", "⛓": "╪", "⇣": "↓", "↳": "└", "➤": ">", "★": "*", "✧": "*", "▶": "►", "✚": "+", "✖": "x"})
 
 
 def symboles_surs(texte):
