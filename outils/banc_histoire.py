@@ -16,6 +16,7 @@ FILE = []                       # réponses programmées hors choix de discussio
 VOULUS = []                     # répliques voulues dans la discussion en cours, par ordre de priorité
 COURANT = {"opts": None}        # options affichées par le moteur de dialogue (renseignées par obtenir_options)
 AUTO = bool(os.environ.get("HISTOIRE_AUTO"))   # tests sans clavier : combats joués en « 1 »
+MODE = {"manuel": True}         # manuel : TU choisis les répliques des discussions ; sinon le script les joue seul
 
 
 def _sans_accent_min(t):
@@ -67,6 +68,9 @@ def _installer_saisies(B):
 
     def obtenir(self, prompt="> ", purger=True):
         rep = None
+        if MODE["manuel"] and not AUTO:           # mode manuel : tu saisis toi-même (les réponses programmées sont ignorées)
+            COURANT["opts"] = None
+            return orig(self, prompt)
         if COURANT["opts"] is not None:
             opts, COURANT["opts"] = COURANT["opts"], None
             rep = str(_choisir_option(opts, COURANT.get("pnj")))
@@ -135,6 +139,24 @@ def _aller(p, ctx, zone):
         monde.zones[zone]["visite"] = True
 
 
+def _indices(etape):
+    """Mode manuel : ce qu'il faut choisir pour remplir l'objectif (c'est toi qui tapes)."""
+    voulus = list(etape[2]) if len(etape) > 2 else []
+    reps = list(etape[3]) if len(etape) > 3 else []
+    morceaux = []
+    for w in voulus:
+        if isinstance(w, tuple):
+            morceaux.append(f"pose les questions et les suites jusqu'à ce que la relation soit « {w[1]} »")
+        else:
+            morceaux.append(f"une réplique contenant « {w} »")
+    if morceaux:
+        print(f"{_JAUNE}  ➤ À toi de jouer. Pour l'objectif, choisis, dans l'ordre : " + " ; ".join(morceaux) + f".{_FIN}", flush=True)
+    else:
+        print(f"{_JAUNE}  ➤ À toi de jouer : discute librement.{_FIN}", flush=True)
+    if reps:
+        print(f"{_GRIS}    (si une confirmation O/N ou un choix est demandé : « {' », « '.join(reps)} »){_FIN}", flush=True)
+
+
 def _jouer_etape(B, etape, p, ctx):
     import jeu
     genre = etape[0]
@@ -150,6 +172,8 @@ def _jouer_etape(B, etape, p, ctx):
     FILE[:] = list(etape[3]) if len(etape) > 3 else []
     COURANT["opts"] = None
     print(f"{_GRIS}  ▷ commande : {commande}{_FIN}", flush=True)
+    if MODE["manuel"] and not AUTO:
+        _indices(etape)
     B.dans_le_fil_du_jeu(lambda: jeu.traiter_commande(commande, p, *ctx))
     COURANT["opts"] = None
     if VOULUS:
@@ -161,7 +185,8 @@ def _jouer_etape(B, etape, p, ctx):
 def jouer_scene(B, sc, p, ctx, num, total):
     """Retourne « ok », « stop » ou « saute ». Tant que les objectifs ne sont pas remplis, on retourne
     parler (jusqu'à 3 essais) comme le ferait un joueur ; au-delà, le chemin est bloqué."""
-    essais = sc.get("essais", 3)
+    manuel = MODE["manuel"] and not AUTO
+    essais = 99 if manuel else sc.get("essais", 3)
     print("\n" + "▌" * 3 + f" {sc['acte']} · SCÈNE {num}/{total} — {sc['titre']}", flush=True)
     print(_JAUNE + "  Origine :" + _FIN + "\n" + _largeur_txt(sc["origine"]), flush=True)
     if sc.get("entre"):
@@ -169,10 +194,24 @@ def jouer_scene(B, sc, p, ctx, num, total):
     print(_GRIS + "  Objectif(s) de la scène : " + " ; ".join(l for l, _ in sc["objectifs"]) + _FIN, flush=True)
     while True:
         for essai in range(1, essais + 1):
+            auto_cette_fois = False
             if essai > 1:
-                print(f"\n{_JAUNE}  Objectif pas encore rempli : tu retournes lui parler (essai {essai}/{essais}).{_FIN}", flush=True)
-            for e in sc["etapes"]:
-                _jouer_etape(B, e, p, ctx)
+                if manuel:
+                    print(f"\n{_JAUNE}  Objectif pas encore rempli : " + " ; ".join(l for l, _ in manque) + f".{_FIN}", flush=True)
+                    r = B.lire("[Entrée] retourner lui parler · [a] laisser le script jouer cette discussion · [q] arrêter :", "").lower()
+                    if r == "q":
+                        return "stop"
+                    auto_cette_fois = (r == "a")
+                else:
+                    print(f"\n{_JAUNE}  Objectif pas encore rempli : tu retournes lui parler (essai {essai}/{essais}).{_FIN}", flush=True)
+            avant = MODE["manuel"]
+            if auto_cette_fois:
+                MODE["manuel"] = False
+            try:
+                for e in sc["etapes"]:
+                    _jouer_etape(B, e, p, ctx)
+            finally:
+                MODE["manuel"] = avant
             ctx[3].synchroniser()
             manque = [(l, c) for l, c in sc["objectifs"] if not _verifier(c, p, ctx)]
             if not manque:
@@ -220,14 +259,26 @@ def jouer_histoire(B, scenes, p, ctx, titre):
 
 
 # ── Menu du banc ───────────────────────────────────────────────────────────────────────────────
+FACTION_DE_FIN = {"ceddos": "Ceddo", "ceddos_sans": "Ceddo", "marabouts": "Marabout", "sans_nom": None, "mariage": None}
+# classe dont la faction est hostile à la fin choisie (voir les inconvénients de classe)
+CLASSE_HOSTILE = {"ceddos": "Marabout", "ceddos_sans": "Marabout", "marabouts": "Ceddo"}
+
+
 def menu_histoire(mem, B):
     from histoire_scripts import FINS_HISTOIRE, preparer_etat
     _installer_saisies(B)
     sc = mem.setdefault("histoire", {"classe": "Ceddo", "moment": "jour"})
 
     def e_fin(s):
-        r = B.choisir("Quelle fin suivre, de A à Z ?", [(k, lib) for k, (lib, _) in FINS_HISTOIRE.items()])
+        choix = []
+        for cle, lib, _cfg in B.FINS_TEST:
+            ecrite = cle in FINS_HISTOIRE
+            choix.append((cle, lib + ("" if ecrite else "   [pas encore écrite]")))
+        r = B.choisir("Quelle fin suivre, de A à Z ?", choix)
         if r is not B.BACK:
+            if r not in FINS_HISTOIRE:
+                print(f"{_JAUNE}  Cette fin n'est pas encore écrite dans le script : choisis-en une marquée sans mention.{_FIN}")
+                return e_fin(s)
             s["fin"] = r
         return r
 
@@ -235,7 +286,13 @@ def menu_histoire(mem, B):
         return
     while True:
         lib, fabrique = FINS_HISTOIRE[sc["fin"]]
-        r = B.lire(f"{lib}\n[Entrée] lancer · [f] autre fin · [k] classe · [0] menu :", "")
+        mode = "MANUEL (tu choisis les répliques)" if MODE["manuel"] else "AUTO (le script joue les discussions)"
+        print(f"\n  {lib} · classe {sc['classe']} · mode {mode}")
+        hostile = CLASSE_HOSTILE.get(sc["fin"])
+        if hostile and sc["classe"] == hostile:
+            print(f"{_ROUGE}  ⚠ Un {hostile} est hostile à cette faction : le script risque de rester bloqué. "
+                  f"Prends plutôt une autre classe.{_FIN}")
+        r = B.lire("[Entrée] lancer · [f] autre fin · [k] classe · [m] manuel/auto · [0] menu :", "")
         if r == "0":
             return
         if r.lower() == "f":
@@ -243,6 +300,9 @@ def menu_histoire(mem, B):
             continue
         if r.lower() == "k":
             B.etape_classe(sc)
+            continue
+        if r.lower() == "m":
+            MODE["manuel"] = not MODE["manuel"]
             continue
         p, ctx = B.nouvel_etat(sc, zone="palais_royal")
         preparer_etat(p, ctx)

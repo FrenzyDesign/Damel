@@ -96,6 +96,10 @@
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
 
+## Banc : mode manuel pour l'histoire
+- Par défaut, tu choisis toi-même les répliques des discussions ; le banc affiche les répliques à viser pour remplir l'objectif, et si tu quittes trop tôt (« Mangi dem »), la scène reste bloquée : « Objectif pas encore rempli », tu retournes parler (ou `a` pour laisser le script jouer cette discussion). Touche `m` : manuel/auto.
+- Le menu liste toutes les fins (celles pas encore écrites sont marquées) et avertit si la classe est hostile à la faction de la fin (Marabout ↔ Ceddos).
+
 ## Lot « Cartes de technique, Feyu boomerang, foule du duel »
 - Techniques du perso : même carte-titre que les boss (`D A G G  ·  L E  C R O C  D U  C E D D O`), bruitage « boom » pour un coup, « horror impact » pour un sort ; 16 noms retenus (Croc du Ceddo, Coup de Grâce, Poing du Bélier…). Rugissements pour Simb et Khirou.
 - Pause plus longue après le nom de chaque technique (boss, Demba, perso) pour sentir l'impact.
