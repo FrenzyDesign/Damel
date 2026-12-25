@@ -17,7 +17,7 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | tech_dogal | yodguard – heavy greatsword slash in the air 2 |
 | tech_bokk | freesound_gamestudio – rpg sword attack combo 28 |
 | tech_japp | lucas_lesc – grab clothes foley |
-| tech_feyu | dragon-studio – whoosh cinematic |
+| tech_feyu | dragon-studio – whoosh cinematic + coup_poing (existant), mixés |
 | tech_du_la_laal | universfield – ground impact |
 | tech_deret | universfield – blood splatter |
 | tech_lendem | diogodasilvasimoes – dune percussion antigroove |
