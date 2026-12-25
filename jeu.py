@@ -424,20 +424,25 @@ def _jouer_texte_fin(items, personnage, pause_n=None):
         return t
 
     ancien = _ui.DUREE_MAX_LIGNE
-    _ui.DUREE_MAX_LIGNE = 20.0
+    _ui.DUREE_MAX_LIGNE = 24.0
+    depuis_coupure = 0                           # éléments joués depuis la dernière coupure « Entrée »
+    visibles = [it for it in items if it[0] == "b" or not (len(it) > 3 or (it[0] != "d" and len(it) > 2))
+                or it[-1] in drapeaux]
     try:
-        for it in items:
+        for n, it in enumerate(visibles):
             if it[0] == "b":                        # coupure : Entrée pour continuer
                 _entree_pour_continuer()
+                depuis_coupure = 0
                 continue
-            if len(it) > 3 or (it[0] != "d" and len(it) > 2):
-                if it[-1] not in drapeaux:
-                    continue
+            # Une scène longue sans coupure d'auteur : on en place une toutes les 9 interventions
+            if depuis_coupure >= 9 and it[0] == "n" and len(visibles) > 20:
+                _entree_pour_continuer()
+                depuis_coupure = 0
             genre = it[0]
             if genre == "n":
                 texte = fmt(it[1])
-                afficher_lent("  " + texte, Fore.WHITE, delai=0.03, mode="lecture", cps=26)
-                _respire(0.9 + len(texte) / 110)
+                afficher_lent("  " + texte, Fore.WHITE, delai=0.03, mode="lecture", cps=22)
+                _respire(1.2 + len(texte) / 90)
             elif genre == "d":
                 qui, texte = fmt(it[1]), fmt(it[2])
                 if qui == "Sokhna Diaw":
@@ -446,13 +451,16 @@ def _jouer_texte_fin(items, personnage, pause_n=None):
                     couleur = Fore.MAGENTA
                 else:
                     couleur = Fore.GREEN
-                afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=22)
-                _respire(1.4 + len(texte) / 100)    # le temps que la réplique « résonne »
+                afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=19)
+                _respire(1.8 + len(texte) / 85)    # le temps que la réplique « résonne »
             elif genre == "p":
                 afficher_message("", Fore.WHITE, mode="instant")
                 _respire(1.6)
                 afficher_lent("  " + fmt(it[1]), Fore.YELLOW, delai=0.05, mode="lecture", cps=16)
                 _respire(3.0)
+            depuis_coupure += 1
+            if n < len(visibles) - 1 and visibles[n + 1][0] != "b":
+                afficher_message("", Fore.WHITE, mode="instant")      # ligne vide entre deux interventions
     finally:
         _ui.DUREE_MAX_LIGNE = ancien
 

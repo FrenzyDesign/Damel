@@ -98,7 +98,7 @@
 
 ## Lot « Cadence des fins + Fin 2 en version longue »
 - Les fins se lisent plus lentement : machine à écrire à 26 car/s (22 pour les dialogues), pause proportionnelle à la longueur de chaque ligne plus un temps d'impact après chaque réplique ; une touche saute la pause, la vitesse du texte (réglage existant) s'applique.
-- Coupures « [ Entrée pour continuer ] » entre les grands blocs des scènes et des épilogues.
+- Coupures « [ Entrée pour continuer ] » entre les grands blocs des scènes et des épilogues (une toutes les 9 interventions si l'auteur n'en a pas mis), et une ligne vide entre chaque intervention de narration ou de dialogue. Machine à écrire ralentie à 22 car/s (19 en dialogue).
 - Carte de titre de la fin plus solennelle (noir, impact sombre, 3,5 s) et pause avant « Xam sa dëkk ».
 - Fin 2 (Marabouts) réécrite : ouverture de Sokhna (10 lignes), scène de la prière (30 lignes, le joueur tient la lampe), épilogue (42 lignes) avec versions féminines.
 
