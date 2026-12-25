@@ -6,3 +6,30 @@
 - **Bip d'alerte** (`sounds/alerte.wav`) : « beep warning » de freesound_community (Pixabay), retouché (gain, fondu).
 - **Hurlement du loup** (`sounds/loup_hurlement.wav`) : « realistic wolf howling » (Pixabay), retouché (gain, fondu).
 - **Cri de rage de Sokhna** (`sounds/cri_rage_sokhna.wav`) : « demonic woman scream » de freesound_community (Pixabay), converti en WAV stéréo 44,1 kHz.
+
+## Bruitages des techniques (lot « Bruitage.zip », décembre 2026)
+Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur-titre-numéro) indiquent une provenance Pixabay (licence Pixabay : usage commercial permis, attribution non requise) ; à vérifier sur chaque page avant une sortie commerciale.
+
+| Fichier du jeu | Fichier d'origine |
+|---|---|
+| tech_tej | tommasomotteran – sacred rune lock holy magic seal activation |
+| tech_aar | vadim_makes_sound – sci-fi energy shield activation 3 |
+| tech_dogal | yodguard – heavy greatsword slash in the air 2 |
+| tech_bokk | freesound_gamestudio – rpg sword attack combo 28 |
+| tech_japp | lucas_lesc – grab clothes foley |
+| tech_feyu | dragon-studio – whoosh cinematic |
+| tech_du_la_laal | universfield – ground impact |
+| tech_deret | universfield – blood splatter |
+| tech_lendem | creatorshome – sharp riser |
+| tech_ndepp | freesound_community – ritual |
+| tech_duma_dee | diogodasilvasimoes – dune percussion antigroove |
+| tech_woote | virtual_vibes – wolf howl hd |
+| tech_appel_ombre_incantation | yodguard – necromancer spell 3 |
+| tech_appel_ombre_impact | tanweraman – horror entry sound reverb |
+| grognement_loup | dragon-studio – werewolf growl |
+| voix_malal_hmm | freesound_community – male mmm |
+| voix_maodo_souffle | stuiestu – male deep breath |
+| voix_demba_soupir | freesound_community – man sighing |
+| voix_sokhna_rire | alesiadavina – female vampire laugh evil cackle |
+| cri_mort_demba | u_r7cny11q7r – man death scream |
+| ecroulement_renforce | universfield – heavy body fall |
