@@ -12,8 +12,15 @@ import torch, soundfile as sf
 from qwen_tts import Qwen3TTSModel
 
 REF_TEXT = "Le Damel m'a pris ma terre, mon nom, mon clan. Le Rab, lui, m'a tout rendu."
-DESCRIPTIONS = {   # voix qui n'existent pas encore dans les essais
+DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référence manque (ou avec --redessiner)
     "garde": "Homme africain d'environ 30 ans, voix neutre, ferme et lasse de soldat de garde, débit mesuré.",
+    "demba": "Male voice. A grown African man, around 45 years old, deep baritone, low masculine chest voice, rough and powerful, authoritative and hard, slow measured speech. Clearly a man, not a woman. Speaks French with a West African accent.",
+    "rab":   "Male voice. An ordinary African man, around 50 years old, deep and plain voice, calm and flat, speaking slowly and without emotion, as if from far away. Speaks French with a West African accent.",
+}
+# Effets appliqués APRÈS génération (ffmpeg) : la voix des esprits = voix d'homme plus grave, doublée, avec écho et ton sourd.
+EFFETS = {
+    "rab": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.79,aresample={sr},atempo=1.266,volume=0.75[pd];"
+           "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
 }
 ALIAS = {"figurant_h": "garde"}
 
@@ -25,9 +32,14 @@ def principal():
     ap.add_argument("--filtre", nargs="*", default=[""])
     ap.add_argument("--sortie", default="voix_sortie")
     ap.add_argument("--refaire", action="store_true")
+    ap.add_argument("--redessiner", nargs="*", default=[], help="voix à redessiner (supprime leur référence puis la recrée)")
     a = ap.parse_args()
     os.makedirs(a.refs, exist_ok=True)
     os.makedirs(a.sortie, exist_ok=True)
+    for n in a.redessiner:
+        p = os.path.join(a.refs, n + ".wav")
+        if os.path.exists(p):
+            os.remove(p)
 
     with open(a.csv, encoding="utf-8", newline="") as fh:
         lignes = [l for l in csv.DictReader(fh, delimiter=";") if l["voix"] and any(l["id"].startswith(f) for f in a.filtre)]
@@ -55,7 +67,10 @@ def principal():
         w, sr = clone.generate_voice_clone(text=l["texte"], language="French", voice_clone_prompt=prompts[n])
         wav = os.path.join(a.sortie, l["id"] + ".wav")
         sf.write(wav, w[0], sr)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "libvorbis", "-q:a", "4", wav[:-4] + ".ogg"], check=True)
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", wav]
+        if n in EFFETS:
+            cmd += ["-filter_complex", EFFETS[n].format(sr=sr)]
+        subprocess.run(cmd + ["-c:a", "libvorbis", "-q:a", "4", wav[:-4] + ".ogg"], check=True)
         os.remove(wav)
         print(f"[{k}/{len(a_faire)}] {l['id']} ({n}, {len(w[0]) / sr:.1f}s)", flush=True)
     print("Terminé.")
