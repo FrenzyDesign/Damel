@@ -39,7 +39,8 @@ def _init_pygame():
             if params:
                 pygame.mixer.pre_init(**params)
             pygame.mixer.init()
-            pygame.mixer.set_num_channels(8)
+            pygame.mixer.set_num_channels(16)
+            pygame.mixer.set_reserved(8)      # canaux 0-7 : réservés aux appels explicites (voix = 5) ; les bruitages libres prennent 8-15
             _pygame_ok = True
             _log(f"mixer OK {pygame.mixer.get_init()} params={params} pygame={pygame.version.ver}")
             return True

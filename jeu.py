@@ -602,10 +602,14 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
         _respire(1.5)
     # ── 2. La carte de la fin ──
     _couper_ambiances_fin()
+    for _ in range(3):
+        afficher_message("", Fore.WHITE, mode="instant")
+    afficher_message("                    ✦   ✦   ✦", Fore.YELLOW, mode="instant")
+    _respire(1.5)
     afficher_separateur()
     try:
         from music import jouer_musique
-        jouer_musique("fin", volume=0.55, boucle=False, fondu=1500, force=True)   # refrain de fin
+        jouer_musique("fin", volume=0.5, boucle=True, fondu=1500, force=True)   # refrain de fin, en boucle jusqu'à la fin de l'épilogue
     except Exception:
         pass
     _respire(1.2)
@@ -629,8 +633,23 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     _respire(1.0)
     afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
     _respire(2.5)
+    _sortie_musicale_fin()
     vues = _enregistrer_fin(cle_fin)
     _afficher_fins_decouvertes(vues, personnage)
+
+
+def _sortie_musicale_fin():
+    """Fin de l'épilogue : le refrain s'éteint, le bruitage de victoire sonne, puis la musique de base du jeu repart."""
+    try:
+        import music, pygame
+        if music._init_pygame():
+            pygame.mixer.music.fadeout(3000)
+        _respire(3.2)
+        music.jouer_son("victoire", 0.8)
+        _respire(2.6)
+        music.jouer_musique("menu", volume=0.5, boucle=True, fondu=2000, force=True)
+    except Exception:
+        pass
 
 
 def _fins_du_personnage(personnage):
