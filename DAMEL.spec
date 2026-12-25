@@ -8,6 +8,7 @@ a = Analysis(
         ('data',   'data'),
         ('music',  'music'),
         ('sounds',  'sounds'),
+        ('voix',    'voix'),
     ],
     hiddenimports=[
         'pygame',

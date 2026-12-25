@@ -34,6 +34,7 @@ COMMANDES = {
     "lexique": "lexique", "l": "lexique",
     "carte": "carte", "m": "carte",
     "vitesse": "vitesse",
+    "voix": "voix",
     "repos": "repos", "dormir": "repos",
     "boire": "boire", "manger": "manger", "besoins": "besoins", "etat": "besoins", "état": "besoins",
     "forger": "forger",
@@ -436,7 +437,45 @@ def _entree_pour_continuer():
         pass
 
 
-def _jouer_texte_fin(items, personnage, pause_n=None):
+def _chemin_voix(identifiant, femme):
+    """Fichier de voix d'une réplique : voix/<id>_h|_f.ogg si le texte change selon le genre, sinon voix/<id>.ogg."""
+    import os as _os, sys as _sys
+    base = getattr(_sys, "_MEIPASS", _os.path.dirname(_os.path.abspath(__file__)))
+    for nom in (f"{identifiant}_{'f' if femme else 'h'}.ogg", f"{identifiant}.ogg"):
+        c = _os.path.join(base, "voix", nom)
+        if _os.path.exists(c):
+            return c
+    return None
+
+
+def _voix_replique(chemin):
+    """Lance la voix d'une réplique (sans bloquer le texte)."""
+    if not chemin:
+        return
+    try:
+        import music
+        music.couper_voix(120)
+        music.jouer_voix(chemin)
+    except Exception:
+        pass
+
+
+def _attendre_fin_voix():
+    """Laisse la voix finir avant la réplique suivante (la touche Entrée/une vitesse nulle ne la saute pas)."""
+    import time as _t
+    try:
+        import music, ui as _ui
+        if _ui.FAST:
+            music.couper_voix(50)
+            return
+        limite = _t.time() + 25
+        while music.voix_en_cours() and _t.time() < limite:
+            _t.sleep(0.05)
+    except Exception:
+        pass
+
+
+def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
     """Joue une scène de fin (voir textes_fins.py) : narration, dialogues, pauses ; les conditions filtrent.
     Cadence lente pour pouvoir lire : la pause suit la longueur de la ligne, plus un temps d'impact après chaque réplique."""
     import ui as _ui
@@ -450,6 +489,12 @@ def _jouer_texte_fin(items, personnage, pause_n=None):
             t = t.replace("{" + cle + "}", f if femme else h)
         return t
 
+    # Identifiants des répliques (même numérotation que outils/voix/extraire_repliques.py : toutes les « d » de la liste d'origine)
+    ids_voix, _k = {}, 0
+    for it in items:
+        if it[0] == "d":
+            _k += 1
+            ids_voix[id(it)] = f"{prefixe}_{_k:02d}" if prefixe else None
     ancien = _ui.DUREE_MAX_LIGNE
     _ui.DUREE_MAX_LIGNE = 24.0
     depuis_coupure = 0                           # éléments joués depuis la dernière coupure « Entrée »
@@ -490,8 +535,15 @@ def _jouer_texte_fin(items, personnage, pause_n=None):
                     couleur = Fore.MAGENTA
                 else:
                     couleur = Fore.GREEN
+                ident = ids_voix.get(id(it))
+                chemin_voix = _chemin_voix(ident, femme) if ident else None
+                _voix_replique(chemin_voix)
                 afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=19)
-                _respire(1.8 + len(texte) / 85)    # le temps que la réplique « résonne »
+                if chemin_voix:
+                    _attendre_fin_voix()
+                    _respire(0.8)
+                else:
+                    _respire(1.8 + len(texte) / 85)    # le temps que la réplique « résonne »
             elif genre == "p":
                 afficher_message("", Fore.WHITE, mode="instant")
                 _respire(1.6)
@@ -540,7 +592,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
         if scene is None and cle_fin in ("seul", "mains_vides"):
             scene = "armes_seul" if methode == "armes" else methode
     if scene in TF.SCENES:
-        _jouer_texte_fin(TF.SCENES[scene], personnage)
+        _jouer_texte_fin(TF.SCENES[scene], personnage, prefixe=f"SC_{scene}")
     if methode != "armes" and cle_fin != "marabouts":      # fin sans combat : Sokhna souffre (la prière joue son propre cri)
         try:
             from music import jouer_son
@@ -567,7 +619,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     _respire(3.5)
     # ── 3. L'épilogue ──
     if cle_fin in TF.EPILOGUES:
-        _jouer_texte_fin(TF.EPILOGUES[cle_fin], personnage)
+        _jouer_texte_fin(TF.EPILOGUES[cle_fin], personnage, prefixe=f"EP_{cle_fin}")
     else:
         for l in lignes:
             afficher_lent(l, Fore.WHITE, delai=0.03)
@@ -646,9 +698,9 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
     import textes_fins as TF
     _drapeaux_fin(personnage, inventaire, gq, gpnj)
-    _jouer_texte_fin(TF.OUVERTURE.get(faction, TF.OUVERTURE[None]), personnage)
+    _jouer_texte_fin(TF.OUVERTURE.get(faction, TF.OUVERTURE[None]), personnage, prefixe=f"OUV_{faction or 'sans_camp'}")
     if pacte:
-        _jouer_texte_fin(TF.OUVERTURE_PACTE, personnage)
+        _jouer_texte_fin(TF.OUVERTURE_PACTE, personnage, prefixe="OUV_pacte")
 
     while True:
         options = []
@@ -747,7 +799,7 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
                 afficher_lent("  Avant d'entrer, tu as remis la lettre scellée à Ndéye Fatou, qui t'attendait à l'entrée du sanctuaire.", Fore.WHITE, 0.03)
             gq.completer_objectif("acte3_reconciliation", 3)
             import textes_fins as TF
-            _jouer_texte_fin(TF.SCENES["reconciliation_negocie"], personnage)
+            _jouer_texte_fin(TF.SCENES["reconciliation_negocie"], personnage, prefixe="SC_reconciliation_negocie")
             if ndeye.conditions_mariage(personnage, gpnj):
                 afficher_message("", Fore.WHITE)
                 afficher_lent("  Ndéye Fatou te regarde, la lettre entre les mains. Autour de vous, personne ne respire.", Fore.WHITE, 0.03)
@@ -1107,6 +1159,11 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             import ui
             niveau = ui.basculer_vitesse()
             afficher_message(f"  Vitesse du texte : {niveau}. (VITESSE pour changer ; taper une touche affiche le texte d'un coup.)", Fore.GREEN)
+
+        case "voix":
+            import ui
+            etat = ui.basculer_voix()
+            afficher_message(f"  Voix des scènes de fin : {'activées' if etat else 'coupées'}. (VOIX pour changer.)", Fore.GREEN)
 
         case "repos":
             import besoins

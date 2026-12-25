@@ -41,9 +41,12 @@ def charger_reglages():
     try:
         import json
         with open(_fichier_reglages(), encoding="utf-8") as f:
-            v = float(json.load(f).get("vitesse", 1.0))
+            d = json.load(f)
+        v = float(d.get("vitesse", 1.0))
         if v in [n[1] for n in _NIVEAUX_VITESSE]:
             VITESSE_TEXTE = v
+        import music
+        music.VOIX_ACTIVES = bool(d.get("voix", True))
     except Exception:
         pass
 
@@ -51,9 +54,19 @@ def _sauver_reglages():
     try:
         import json
         with open(_fichier_reglages(), "w", encoding="utf-8") as f:
-            json.dump({"vitesse": VITESSE_TEXTE}, f)
+            import music
+            json.dump({"vitesse": VITESSE_TEXTE, "voix": music.VOIX_ACTIVES}, f)
     except Exception:
         pass
+
+def basculer_voix():
+    """Active / coupe les voix des scènes de fin ; renvoie l'état."""
+    import music
+    music.VOIX_ACTIVES = not music.VOIX_ACTIVES
+    if not music.VOIX_ACTIVES:
+        music.couper_voix(50)
+    _sauver_reglages()
+    return music.VOIX_ACTIVES
 
 def nom_vitesse():
     return next((n for n, v in _NIVEAUX_VITESSE if v == VITESSE_TEXTE), "lecture")

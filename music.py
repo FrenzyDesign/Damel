@@ -230,6 +230,41 @@ def jouer_son(cle, volume=0.7):
         son.set_volume(volume)
         son.play()
 
+CANAL_VOIX = 5
+VOIX_ACTIVES = True          # réglable : commande VOIX on/off (voir jeu.py)
+
+def jouer_voix(chemin, volume=1.0):
+    """Joue un fichier de voix (.ogg) sur le canal 5. Renvoie True si la voix part."""
+    if not VOIX_ACTIVES or not os.path.exists(chemin) or not _init_pygame():
+        return False
+    import pygame
+    try:
+        c = pygame.mixer.Channel(CANAL_VOIX)
+        c.set_volume(volume)
+        c.play(pygame.mixer.Sound(chemin))
+        return True
+    except Exception as e:
+        print(f"[Voix] Erreur lecture {chemin} : {e}")
+        return False
+
+def voix_en_cours():
+    if not _pygame_ok:
+        return False
+    import pygame
+    try:
+        return pygame.mixer.Channel(CANAL_VOIX).get_busy()
+    except Exception:
+        return False
+
+def couper_voix(fondu=250):
+    if not _pygame_ok:
+        return
+    import pygame
+    try:
+        pygame.mixer.Channel(CANAL_VOIX).fadeout(fondu)
+    except Exception:
+        pass
+
 def jouer_son_canal(cle, canal=1, volume=0.7, boucle=False):
     if not _init_pygame():
         return

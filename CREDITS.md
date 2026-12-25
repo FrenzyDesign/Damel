@@ -73,3 +73,6 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | `sounds/sabots.wav` | « Clatter of hooves » de freesound_community (Pixabay), coupé et normalisé |
 
 Licences : Pixabay Content License (usage commercial autorisé, sans attribution obligatoire) — à reconfirmer sur chaque page avant la sortie commerciale.
+
+## Voix des scènes de fin (`voix/*.ogg`)
+Voix générées avec Qwen3-TTS (Alibaba Cloud, licence Apache 2.0) : voix créées par description (VoiceDesign) puis clonées pour rester stables d'une réplique à l'autre ; aucune voix de personne réelle n'est copiée. Outils : `outils/voix/`. Le Rab reçoit un effet d'écho et de hauteur (ffmpeg).
