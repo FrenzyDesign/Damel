@@ -490,9 +490,15 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
         afficher_message(f"    {gauche:<34}{droite}", Fore.CYAN, mode="instant")
     afficher_message("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, mode="instant")
     afficher_message("", Fore.WHITE)
-    afficher_message("  Et maintenant ?", Fore.YELLOW, mode="instant")
-    afficher_message("    recommencer   une nouvelle partie        charger   reprendre une sauvegarde", Fore.GREEN, mode="instant")
-    afficher_message("    quitter       fermer le jeu              (ou continue d'explorer le Cayor)", Fore.GREEN, mode="instant")
+    afficher_separateur()
+    afficher_message("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW, mode="instant")
+    afficher_message("", Fore.WHITE)
+    afficher_message("    recommencer   Une nouvelle aventure. Tes fins découvertes sont conservées.", Fore.GREEN, mode="instant")
+    afficher_message("    charger       Reprendre une partie sauvegardée.", Fore.GREEN, mode="instant")
+    afficher_message("    quitter       Fermer le jeu.", Fore.GREEN, mode="instant")
+    afficher_message("", Fore.WHITE)
+    afficher_message("  Tu peux aussi continuer d'explorer le Cayor.", Fore.WHITE, mode="instant")
+    afficher_message("  ➜ Tape ce que tu veux faire : recommencer, charger ou quitter.", Fore.YELLOW, mode="instant")
     afficher_separateur()
 
 
