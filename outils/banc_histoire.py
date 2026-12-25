@@ -19,6 +19,14 @@ AUTO = bool(os.environ.get("HISTOIRE_AUTO"))   # tests sans clavier : combats jo
 MODE = {"manuel": True}         # manuel : TU choisis les répliques des discussions ; sinon le script les joue seul
 
 
+def musique_sanctuaire():
+    try:
+        import music
+        music.jouer_musique("sanctuaire", volume=0.5, boucle=True, fondu=800, force=True)
+    except Exception:
+        pass
+
+
 def _sans_accent_min(t):
     import unicodedata
     return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")

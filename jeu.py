@@ -43,6 +43,7 @@ COMMANDES = {
     "aide": "aide", "a": "aide",
     "sauvegarder": "sauvegarder",
     "quitter": "quitter", "q": "quitter",
+    "recommencer": "menu", "charger": "menu", "menu": "menu",
 }
 
 def resume_etat(personnage, monde, inventaire, journal, gq, gpnj):
@@ -375,43 +376,123 @@ def _enregistrer_fin(cle):
     return vues
 
 
-def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None):
+def _jouer_texte_fin(items, personnage, pause_n=0.55):
+    """Joue une scène de fin (voir textes_fins.py) : narration, dialogues, pauses ; les conditions filtrent."""
+    drapeaux = getattr(personnage, "_flags_fin", set())
+    femme = getattr(personnage, "genre", "") == "Femme"
+    nom = getattr(personnage, "nom", "")
+
+    def fmt(t):
+        return t.replace("{nom}", nom).replace("{e}", "e" if femme else "")
+
+    for it in items:
+        if len(it) > 3 or (it[0] != "d" and len(it) > 2):
+            cond = it[-1]
+            if cond not in drapeaux:
+                continue
+        genre = it[0]
+        if genre == "n":
+            afficher_lent("  " + fmt(it[1]), Fore.WHITE, delai=0.03, mode="lecture", cps=38)
+            pause(pause_n)
+        elif genre == "d":
+            qui, texte = fmt(it[1]), fmt(it[2])
+            if qui == "Sokhna Diaw":
+                couleur = Fore.RED
+            elif qui.startswith("Voix"):
+                couleur = Fore.MAGENTA
+            else:
+                couleur = Fore.GREEN
+            afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=38)
+            pause(pause_n)
+        elif genre == "p":
+            afficher_message("", Fore.WHITE)
+            pause(0.8)
+            afficher_lent("  " + fmt(it[1]), Fore.YELLOW, delai=0.05, mode="lecture", cps=30)
+            pause(1.2)
+
+
+def _drapeaux_fin(personnage, inventaire, gq, gpnj, combat=False, samba=False):
+    """Mémorise ce qui colore les textes de fin (combat choisi, Samba, Ibou…)."""
+    d = set()
+    d.add("combat" if combat else "sans_combat")
+    d.add("femme" if getattr(personnage, "genre", "") == "Femme" else "homme")
+    if samba:
+        d.add("samba")
+    try:
+        if gq.est_terminee("liberer_ibou"):
+            d.add("ibou")
+    except Exception:
+        pass
+    n = gpnj.pnj.get("ndeye_fatou")
+    if n is not None and n.relation == "Allié":
+        d.add("ndeye_allie")
+    personnage._flags_fin = d
+
+
+SCENE_DE_FIN = {"ceddos": "armes_ceddos", "marabouts": "priere", "pacte": "ecouter"}
+
+
+def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, scene=None):
+    import textes_fins as TF
     numero, titre, lignes = FINS[cle_fin]
     personnage._fin = cle_fin
     zone = monde.obtenir_zone("sanctuaire_sokhna")
     if zone:
         zone["presents"] = []
     afficher_message("", Fore.WHITE)
-    afficher_separateur()
+    # ── 1. La scène dans la grotte (dialogues, narration) ──
+    if scene is None:
+        scene = SCENE_DE_FIN.get(cle_fin)
+        if scene is None and cle_fin in ("seul", "mains_vides"):
+            scene = "armes_seul" if methode == "armes" else methode
+    if scene in TF.SCENES:
+        _jouer_texte_fin(TF.SCENES[scene], personnage)
     if methode != "armes":      # fin sans combat : Sokhna souffre (le combat joue déjà son propre cri)
         try:
             from music import jouer_son
             jouer_son("detresse_sokhna_2")
         except Exception:
             pass
+        pause(0.8)
+    # ── 2. La carte de la fin ──
+    afficher_separateur()
     try:
         from music import jouer_musique
         jouer_musique("fin", volume=0.55, boucle=False, fondu=1500, force=True)   # refrain de fin
     except Exception:
         pass
+    pause(0.6)
     afficher_lent(f"  ✦ FIN {numero} SUR {NB_FINS} — {titre} ✦", Fore.YELLOW, delai=0.05)
     afficher_separateur()
-    if cle_fin in ("seul", "mains_vides") and methode in SORT_SOKHNA:
-        afficher_lent(SORT_SOKHNA[methode], Fore.WHITE, delai=0.03)
-        pause(0.5)
-    complement = list(extras or [])
-    for l in list(lignes[:-1]) + complement + [lignes[-1]]:
-        afficher_lent(l, Fore.WHITE, delai=0.03)
-        pause(0.5)
+    pause(1.2)
+    # ── 3. L'épilogue ──
+    if cle_fin in TF.EPILOGUES:
+        _jouer_texte_fin(TF.EPILOGUES[cle_fin], personnage)
+    else:
+        for l in lignes:
+            afficher_lent(l, Fore.WHITE, delai=0.03)
+            pause(0.5)
     afficher_message("", Fore.WHITE)
     afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
+    pause(0.8)
     vues = _enregistrer_fin(cle_fin)
-    noms = []
-    for cle, (n, t, _) in sorted(FINS.items(), key=lambda kv: kv[1][0]):
-        noms.append(f"{n}. {t if cle in vues else '???'}")
-    noms.append("☠ " + ("Le Couronnement" if "couronnement" in vues else "???"))
-    afficher_message("  Fins découvertes : " + "  ·  ".join(noms), Fore.CYAN)
-    afficher_message("  (Tu peux continuer à explorer, ou taper QUITTER pour fermer le jeu.)", Fore.GREEN)
+    afficher_separateur()
+    afficher_message(f"  FINS DÉCOUVERTES : {len([c for c in FINS if c in vues])} sur {NB_FINS}", Fore.CYAN)
+    moitie = (len(FINS) + 1) // 2
+    rang = sorted(FINS.items(), key=lambda kv: kv[1][0])
+    for i in range(moitie):
+        g = rang[i]
+        gauche = f"{g[1][0]}. {g[1][1] if g[0] in vues else '???'}"
+        droite = ""
+        if i + moitie < len(rang):
+            d = rang[i + moitie]
+            droite = f"{d[1][0]}. {d[1][1] if d[0] in vues else '???'}"
+        afficher_message(f"    {gauche:<34}{droite}", Fore.CYAN, mode="instant")
+    afficher_message("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, mode="instant")
+    afficher_message("", Fore.WHITE)
+    afficher_message("  Et maintenant ?", Fore.YELLOW, mode="instant")
+    afficher_message("    recommencer   une nouvelle partie        charger   reprendre une sauvegarde", Fore.GREEN, mode="instant")
+    afficher_message("    quitter       fermer le jeu              (ou continue d'explorer le Cayor)", Fore.GREEN, mode="instant")
     afficher_separateur()
 
 
@@ -437,10 +518,11 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
     faction = getattr(personnage, "faction", None)
     pacte = _conditions_pacte(personnage, inventaire, gq, gpnj)
     afficher_message("", Fore.WHITE)
-    afficher_lent("  Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux.", Fore.WHITE, 0.03)
-    afficher_lent("  Sokhna Diaw : \"Tu es venu jusqu'ici. Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?\"", Fore.RED, 0.03)
+    import textes_fins as TF
+    _drapeaux_fin(personnage, inventaire, gq, gpnj)
+    _jouer_texte_fin(TF.OUVERTURE.get(faction, TF.OUVERTURE[None]), personnage)
     if pacte:
-        afficher_lent("  Sous les murmures des bougies, une voix sans corps, venue de la roche, t'appelle par ton nom...", Fore.CYAN, 0.04)
+        _jouer_texte_fin(TF.OUVERTURE_PACTE, personnage)
 
     while True:
         options = []
@@ -495,13 +577,13 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             else:
                 afficher_lent("  Personne ne se tient à tes côtés. Tu t'avances seul entre les bougies.", Fore.WHITE, 0.04)
             afficher_lent("  Sokhna Diaw : \"Alors meurs, soldat.\"", Fore.RED, 0.03)
+            _drapeaux_fin(personnage, inventaire, gq, gpnj, combat=True)
             resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire, degats_initiaux=decalage, allies=allies)
             if resultat == "victoire":
                 if gq.est_active("acte3_ceddo"):
                     gq.completer_objectif("acte3_ceddo", 2)
                 if faction == "ceddos":
-                    _terminer_aventure(personnage, monde, "ceddos", "armes", extras=[
-                        "  Demba, couvert de poussière et de sang, t'a vu porter le coup qu'il ne pouvait pas porter lui-même. Il n'oubliera jamais ce qu'il te doit."])
+                    _terminer_aventure(personnage, monde, "ceddos", "armes")
                 else:
                     _fin_arrivee(personnage, monde, inventaire, gq, "armes")
                 return
@@ -510,13 +592,12 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             continue
 
         if cle == "parole":
-            afficher_lent("  Samba Laobé s'avance, pose son tambour et commence à conter...", Fore.WHITE, 0.03)
+            _drapeaux_fin(personnage, inventaire, gq, gpnj, samba=True)
             gq.completer_objectif("acte3_samba", 2)
             _fin_arrivee(personnage, monde, inventaire, gq, "parole")
             return
 
         if cle == "priere":
-            afficher_lent("  Thierno Kounta lève les mains. \"Au nom d'Allah, que ce pacte soit brisé.\"", Fore.WHITE, 0.03)
             gq.completer_objectif("acte3_marabout", 2)
             _terminer_aventure(personnage, monde, "marabouts")
             return
@@ -538,13 +619,17 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
                 histoire["lettre_remise"] = True
                 afficher_lent("  Avant d'entrer, tu as remis la lettre scellée à Ndéye Fatou, qui t'attendait à l'entrée du sanctuaire.", Fore.WHITE, 0.03)
             gq.completer_objectif("acte3_reconciliation", 3)
+            import textes_fins as TF
+            _jouer_texte_fin(TF.SCENES["reconciliation_negocie"], personnage)
             if ndeye.conditions_mariage(personnage, gpnj):
-                afficher_lent("  Sokhna Diaw s'est agenouillée. Ndéye Fatou te regarde, la lettre entre les mains.", Fore.WHITE, 0.03)
+                afficher_message("", Fore.WHITE)
+                afficher_lent("  Ndéye Fatou te regarde, la lettre entre les mains. Autour de vous, personne ne respire.", Fore.WHITE, 0.03)
                 afficher_lent("  Demander la main de Ndéye Fatou ? (O/N)", Fore.YELLOW, 0.03)
                 if demander_commande().strip().lower() in ("o", "oui"):
-                    _terminer_aventure(personnage, monde, "mariage")
+                    _terminer_aventure(personnage, monde, "mariage", scene="mariage_demande")
                     return
-            _terminer_aventure(personnage, monde, "sans_nom")
+                afficher_lent("  Tu te tais. Elle te regarde un instant de plus, puis détourne les yeux, et la lettre redevient ce qu'elle est : un papier.", Fore.WHITE, 0.03)
+            _terminer_aventure(personnage, monde, "sans_nom", scene="reconciliation_fin")
             return
 
         if cle in ("sceller", "ecouter"):
@@ -554,6 +639,7 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
                 if cle == "sceller":                  # reculer devant le sceau : Sokhna attaque, le combat se lance
                     afficher_lent("  Sokhna Diaw : \"Tu hésites ? Alors tu n'as rien à faire dans ma grotte.\"", Fore.RED, 0.03)
                     afficher_lent("  Les bougies se couchent d'un seul souffle. Elle se jette sur toi.", Fore.RED, 0.03)
+                    _drapeaux_fin(personnage, inventaire, gq, gpnj, combat=True)
                     resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire)
                     if resultat == "victoire":
                         _fin_arrivee(personnage, monde, inventaire, gq, "armes")
@@ -571,10 +657,7 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
 def _fin_arrivee(personnage, monde, inventaire, gq, methode):
     """Fin sans camp (parole, sceau, armes en solitaire) : 5 si tu gardes la lettre, 6 si Ndéye l'a."""
     cle = _fin_sans_faction(personnage, inventaire)
-    extras = None
-    if cle == "mains_vides" and gq.est_terminee("liberer_ibou"):
-        extras = ["  Ibou, libéré, te regarde partir de loin. Il est le seul à lever la main."]
-    _terminer_aventure(personnage, monde, cle, methode, extras=extras)
+    _terminer_aventure(personnage, monde, cle, methode)
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -593,7 +676,7 @@ def traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
         elif mot == "prendre":
             _temps("prendre", personnage, gpnj)
         # fin du temps imparti, effondrement par la fatigue
-        if res != "quitter":
+        if res not in ("quitter", "menu"):
             import besoins
             besoins.traiter(personnage, monde, inventaire, journal, gq, gpnj)
         return res
@@ -944,6 +1027,14 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 pass
             afficher_lent("Partie sauvegardée.", Fore.GREEN)
 
+        case "menu":
+            afficher_message("", Fore.WHITE)
+            afficher_lent("  Revenir à l'écran de départ (nouvelle partie ou chargement) ? "
+                          "Pense à SAUVEGARDER d'abord. (O/N)", Fore.YELLOW, delai=0.03)
+            if demander_commande().lower() in ("o", "oui"):
+                return "menu"
+            return "ok"
+
         case "quitter":
             afficher_message("", Fore.WHITE)
             afficher_lent("  Voulez-vous sauvegarder avant de quitter ? (O/N)", Fore.YELLOW, delai=0.03)
@@ -1062,6 +1153,8 @@ def boucle_jeu(personnage, monde, inventaire, journal, gq, gpnj):
                 afficher_commandes_bas()
             commande = demander_commande()
             resultat = traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
+            if resultat == "menu":
+                return "menu"                       # retour à l'écran de départ (main.py relance)
             if resultat == "quitter":
                 break
     except FinDePartie as fin:

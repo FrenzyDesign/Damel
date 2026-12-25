@@ -230,6 +230,7 @@ def acte3_ceddos():
           "La quête mène aux Falaises de Dakar, puis au sanctuaire. Sokhna Diaw t'attend au centre de la grotte.",
           "Vous traversez le Port de Dakar et descendez les Falaises ; Demba se tient à ton côté.",
           [_niveau(80), aller("falaises_dakar"), aller("sanctuaire_sokhna"),
+           ("etat", lambda p, ctx: __import__("banc_histoire").musique_sanctuaire()),
            ("etat", lambda p, ctx: setattr(p, "_allie_demba", True)),
            cmd("parler sokhna", [], ["1"])],
           [("Affronter Sokhna Diaw : la fin 1 est atteinte", "fin:ceddos")]),

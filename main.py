@@ -33,7 +33,11 @@ def main():
         from sauvegarde import (sauvegarde_existe, afficher_resume_sauvegarde,
                                 charger, supprimer_sauvegarde)
         from monde import Monde
-        from jeu import initialiser_jeu, boucle_jeu
+        from jeu import initialiser_jeu, boucle_jeu as _boucle
+
+        def boucle_jeu(*args):
+            if _boucle(*args) == "menu":            # « recommencer » / « charger » : retour à l'écran de départ
+                _lancer_jeu()
 
         monde = Monde()
 

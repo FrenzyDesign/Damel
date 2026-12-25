@@ -96,6 +96,14 @@
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
 
+## Lot « Les fins, plus longues et plus cruelles (ou plus douces) »
+- Nouveau `textes_fins.py` : chaque fin a maintenant une scène de dialogues et de narration dans la grotte (avant le titre), puis un long épilogue. Sokhna ouvre la scène par une réplique propre à ta voie (Ceddos, Marabouts, Sans-nom, sans camp, pacte).
+- Demande en mariage jouée en scène (narration + dialogue) ; elle fonctionne aussi pour un personnage féminin (texte adapté).
+- Samba ne reste pas auprès de toi dans les fins sans camp : il part à l'aube (Damel seul, Mains vides).
+- Si tu as choisi le combat, Ndéye Fatou réagit (elle voulait régler cela autrement) ; si tu as évité le combat, elle le reconnaît.
+- Carte de fin : fins découvertes en deux colonnes et commandes `recommencer`, `charger`, `quitter`. Nouvelles commandes `recommencer`/`charger`/`menu` : retour à l'écran de départ (nouvelle partie ou chargement).
+- Banc : la musique du sanctuaire démarre dès l'arrivée (tests des fins et campagne d'histoire).
+
 ## Banc : mode manuel pour l'histoire
 - Par défaut, tu choisis toi-même les répliques des discussions ; le banc affiche les répliques à viser pour remplir l'objectif, et si tu quittes trop tôt (« Mangi dem »), la scène reste bloquée : « Objectif pas encore rempli », tu retournes parler (ou `a` pour laisser le script jouer cette discussion). Touche `m` : manuel/auto.
 - Le menu liste toutes les fins (celles pas encore écrites sont marquées) et avertit si la classe est hostile à la faction de la fin (Marabout ↔ Ceddos).

@@ -771,6 +771,14 @@ FINS_TEST = [
 ]
 
 
+def musique_sanctuaire():
+    try:
+        import music
+        music.jouer_musique("sanctuaire", volume=0.5, boucle=True, fondu=800, force=True)
+    except Exception:
+        pass
+
+
 def menu_fin_test(mem):
     sc = mem.setdefault("fin", {"classe": "Ceddo", "moment": "jour"})
     def e_fin(s):
@@ -792,6 +800,7 @@ def menu_fin_test(mem):
             etape_classe(sc)
             continue
         p, ctx = nouvel_etat(sc, zone="sanctuaire_sokhna")
+        musique_sanctuaire()                     # comme en jeu : la musique du sanctuaire dès l'arrivée
         monde, inv, j, gq, gpnj = ctx
         p.acte = 3
         p.faction = cfg["faction"]
