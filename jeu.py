@@ -396,6 +396,33 @@ def _respire(secondes):
         _ui._attendre(secondes * _ui.VITESSE_TEXTE)
 
 
+def _son_fin(cle, volume=0.7):
+    """Bruitage ponctuel d'une scène de fin."""
+    try:
+        import music
+        music.jouer_son(cle, volume)
+    except Exception:
+        pass
+
+
+def _ambiance_fin(canal, cle, volume=0.3):
+    """Ambiance en boucle d'une scène de fin (canal 6 ou 7), à fond bas."""
+    try:
+        import music
+        music.jouer_son_canal(cle, canal=canal, volume=volume, boucle=True)
+    except Exception:
+        pass
+
+
+def _couper_ambiances_fin(fondu=1800):
+    try:
+        import music
+        music.arreter_canal(6, fondu)
+        music.arreter_canal(7, fondu)
+    except Exception:
+        pass
+
+
 def _entree_pour_continuer():
     """Respiration entre deux blocs d'une grande scène : le joueur lit à son rythme."""
     import ui as _ui, os as _os
@@ -426,13 +453,25 @@ def _jouer_texte_fin(items, personnage, pause_n=None):
     ancien = _ui.DUREE_MAX_LIGNE
     _ui.DUREE_MAX_LIGNE = 24.0
     depuis_coupure = 0                           # éléments joués depuis la dernière coupure « Entrée »
-    visibles = [it for it in items if it[0] == "b" or not (len(it) > 3 or (it[0] != "d" and len(it) > 2))
+    visibles = [it for it in items if it[0] in ("b", "s", "a", "v", "x") or not (len(it) > 3 or (it[0] != "d" and len(it) > 2))
                 or it[-1] in drapeaux]
     try:
         for n, it in enumerate(visibles):
             if it[0] == "b":                        # coupure : Entrée pour continuer
                 _entree_pour_continuer()
                 depuis_coupure = 0
+                continue
+            if it[0] == "s":                        # ("s", clé, volume) : bruitage
+                _son_fin(it[1], it[2] if len(it) > 2 else 0.7)
+                continue
+            if it[0] == "a":                        # ("a", clé, volume) : ambiance en boucle, canal 6
+                _ambiance_fin(6, it[1], it[2] if len(it) > 2 else 0.3)
+                continue
+            if it[0] == "v":                        # ("v", clé, volume) : seconde ambiance, canal 7
+                _ambiance_fin(7, it[1], it[2] if len(it) > 2 else 0.3)
+                continue
+            if it[0] == "x":                        # ("x",) : coupe les ambiances en fondu
+                _couper_ambiances_fin()
                 continue
             # Une scène longue sans coupure d'auteur : on en place une toutes les 9 interventions
             if depuis_coupure >= 9 and it[0] == "n" and len(visibles) > 20:
@@ -459,7 +498,8 @@ def _jouer_texte_fin(items, personnage, pause_n=None):
                 afficher_lent("  " + fmt(it[1]), Fore.YELLOW, delai=0.05, mode="lecture", cps=16)
                 _respire(3.0)
             depuis_coupure += 1
-            if n < len(visibles) - 1 and visibles[n + 1][0] != "b":
+            suite = next((x for x in visibles[n + 1:] if x[0] not in ("s", "a", "v", "x")), None)
+            if suite is not None and suite[0] != "b":
                 afficher_message("", Fore.WHITE, mode="instant")      # ligne vide entre deux interventions
     finally:
         _ui.DUREE_MAX_LIGNE = ancien
@@ -501,7 +541,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
             scene = "armes_seul" if methode == "armes" else methode
     if scene in TF.SCENES:
         _jouer_texte_fin(TF.SCENES[scene], personnage)
-    if methode != "armes":      # fin sans combat : Sokhna souffre (le combat joue déjà son propre cri)
+    if methode != "armes" and cle_fin != "marabouts":      # fin sans combat : Sokhna souffre (la prière joue son propre cri)
         try:
             from music import jouer_son
             jouer_son("detresse_sokhna_2")
@@ -509,6 +549,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
             pass
         _respire(1.5)
     # ── 2. La carte de la fin ──
+    _couper_ambiances_fin()
     afficher_separateur()
     try:
         from music import jouer_musique
@@ -532,6 +573,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
             afficher_lent(l, Fore.WHITE, delai=0.03)
             pause(0.5)
     afficher_message("", Fore.WHITE)
+    _couper_ambiances_fin(2500)
     _respire(1.0)
     afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
     _respire(2.5)
@@ -639,6 +681,7 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             afficher_message("  Choix invalide.", Fore.RED)
             continue
 
+        _couper_ambiances_fin(900)               # l'ambiance de la grotte ne doit pas traîner sous un combat ou hors du sanctuaire
         if cle == "partir":
             afficher_lent("  Tu recules. Sokhna Diaw te regarde partir sans bouger.", Fore.WHITE, 0.03)
             return

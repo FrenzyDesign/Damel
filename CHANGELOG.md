@@ -96,6 +96,11 @@
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
 
+## Lot « Bruitages des fins »
+- Nouveaux éléments dans les textes de fin : bruitage `("s", clé, vol)`, ambiance en boucle `("a"/"v", clé, vol)` et coupure `("x",)`. Les ambiances s'arrêtent d'elles-mêmes à la carte de titre, à la fin de l'épilogue ou si tu quittes le sanctuaire.
+- Fin 2 (Marabouts) sonorisée : ouverture (gouttes, rire de Sokhna), prière (pas, chapelet, pages du Livre, cri du Rab, bougies, vent, tremblement, pleurs de Sokhna), épilogue (murmure de la foule, étoffe, muezzin, kora, sabots, savane, tambours lointains).
+- 14 nouveaux sons dans `sounds/` (voir CREDITS.md).
+
 ## Lot « Cadence des fins + Fin 2 en version longue »
 - Les fins se lisent plus lentement : machine à écrire à 26 car/s (22 pour les dialogues), pause proportionnelle à la longueur de chaque ligne plus un temps d'impact après chaque réplique ; une touche saute la pause, la vitesse du texte (réglage existant) s'applique.
 - Coupures « [ Entrée pour continuer ] » entre les grands blocs des scènes et des épilogues (une toutes les 9 interventions si l'auteur n'en a pas mis), et une ligne vide entre chaque intervention de narration ou de dialogue. Machine à écrire ralentie à 22 car/s (19 en dialogue).

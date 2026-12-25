@@ -6,6 +6,8 @@ Un élément est :
     ("p", texte)                pause dramatique (ligne vide + texte court), facultatif
 Un 3e champ optionnel est une CONDITION : elle doit être dans l'ensemble de drapeaux de la partie.
 Placeholders genrés : {soldat} {protecteur} {Gardien} {le_seul}.
+Éléments sonores : ("s", clé, volume) bruitage ; ("a", clé, volume) ambiance en boucle (canal 6) ;
+("v", clé, volume) seconde ambiance (canal 7) ; ("x",) coupe les ambiances en fondu. Un ("b",) = coupure « Entrée ».
 Drapeaux : combat, sans_combat, femme, homme, samba, ibou, ndeye_allie, lettre_ndeye.
 Dans les textes : {nom} = nom du personnage, {e} = « e » si le personnage est une femme.
 """
@@ -29,6 +31,7 @@ OUVERTURE = {
         ("d", "Sokhna Diaw", "Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, {soldat} ?"),
     ],
     "marabouts": [
+        ("a", "ambiance_grotte", 0.30),
         ("n", "La grotte sent la cire, le sel et quelque chose de plus vieux : une terre qui se souvient. Les murs sont couverts de signes "
               "que personne ne sait lire, tracés à la main, couche sur couche, pendant des années de nuits sans sommeil."),
         ("n", "Au centre, entre les bougies, Sokhna Diaw se tient droite. Boubou indigo, cauris dans les cheveux. "
@@ -38,6 +41,7 @@ OUVERTURE = {
               "Derrière toi, à l'entrée, Thierno Kounta est resté sur le seuil, le chapelet serré dans le poing. Il ne franchit pas encore la pierre."),
         ("d", "Sokhna Diaw", "Thierno Kounta t'a mis son Livre dans la main, et c'est toi qu'on m'envoie pour me demander pardon ?"),
         ("d", "Sokhna Diaw", "Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie un{e} inconnu{e} avec des versets plein les poches."),
+        ("s", "voix_sokhna_rire", 0.5),
         ("n", "Elle rit, un rire bref, sans joie, qui se brise sur la roche et revient en écho. Les bougies tremblent. "
               "Dans l'ombre, quelque chose se déplace, patient, comme un animal qui reconnaît l'odeur d'un ancien ennemi."),
         ("d", "Sokhna Diaw", "Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?"),
@@ -128,8 +132,11 @@ SCENES["sceller"] = [               # sceau sans combat
 ]
 
 SCENES["priere"] = [                # Marabouts : environ 30 lignes
+    ("a", "ambiance_grotte", 0.30),
+    ("s", "pas", 0.5),
     ("n", "Thierno Kounta franchit le seuil le premier, son chapelet serré dans le poing. Les bougies vacillent à son passage, "
           "comme si la flamme elle-même hésitait à le reconnaître. Sokhna ne se retourne pas."),
+    ("s", "chapelet", 0.6),
     ("n", "Il avance lentement, sans arme, sans escorte. Ses sandales claquent sur la pierre humide ; chaque pas résonne dans la grotte "
           "comme un battement de cœur trop lent."),
     ("d", "Sokhna Diaw", "Un marabout dans la maison des Rab ? Thierno Kounta… Tes pères ont brûlé mes pères."),
@@ -149,24 +156,33 @@ SCENES["priere"] = [                # Marabouts : environ 30 lignes
     ("d", "{nom}", "Je cherche la fin. Pour toi, pour Ndéye Fatou, pour le Cayor. Je n'ai pas d'autre raison."),
     ("n", "Elle te regarde longtemps. Quelque chose bouge dans ses yeux, très loin, comme un poisson sous l'eau noire d'un puits."),
     ("d", "Thierno Kounta", "Alors laisse-moi te rendre ce que tu as perdu : le froid, la faim, le sommeil. Le droit de pleurer."),
+    ("s", "livre_pages", 0.7),
     ("n", "Il ouvre le Livre. Sa voix monte dans la roche, grave, patiente, et les murs la renvoient comme un chant. "
           "Le Rab comprend avant elle. Il hurle."),
+    ("s", "debut_rab", 0.8),
     ("d", "Sokhna Diaw", "Non… pas lui… Il est tout ce qui me reste…"),
     ("d", "Thierno Kounta", "Il n'est pas ce qui te reste. Il est ce qui t'a pris le reste."),
+    ("s", "bougie_souffle", 0.9),
+    ("v", "vent_grotte", 0.35),
     ("n", "Les bougies se couchent une à une. Un vent sans origine traverse la grotte et fait claquer les pages du Livre. "
           "Ta lampe brûle droit dans ta main, la seule flamme qui ne plie pas."),
     ("b",),
     ("d", "Voix des Rab", "Elle est à nous. Elle nous a appelés quand personne ne répondait."),
     ("d", "Thierno Kounta", "Elle vous a appelés parce qu'on ne l'entendait pas. C'est fini."),
+    ("s", "impact_sombre", 0.7),
     ("n", "Le sol tremble. Des éclats de roche se détachent du plafond et s'écrasent autour de vous, "
           "mais Thierno ne cesse pas de réciter, et sa voix, pour la première fois, ne tremble pas."),
     ("d", "Sokhna Diaw", "Mère… Aïssatou… Je n'ai pas su garder ton champ…"),
+    ("s", "fin_rab", 0.9),
     ("n", "Quelque chose cède. Un cri sans bouche traverse la grotte de part en part, puis un silence plus lourd que le bruit."),
     ("d", "Thierno Kounta", "Au nom d'Allah, que ce pacte soit brisé."),
+    ("x",),
+    ("s", "detresse_sokhna_2", 0.9),
     ("n", "Les symboles des Rab s'effacent des murs comme du sable sous l'eau. Sokhna Diaw tombe à genoux, vide, "
           "minuscule, une femme de cinquante ans qui n'a plus rien à venger."),
     ("d", "Sokhna Diaw", "…Dis-leur que ma mère s'appelait Aïssatou. Que c'était notre terre."),
     ("d", "Thierno Kounta", "Je le dirai devant le conseil. Je te le jure sur le Livre."),
+    ("s", "sokhna_pleure", 0.8),
     ("n", "Elle pleure, enfin. Sans bruit d'abord, puis comme on pleure à sept ans, la bouche ouverte, tout le corps secoué. "
           "Thierno s'agenouille devant elle et pose la main sur ses cheveux, sans rien dire."),
     ("n", "Tu baisses la lampe. Dans la grotte redevenue pierre et silence, on n'entend plus que ce pleur, "
@@ -271,6 +287,7 @@ EPILOGUES["ceddos"] = [
 ]
 
 EPILOGUES["marabouts"] = [           # environ 40 lignes
+    ("a", "foule_murmure", 0.25),
     ("n", "Le jugement a lieu trois jours plus tard, sur la grande place de Mbacké. Un ciel blanc, sans vent. "
           "Toute la ville est venue, et personne ne parle."),
     ("n", "Sokhna Diaw est amenée, enchaînée, mais sans violence : plus personne n'a peur d'elle. Elle marche pieds nus, "
@@ -278,6 +295,7 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("n", "Thierno Kounta se lève devant le conseil et tient parole."),
     ("d", "Thierno Kounta", "Elle s'appelait Aïssatou, la mère de cette femme. Elle avait un champ, au bord du fleuve. Le Damel le lui a pris. "
                             "Que ceux qui ont ri à l'époque s'en souviennent."),
+    ("x",),
     ("n", "Il y a un silence. Quelques vieux baissent la tête. Une femme, au premier rang, porte la main à sa bouche : elle se souvient."),
     ("d", "Thierno Kounta", "La sentence est l'exil sur la terre de ses pères, sous la garde des marabouts. Elle vivra. "
                             "C'est tout ce que nous lui devons, et c'est tout ce que nous lui laissons."),
@@ -287,6 +305,7 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
                             "Le Cayor sera conduit par la loi du Livre, et je le conduirai."),
     ("n", "Personne ne proteste. La peur de l'invisible a laissé les gens las, prêts à obéir à qui promet que cela ne recommencera pas."),
     ("b",),
+    ("s", "etoffe", 0.6),
     ("n", "On t'appelle devant le conseil. Les sages se lèvent, un à un, et le plus âgé pose sur ton épaule un pan de laine blanche : "
           "l'écharpe de l'ordre. Elle est plus lourde qu'elle n'en a l'air."),
     ("n", "Tu reçois la charge de {protecteur} de l'ordre : ta lame sert désormais la sentence des sages."),
@@ -304,12 +323,14 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("d", "Ndéye Fatou", "Tu aurais pu me laisser dehors, comme les autres. Je ne l'oublierai pas, {nom}. "
                          "Mais je ne suis pas sûre que ce qu'ils ont bâti ici ait encore besoin de moi.", "ndeye_allie"),
     ("b",),
+    ("s", "muezzin", 0.45),
     ("n", "Le soir, la ville est calme. Il n'y a plus de tambours dans les rues, plus de griots sur les places, "
           "seulement la voix des muezzins et le pas régulier des gardes."),
     ("n", "Les premiers temps, on t'honore. On t'offre du lait caillé, des dattes, des étoffes. "
           "Les enfants te suivent en chuchotant ; les mères les rappellent d'un mot."),
     ("n", "Puis tu remarques les changements, un à un. Les tambours sont interdits la nuit. Les masques de danse, remisés. "
           "Les chants de circoncision s'ouvrent désormais par un verset."),
+    ("s", "kora", 0.5),
     ("n", "Sur la place, un vieux griot accorde sa kora à voix basse, comme on cache un livre défendu."),
     ("n", "Tu marches seul{e} sur les remparts. De là, tu vois au loin les feux des villages ceddo, qui ne s'éteignent plus. "
           "Un garde suit ton regard."),
@@ -319,8 +340,10 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("n", "Chaque matin, tu rends la justice avec les sages. Ta lame ne tranche plus que ce que le Livre a déjà tranché. "
           "Tu apprends à ne plus poser de questions."),
     ("b",),
+    ("s", "sabots", 0.5),
     ("n", "On fait partir Sokhna à l'aube, sur une mule, entre deux marabouts silencieux. Elle ne se retourne pas sur Mbacké. "
           "Elle ne regarde que la route, et le fleuve qui l'attend au bout."),
+    ("a", "ambiance_savane", 0.3),
     ("n", "À la saison des pluies, un voyageur raconte avoir vu Sokhna Diaw sur la terre de sa mère, au bord du fleuve. "
           "Elle y a planté un manguier. Elle ne parle à personne, mais elle l'arrose chaque soir."),
     ("n", "Les vieilles du village lui apportent du lait caillé et ne lui parlent pas. Elles posent le bol sur la pierre du puits et s'en vont."),
@@ -329,8 +352,10 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
           "Tu t'aperçois que ta voix a pris la sienne."),
     ("d", "Thierno Kounta", "Une vérité dite à voix haute vaut mieux qu'une victoire. Mais n'oublie pas, {nom} : "
                             "on peut aussi étouffer un pays sous une vérité trop bien gardée."),
+    ("x",),
     ("n", "Thierno Kounta s'éteint un matin de saison sèche, en récitant. On le porte en terre sans tambours, comme il l'a demandé. "
           "Sur sa tombe, on grave seulement : Il a tenu parole."),
+    ("s", "livre_pages", 0.6),
     ("n", "On te remet le Livre. Il est plus lourd que tu ne pensais."),
     ("n", "Chaque vendredi, tu pries au rang des sages. Tu t'étonnes de ne presque rien ressentir, et de continuer pourtant, "
           "par fidélité à ce que tu as choisi."),
@@ -339,6 +364,7 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("n", "Un soir, une enfant te demande ce qu'était un Damel. Tu cherches une réponse et tu n'en trouves aucune qui ne soit une accusation."),
     ("n", "Demba ne revient pas, ni cette année-là, ni la suivante. Mais ses messagers passent aux frontières, et chaque saison ils comptent les gardes."),
     ("n", "Le Cayor est en paix. La paix est propre, la paix est silencieuse, et chacun, à Mbacké, a appris à baisser un peu la voix."),
+    ("s", "foule_tambours", 0.25),
     ("n", "La nuit, quand la ville dort, tu entends parfois, très loin, un tambour qui essaie de se souvenir d'un rythme."),
     ("p", "Tu as brisé le pacte. Il fallait peut-être le briser. Mais plus personne, au Cayor, n'aura le droit de rêver autrement."),
 ]
