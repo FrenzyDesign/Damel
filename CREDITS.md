@@ -35,3 +35,4 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | ecroulement_renforce | universfield – heavy body fall |
 | voix_demba_non | u_r1kct1ziin – oh noo (Pixabay probable, à vérifier) |
 | voix_demba_hmph | hmph-women-hahaha (fichier fourni par l'auteur du jeu, passage « hmph » 0,2–0,7 s ; provenance à noter) |
+| voix_demba_ha_japp, voix_demba_ha_dll | ale-batec – Male Fight Grunts (Freesound 511023, CC0), grognements n° 13 et n° 1 découpés |
