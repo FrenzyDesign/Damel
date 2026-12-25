@@ -15,9 +15,9 @@ REF_TEXT = "Le Damel m'a pris ma terre, mon nom, mon clan. Le Rab, lui, m'a tout
 DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référence manque (ou avec --redessiner)
     "garde": "Homme africain d'environ 30 ans, voix neutre, ferme et lasse de soldat de garde, débit mesuré.",
     "demba": "Male voice. A grown African man, around 45 years old, deep baritone, low masculine chest voice, rough and powerful, authoritative and hard, slow measured speech. Clearly a man, not a woman. Speaks French with a West African accent.",
-    "rab":   "Male voice. An ordinary African man, around 50 years old, deep and plain voice, calm and flat, speaking slowly and without emotion, as if from far away. Speaks French with a West African accent.",
+    "rab":   "Female voice. An African woman of ageless, mysterious presence, low and breathy voice, calm and slow, ethereal and unearthly, speaking as if from far away, spirit of the ancestors. Speaks French with a West African accent.",
 }
-# Effets appliqués APRÈS génération (ffmpeg) : la voix des esprits = voix d'homme plus grave, doublée, avec écho et ton sourd.
+# Effets appliqués APRÈS génération (ffmpeg) : la voix des esprits = voix de femme plus grave, doublée, avec écho et ton sourd.
 EFFETS = {
     "rab": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.79,aresample={sr},atempo=1.266,volume=0.75[pd];"
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
