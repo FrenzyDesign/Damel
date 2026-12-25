@@ -51,3 +51,5 @@ Fichiers recadrés, normalisés et convertis en .wav. Les noms d'origine (auteur
 | `sounds/foule_murmure.wav` | « Crowd murmuring » de freesound_community (Pixabay), bouclé et normalisé |
 | `sounds/foule_tambours.wav` | « Atmospheric drums » de Dragon-Studio (Pixabay), coupé et normalisé |
 | `sounds/foule_chant.wav` | « Audience cheer into rhythmic chant » de MorganFilm (Pixabay), coupé et normalisé |
+| `sounds/voix_simb.wav` | « Lion roar sound effect » de Dragon-Studio (Pixabay), coupé et normalisé |
+| `sounds/voix_khirou.wav` | « The fierce roar of a lion » de pwlpl (Pixabay), normalisé |
