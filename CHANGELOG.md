@@ -96,6 +96,15 @@
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
 
+## Lot « Cartes de technique, Feyu boomerang, foule du duel »
+- Techniques du perso : même carte-titre que les boss (`D A G G  ·  L E  C R O C  D U  C E D D O`), bruitage « boom » pour un coup, « horror impact » pour un sort ; 16 noms retenus (Croc du Ceddo, Coup de Grâce, Poing du Bélier…). Rugissements pour Simb et Khirou.
+- Pause plus longue après le nom de chaque technique (boss, Demba, perso) pour sentir l'impact.
+- Feyu en boomerang (duel de Demba) : ta technique se retourne contre toi (dégâts de base, sans multiplicateur ; Mbott/Khirou te paralysent) ; icône « ⛓ Paralysé ». La riposte de Feyu de Demba allié a sa propre carte et son bruitage.
+- Violet pour les sorts et malédictions (Deret, Poson, Ndëpp…), au lieu du jaune.
+- Duel de Demba en ville : murmure de foule en boucle, tambours, acclamation quand Demba mène, stupeur quand tu domines, chant, réaction finale.
+- Combat : alerte sonore sur « Le combat change », Bokk en deux coups, arme qui s'enfonce sur le coup mortel de Rey, Sokhna et le Rab visent Demba une fois sur deux (jamais 3 fois de suite sur toi), saisie de la cible sans perte de frappe.
+- Banc : ordre de l'histoire corrigé (Demba, Maodo Ka, Mbayang, Loup-Garou, Malal, Sokhna) avec l'acte de chaque ennemi.
+
 ## Banc de test : campagne d'histoire (Fin 1 · Ceddos)
 - Nouveau menu « Histoire : suivre une fin de A à Z » (`outils/banc_histoire.py`, `outils/histoire_scripts.py`).
 - Pilote le vrai moteur : les discussions sont celles du jeu ; chaque scène affiche l'origine, l'« entre-temps », puis vérifie ses objectifs. Tant qu'ils ne sont pas remplis, on ne passe pas à la suite (nouvelles tentatives automatiques, sinon blocage signalé). Pause entre chaque discussion ; combats joués à la main.

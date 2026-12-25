@@ -91,7 +91,7 @@ def afficher_titre():
     print(f"{Fore.YELLOW}   Xam sa dëkk. — Connais ton royaume. {Style.RESET_ALL}")
     print(f"{Fore.YELLOW} ════════════════════════════════════════════ {Style.RESET_ALL}")
 
-_TAGS = {Fore.YELLOW: "or", Fore.GREEN: "vert", Fore.RED: "rouge", Fore.WHITE: "blanc", None: "or"}
+_TAGS = {Fore.YELLOW: "or", Fore.GREEN: "vert", Fore.RED: "rouge", Fore.WHITE: "blanc", Fore.MAGENTA: "violet", None: "or"}
 
 _RE_ENUM = re.compile(r"^\s*(\d+\s*[.\-)]|[-•▸►·]\s|x\d)")
 _RE_STAT = re.compile(r"^\s*([A-Z]{3}\s+\d|PV\b|Or\s*:|Poids|Niveau|XP\b|Arme|Armure|Objets)")
@@ -267,12 +267,16 @@ def vider_clavier():
         pass
 
 
-def demander_commande(prompt="> ", garder_casse=False):
+def demander_commande(prompt="> ", garder_casse=False, purger=True):
     if _interface:
-        commande = _interface.obtenir_commande(prompt)
+        try:
+            commande = _interface.obtenir_commande(prompt, purger)
+        except TypeError:                      # interface qui ne connaît pas « purger »
+            commande = _interface.obtenir_commande(prompt)
         return commande if garder_casse else commande.lower().strip()
     else:
-        vider_clavier()
+        if purger:
+            vider_clavier()
         commande = input(f"{Fore.GREEN}{prompt}{Style.RESET_ALL}")
         return commande.strip() if garder_casse else commande.strip().lower()
 

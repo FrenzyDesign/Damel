@@ -230,7 +230,7 @@ def jouer_son(cle, volume=0.7):
         son.set_volume(volume)
         son.play()
 
-def jouer_son_canal(cle, canal=1, volume=0.7):
+def jouer_son_canal(cle, canal=1, volume=0.7, boucle=False):
     if not _init_pygame():
         return
     import pygame
@@ -238,7 +238,17 @@ def jouer_son_canal(cle, canal=1, volume=0.7):
     if son:
         c = pygame.mixer.Channel(canal)
         c.set_volume(volume)
-        c.play(son)
+        c.play(son, loops=-1 if boucle else 0)
+
+
+def arreter_canal(canal=1, fondu=600):
+    if not _init_pygame():
+        return
+    import pygame
+    try:
+        pygame.mixer.Channel(canal).fadeout(fondu)
+    except Exception:
+        pass
 
 def prechauffer(cles_sons=(), musiques=()):
     """Initialise le mixeur et charge à l'avance sons et musiques : le premier son joué en jeu

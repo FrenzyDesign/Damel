@@ -48,7 +48,7 @@ if RAPIDE:
     os.environ["DAMEL_FAST"] = "1"
 
 ANSI = {"or": "\033[33m", "vert": "\033[32m", "rouge": "\033[31m", "blanc": "\033[0m",
-        "gris": "\033[90m", "cyan": "\033[36m"}
+        "gris": "\033[90m", "cyan": "\033[36m", "violet": "\033[95m"}
 RESET = "\033[0m"
 BACK = object()          # « revenir en arrière »
 
@@ -177,7 +177,7 @@ class InterfaceConsole:
         sys.stdout.write(RESET + "\n")
         sys.stdout.flush()
 
-    def obtenir_commande(self, prompt="> "):
+    def obtenir_commande(self, prompt="> ", purger=True):
         try:
             _touche_pressee()                          # vide les touches tapées pendant l'animation
         except Exception:
@@ -418,8 +418,15 @@ def menu_combat_test(mem):
 # ── 1 bis. CAMPAGNE : plusieurs ennemis à la suite ─────────────────────────────────────────────
 HISTOIRE = ["chien_errant", "singe_agressif", "serpent_venimeux", "hyene", "bandit", "sbire_guilde", "soldat_ronde",
             "garde_palais", "aigle_falaise", "cultiste", "homme_main_guilde", "lion_foret", "rab_mauvais",
-            "executeur_guilde", "duel_demba", "gardien_coffre", "rab_fleuve", "loup_garou", "sokhna_diaw_boss"]
-BOSS_SPECIAUX = ["executeur_guilde", "duel_demba", "gardien_coffre", "rab_fleuve", "loup_garou", "sokhna_diaw_boss"]
+            "duel_demba", "gardien_coffre", "rab_fleuve", "loup_garou", "executeur_guilde", "sokhna_diaw_boss"]
+BOSS_SPECIAUX = ["duel_demba", "gardien_coffre", "rab_fleuve", "loup_garou", "executeur_guilde", "sokhna_diaw_boss"]
+# où on les rencontre dans l'histoire (pour l'affichage de la campagne)
+ACTE_ENNEMI = {"duel_demba": "acte 1 · Quartier des Nobles (duel du Ngor)",
+               "gardien_coffre": "acte 2 · Thiès (gris-gris de Maodo Ka)",
+               "rab_fleuve": "acte 2 · fleuve (gris-gris, Mbayang)",
+               "loup_garou": "rencontre de nuit, hors de la ville",
+               "executeur_guilde": "acte 3 · Falaises de Dakar (Malal)",
+               "sokhna_diaw_boss": "acte 3 · sanctuaire de Sokhna"}
 
 
 def menu_campagne_test(mem):
@@ -432,7 +439,7 @@ def menu_campagne_test(mem):
     def e_selection(s):
         r = choisir("QUELS ENNEMIS ?", [
             ("tous", f"Tous ({len(jouables)} ennemis)"),
-            ("boss", "Les boss à techniques spéciales (Exécuteur, Demba, Gardien, Rab du Fleuve, Loup-Garou, Sokhna)"),
+            ("boss", "Les boss à techniques spéciales (Demba, Maodo Ka, Mbayang, Loup-Garou, Malal, Sokhna)"),
             ("type", "Un type : humains, rabs, animaux, esprit…"),
             ("main", "Je les choisis un par un (numéros séparés par des virgules)"),
             ("histoire", "Le parcours de l'histoire : des bêtes aux boss, jusqu'à Sokhna")], 0)
@@ -523,7 +530,8 @@ def menu_campagne_test(mem):
         print(f"\n▶ CAMPAGNE : {len(liste)} combats | {sc['classe']} | {sc['puissance']} | {sc['moment']}"
               + (f" | Sokhna {'avec Demba' if sc['allie'] == 'demba' else 'seul'}" if "sokhna_diaw_boss" in liste else ""))
         for i, k in enumerate(liste, 1):
-            print(f"   {i:>2}. {mons[k]['nom']:<28} {mons[k]['type']:<8} {mons[k]['pv']:>3} PV")
+            print(f"   {i:>2}. {mons[k]['nom']:<28} {mons[k]['type']:<8} {mons[k]['pv']:>3} PV"
+                  + (f"   ← {ACTE_ENNEMI[k]}" if k in ACTE_ENNEMI else ""))
         r = lire("[Entrée] lancer · [s] sélection · [o] ordre · [k] classe · [p] puissance · [j] jour/nuit · [r] rythme · [0] menu :", "")
         if r == "0":
             return

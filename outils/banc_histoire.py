@@ -65,7 +65,7 @@ def _installer_saisies(B):
     _pnj.PNJ.obtenir_options = obtenir_options
     orig = B.InterfaceConsole.obtenir_commande
 
-    def obtenir(self, prompt="> "):
+    def obtenir(self, prompt="> ", purger=True):
         rep = None
         if COURANT["opts"] is not None:
             opts, COURANT["opts"] = COURANT["opts"], None

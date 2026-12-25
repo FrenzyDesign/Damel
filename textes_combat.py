@@ -255,3 +255,34 @@ FUITE_REUSSIE = {
 }
 FUITE_REUSSIE_ANIMAL = "La bête te suit du regard, mais ne te poursuit pas."
 FUITE_REUSSIE_TOI = "Tu cours sans te retourner."
+
+
+# ── Le duel de Demba se joue en ville : la foule regarde ─────────────────────────────────────
+FOULE = {
+    "debut": [
+        "Le bruit court : un duel d'honneur ! Les marchands lâchent leurs étals, les enfants grimpent sur les murets, "
+        "et un cercle de curieux se referme autour de vous. Quelqu'un frappe un rythme sur une calebasse.",
+        "En un instant la place s'emplit : griots, porteurs d'eau, guerriers et commères font cercle. "
+        "Tous savent qui est Demba Watt ; personne ne sait encore qui tu es.",
+    ],
+    "demba": [
+        "La foule s'enjaille : « Demba ! Demba ! » Les tambours s'emballent, les femmes lancent des you-yous. Chez lui, le chef des Ceddos règne.",
+        "Un grand cri monte du cercle : « Montre-lui, Demba ! » On tape dans les mains, on bat la mesure du pied.",
+        "Les Ceddos massés au premier rang rugissent d'orgueil : leur chef tient la place, et chacun le sait.",
+    ],
+    "joueur": [
+        "Un « Oooh ! » stupéfait parcourt la foule. Personne n'imaginait qu'un inconnu tiendrait tête à Demba Watt.",
+        "Le cercle se tait, bouche bée. Les tambours hésitent, puis se taisent : on n'a jamais vu Demba reculer.",
+        "Des murmures incrédules : « Qui est cet homme ? » Les vieux hochent la tête, les jeunes retiennent leur souffle.",
+    ],
+    "chant": [
+        "Le cercle scande en rythme, tous les poings levés : l'honneur du Cayor se joue sur cette place !",
+        "La foule frappe dans les mains, la place entière vibre au rythme des tambours.",
+    ],
+    "fin_demba": [
+        "La foule explose en acclamations : Demba a tenu son rang. On le porte presque en triomphe.",
+    ],
+    "fin_joueur": [
+        "Un silence stupéfait… puis la foule éclate : on n'a jamais vu cela ! Ton nom court déjà de bouche en bouche.",
+    ],
+}

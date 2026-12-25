@@ -178,6 +178,7 @@ class InterfaceJeu:
             ("vert",        C["vert"],    ""),
             ("rouge",       C["rouge"],   ""),
             ("blanc",       C["blanc"],   ""),
+            ("violet",      "#B58CF0",    ""),
             ("dim",         C["or_dim"],  ""),
             ("prompt",      C["prompt"],  ""),
             ("cadre",       C["vert"],    ""),
@@ -338,7 +339,7 @@ class InterfaceJeu:
         t = tag
         if t is None:
             mapping = {"or": "or", "vert": "vert", "rouge": "rouge",
-                    "blanc": "blanc", "dim": "dim", None: "or"}
+                    "blanc": "blanc", "dim": "dim", "violet": "violet", None: "or"}
             t = mapping.get(couleur, "or")
             if couleur and couleur.startswith("#"):
                 t = f"hex_{couleur[1:]}"
@@ -380,16 +381,17 @@ class InterfaceJeu:
         self._attend = False
         self._file.put(cmd)
 
-    def obtenir_commande(self, prompt="> "):
-        while not self._file.empty():                # touches validées pendant l'animation : jetées
+    def obtenir_commande(self, prompt="> ", purger=True):
+        while purger and not self._file.empty():     # touches validées pendant l'animation : jetées
             try:
                 self._file.get_nowait()
             except Exception:
                 break
-        try:
-            self.root.after(0, lambda: self.saisie.delete(0, tk.END))
-        except Exception:
-            pass
+        if purger:
+            try:
+                self.root.after(0, lambda: self.saisie.delete(0, tk.END))
+            except Exception:
+                pass
         self._skip = False
         self._attend = True
         try:
