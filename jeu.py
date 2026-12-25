@@ -1370,6 +1370,11 @@ def boucle_jeu(personnage, monde, inventaire, journal, gq, gpnj):
                 break
     except FinDePartie as fin:
         afficher_message("", Fore.WHITE)
+        try:
+            from music import jouer_musique
+            jouer_musique("scene_mort", volume=0.6, boucle=False, fondu=300, force=True)   # musique du Game Over, jouée une fois
+        except Exception:
+            pass
         afficher_lent("  ✦ FIN DE LA PARTIE ✦", Fore.RED, delai=0.05)
         if fin.raison == "couronnement":
             afficher_lent("  Le Cayor a perdu la course contre le temps.", Fore.RED, delai=0.04)
