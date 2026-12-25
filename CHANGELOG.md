@@ -96,6 +96,12 @@
 - Crédit son : rire démoniaque issu de Freesound (freesound_community) ; vérifier la licence avant diffusion publique.
 
 
+## Lot « Cadence des fins + Fin 2 en version longue »
+- Les fins se lisent plus lentement : machine à écrire à 26 car/s (22 pour les dialogues), pause proportionnelle à la longueur de chaque ligne plus un temps d'impact après chaque réplique ; une touche saute la pause, la vitesse du texte (réglage existant) s'applique.
+- Coupures « [ Entrée pour continuer ] » entre les grands blocs des scènes et des épilogues.
+- Carte de titre de la fin plus solennelle (noir, impact sombre, 3,5 s) et pause avant « Xam sa dëkk ».
+- Fin 2 (Marabouts) réécrite : ouverture de Sokhna (10 lignes), scène de la prière (30 lignes, le joueur tient la lampe), épilogue (42 lignes) avec versions féminines.
+
 ## Lot « Une fin 7 pour chaque genre »
 - Fin 7 du héros : « Le Damel et la Linguère » (inchangée, réservée aux hommes). Fin 7 de l'héroïne : **« La Garde de la Linguère »** (même lien avec Ndéye Fatou, sans romance : serment de sœurs d'armes, tu deviens générale de sa garde). Chacun voit 7 fins sur 7.
 - Chaîne de Ndéye neutre pour tous : foulard offert comme gage d'abri, ataya « doux comme l'amitié ».

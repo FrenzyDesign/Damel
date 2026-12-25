@@ -385,8 +385,34 @@ _GENRE_FIN = {"soldat": ("soldat", "guerrière"), "protecteur": ("protecteur", "
               "Gardien": ("Gardien", "Gardienne"), "le_seul": ("le seul", "la seule")}
 
 
-def _jouer_texte_fin(items, personnage, pause_n=0.55):
-    """Joue une scène de fin (voir textes_fins.py) : narration, dialogues, pauses ; les conditions filtrent."""
+def _respire(secondes):
+    """Pause de lecture des fins : proportionnelle à la vitesse du texte, un appui sur une touche la saute."""
+    import ui as _ui, threading, time as _t
+    if _ui.FAST or _ui.VITESSE_TEXTE <= 0 or secondes <= 0:
+        return
+    if threading.current_thread() is threading.main_thread():
+        _t.sleep(secondes * _ui.VITESSE_TEXTE)
+    else:
+        _ui._attendre(secondes * _ui.VITESSE_TEXTE)
+
+
+def _entree_pour_continuer():
+    """Respiration entre deux blocs d'une grande scène : le joueur lit à son rythme."""
+    import ui as _ui, os as _os
+    if _ui.FAST or _ui.VITESSE_TEXTE <= 0 or _os.environ.get("HISTOIRE_AUTO"):
+        return
+    afficher_message("", Fore.WHITE, mode="instant")
+    afficher_message("      ·  ·  ·   [ Entrée pour continuer ]", Fore.GREEN, mode="instant")
+    try:
+        _ui.demander_commande("")
+    except Exception:
+        pass
+
+
+def _jouer_texte_fin(items, personnage, pause_n=None):
+    """Joue une scène de fin (voir textes_fins.py) : narration, dialogues, pauses ; les conditions filtrent.
+    Cadence lente pour pouvoir lire : la pause suit la longueur de la ligne, plus un temps d'impact après chaque réplique."""
+    import ui as _ui
     drapeaux = getattr(personnage, "_flags_fin", set())
     femme = getattr(personnage, "genre", "") == "Femme"
     nom = getattr(personnage, "nom", "")
@@ -397,30 +423,38 @@ def _jouer_texte_fin(items, personnage, pause_n=0.55):
             t = t.replace("{" + cle + "}", f if femme else h)
         return t
 
-    for it in items:
-        if len(it) > 3 or (it[0] != "d" and len(it) > 2):
-            cond = it[-1]
-            if cond not in drapeaux:
+    ancien = _ui.DUREE_MAX_LIGNE
+    _ui.DUREE_MAX_LIGNE = 20.0
+    try:
+        for it in items:
+            if it[0] == "b":                        # coupure : Entrée pour continuer
+                _entree_pour_continuer()
                 continue
-        genre = it[0]
-        if genre == "n":
-            afficher_lent("  " + fmt(it[1]), Fore.WHITE, delai=0.03, mode="lecture", cps=38)
-            pause(pause_n)
-        elif genre == "d":
-            qui, texte = fmt(it[1]), fmt(it[2])
-            if qui == "Sokhna Diaw":
-                couleur = Fore.RED
-            elif qui.startswith("Voix"):
-                couleur = Fore.MAGENTA
-            else:
-                couleur = Fore.GREEN
-            afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=38)
-            pause(pause_n)
-        elif genre == "p":
-            afficher_message("", Fore.WHITE)
-            pause(0.8)
-            afficher_lent("  " + fmt(it[1]), Fore.YELLOW, delai=0.05, mode="lecture", cps=30)
-            pause(1.2)
+            if len(it) > 3 or (it[0] != "d" and len(it) > 2):
+                if it[-1] not in drapeaux:
+                    continue
+            genre = it[0]
+            if genre == "n":
+                texte = fmt(it[1])
+                afficher_lent("  " + texte, Fore.WHITE, delai=0.03, mode="lecture", cps=26)
+                _respire(0.9 + len(texte) / 110)
+            elif genre == "d":
+                qui, texte = fmt(it[1]), fmt(it[2])
+                if qui == "Sokhna Diaw":
+                    couleur = Fore.RED
+                elif qui.startswith("Voix"):
+                    couleur = Fore.MAGENTA
+                else:
+                    couleur = Fore.GREEN
+                afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=22)
+                _respire(1.4 + len(texte) / 100)    # le temps que la réplique « résonne »
+            elif genre == "p":
+                afficher_message("", Fore.WHITE, mode="instant")
+                _respire(1.6)
+                afficher_lent("  " + fmt(it[1]), Fore.YELLOW, delai=0.05, mode="lecture", cps=16)
+                _respire(3.0)
+    finally:
+        _ui.DUREE_MAX_LIGNE = ancien
 
 
 def _drapeaux_fin(personnage, inventaire, gq, gpnj, combat=False, samba=False):
@@ -465,7 +499,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
             jouer_son("detresse_sokhna_2")
         except Exception:
             pass
-        pause(0.8)
+        _respire(1.5)
     # ── 2. La carte de la fin ──
     afficher_separateur()
     try:
@@ -473,10 +507,15 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
         jouer_musique("fin", volume=0.55, boucle=False, fondu=1500, force=True)   # refrain de fin
     except Exception:
         pass
-    pause(0.6)
+    _respire(1.2)
+    try:
+        from music import jouer_son
+        jouer_son("impact_sombre", 0.8)
+    except Exception:
+        pass
     afficher_lent(f"  ✦ FIN {numero} SUR {NB_FINS} — {titre} ✦", Fore.YELLOW, delai=0.05)
     afficher_separateur()
-    pause(1.2)
+    _respire(3.5)
     # ── 3. L'épilogue ──
     if cle_fin in TF.EPILOGUES:
         _jouer_texte_fin(TF.EPILOGUES[cle_fin], personnage)
@@ -485,8 +524,9 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
             afficher_lent(l, Fore.WHITE, delai=0.03)
             pause(0.5)
     afficher_message("", Fore.WHITE)
+    _respire(1.0)
     afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
-    pause(0.8)
+    _respire(2.5)
     vues = _enregistrer_fin(cle_fin)
     _afficher_fins_decouvertes(vues, personnage)
 

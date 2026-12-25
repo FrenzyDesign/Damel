@@ -29,11 +29,21 @@ OUVERTURE = {
         ("d", "Sokhna Diaw", "Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, {soldat} ?"),
     ],
     "marabouts": [
-        ("n", "Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. "
+        ("n", "La grotte sent la cire, le sel et quelque chose de plus vieux : une terre qui se souvient. Les murs sont couverts de signes "
+              "que personne ne sait lire, tracés à la main, couche sur couche, pendant des années de nuits sans sommeil."),
+        ("n", "Au centre, entre les bougies, Sokhna Diaw se tient droite. Boubou indigo, cauris dans les cheveux. "
               "Les flammes se couchent un instant, comme devant une prière que personne n'a encore dite."),
-        ("d", "Sokhna Diaw", "De l'encens… et du papier sacré. J'en ai le goût de cendre sur la langue. Thierno Kounta t'a mis son Livre dans la main, "
-                             "et c'est toi qu'on m'envoie pour me demander pardon ?"),
+        ("d", "Sokhna Diaw", "De l'encens… et du papier sacré. J'en ai le goût de cendre sur la langue."),
+        ("n", "Elle tourne enfin la tête. Elle a le visage creusé de ceux qui ne dorment plus, et des yeux qui ne cillent pas. "
+              "Derrière toi, à l'entrée, Thierno Kounta est resté sur le seuil, le chapelet serré dans le poing. Il ne franchit pas encore la pierre."),
+        ("d", "Sokhna Diaw", "Thierno Kounta t'a mis son Livre dans la main, et c'est toi qu'on m'envoie pour me demander pardon ?"),
+        ("d", "Sokhna Diaw", "Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie un{e} inconnu{e} avec des versets plein les poches."),
+        ("n", "Elle rit, un rire bref, sans joie, qui se brise sur la roche et revient en écho. Les bougies tremblent. "
+              "Dans l'ombre, quelque chose se déplace, patient, comme un animal qui reconnaît l'odeur d'un ancien ennemi."),
         ("d", "Sokhna Diaw", "Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?"),
+        ("n", "Le silence qui suit est plein. Tu entends l'eau couler quelque part dans la roche, et ton propre cœur, qui bat plus fort que tu ne voudrais."),
+        ("n", "Elle attend ta réponse sans bouger, les mains ouvertes, et tu comprends qu'elle te laisse choisir : "
+              "personne, avant toi, n'a eu ce droit ici."),
     ],
     "sans_nom": [
         ("n", "Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. "
@@ -117,9 +127,11 @@ SCENES["sceller"] = [               # sceau sans combat
     ("n", "Les bougies s'éteignent d'elles-mêmes. Tu restes seul{e}, debout, avec la certitude d'avoir fait ce qu'il fallait. Et rien d'autre."),
 ]
 
-SCENES["priere"] = [                # Marabouts
+SCENES["priere"] = [                # Marabouts : environ 30 lignes
     ("n", "Thierno Kounta franchit le seuil le premier, son chapelet serré dans le poing. Les bougies vacillent à son passage, "
           "comme si la flamme elle-même hésitait à le reconnaître. Sokhna ne se retourne pas."),
+    ("n", "Il avance lentement, sans arme, sans escorte. Ses sandales claquent sur la pierre humide ; chaque pas résonne dans la grotte "
+          "comme un battement de cœur trop lent."),
     ("d", "Sokhna Diaw", "Un marabout dans la maison des Rab ? Thierno Kounta… Tes pères ont brûlé mes pères."),
     ("d", "Thierno Kounta", "Mes pères ont eu tort de brûler. Et moi, j'ai eu tort de te laisser seule vingt ans avec ta rancœur. "
                             "Mais ce que tu portes n'est plus de la rancœur, Sokhna. C'est un pacte. Et il te dévore."),
@@ -127,17 +139,38 @@ SCENES["priere"] = [                # Marabouts
     ("d", "Thierno Kounta", "Il t'a rendu la colère. Regarde tes mains."),
     ("n", "Elle baisse les yeux. Ses doigts sont gris, presque transparents, comme si la pierre de la grotte les avait déjà reprises."),
     ("d", "Sokhna Diaw", "…Je ne sens plus le froid. Je ne sens plus rien depuis longtemps."),
-    ("d", "Thierno Kounta", "Alors laisse-moi te le rendre."),
+    ("n", "Thierno se tourne vers toi. Dans ses yeux, il n'y a ni ordre ni prière : seulement la fatigue d'un vieil homme "
+          "qui sait qu'il ne peut pas faire cela seul."),
+    ("d", "Thierno Kounta", "{nom}, tiens la lampe. Et quoi qu'elle dise, quoi qu'elle fasse, ne lâche pas la lumière."),
+    ("b",),
+    ("n", "Tu lèves la lampe. La flamme tremble dans ta main ; le visage de Sokhna passe de l'ombre à l'or, de l'or à l'ombre, "
+          "et tu comprends que ce visage a été beau, autrefois."),
+    ("d", "Sokhna Diaw", "Qu'est-ce que tu cherches, toi ? Un trône ? Une place à l'ombre de quelqu'un ?"),
+    ("d", "{nom}", "Je cherche la fin. Pour toi, pour Ndéye Fatou, pour le Cayor. Je n'ai pas d'autre raison."),
+    ("n", "Elle te regarde longtemps. Quelque chose bouge dans ses yeux, très loin, comme un poisson sous l'eau noire d'un puits."),
+    ("d", "Thierno Kounta", "Alors laisse-moi te rendre ce que tu as perdu : le froid, la faim, le sommeil. Le droit de pleurer."),
     ("n", "Il ouvre le Livre. Sa voix monte dans la roche, grave, patiente, et les murs la renvoient comme un chant. "
           "Le Rab comprend avant elle. Il hurle."),
     ("d", "Sokhna Diaw", "Non… pas lui… Il est tout ce qui me reste…"),
     ("d", "Thierno Kounta", "Il n'est pas ce qui te reste. Il est ce qui t'a pris le reste."),
-    ("n", "Les bougies se couchent une à une. Un cri sans bouche traverse la grotte, puis un silence plus lourd que le bruit."),
+    ("n", "Les bougies se couchent une à une. Un vent sans origine traverse la grotte et fait claquer les pages du Livre. "
+          "Ta lampe brûle droit dans ta main, la seule flamme qui ne plie pas."),
+    ("b",),
+    ("d", "Voix des Rab", "Elle est à nous. Elle nous a appelés quand personne ne répondait."),
+    ("d", "Thierno Kounta", "Elle vous a appelés parce qu'on ne l'entendait pas. C'est fini."),
+    ("n", "Le sol tremble. Des éclats de roche se détachent du plafond et s'écrasent autour de vous, "
+          "mais Thierno ne cesse pas de réciter, et sa voix, pour la première fois, ne tremble pas."),
+    ("d", "Sokhna Diaw", "Mère… Aïssatou… Je n'ai pas su garder ton champ…"),
+    ("n", "Quelque chose cède. Un cri sans bouche traverse la grotte de part en part, puis un silence plus lourd que le bruit."),
     ("d", "Thierno Kounta", "Au nom d'Allah, que ce pacte soit brisé."),
-    ("n", "Le sol tremble. Les symboles des Rab s'effacent des murs comme du sable sous l'eau. Sokhna Diaw tombe à genoux, vide, "
+    ("n", "Les symboles des Rab s'effacent des murs comme du sable sous l'eau. Sokhna Diaw tombe à genoux, vide, "
           "minuscule, une femme de cinquante ans qui n'a plus rien à venger."),
     ("d", "Sokhna Diaw", "…Dis-leur que ma mère s'appelait Aïssatou. Que c'était notre terre."),
     ("d", "Thierno Kounta", "Je le dirai devant le conseil. Je te le jure sur le Livre."),
+    ("n", "Elle pleure, enfin. Sans bruit d'abord, puis comme on pleure à sept ans, la bouche ouverte, tout le corps secoué. "
+          "Thierno s'agenouille devant elle et pose la main sur ses cheveux, sans rien dire."),
+    ("n", "Tu baisses la lampe. Dans la grotte redevenue pierre et silence, on n'entend plus que ce pleur, "
+          "et c'est, pour la première fois depuis vingt ans, le bruit de quelqu'un qui revient."),
 ]
 
 SCENES["reconciliation_negocie"] = [   # Sans-nom : première partie, avant la demande en mariage éventuelle
@@ -237,25 +270,76 @@ EPILOGUES["ceddos"] = [
     ("n", "Dans les mosquées, on murmure déjà la guerre qui viendra. Dans la nuit, quelque part, un tambour de griot cesse de jouer."),
 ]
 
-EPILOGUES["marabouts"] = [
-    ("n", "Le jugement a lieu trois jours plus tard, sur la grande place de Mbacké. Sokhna Diaw est amenée, enchaînée, mais sans violence : "
-          "plus personne n'a peur d'elle. Thierno Kounta se lève devant le conseil et tient parole."),
+EPILOGUES["marabouts"] = [           # environ 40 lignes
+    ("n", "Le jugement a lieu trois jours plus tard, sur la grande place de Mbacké. Un ciel blanc, sans vent. "
+          "Toute la ville est venue, et personne ne parle."),
+    ("n", "Sokhna Diaw est amenée, enchaînée, mais sans violence : plus personne n'a peur d'elle. Elle marche pieds nus, "
+          "le boubou indigo lavé, les cauris défaits. On dirait une vieille femme qui se rend à un mariage qui n'est pas le sien."),
+    ("n", "Thierno Kounta se lève devant le conseil et tient parole."),
     ("d", "Thierno Kounta", "Elle s'appelait Aïssatou, la mère de cette femme. Elle avait un champ, au bord du fleuve. Le Damel le lui a pris. "
                             "Que ceux qui ont ri à l'époque s'en souviennent."),
-    ("n", "Il y a un silence. Quelques vieux baissent la tête. La sentence est l'exil sur la terre de ses pères, sous la garde des marabouts. "
-          "Elle est vivante, c'est tout ce qu'on lui laisse."),
+    ("n", "Il y a un silence. Quelques vieux baissent la tête. Une femme, au premier rang, porte la main à sa bouche : elle se souvient."),
+    ("d", "Thierno Kounta", "La sentence est l'exil sur la terre de ses pères, sous la garde des marabouts. Elle vivra. "
+                            "C'est tout ce que nous lui devons, et c'est tout ce que nous lui laissons."),
+    ("n", "Sokhna lève la tête. Pour la première fois, ses yeux croisent les tiens ; elle incline le menton, à peine, "
+          "comme on remercie quelqu'un qu'on ne reverra plus."),
     ("d", "Thierno Kounta", "La lignée des Damel s'arrête ici. Elle s'est bâtie sur un mensonge, et ce mensonge a tué un roi. "
                             "Le Cayor sera conduit par la loi du Livre, et je le conduirai."),
-    ("n", "Personne ne proteste. La peur de l'invisible a laissé les gens las, prêts à obéir à qui promet que cela ne recommencera pas. "
-          "Tu reçois la charge de {protecteur} de l'ordre : ta lame sert désormais la sentence des sages."),
+    ("n", "Personne ne proteste. La peur de l'invisible a laissé les gens las, prêts à obéir à qui promet que cela ne recommencera pas."),
+    ("b",),
+    ("n", "On t'appelle devant le conseil. Les sages se lèvent, un à un, et le plus âgé pose sur ton épaule un pan de laine blanche : "
+          "l'écharpe de l'ordre. Elle est plus lourde qu'elle n'en a l'air."),
+    ("n", "Tu reçois la charge de {protecteur} de l'ordre : ta lame sert désormais la sentence des sages."),
+    ("n", "Tu prêtes serment sur le Livre, la main à plat, devant les sages. La formule est courte. Ce qu'elle interdit est long."),
+    ("d", "Thierno Kounta", "Tu as tenu la lumière quand je n'avais plus de voix. Le Livre n'oublie pas ces choses-là."),
     ("n", "À la porte de la place, Demba Watt, les poings serrés, a tout vu. Ses Ceddos sont derrière lui, tendus comme des cordes."),
     ("d", "Demba Watt", "Un roi sans couronne, un marabout sans partage… Le Cayor n'est pas fait pour s'agenouiller. Je ne t'en veux pas, {soldat}. "
                         "Mais un jour, je reviendrai."),
+    ("n", "Il crache dans la poussière, sans insulte, comme on scelle un contrat, puis s'éloigne entre ses hommes. "
+          "Les lances se relèvent derrière lui, une à une, dans un bruit de bois sec."),
+    ("n", "Sur la place, les gens s'écartent devant Demba. Certains lui jettent des regards de reproche, d'autres de soulagement. "
+          "Tu ne sais pas lesquels sont les plus nombreux."),
     ("d", "Ndéye Fatou", "Il l'a prise en pitié, lui, la meurtrière de mon père. Et moi ? Il ne m'a même pas regardée. "
                          "Ils ont fait un tribunal de mon deuil.", "sans_combat"),
-    ("n", "Le soir, la ville est calme. Il n'y a plus de tambours dans les rues, plus de griots sur les places, seulement la voix des muezzins "
-          "et le pas régulier des gardes. Tu marches seul{e} sur les remparts."),
-    ("n", "Tu as gagné la paix. Elle sent l'encens et l'obéissance, et chacun, à Mbacké, a appris à baisser un peu la voix."),
+    ("d", "Ndéye Fatou", "Tu aurais pu me laisser dehors, comme les autres. Je ne l'oublierai pas, {nom}. "
+                         "Mais je ne suis pas sûre que ce qu'ils ont bâti ici ait encore besoin de moi.", "ndeye_allie"),
+    ("b",),
+    ("n", "Le soir, la ville est calme. Il n'y a plus de tambours dans les rues, plus de griots sur les places, "
+          "seulement la voix des muezzins et le pas régulier des gardes."),
+    ("n", "Les premiers temps, on t'honore. On t'offre du lait caillé, des dattes, des étoffes. "
+          "Les enfants te suivent en chuchotant ; les mères les rappellent d'un mot."),
+    ("n", "Puis tu remarques les changements, un à un. Les tambours sont interdits la nuit. Les masques de danse, remisés. "
+          "Les chants de circoncision s'ouvrent désormais par un verset."),
+    ("n", "Sur la place, un vieux griot accorde sa kora à voix basse, comme on cache un livre défendu."),
+    ("n", "Tu marches seul{e} sur les remparts. De là, tu vois au loin les feux des villages ceddo, qui ne s'éteignent plus. "
+          "Un garde suit ton regard."),
+    ("d", "Garde", "Ils attendent. Ils attendent toujours."),
+    ("n", "On ne chante plus le Damel mort. On l'appelle seulement « le roi d'avant », comme on parle d'une maladie dont on est guéri, "
+          "ou que l'on croit guérie."),
+    ("n", "Chaque matin, tu rends la justice avec les sages. Ta lame ne tranche plus que ce que le Livre a déjà tranché. "
+          "Tu apprends à ne plus poser de questions."),
+    ("b",),
+    ("n", "On fait partir Sokhna à l'aube, sur une mule, entre deux marabouts silencieux. Elle ne se retourne pas sur Mbacké. "
+          "Elle ne regarde que la route, et le fleuve qui l'attend au bout."),
+    ("n", "À la saison des pluies, un voyageur raconte avoir vu Sokhna Diaw sur la terre de sa mère, au bord du fleuve. "
+          "Elle y a planté un manguier. Elle ne parle à personne, mais elle l'arrose chaque soir."),
+    ("n", "Les vieilles du village lui apportent du lait caillé et ne lui parlent pas. Elles posent le bol sur la pierre du puits et s'en vont."),
+    ("n", "Tu fais graver le nom d'Aïssatou sur cette pierre. Le nom est neuf. Personne ne demande qui l'a ordonné."),
+    ("n", "Les années passent. Thierno vieillit, et c'est toi qui lis, maintenant, certaines sentences à sa place. "
+          "Tu t'aperçois que ta voix a pris la sienne."),
+    ("d", "Thierno Kounta", "Une vérité dite à voix haute vaut mieux qu'une victoire. Mais n'oublie pas, {nom} : "
+                            "on peut aussi étouffer un pays sous une vérité trop bien gardée."),
+    ("n", "Thierno Kounta s'éteint un matin de saison sèche, en récitant. On le porte en terre sans tambours, comme il l'a demandé. "
+          "Sur sa tombe, on grave seulement : Il a tenu parole."),
+    ("n", "On te remet le Livre. Il est plus lourd que tu ne pensais."),
+    ("n", "Chaque vendredi, tu pries au rang des sages. Tu t'étonnes de ne presque rien ressentir, et de continuer pourtant, "
+          "par fidélité à ce que tu as choisi."),
+    ("b",),
+    ("n", "Ibou, libéré, passe un jour par Mbacké. Il ne dit rien, ne te salue pas ; il te regarde, hoche la tête, et repart vers le sud.", "ibou"),
+    ("n", "Un soir, une enfant te demande ce qu'était un Damel. Tu cherches une réponse et tu n'en trouves aucune qui ne soit une accusation."),
+    ("n", "Demba ne revient pas, ni cette année-là, ni la suivante. Mais ses messagers passent aux frontières, et chaque saison ils comptent les gardes."),
+    ("n", "Le Cayor est en paix. La paix est propre, la paix est silencieuse, et chacun, à Mbacké, a appris à baisser un peu la voix."),
+    ("n", "La nuit, quand la ville dort, tu entends parfois, très loin, un tambour qui essaie de se souvenir d'un rythme."),
     ("p", "Tu as brisé le pacte. Il fallait peut-être le briser. Mais plus personne, au Cayor, n'aura le droit de rêver autrement."),
 ]
 
