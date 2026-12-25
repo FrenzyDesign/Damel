@@ -609,7 +609,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     afficher_separateur()
     try:
         from music import jouer_musique
-        jouer_musique("fin", volume=0.5, boucle=True, fondu=1500, force=True)   # refrain de fin, en boucle jusqu'à la fin de l'épilogue
+        jouer_musique("fin_sombre" if cle_fin in FINS_SOMBRES else "fin", volume=0.5, boucle=True, fondu=1500, force=True)   # refrain de fin, en boucle jusqu'à la fin de l'épilogue
     except Exception:
         pass
     _respire(1.2)
@@ -636,6 +636,9 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     _sortie_musicale_fin()
     vues = _enregistrer_fin(cle_fin)
     _afficher_fins_decouvertes(vues, personnage)
+
+
+FINS_SOMBRES = {"ceddos", "marabouts", "seul", "mains_vides"}     # refrain sombre ; les autres gardent le refrain d'origine
 
 
 def _sortie_musicale_fin():

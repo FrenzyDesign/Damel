@@ -76,6 +76,7 @@ MUSIQUES = {
     "menu":      "menu.mp3",
     "combat":    "combat.mp3",
     "tutoriel":  "tutoriel.mp3",
+    "fin_sombre": "fin_sombre.mp3",   # remix plus sombre du refrain (Suno), fins 1, 2, 5, 6
     "fin":       "fin.mp3",           # musique de fin du jeu (refrain, Suno)
     "loup_garou": "loup_garou.mp3",   # Loup-Garou — ancien thème de boss
     "boss":      "boss.mp3",          # Sokhna Diaw — Queen of Sorcery
