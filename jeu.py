@@ -1011,12 +1011,13 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 return "ok"
 
             if pnj_trouve:
-                if pnj_trouve == "prisonnier_ibou" and not gq.est_active("nourrir_ibou") and not gq.est_terminee("nourrir_ibou"):
-                    gq.activer_quete("nourrir_ibou")
                 zone_d = monde.obtenir_zone(personnage.zone_actuelle) or {}
                 avant = (tuple(zone_d.get("presents", [])), tuple(zone_d.get("objets", [])), personnage.acte)
                 _avant_dialogue(pnj_trouve, personnage, gq, gpnj)
                 gpnj.parler_a(pnj_trouve, personnage, inventaire, journal, gq)
+                if pnj_trouve == "prisonnier_ibou" and not gq.est_active("nourrir_ibou") and not gq.est_terminee("nourrir_ibou"):
+                    afficher_message("", Fore.WHITE)          # la quête s'ouvre APRÈS avoir entendu Ibou
+                    gq.activer_quete("nourrir_ibou")
                 _apres_dialogue(pnj_trouve, personnage, gq, gpnj)
                 import ndeye
                 ndeye.apres_dialogue(pnj_trouve, personnage, monde, inventaire, journal, gq, gpnj)
@@ -1295,7 +1296,7 @@ def _avant_dialogue(cle_pnj, personnage, gq, gpnj):
         ibou = gpnj.pnj["prisonnier_ibou"]
         afficher_message("", Fore.WHITE)
         afficher_lent("  Le Gardien Oumar ouvre la cellule : l'ordre de libération est tombé.", Fore.WHITE, 0.03)
-        afficher_lent("  Ibou ferme les yeux un instant. \"Libre... Xam nga, je n'y croyais plus. Merci, soldat. Tu as ma parole — je témoignerai.\"", Fore.WHITE, 0.03)
+        afficher_lent("  Ibou ferme les yeux un instant. \"Libre... Xam nga, je n'y croyais plus. Merci, soldat. Tu as ma parole — je te dirai tout.\"", Fore.WHITE, 0.03)
         afficher_lent("  Il ne retourne pas dans sa cellule : il reste près de l'entrée, libre, à la disposition du Commandant.", Fore.WHITE, 0.03)
         ibou.nom = "Ibou"
         gq.completer_objectif("liberer_ibou", 2)

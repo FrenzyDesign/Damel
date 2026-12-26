@@ -49,8 +49,9 @@ def _choisir_option(options, pnj=None):
                     return i
             VOULUS.remove(w)
             continue
+        mot = w[1:] if w.startswith("?") else w         # « ?x » : réplique facultative (selon la classe du héros)
         for i, o in enumerate(options, 1):
-            if _sans_accent_min(w) in _sans_accent_min(o["texte"]):
+            if _sans_accent_min(mot) in _sans_accent_min(o["texte"]):
                 VOULUS.remove(w)
                 return i
     for i, o in enumerate(options, 1):
@@ -65,7 +66,7 @@ def _noter_choix_manuel(opts, pnj, rep):
         if opts and str(rep).strip().isdigit() and 1 <= int(rep) <= len(opts):
             texte = _sans_accent_min(opts[int(rep) - 1]["texte"])
             for w in list(VOULUS):
-                if not isinstance(w, tuple) and _sans_accent_min(w) in texte:
+                if not isinstance(w, tuple) and _sans_accent_min(w.lstrip("?")) in texte:
                     VOULUS.remove(w)
         if pnj is not None:
             for w in list(VOULUS):
@@ -177,6 +178,8 @@ def _indices(etape):
     for w in voulus:
         if isinstance(w, tuple):
             morceaux.append(f"pose les questions et les suites jusqu'à ce que la relation soit « {w[1]} »")
+        elif w.startswith("?"):
+            morceaux.append(f"si elle est proposée (selon ta classe), la réplique contenant « {w[1:]} »")
         else:
             morceaux.append(f"une réplique contenant « {w} »")
     if morceaux:
@@ -206,6 +209,7 @@ def _jouer_etape(B, etape, p, ctx):
         _indices(etape)
     B.dans_le_fil_du_jeu(lambda: jeu.traiter_commande(commande, p, *ctx))
     COURANT["opts"] = None
+    VOULUS[:] = [w for w in VOULUS if not (isinstance(w, str) and w.startswith("?"))]
     if VOULUS:
         print(f"{_GRIS}  (répliques voulues non proposées : {VOULUS}){_FIN}", flush=True)
     VOULUS.clear()

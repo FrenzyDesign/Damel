@@ -297,6 +297,16 @@
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
+        ],
+        "textes_alt": [
+          {
+            "condition": "acte:3",
+            "texte": "\"Le document, les trois gris-gris : tout est entre tes mains. Quand tu seras prêt, allons la trouver.\""
+          },
+          {
+            "condition": "quete_terminee:trouver_document",
+            "texte": "\"Tu as la lettre. Il ne reste que les trois gris-gris : trouve-les, et je pourrai prendre ma place légitime.\""
+          }
         ]
       }
     },
@@ -355,13 +365,13 @@
         }
       },
       "Neutre": {
-        "texte": "\"Hm. Tu sais écouter, et tu poses les bonnes questions. Un griot aime les gens curieux : demande, je te dirai ce que j'ai vu.\"",
+        "texte": "\"Hm. Tu sais écouter, et c'est rare. Un griot aime ceux qui prennent le temps : demande, je te dirai ce que j'ai vu.\"",
         "options": [
           {
             "texte": "\"La nuit du meurtre — qu'as-tu vu ?\"",
             "effet": "info",
-            "info": "Une femme en boubou du clan Diaw est sortie par la porte des servantes. Elle portait un sac de cuir.",
-            "note": "Boubou clan Diaw — porte des servantes — sac de cuir — Samba Laobé témoin",
+            "info": "Une femme en boubou du clan Diaw est sortie par la porte des servantes. Elle portait un sac de cuir. Mais je n'ai pas tout vu : un homme croupit à la prison royale pour en avoir trop dit. Lui, il a vu plus que moi. Seulement, il ne parlera pas le ventre vide.",
+            "note": "Boubou clan Diaw — porte des servantes — sac de cuir — Samba Laobé témoin ; un prisonnier de la prison royale en sait plus",
             "coche_objectif": {
               "quete": "enquete_meurtre",
               "index": 3
@@ -455,13 +465,6 @@
             "texte": "\"Dis-moi tout sur les motivations de Sokhna Diaw.\"",
             "effet": "samba_lore_3",
             "condition": "quete_active:lore_cayor_3&indice:sokhna"
-          },
-          {
-            "texte": "\"Comment pourrais-je enquêter sur le crime ?\"",
-            "effet": "info",
-            "note": "Pistes de Samba — Ibrahima et Rokhaya au palais, appartements du Damel (clé), témoin en prison à nourrir, rumeurs du Marché",
-            "condition": "objectif_complete:enquete_meurtre:3",
-            "info": "Ne néglige aucune piste : ceux qui étaient au palais cette nuit-là, le Commandant Ibrahima et la servante Rokhaya ; les appartements du Damel, fermés à clé — Ibrahima la détient et ne la confie qu'à ceux en qui il a confiance ; le témoin qui croupit en prison et ne parlera pas le ventre vide ; les rumeurs du Marché. Note tout dans ton journal : les indices parlent à qui sait les assembler."
           }
         ]
       }
@@ -649,7 +652,8 @@
           {
             "texte": "\"Je cherche des alliés.\"",
             "effet": "relation+",
-            "note": null
+            "note": null,
+            "condition": "classe_non:Ceddo"
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -725,6 +729,12 @@
           {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
+          }
+        ],
+        "textes_alt": [
+          {
+            "condition": "avant_acte:3",
+            "texte": "\"Les Ceddos sont avec toi. Réunis les trois gris-gris, donne l'ordre, et nous marcherons.\""
           }
         ]
       }
@@ -815,7 +825,7 @@
             "note": null,
             "exclusif_permanent": true,
             "info": "Un Glaive sacré ? Apporte-moi du fer sacré des Hautes Terres et de l'eau du fleuve, puis tape FORGER ici. Pour la Lame de l'Ancêtre, il me faudra ce glaive et des plumes de Rab. Ibou connaît les rites.",
-            "condition": "quete_terminee:liberer_ibou"
+            "condition": "quete_active:forger_arme_rab"
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -912,7 +922,8 @@
             "texte": "\"Où est le second gris-gris ?\"",
             "effet": "info",
             "info": "Dans la forêt de Thiès. Sous les racines du vieux fromager au centre de la clairière.",
-            "note": "Gris-gris 2 — fromager — clairière — forêt Thiès"
+            "note": "Gris-gris 2 — fromager — clairière — forêt Thiès",
+            "condition": "possede:gris_gris_1"
           },
           {
             "texte": "\"Je suis votre frère de foi, Thierno. Guidez-moi jusqu'au bout.\"",
@@ -945,6 +956,12 @@
           {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
+          }
+        ],
+        "textes_alt": [
+          {
+            "condition": "avant_acte:3",
+            "texte": "\"L'ordre prie pour toi. Réunis les trois gris-gris, puis reviens : nous irons ensemble.\""
           }
         ]
       },
@@ -1034,35 +1051,51 @@
         ]
       },
       "Neutre": {
-        "texte": "Ibou avale le dernier morceau et lève les yeux. \"Xam nga... J'ai vu Sokhna Diaw entrer dans les appartements du Damel. Par la fenêtre ouest. Deux nuits avant le meurtre. Le Damel ne savait pas qu'elle était là.\"",
+        "texte": "Ibou avale le dernier morceau et lève les yeux. \"Xam nga... Tu m'as nourri : je te dois bien ça. Deux nuits avant le meurtre, j'ai vu une femme entrer dans les appartements du Damel, par la fenêtre ouest. Le Damel ne savait pas qu'elle était là.\"",
         "options": [
           {
             "texte": "\"Tu en es certain ?\"",
             "effet": "info",
-            "info": "Certain. Elle portait un sac de cuir et en est ressortie une heure plus tard. J'aurais dû parler, mais Ibrahima m'a fait taire avant que je puisse.",
-            "note": "Sokhna Diaw — fenêtre ouest — appartements — deux nuits avant le meurtre — témoin Ibou — Ibrahima l'a fait taire"
-          },
-          {
-            "texte": "\"Que savais-tu d'autre sur cette nuit-là ?\"",
-            "effet": "info",
-            "apres_options": [
-              "\"Tu en es certain ?\""
-            ],
-            "info": "Il y avait une autre ombre, dans la cour, quand Sokhna... Une femme, oui. Je ne la nommerai pas entre ces murs : ils ont des oreilles. Libère-moi, et je te dirai tout.",
-            "note": "Ibou parle d'une femme sans la nommer — il ne dira plus rien tant qu'il est enfermé"
+            "info": "Certain. Elle portait un sac de cuir et elle est ressortie une heure plus tard. J'aurais dû parler le jour même, mais on m'a fait taire avant.",
+            "note": "Une femme est entrée par la fenêtre ouest des appartements, deux nuits avant le meurtre — témoin Ibou — sac de cuir",
+            "coche_objectif": {
+              "quete": "enquete_meurtre",
+              "index": 4
+            }
           },
           {
             "texte": "\"Pourquoi Ibrahima t'a-t-il emprisonné ?\"",
             "effet": "info",
-            "info": "Il a dit que je mentais. Mais je pense qu'il protège quelqu'un... ou qu'il a peur.",
-            "note": "Ibrahima a emprisonné Ibou pour le faire taire — possible complicité ou peur"
+            "apres_options": [
+              "\"Tu en es certain ?\""
+            ],
+            "info": "Il a dit que je mentais, que je semais des rumeurs. Mais je crois qu'il protège quelqu'un... ou qu'il a peur.",
+            "note": "Ibrahima a emprisonné Ibou pour le faire taire — il protège quelqu'un ou il a peur"
+          },
+          {
+            "texte": "\"Protéger qui ? Avoir peur de quoi, exactement ?\"",
+            "effet": "info",
+            "apres_options": [
+              "\"Pourquoi Ibrahima t'a-t-il emprisonné ?\""
+            ],
+            "info": "De cette femme. Pas de son visage : de son nom. Ici, personne ne le prononce. Même moi, je n'ose pas : les murs ont des oreilles.",
+            "note": "Ibou et Ibrahima craignent cette femme — personne n'ose prononcer son nom en prison"
+          },
+          {
+            "texte": "\"Mais qui est-elle, à la fin ?\"",
+            "effet": "info",
+            "apres_options": [
+              "\"Protéger qui ? Avoir peur de quoi, exactement ?\""
+            ],
+            "info": "Libère-moi, et je te dirai tout ce que je sais. Pas entre ces murs. Tu m'as nourri : maintenant, sors-moi de là.",
+            "note": "Ibou ne dira qui elle est qu'une fois libéré"
           },
           {
             "texte": "\"Je vais essayer de te faire libérer.\"",
             "effet": "quete",
             "quete": "liberer_ibou",
             "apres_options": [
-              "\"Que savais-tu d'autre sur cette nuit-là ?\""
+              "\"Mais qui est-elle, à la fin ?\""
             ]
           },
           {
@@ -1072,19 +1105,30 @@
         ]
       },
       "Confiant": {
-        "texte": "Ibou te regarde avec gratitude. \"Tu m'as sorti de ce trou. Je te dois quelque chose de plus grand qu'un témoignage.\"",
+        "texte": "Ibou te regarde avec gratitude. \"Tu m'as sorti de ce trou. Maintenant, je peux parler : tu as gagné la vérité.\"",
         "options": [
           {
-            "texte": "\"Que sais-tu sur Sokhna Diaw ?\"",
+            "texte": "\"Cette femme, qui est-elle vraiment ?\"",
             "effet": "info",
-            "info": "Elle n'est pas une simple sorcière. Elle commande les Rab. Les armes normales ne peuvent pas la blesser. Il faut une Lame de l'Ancêtre — forgée selon les rites des Pangool.",
-            "note": "Sokhna Diaw commande les Rab — armes normales inefficaces — seule la Lame de l'Ancêtre peut la vaincre"
+            "info": "Je ne prononcerai toujours pas son nom : on ne le dit pas à la légère. Mais écoute-moi bien : elle n'est pas seulement une femme. Elle est liée aux Rab, ces esprits des fleuves et des forêts. Ils lui obéissent. Cette nuit-là, ce n'est pas qu'une main qui est entrée chez le Damel : c'est une volonté.",
+            "note": "La femme est liée aux Rab — ces esprits lui obéissent — Ibou"
+          },
+          {
+            "texte": "\"Les Rab ? Comment les combattre ?\"",
+            "effet": "quete",
+            "quete": "forger_arme_rab",
+            "apres_options": [
+              "\"Cette femme, qui est-elle vraiment ?\""
+            ],
+            "condition": "quete_absente:forger_arme_rab",
+            "note": "Glaive sacré — fer sacré Hautes Terres + eau du fleuve profond — Tëgg Moussa (commande FORGER)",
+            "info": "Le fer ordinaire traverse les Rab comme de la fumée : contre eux, tes armes ne servent à rien. Il te faut un Glaive sacré : du fer sacré des Hautes Terres, de l'eau puisée là où le fleuve est le plus profond — et Moussa le forgeron pour tout assembler. Prends la commande FORGER chez lui."
           },
           {
             "texte": "\"Peux-tu m'expliquer comment forger la Lame de l'Ancêtre ?\"",
             "effet": "quete",
             "quete": "forger_lame_ancetre",
-            "info": "Le Glaive sacré n'est que la moitié du chemin. Il faut le tremper dans les plumes d'un Rab vaincu — le Rab du fleuve en laisse. Rapporte glaive et plumes à Moussa : FORGER. La Lame de l'Ancêtre est la seule arme qui blesse vraiment Sokhna Diaw.",
+            "info": "Le Glaive sacré n'est que la moitié du chemin : contre elle, aucune arme ordinaire ne suffit. Il faut le tremper dans les plumes d'un Rab vaincu — le Rab du fleuve en laisse. Rapporte glaive et plumes à Moussa : FORGER. La Lame de l'Ancêtre est la seule arme qui blesse vraiment cette femme.",
             "note": "Lame de l'Ancêtre — Glaive sacré + plumes d'un Rab vaincu — Tëgg Moussa (commande FORGER)",
             "condition": "quete_terminee:forger_arme_rab"
           },
@@ -1093,14 +1137,6 @@
             "effet": "relation+",
             "note": null,
             "condition": "acte:3"
-          },
-          {
-            "texte": "\"Comment tuer un Rab ? Mes armes ne servent à rien contre eux.\"",
-            "effet": "quete",
-            "note": "Glaive sacré — fer sacré Hautes Terres + eau du fleuve profond — Tëgg Moussa (commande FORGER)",
-            "quete": "forger_arme_rab",
-            "condition": "quete_absente:forger_arme_rab",
-            "info": "Le fer ordinaire traverse les Rab comme de la fumée. Il te faut un Glaive sacré : du fer sacré des Hautes Terres, de l'eau puisée là où le fleuve est le plus profond — et Moussa le forgeron pour tout assembler. Prends la commande FORGER chez lui."
           },
           {
             "texte": "\"Ma gui dem.\"",

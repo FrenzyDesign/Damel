@@ -1,3 +1,15 @@
+# Lot « Dialogues Ibou / Samba / Demba »
+- **Ibou (avant sa libération)** : chaîne étape par étape : « Tu en es certain ? » → « Pourquoi Ibrahima t'a-t-il emprisonné ? » → « Protéger qui ? Avoir peur de quoi ? » → « Mais qui est-elle ? » (« Libère-moi, et je te dirai tout ») → « Je vais essayer de te faire libérer ». Il ne nomme plus personne.
+- **Ibou (après sa libération)** : il explique que la femme est liée aux Rab ; puis « Les Rab ? Comment les combattre ? » lance la quête du Glaive sacré (plus de « Comment tuer un Rab » avant d'avoir croisé un Rab). Tëgg Moussa ne propose le Glaive qu'une fois cette quête lancée.
+- **Témoignage d'Ibou** : l'objectif ne se coche plus à la remise du repas, mais quand Ibou parle.
+- **Samba** : « Nouvel objectif : témoignage d'Ibou » n'apparaît plus dès sa première réplique mais quand il parle de la nuit du meurtre (qui renvoie au prisonnier) ; l'option inutile « Comment pourrais-je enquêter sur le crime ? » est supprimée ; sa réplique de palier Neutre ne dit plus « tu poses les bonnes questions » à qui n'a rien demandé.
+- **Quête « Un prisonnier affamé »** : annoncée après la discussion avec Ibou, plus avant.
+- **Espacement** : une ligne d'air après chaque réplique, avant le menu suivant.
+- **Duel de Demba** : pour un Ceddo, le Ngor devient le passage obligé (« Je cherche des alliés » lui est masqué) ; une fois gagné, Demba propose de rejoindre les Ceddos dans la même discussion. Le dernier chef rencontré propose désormais son offre de faction dès la première discussion.
+- **Mame Diarra** : réplique propre quand tu n'as pas assez d'or pour les ingrédients.
+- **Accueils** : Ndéye, Demba et Thierno ont un accueil adapté avant l'acte 3 et après la lettre ; Thierno ne parle du « second gris-gris » qu'une fois le premier trouvé.
+- **Banc de test** : le nom de Sokhna est masqué comme dans le vrai jeu ; scripts mis à jour (réplique facultative « ?x »).
+
 # Lot « Audit des fins » (26/12/2026)
 - **Factions** : une fois la faction rejointe, les options « Rejoindre… / Je ne rejoindrai pas » (Demba, Thierno, Ndéye…) ne s'affichent plus.
 - **Prison** : après la libération, la liste des présents n'affiche plus « Prisonnier Ibou » ET « Ibou ».

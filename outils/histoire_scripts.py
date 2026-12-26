@@ -102,8 +102,11 @@ def acte1_suite():
         S(A1, "Le témoignage d'Ibou",
           "Tu portes le repas chaud que Mariama a préparé : Ibou a promis de parler s'il mange.",
           "Tu retournes à la prison, le repas encore tiède entre les mains.",
-          [aller("prison_royale"), cmd("parler ibou", ["apporte de quoi manger", ("relation", "Neutre")])],
-          [("Obtenir le témoignage d'Ibou", "objectif_complete:enquete_meurtre:4")]),
+          [aller("prison_royale"), cmd("parler ibou", ["apporte de quoi manger", ("relation", "Neutre"), "en es certain",
+                                                        "pourquoi ibrahima", "avoir peur de quoi", "a la fin",
+                                                        "essayer de te faire liberer"])],
+          [("Obtenir le témoignage d'Ibou", "objectif_complete:enquete_meurtre:4"),
+           ("Quête « La liberté d'Ibou » ouverte", "quete_active:liberer_ibou")]),
     ]
 
 
@@ -124,7 +127,7 @@ def acte1_faction(faction):
     for k in autres + [chef]:
         fac, commande, zone, titre, idx, desc, rejoindre = CHEFS[k]
         dernier = k == chef
-        voulus = [("relation", "Confiant"), rejoindre] if dernier else ([("relation", "Confiant")] if k == "ndeye" else [])
+        voulus = ((["?ngor"] if k == "demba" else []) + [("relation", "Confiant"), rejoindre]) if dernier else ([("relation", "Confiant")] if k == "ndeye" else [])
         objectifs = [("Rencontrer " + titre.split(",")[0], f"objectif_complete:choisir_faction:{idx}")]
         if dernier:
             objectifs.append((f"Rejoindre {NOMS_FACTION[faction]}", f"faction:{faction}"))
@@ -164,11 +167,6 @@ def acte2(lame=True):
           "Tu quittes la ville par la route de Thiès, traverses la forêt et les Hautes Terres jusqu'aux bords du fleuve.",
           [aller("bords_fleuve"), cmd("parler alioune", ["etrange dans ce fleuve", "qui est ce rab"])],
           [("Apprendre où brille le gris-gris", "indice:brille au fond")]),
-        S(A2, "Ibou demande sa liberté",
-          "Ibou a parlé, mais il est toujours enfermé. À Ibou : « Je vais essayer de te faire libérer » ouvre la quête « La liberté d'Ibou ».",
-          "Tu retournes à la prison. Ibou, qui a mangé, te supplie de plaider sa cause auprès d'Ibrahima.",
-          [aller("prison_royale"), cmd("parler ibou", ["tu en es certain", "que savais-tu", "pourquoi ibrahima", "essayer de te faire liberer"])],
-          [("Quête « La liberté d'Ibou » ouverte", "quete_active:liberer_ibou")]),
         S(A2, "La condition d'Ibrahima",
           "La quête d'Ibou renvoie à Ibrahima : il lèvera l'ordre de détention si tu arrêtes d'abord un agitateur "
           "au Quartier des Forgerons (quête « Appréhender le suspect »).",
@@ -191,9 +189,9 @@ def acte2(lame=True):
           [("Ibrahima informé de l'arrestation", "objectif_complete:apprehender_suspect:3"),
            ("Annoncer la liberté à Ibou", "relation:prisonnier_ibou:Confiant")]),
         S(A2, "Ibou connaît le secret du Glaive",
-          "Les armes ordinaires ne blessent pas les Rab. Ibou, qui a déjà mangé, connaît le secret d'un glaive béni.",
+          "Libéré, Ibou parle enfin : la femme est liée aux Rab, et les armes ordinaires ne les blessent pas. Il connaît le secret d'un glaive béni.",
           "Tu reviens à la prison royale et gagnes la confiance d'Ibou.",
-          [aller("prison_royale"), cmd("parler ibou", [("relation", "Confiant"), "comment tuer un rab"])],
+          [aller("prison_royale"), cmd("parler ibou", [("relation", "Confiant"), "cette femme", "comment les combattre"])],
           [("Quête « Le Glaive sacré » ouverte", "quete_active:forger_arme_rab")]),
         S(A2, "Le fer sacré et l'eau du fleuve",
           "La quête « Le Glaive sacré » demande un fragment de fer sacré (Hautes Terres) "

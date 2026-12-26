@@ -29,7 +29,6 @@ def _de(nom):
 OBJECTIFS_ENQUETE_AUTO = {
     "commandant_ibrahima": 0,
     "servante_rokhaya":    1,
-    "samba_laobe":         3,
 }
 
 RESTRICTIONS_FACTION = {
@@ -93,8 +92,17 @@ class PNJ:
                 return True
             if gq and "choisir_faction" in gq.quetes_actives:
                 objs = gq.quetes_actives["choisir_faction"]["quete"]["objectifs"]
-                return all(o.get("complete") for o in objs[:3])
+                manquants = [i for i, o in enumerate(objs[:3]) if not o.get("complete")]
+                if not manquants:
+                    return True
+                # le dernier chef rencontré l'est dès que la discussion est ouverte (pas à la sortie)
+                rang = {"demba_watt": 0, "thierno_kounta": 1, "ndeye_fatou": 2}.get(self.cle)
+                return manquants == [rang]
             return False
+        if cond.startswith("classe_non:"):
+            return personnage.classe != cond.split(":", 1)[1]
+        if cond == "duel_gagne":
+            return bool(getattr(personnage, "_duel_demba", False))
         if cond.startswith("offre_faction:"):
             fac = cond.split(":", 1)[1]
             if getattr(personnage, "faction", None):          # déjà engagé : l'offre n'a plus lieu d'être
@@ -602,6 +610,7 @@ class PNJ:
                 afficher_message("", Fore.WHITE)
                 afficher_lent(f"  {self.nom} tourne le regard.", Fore.WHITE, delai=0.03)
                 break
+            afficher_message("", Fore.WHITE)          # une ligne d'air avant le menu suivant
 
         afficher_separateur()
 
@@ -649,6 +658,8 @@ def _acheter_ingredient(option, personnage, inventaire, gq):
     rep = demander_commande()
     if rep in ("o", "oui"):
         if personnage.or_pieces < cout:
+            afficher_lent("  Marchande Mame Diarra : \"Sans pièces, pas d'ingrédients. Reviens quand tu auras "
+                          f"{cout} or.\"", Fore.WHITE, 0.03)
             afficher_lent(f"  Tu n'as pas assez d'or ({personnage.or_pieces}/{cout}).", Fore.RED)
             afficher_lent("  (Mame Diarra a peut-être un petit service rémunéré à te confier. Tu peux aussi vendre un objet à Tëgg Moussa.)", Fore.YELLOW)
             return
@@ -692,8 +703,6 @@ def _donner_repas_ibou(personnage, inventaire, gq, pnj_ibou):
         if gq:
             if gq.est_active("nourrir_ibou"):
                 gq.completer_objectif("nourrir_ibou", 3)
-            if gq.est_active("enquete_meurtre"):
-                gq.completer_objectif("enquete_meurtre", 4)
     else:
         afficher_lent(
             "  Ibou : \"Je n'ai rien à te dire sans manger d'abord.\"",
