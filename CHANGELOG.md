@@ -1,6 +1,7 @@
 # Lot « Voix de combat » (26/12/2026)
 - **Fichiers** : 139 répliques et cris de combat (`voix/CB_*.ogg`, voix Qwen3-TTS) + 16 répliques de la Fin 2 régénérées (Dyaw, Tiéddo, Sorkna, Ndaye). `voix/index_combat.json` relie chaque texte/cri à son fichier (prêt pour le branchement).
-- **Ordre** : le bruitage du locuteur joue d’abord, puis fondu enchaîné vers la voix (bruitage 2 s max, fondu 0,3 s).
+- **Ordre** : bruitage du locuteur, 1,2 s de silence, puis la voix.
+- **Duel de Demba** : après « Le duel est à toi, Ceddo », il ne dit plus « Tu as du cœur. Encore ! » (plus de réplique de seuil une fois le combat fini).
 - **Équité** : quand un boss lance une technique de soutien (Aar de Maodo Ka), il ne frappe plus dans le même tour.
 - **Branchées** : réplique des boss, de Demba et de Ngor, incantations des classes, cri de chaque technique (carte-titre), passifs ; voix homme/femme selon le héros, musique baissée pendant la voix. La commande VOIX les coupe aussi. Murmure de la foule du duel déplacé sur le canal 4 (le 5 est celui des voix).
 
