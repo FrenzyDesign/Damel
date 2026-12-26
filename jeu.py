@@ -505,7 +505,7 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
         if prefixe and _m.VOIX_ACTIVES and any(_chemin_voix(v, femme) for v in ids_voix.values() if v):
             vol_avant = _m.volume_musique_actuel()
             if vol_avant:
-                _m.volume_musique(vol_avant * 0.4)
+                _m.volume_musique(vol_avant * 0.55)
     except Exception:
         vol_avant = None
     ancien = _ui.DUREE_MAX_LIGNE
@@ -639,7 +639,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     afficher_separateur()
     try:
         from music import jouer_musique
-        jouer_musique("fin_sombre" if cle_fin in FINS_SOMBRES else "fin", volume=0.3, boucle=True, fondu=1500, force=True)   # refrain de fin, en boucle jusqu'à la fin de l'épilogue
+        jouer_musique("fin_sombre" if cle_fin in FINS_SOMBRES else "fin", volume=0.35, boucle=True, fondu=1500, force=True)   # refrain de fin, en boucle jusqu'à la fin de l'épilogue
     except Exception:
         pass
     _respire(1.2)
