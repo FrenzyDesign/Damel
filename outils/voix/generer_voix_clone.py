@@ -45,6 +45,29 @@ def prononcer(texte):
     return texte
 
 
+DEPOT = "https://raw.githubusercontent.com/FrenzyDesign/Damel/main/outils/voix/../../voix/"
+
+
+def restaurer_ref(nom, fichier_csv, dossier_refs):
+    """Recrée essais/<nom>.wav (+ .txt) à partir d'une réplique déjà générée de cette voix (récupérée sur GitHub)."""
+    import urllib.request, io
+    with open(fichier_csv, encoding="utf-8", newline="") as fh:
+        cands = [l for l in csv.DictReader(fh, delimiter=";") if ALIAS.get(l["voix"], l["voix"]) == nom]
+    cands.sort(key=lambda l: abs(len(l["texte"]) - 130))
+    for l in cands[:12]:
+        try:
+            data = urllib.request.urlopen(DEPOT.replace("outils/voix/../../", "") + l["id"] + ".ogg", timeout=30).read()
+            w, sr = sf.read(io.BytesIO(data))
+        except Exception:
+            continue
+        sf.write(os.path.join(dossier_refs, nom + ".wav"), w, sr)
+        with open(os.path.join(dossier_refs, nom + ".txt"), "w", encoding="utf-8") as f:
+            f.write(l["texte"])
+        print(f"Référence restaurée : {nom} <- {l['id']}")
+        return True
+    return False
+
+
 def principal():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refs", default="essais")
@@ -75,6 +98,10 @@ def principal():
         return
     noms = sorted({ALIAS.get(l["voix"], l["voix"]) for l in a_faire})
 
+    # Session Colab perdue : les références (essais/<nom>.wav) sont reconstruites depuis une réplique déjà publiée dans le dépôt
+    for n in noms:
+        if not os.path.exists(os.path.join(a.refs, n + ".wav")) and n not in ("rab",):
+            restaurer_ref(n, a.csv, a.refs)
     manquantes = [n for n in noms if not os.path.exists(os.path.join(a.refs, n + ".wav"))]
     if manquantes:
         print("Voix à dessiner :", manquantes)
@@ -86,7 +113,10 @@ def principal():
         torch.cuda.empty_cache()
 
     clone = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cuda:0", dtype=torch.bfloat16)
-    prompts = {n: clone.create_voice_clone_prompt(ref_audio=os.path.join(a.refs, n + ".wav"), ref_text=REF_TEXT) for n in noms}
+    def texte_ref(n):
+        t = os.path.join(a.refs, n + ".txt")
+        return open(t, encoding="utf-8").read() if os.path.exists(t) else REF_TEXT
+    prompts = {n: clone.create_voice_clone_prompt(ref_audio=os.path.join(a.refs, n + ".wav"), ref_text=texte_ref(n)) for n in noms}
 
     for k, l in enumerate(a_faire, 1):
         n = ALIAS.get(l["voix"], l["voix"])
