@@ -36,7 +36,7 @@ def objectifs_visibles(quete):
 
 PRINCIPALES = ["enquete_meurtre", "choisir_faction", "trouver_document",
                "trouver_gris_gris", "acte3_ceddo", "acte3_marabout",
-               "acte3_samba", "acte3_reconciliation"]
+               "acte3_samba", "acte3_reconciliation", "nourrir_ibou"]
 
 
 class GestionnaireQuetes:
@@ -326,7 +326,7 @@ class GestionnaireQuetes:
             # Séparer principales et secondaires pour plus de lisibilité
             principales = ["enquete_meurtre", "choisir_faction", "trouver_document",
                            "trouver_gris_gris", "acte3_ceddo", "acte3_marabout",
-                           "acte3_samba", "acte3_reconciliation"]
+                           "acte3_samba", "acte3_reconciliation", "nourrir_ibou"]
 
             quetes_princ = [(c, d) for c, d in quetes_de_cet_acte if c in principales]
             quetes_sec   = [(c, d) for c, d in quetes_de_cet_acte if c not in principales]

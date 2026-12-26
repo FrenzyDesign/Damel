@@ -36,7 +36,7 @@ ORDRE_REL = ["Inconnu", "Méfiant", "Neutre", "Confiant", "Allié"]
 
 
 def _choisir_option(options, pnj=None):
-    """Prend la première réplique voulue encore proposée ; sinon quitte la discussion (« Mangi dem »).
+    """Prend la première réplique voulue encore proposée ; sinon quitte la discussion (« Ma gui dem »).
     Une réplique voulue est un morceau de texte, ou ("relation", "Allié") : poser les questions
     d'information puis les suites jusqu'à ce que la relation du PNJ atteigne ce niveau."""
     for w in list(VOULUS):

@@ -79,16 +79,16 @@ def lier_session(personnage, monde, inventaire, journal, gq, gpnj):
     journal.set_gestionnaire_quetes(gq)
 
     def _echec_escorte():
-        """Fuite ou défaite pendant une escorte : Baye Ibou repart, la quête est à refaire."""
+        """Fuite ou défaite pendant une escorte : Baye Mor repart, la quête est à refaire."""
         personnage._escorte_active = False
         baye = gpnj.pnj.get("baye_ibou")
         if baye:
             baye.zone = "place_marche"
             baye.options_utilisees.pop("Neutre", None)
         gq.quetes_actives.pop("escorte_baye_ibou", None)
-        afficher_lent("  Baye Ibou : \"Je ne paie pas pour me faire abandonner ! Reviens me voir quand tu seras prêt.\"",
+        afficher_lent("  Baye Mor : \"Je ne paie pas pour me faire abandonner ! Reviens me voir quand tu seras prêt.\"",
                       Fore.RED, delai=0.03)
-        afficher_message("  [ Escorte échouée — tu peux la reprendre auprès de Baye Ibou, au Marché ]", Fore.RED)
+        afficher_message("  [ Escorte échouée — tu peux la reprendre auprès de Baye Mor, au Marché ]", Fore.RED)
     personnage._echec_escorte = _echec_escorte
     personnage._inventaire = inventaire
     personnage._gpnj = gpnj
@@ -1116,7 +1116,6 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 return "ok"
             if inventaire.ajouter(cle_trouvee):
                 zone["objets"].remove(cle_trouvee)
-                afficher_message(f"  Vous ramassez : {objet['nom']}.", Fore.GREEN)
             return "ok"
 
         # ── LAISSER ────────────────────────────────────────────────────────

@@ -61,7 +61,7 @@ class Inventaire:
             jouer_son("drop")
         except Exception:
             pass
-        afficher_message(f"  {objet['nom']} ajouté à l'inventaire.", Fore.GREEN)
+        afficher_message(f"  Inventaire : + {objet['nom']}", Fore.GREEN)
         return True
 
     def retirer(self, cle_objet):

@@ -14,7 +14,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -44,7 +44,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -64,7 +64,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -85,7 +85,7 @@
             "info": "Trouve le coupable. C'est tout ce qui compte. Je garderai tes arrières."
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -140,7 +140,7 @@
             "condition": "quete_active:preuve_ndeye&objectif_incomplet:preuve_ndeye:0"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -165,7 +165,7 @@
             "note": "Femme chantante — minuit — appartements — Rokhaya témoin"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -188,7 +188,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -215,7 +215,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -262,7 +262,7 @@
             }
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -284,7 +284,7 @@
             "condition": "acte:3"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -325,7 +325,7 @@
             "condition": "indice:sokhna"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -337,7 +337,7 @@
             "exclusif_permanent": true
           },
           "Wolof": {
-            "texte": "Teranga — Approche chaleureuse.",
+            "texte": "Teranga — Accueillir Samba avec chaleur.",
             "effet": "relation+",
             "note": null,
             "exclusif_permanent": true
@@ -384,7 +384,7 @@
             "condition": "possede:gris_gris_1"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -405,7 +405,7 @@
             "condition": "acte:3"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -421,7 +421,7 @@
             "condition": "acte:3"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -463,7 +463,7 @@
     "faction": null,
     "dialogues": {
       "Neutre": {
-        "texte": "Marchande Mame Diarra arrange ses tissus sans lever les yeux. \"Je vends, je n'espionne pas. Mais cette nuit-là...\"",
+        "texte": "Marchande Mame Diarra arrange ses tissus sans lever les yeux. \"Je vends, je n'espionne pas.\"",
         "options": [
           {
             "texte": "\"Tu as besoin d'un service ?\"",
@@ -504,7 +504,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -584,7 +584,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -640,7 +640,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -689,7 +689,7 @@
             "condition": "faction:ceddos"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -711,7 +711,7 @@
             "condition": "acte:3"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -735,7 +735,7 @@
         "texte": "Noble Amadou te toise avec dédain. \"Un soldat de basse extraction qui pose des questions. Va voir ailleurs.\"",
         "options": [
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -806,7 +806,7 @@
             "condition": "quete_terminee:liberer_ibou"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -861,7 +861,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -909,7 +909,7 @@
             "condition": "faction:marabouts"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -931,7 +931,7 @@
             "condition": "acte:3"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -988,7 +988,7 @@
             "note": "Ibou n'a pas mangé depuis deux jours — refuse de parler sans nourriture"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1016,7 +1016,7 @@
         "texte": "Ibou se recroqueville dans sa cellule. \"Je n'ai rien fait. Je ne dirai rien. Pas sans manger. J'ai faim depuis deux jours.\"",
         "options": [
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1054,7 +1054,7 @@
             ]
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1091,7 +1091,7 @@
             "info": "Le fer ordinaire traverse les Rab comme de la fumée. Il te faut un Glaive sacré : du fer sacré des Hautes Terres, de l'eau puisée là où le fleuve est le plus profond — et Moussa le forgeron pour tout assembler. Prends la commande FORGER chez lui."
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1106,7 +1106,7 @@
             "note": "Ibou sera présent au sanctuaire comme allié"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1140,7 +1140,7 @@
             "note": "Clan Diaw — terres confisquées il y a 15 ans — mobile de vengeance — Abdou"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1149,7 +1149,7 @@
     "voix": "voix_homme_age"
   },
   "guerisseuse_ndeye": {
-    "nom": "Guérisseuse Ndèye",
+    "nom": "Guérisseuse Coumba",
     "zone": "village_lebou",
     "relation": "Méfiant",
     "faction": null,
@@ -1163,7 +1163,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1199,7 +1199,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1214,7 +1214,7 @@
               "quete": "rumeurs_port",
               "index": 1
             },
-            "note": "Ndèye confirme : la Guilde achète le silence des pêcheurs Lébou",
+            "note": "Coumba confirme : la Guilde achète le silence des pêcheurs Lébou",
             "info": "C'est vrai. Ils sont venus avec des bourses pleines. Certains ont accepté. Ceux qui ont refusé ont eu des ennuis."
           }
         ]
@@ -1250,7 +1250,7 @@
             "note": "Mbayang, la Rab du Fleuve : on lui laisse du poisson sur la rive, et on ne lui tourne jamais le dos — Alioune"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1263,7 +1263,7 @@
             "quete": "rumeurs_port",
             "condition": "quete_absente:rumeurs_port",
             "note": null,
-            "info": "On dit que des hommes de la Guilde achètent le silence des pêcheurs, du côté du village Lébou. Va voir la guérisseuse Ndèye : elle saura si c'est vrai."
+            "info": "On dit que des hommes de la Guilde achètent le silence des pêcheurs, du côté du village Lébou. Va voir la guérisseuse Coumba : elle saura si c'est vrai."
           },
           {
             "texte": "\"La guérisseuse confirme : la Guilde paie les pêcheurs pour se taire.\"",
@@ -1297,7 +1297,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1355,7 +1355,7 @@
             "note": "Mourtada — formé par Thierno mais en disgrâce — présence suspecte à la mosquée"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1368,7 +1368,7 @@
     ]
   },
   "baye_ibou": {
-    "nom": "Marchand Baye Ibou",
+    "nom": "Marchand Baye Mor",
     "zone": "place_marche",
     "relation": "Neutre",
     "faction": null,
@@ -1392,7 +1392,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1437,7 +1437,7 @@
             "note": null
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1495,7 +1495,7 @@
             "condition": "faction:marabouts"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1509,7 +1509,7 @@
     }
   },
   "talibe_moussa": {
-    "nom": "Talibé Moussa",
+    "nom": "Talibé Ousmane",
     "zone": "mosquee",
     "relation": "Neutre",
     "faction": "marabouts",
@@ -1527,10 +1527,10 @@
             "texte": "\"Tu as vu des étrangers au Fajar ?\"",
             "effet": "info",
             "info": "Une femme en boubou indigo est venue prier le matin de la mort du Damel. Elle sentait la mer. Elle n'a pas touché le sol de la mosquée.",
-            "note": "Talibé Moussa : une femme en indigo, odeur de mer, au Fajar — elle évitait le sol de la mosquée"
+            "note": "Talibé Ousmane : une femme en indigo, odeur de mer, au Fajar — elle évitait le sol de la mosquée"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1571,7 +1571,7 @@
             "condition": "faction:ceddos"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1605,7 +1605,7 @@
             "info": "Ne marche pas la nuit hors de la ville : les bêtes rôdent, les Rab aussi. Dors à l'auberge. Et mange, bois : un soldat qui a faim frappe moins fort."
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1646,7 +1646,7 @@
             "condition": "faction:sans_nom"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1675,7 +1675,7 @@
             "note": "Khady Mbaye : le Damel voyait Ndéye en secret et a écrit son souhait quelque part"
           },
           {
-            "texte": "\"Mangi dem.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]

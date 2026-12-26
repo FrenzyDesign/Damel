@@ -5,7 +5,7 @@ Une scène = titre, acte, origine (qui / quoi la déclenche), entre-temps (ce qu
 et objectifs (conditions du jeu) à remplir avant de passer à la scène suivante.
 
 Répliques voulues : un morceau du texte de l'option (sans accents ni majuscules), ou ("relation", "Allié") pour poser
-les questions du palier jusqu'à ce que la relation atteigne ce niveau. La discussion se ferme (« Mangi dem »)
+les questions du palier jusqu'à ce que la relation atteigne ce niveau. La discussion se ferme (« Ma gui dem »)
 quand plus rien de voulu n'est proposé.
 """
 
@@ -55,7 +55,7 @@ def acte1_commun():
           "jusqu'à ce qu'il te remette la clé des appartements du Damel.",
           [aller("palais_royal"), cmd("parler ibrahima", ["rien fait", ("relation", "Allié"), "clé de fer"])],
           [("Interroger le Commandant Ibrahima", "objectif_complete:enquete_meurtre:0"),
-           ("Tenir la clé de fer", "possede:cle_fer")]),
+           ("Obtenir la clé de fer", "possede:cle_fer")]),
         S(A1, "La servante",
           "Ibrahima a dit que quelqu'un avait une clé : Rokhaya, la servante, est la dernière à avoir approché les lieux.",
           "Tu la retrouves au palais, mal à l'aise. Tu la rassures avant de la questionner.",

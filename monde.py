@@ -42,7 +42,7 @@ class Monde:
         )
 
     def presents_de(self, cle):
-        """Présents d'une zone d'après la position réelle des PNJ (Baye Ibou qui escorte,
+        """Présents d'une zone d'après la position réelle des PNJ (Baye Mor qui escorte,
         Birane arrêté...). Les noms qui ne sont pas des PNJ (Sokhna Diaw) sont conservés."""
         zone = self.zones[cle]
         gpnj = (self.session or {}).get("gpnj")
@@ -91,7 +91,7 @@ class Monde:
         except Exception:
             pass
         personnage.zone_actuelle = cle_destination
-        # Escorte : Baye Ibou suit le joueur
+        # Escorte : Baye Mor suit le joueur
         if getattr(personnage, "_escorte_active", False) and self.session:
             baye = self.session["gpnj"].pnj.get("baye_ibou")
             if baye:

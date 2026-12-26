@@ -199,7 +199,7 @@
   },
   "nourrir_ibou": {
     "nom": "Un prisonnier affamé",
-    "description": "Ibou refuse de parler sans manger. L'Aubergiste Mariama peut préparer quelque chose si tu trouves les ingrédients chez la Marchande Fatou.",
+    "description": "Ibou refuse de parler sans manger. L'Aubergiste Mariama peut préparer quelque chose si tu trouves les ingrédients chez la Marchande Mame Diarra.",
     "acte": 1,
     "objectifs": [
       {
@@ -295,7 +295,7 @@
   },
   "contrats_marche": {
     "nom": "Menus services",
-    "description": "La Marchande Fatou cherche quelqu'un pour des petites commissions rémunérées.",
+    "description": "La Marchande Mame Diarra cherche quelqu'un pour des petites commissions rémunérées.",
     "acte": 1,
     "objectifs": [
       {
@@ -414,20 +414,20 @@
     "lineaire": true
   },
   "escorte_baye_ibou": {
-    "nom": "Escorte du marchand Baye Ibou",
+    "nom": "Escorte du marchand Baye Mor",
     "description": "Un marchand cherche une escorte armée pour livrer sa cargaison aux bords du fleuve Sénégal.",
     "acte": 2,
     "objectifs": [
       {
-        "texte": "Accepter la mission du marchand Baye Ibou",
+        "texte": "Accepter la mission du marchand Baye Mor",
         "complete": false
       },
       {
-        "texte": "Escorter Baye Ibou jusqu'aux bords du fleuve sans embûches",
+        "texte": "Escorter Baye Mor jusqu'aux bords du fleuve sans embûches",
         "complete": false
       },
       {
-        "texte": "Retourner voir Baye Ibou pour la récompense",
+        "texte": "Retourner voir Baye Mor pour la récompense",
         "complete": false
       }
     ],

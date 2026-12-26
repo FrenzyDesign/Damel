@@ -3,3 +3,7 @@
 - **Commande VOIX** : active ou coupe les voix (mémorisé dans `reglages.json`).
 - **Exe** : le dossier `voix/` est embarqué dans `DAMEL.spec`.
 
+
+## Corrections du bilan (26/12/2026)
+- « Mangi dem » → « Ma gui dem » ; PNJ renommés pour lever les doublons : Baye Ibou → Baye Mor, Talibé Moussa → Talibé Ousmane, Guérisseuse Ndèye → Guérisseuse Coumba.
+- Message d'inventaire sans accord de genre ni doublon avec « Vous ramassez » ; option Teranga clarifiée ; Mame Diarra : phrase achevée ; quête « Un prisonnier affamé » classée principale ; descriptions de quêtes corrigées (Marchande Mame Diarra) ; « Tenir la clé » → « Obtenir ».
