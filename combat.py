@@ -472,6 +472,7 @@ def _incantation(cle):
 # ── Voix de combat (voix/CB_*.ogg, index voix/index_combat.json) ──────────────────────────
 _VOIX_IDX = None
 _GENRE_JOUEUR = "h"
+_FONDU_VOIX = 0
 
 
 def _voix_index():
@@ -516,7 +517,9 @@ def _voix_debut(ident):
             return None
         vol = _m.volume_musique_actuel()
         _m.couper_voix(60)
-        if not _m.jouer_voix(c):
+        global _FONDU_VOIX
+        f, _FONDU_VOIX = _FONDU_VOIX, 0
+        if not _m.jouer_voix(c, fondu=f):
             return None
         if vol is not None:
             _m.volume_musique(vol * 0.55)
@@ -1135,7 +1138,12 @@ def _bruit_puis_voix(son, texte):
         import music as _m, ui as _ui
         if _ui.FAST or not _m.VOIX_ACTIVES or not _voix_existe(texte):
             return
-        time.sleep(min(_m.duree_son(son), 2.0))
+        global _FONDU_VOIX
+        d = min(_m.duree_son(son), 2.0)
+        f = min(0.3, d / 2)                           # fondu enchaîné : la voix entre pendant que le bruitage s'éteint
+        time.sleep(max(0.0, d - f))
+        _m.fondu_sortie_son(son, int(f * 1000))
+        _FONDU_VOIX = int(f * 1000)
     except Exception:
         pass
 
@@ -1645,6 +1653,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 m["bouclier_tours"] = TOURS_BOUCLIER_AAR
                 afficher_lent(f"  Un voile de lumière enveloppe {m['nom']}.", Fore.YELLOW, delai=0.03)
                 afficher_lent(f"  ◈ Voile : {BOUCLIER_AAR} PV, {TOURS_BOUCLIER_AAR} tours", Fore.YELLOW, delai=0.02)
+                return                                               # lancer Aar prend son tour : pas d'attaque en plus
             elif cle == "rab_fleuve":
                 personnage._possede = 1
                 _carte_technique(m["nom"], "ndepp", Fore.MAGENTA)

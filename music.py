@@ -232,6 +232,16 @@ def jouer_son(cle, volume=0.7):
         son.set_volume(volume)
         son.play()
 
+def fondu_sortie_son(cle, ms):
+    """Éteint en fondu un bruitage en cours."""
+    try:
+        son = _charger_son(cle)
+        if son:
+            son.fadeout(int(ms))
+    except Exception:
+        pass
+
+
 def duree_son(cle):
     """Durée en secondes d'un bruitage (0 si inconnu)."""
     try:
@@ -243,7 +253,7 @@ def duree_son(cle):
 CANAL_VOIX = 5
 VOIX_ACTIVES = True          # réglable : commande VOIX on/off (voir jeu.py)
 
-def jouer_voix(chemin, volume=1.0):
+def jouer_voix(chemin, volume=1.0, fondu=0):
     """Joue un fichier de voix (.ogg) sur le canal 5. Renvoie True si la voix part."""
     if not VOIX_ACTIVES or not os.path.exists(chemin) or not _init_pygame():
         return False
@@ -251,7 +261,7 @@ def jouer_voix(chemin, volume=1.0):
     try:
         c = pygame.mixer.Channel(CANAL_VOIX)
         c.set_volume(volume)
-        c.play(pygame.mixer.Sound(chemin))
+        c.play(pygame.mixer.Sound(chemin), fade_ms=int(fondu))
         return True
     except Exception as e:
         print(f"[Voix] Erreur lecture {chemin} : {e}")
