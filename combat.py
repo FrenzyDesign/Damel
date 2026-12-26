@@ -673,7 +673,7 @@ def _demba_carte(cle, narration, couleur=Fore.GREEN):
     """Technique de Demba : voix + réplique, pause, carte-titre avec son du nom, puis la narration."""
     rep, nom, desc = T.DEMBA_TECH[cle]
     voix, son_nom = SONS_TECH[cle]
-    bruitage(voix)
+    _bruit_puis_voix(voix, rep)
     _parole("Demba Watt", rep, couleur, voix=False)
     _pause_tech()
     bruitage(son_nom)
@@ -1128,11 +1128,29 @@ VOIX_EVENEMENT = {("sokhna_diaw_boss", "25"): "voix_sokhna_colere",       # « N
                   ("sokhna_diaw_boss", "mort"): "detresse_sokhna"}         # dernières paroles : son de sa défaite
 
 
+def _bruit_puis_voix(son, texte):
+    """Bruitage d'abord ; si la réplique a une voix, on attend la fin du bruitage (2 s max) avant de la lancer."""
+    bruitage(son)
+    try:
+        import music as _m, ui as _ui
+        if _ui.FAST or not _m.VOIX_ACTIVES or not _voix_existe(texte):
+            return
+        time.sleep(min(_m.duree_son(son), 2.0))
+    except Exception:
+        pass
+
+
+def _voix_existe(texte):
+    import os as _os
+    ident = _id_voix(_voix_index()["t"].get(_norm(texte)))
+    return bool(ident) and _os.path.exists(chemin_ressource(f"voix/{ident}.ogg"))
+
+
 def _parole(qui, texte, couleur=Fore.RED, voix=True, son=None):
     if voix and son:
-        bruitage(son)
+        _bruit_puis_voix(son, texte)
     elif voix and qui in VOIX_LOCUTEUR:
-        bruitage(VOIX_LOCUTEUR[qui])                 # un bruit de voix à chaque réplique
+        _bruit_puis_voix(VOIX_LOCUTEUR[qui], texte)  # un bruit de voix à chaque réplique
     _t = _voix_texte(texte)
     afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=40)
     _voix_fin(_t)
@@ -1143,7 +1161,7 @@ def _carte_technique(boss, cle, couleur=Fore.RED, saut=True):
     rep, nom, desc, parole = T.TECHNIQUES[cle]
     voix, son_nom = SONS_TECH.get(cle, (None, None))
     if voix:
-        bruitage(voix)
+        _bruit_puis_voix(voix, rep or "")
     if rep:
         if parole:
             _parole(boss, rep, couleur, voix=False)

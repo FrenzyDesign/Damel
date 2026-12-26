@@ -232,6 +232,14 @@ def jouer_son(cle, volume=0.7):
         son.set_volume(volume)
         son.play()
 
+def duree_son(cle):
+    """Durée en secondes d'un bruitage (0 si inconnu)."""
+    try:
+        son = _charger_son(cle)
+        return son.get_length() if son else 0.0
+    except Exception:
+        return 0.0
+
 CANAL_VOIX = 5
 VOIX_ACTIVES = True          # réglable : commande VOIX on/off (voir jeu.py)
 
