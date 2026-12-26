@@ -1,0 +1,198 @@
+{
+"t": {
+"la guilde a un nom pour chaque homme. le tien vient d'être gravé sur ma lame.": "CB_D_executeur_guilde_debut_01",
+"tu te bats bien. dommage : la guilde paie pour des cadavres.": "CB_D_executeur_guilde_50_01",
+"tu crois m'avoir fini ? la guilde ne meurt pas.": "CB_D_executeur_guilde_releve_01",
+"…la guilde… n'oublie jamais…": "CB_D_executeur_guilde_mort_01",
+"pas d'arme, pas de témoin : toi, moi et notre honneur. montre-moi ce que vaut un homme du cayor !": "CB_D_duel_demba_debut_01",
+"tu as du cœur. encore !": "CB_D_duel_demba_50_01",
+"le coffre ne s'ouvre qu'à celui que les ancêtres ont jugé. tu n'es pas de ceux-là.": "CB_D_gardien_coffre_debut_01",
+"mes pères me protègent. ton fer n'est qu'un souffle de vent !": "CB_D_gardien_coffre_50_01",
+"les pères… m'ont abandonné…": "CB_D_gardien_coffre_mort_01",
+"ce n'est pas la première fois que ton sang goûte à la terre du cayor, sokhna. ce sera la dernière.": "CB_D_sokhna_diaw_boss_debut_demba_01",
+"demba watt… le chien des ceddos, fidèle jusqu'à la tombe.": "CB_D_sokhna_diaw_boss_debut_demba_02",
+"un marabout… tu portes les versets du très-haut comme un bouclier de paille. ici, ces mots ne brûleront que ta langue !": "CB_D_sokhna_diaw_boss_debut_marabouts_01",
+"les sans-nom… les oubliés, les sans-père, les sans-terre. même eux se dressent contre moi ? alors le cayor est plus malade que je le croyais.": "CB_D_sokhna_diaw_boss_debut_sans_nom_01",
+"seul devant sokhna diaw ? le courage a un goût amer, étranger. tu en connaîtras bientôt la fin.": "CB_D_sokhna_diaw_boss_debut_seul_01",
+"mon rab… tu me le paieras !": "CB_D_sokhna_diaw_boss_rab_mort_01",
+"tu saignes mon sol, et tu crois déjà tenir la victoire ?": "CB_D_sokhna_diaw_boss_75_01",
+"les anciens m'avaient prévenue : le cayor engendre des têtus. voyons ton sang.": "CB_D_sokhna_diaw_boss_50_01",
+"non… pas ici… pas devant ces gens !": "CB_D_sokhna_diaw_boss_25_01",
+"voilà ton chien couché. seras-tu le prochain ?": "CB_D_sokhna_diaw_boss_demba_tombe_01",
+"je ne suis… pas fini. ngor.": "CB_D_sokhna_diaw_boss_demba_tombe_02",
+"le cayor… ne se laissera pas… tenir…": "CB_D_sokhna_diaw_boss_mort_demba_01",
+"c'est fini, sokhna.": "CB_D_sokhna_diaw_boss_mort_demba_02",
+"la guilde a rendu sa sentence : ta vie s'arrête ici !": "CB_T_dogal",
+"cette lame boit le venin de la guilde : il est déjà dans ta chair !": "CB_T_poson",
+"esprits de mes pères, couvrez-moi de votre ombre !": "CB_T_aar",
+"ce qui s'ouvre, je le referme : ta première force m'est interdite !": "CB_T_tej",
+"sang des vivants, sang des morts, entends ma voix : tourne-toi contre celui qui te porte !": "CB_T_deret",
+"vous voulez ma colère ? alors goûtez-la !": "CB_T_tang_xol",
+"mon sceau ! tu oses déchirer ce que les anciens ont tissé !": "CB_BB_01",
+"impossible… le voile des pères ne cède jamais !": "CB_BB_02",
+"les ancêtres me tournent le dos…": "CB_BB_03",
+"tu brises le voile, mais pas ma garde !": "CB_BB_04",
+"encore ! je le refermerai autant de fois qu'il faudra.": "CB_BB_05",
+"le fer d'un impie… les pères sont en colère !": "CB_BB_06",
+"ombre sans visage, toi qui dors dans la pierre et bois la lumière des vivants : éveille-toi ! rab bu ñuul… viens !": "CB_AR_01",
+"par le sang de mes pères et la nuit qui m'obéit : rab bu ñuul, sors de ton sommeil et dévore-les !": "CB_AR_02",
+"ce que le jour refuse, la nuit me le donne : rab bu ñuul, mon ombre, mon bouclier… viens !": "CB_AR_03",
+"reste là !": "CB_DT_japp",
+"frappe-moi, si tu l'oses !": "CB_DT_feyu",
+"du la laal ! pas lui !": "CB_DT_du_la_laal",
+"ensemble, ceddo ! un seul élan, une seule lance !": "CB_DT_bokk",
+"je te dois une vie, frère.": "CB_DA_soin_ok",
+"garde-la pour toi, frère. je tiens encore.": "CB_DA_soin_refus",
+"tu m'as déjà soigné. ménage tes forces.": "CB_DA_soin_quota",
+"ce n'est pas fini.": "CB_DA_relever",
+"tu as reçu ta sentence. la guilde t'avait nommé : désormais, ce nom est rayé.": "CB_DF_executeur_guilde",
+"le coffre garde son secret. que les ancêtres te jugent.": "CB_DF_gardien_coffre",
+"reste avec moi… dans le fleuve.": "CB_DF_rab_fleuve",
+"relève-toi, ceddo. reviens quand ton cœur sera prêt.": "CB_DF_duel_demba",
+"voilà ce que vaut le fer des ceddos contre le sang du cayor. tu croyais porter la lumière ? les ancêtres m'ont donné la nuit, et la nuit ne perd jamais. dors, têtu : le sanctuaire garde les siens… et il gardera ton nom.": "CB_DF_sokhna_seul",
+"et toi, chien des ceddos, tu verras tomber ton compagnon avant de rejoindre la terre. le cayor m'appartient. dormez, têtus : nul ne m'a jamais défiée deux fois.": "CB_DF_sokhna_demba",
+"ceddo ! … non…": "CB_DF_demba_sokhna",
+"ce coup, je l'ai senti jusqu'aux ancêtres. le duel est à toi, ceddo. ngor.": "CB_NG_victoire",
+"un ceddo ne frappe pas un homme à terre. relève-toi, on se mesurera encore.": "CB_NG_defaite",
+"fuir ? la guilde a un nom pour chaque homme, et le tien est déjà gravé sur ma lame. personne ne quitte la guilde, ceddo : on y entre vivant, on en sort en silence.": "CB_FT_executeur_guilde",
+"fuir ? le sceau que je porte garde ce lieu depuis plus longtemps que ta lignée. ce qui entre ici ne ressort que si le coffre y consent.": "CB_FT_gardien_coffre",
+"le fleuve ne lâche pas ce qu'il a goûté. cours, si tu veux : l'eau est déjà dans tes pas, et elle est patiente.": "CB_FT_rab_fleuve",
+"on ne tourne pas le dos à un duel d'honneur, ceddo. reste. si tu dois tomber, tombe en face.": "CB_FT_duel_demba",
+"où irais-tu, petit ? les murs de ce sanctuaire ont déjà bu le sang de ceux qui voulaient partir. tu es venu jusqu'ici : finis ce que tu as commencé.": "CB_FT_sokhna_diaw_boss",
+"cours, mouton ! le chemin te connaît, lui !": "CB_FR_bandit",
+"la guilde n'oublie pas les fuyards.": "CB_FR_sbire_guilde",
+"déserteur ! le commandant ibrahima entendra parler de ta fuite.": "CB_FR_soldat_ronde",
+"fuis… la nuit finira par te retrouver.": "CB_FR_cultiste",
+"le rab rit dans ton dos : les eaux te rappelleront.": "CB_FR_rab_mauvais",
+"au nom du très-haut, celui qui guérit et qui apaise : que cette eau bénie referme mes plaies !": {
+"h": "CB_INC_safara_soin_h",
+"f": "CB_INC_safara_soin_f"
+},
+"par le nom que les rabs redoutent, que cette eau bénie vous consume, vous qui hantez les eaux et les nuits !": {
+"h": "CB_INC_safara_rab_h",
+"f": "CB_INC_safara_rab_f"
+},
+"par le nom du très-haut, celui qui voit ce qui se cache : ombre qui la tiens captive, lâche ta proie ou brûle sous l'eau sainte !": {
+"h": "CB_INC_safara_sokhna_h",
+"f": "CB_INC_safara_sokhna_f"
+},
+"seigneur, maître des mondes, étends ton voile sur ton serviteur : que nul fer ni nul souffle mauvais ne franchisse ta protection !": {
+"h": "CB_INC_naan_h",
+"f": "CB_INC_naan_f"
+},
+"par la racine et par la feuille, par la sève que les anciens m'ont confiée : que le mal quitte ce corps !": {
+"h": "CB_INC_garab_h",
+"f": "CB_INC_garab_f"
+},
+"par la calebasse percée et le fleuve qui s'enfuit : que ta force coule hors de toi comme l'eau d'entre les doigts !": {
+"h": "CB_INC_setlou_h",
+"f": "CB_INC_setlou_f"
+},
+"je chante mon nom et mes aïeux s'en souviennent : le sang des braves ne s'éteint pas !": {
+"h": "CB_INC_tagg_h",
+"f": "CB_INC_tagg_f"
+},
+"tout ton lignage rougit de toi, et jusqu'aux enfants de ton village savent ta honte !": {
+"h": "CB_INC_xas_h",
+"f": "CB_INC_xas_f"
+}
+},
+"c": {
+"dogal|la_sentence": "CB_C_dogal",
+"poson|le_venin": "CB_C_poson",
+"aar|le_voile_des_ancetres": "CB_C_aar",
+"tej|le_sceau": "CB_C_tej",
+"ndepp|l_emprise_du_fleuve": "CB_C_ndepp",
+"lendem|les_tenebres": "CB_C_lendem",
+"woote|l_appel_de_la_meute": "CB_C_woote",
+"feyu|l_esquive_qui_riposte": "CB_C_feyu",
+"duma_dee|le_refus_de_mourir": "CB_C_duma",
+"deret|malediction_du_sang": "CB_C_deret",
+"tang_xol|la_rage": "CB_C_tang_xol",
+"japp|l_etreinte": "CB_CD_japp",
+"du_la_laal|le_bouclier": "CB_CD_du_la_laal",
+"bokk|le_coup_a_deux": "CB_CD_bokk",
+"dagg|le_croc_du_ceddo": {
+"h": "CB_PJ_dagg_h",
+"f": "CB_PJ_dagg_f"
+},
+"rey|le_coup_de_grace": {
+"h": "CB_PJ_rey_h",
+"f": "CB_PJ_rey_f"
+},
+"gaan|le_poing_du_belier": {
+"h": "CB_PJ_gaan_h",
+"f": "CB_PJ_gaan_f"
+},
+"mbott|la_prise_du_lutteur": {
+"h": "CB_PJ_mbott_h",
+"f": "CB_PJ_mbott_f"
+},
+"simb|le_bond_du_lion": {
+"h": "CB_PJ_simb_h",
+"f": "CB_PJ_simb_f"
+},
+"khirou|le_cri_de_la_savane": {
+"h": "CB_PJ_khirou_esprit_h",
+"f": "CB_PJ_khirou_esprit_f"
+},
+"door|le_marteau_de_forge": {
+"h": "CB_PJ_door_h",
+"f": "CB_PJ_door_f"
+},
+"wen|la_lame_rougie": {
+"h": "CB_PJ_wen_h",
+"f": "CB_PJ_wen_f"
+},
+"moytu|l_il_de_l_enclume": {
+"h": "CB_PJ_moytu_h",
+"f": "CB_PJ_moytu_f"
+},
+"loxo_wen|les_poings_de_fer": {
+"h": "CB_PJ_loxo_wen_h",
+"f": "CB_PJ_loxo_wen_f"
+},
+"safara|le_souffle_sacre": {
+"h": "CB_CN_safara_h",
+"f": "CB_CN_safara_f"
+},
+"naan|le_voile_de_dieu": {
+"h": "CB_CN_naan_h",
+"f": "CB_CN_naan_f"
+},
+"garab|le_souffle_du_guerisseur": {
+"h": "CB_CN_garab_h",
+"f": "CB_CN_garab_f"
+},
+"setlou|le_mauvais_il": {
+"h": "CB_CN_setlou_h",
+"f": "CB_CN_setlou_f"
+},
+"tagg|le_chant_des_anciens": {
+"h": "CB_CN_tagg_h",
+"f": "CB_CN_tagg_f"
+},
+"xas|la_parole_qui_blesse": {
+"h": "CB_CN_xas_h",
+"f": "CB_CN_xas_f"
+}
+},
+"p": {
+"ngor": {
+"h": "CB_PJ_ngor_h",
+"f": "CB_PJ_ngor_f"
+},
+"jambaar": {
+"h": "CB_PJ_jambaar_h",
+"f": "CB_PJ_jambaar_f"
+},
+"degher": {
+"h": "CB_PJ_degher_h",
+"f": "CB_PJ_degher_f"
+},
+"baraka": {
+"h": "CB_PJ_baraka_h",
+"f": "CB_PJ_baraka_f"
+}
+}
+}
