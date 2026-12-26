@@ -146,9 +146,11 @@ SCENES["priere"] = [                # Marabouts : environ 30 lignes
     ("d", "Thierno Kounta", "Il t'a rendu la colère. Regarde tes mains."),
     ("n", "Elle baisse les yeux. Ses doigts sont gris, presque transparents, comme si la pierre de la grotte les avait déjà reprises."),
     ("d", "Sokhna Diaw", "…Je ne sens plus le froid. Je ne sens plus rien depuis longtemps."),
+    ("d", "{nom}", "Ses mains… Elle disparaît, Thierno. Il faut faire vite."),
     ("n", "Thierno se tourne vers toi. Dans ses yeux, il n'y a ni ordre ni prière : seulement la fatigue d'un vieil homme "
           "qui sait qu'il ne peut pas faire cela seul."),
     ("d", "Thierno Kounta", "{nom}, tiens la lampe. Et quoi qu'elle dise, quoi qu'elle fasse, ne lâche pas la lumière."),
+    ("d", "{nom}", "Je tiens la lampe. Fais ce que tu dois faire."),
     ("b",),
     ("n", "Tu lèves la lampe. La flamme tremble dans ta main ; le visage de Sokhna passe de l'ombre à l'or, de l'or à l'ombre, "
           "et tu comprends que ce visage a été beau, autrefois."),
@@ -161,6 +163,7 @@ SCENES["priere"] = [                # Marabouts : environ 30 lignes
           "Le Rab comprend avant elle. Il hurle."),
     ("s", "debut_rab", 0.8),
     ("d", "Sokhna Diaw", "Non… pas lui… Il est tout ce qui me reste…"),
+    ("d", "{nom}", "Ne l'écoute pas, Sokhna. Ce n'est pas toi qui parles, c'est lui."),
     ("d", "Thierno Kounta", "Il n'est pas ce qui te reste. Il est ce qui t'a pris le reste."),
     ("s", "bougie_souffle", 0.9),
     ("v", "vent_grotte", 0.35),
@@ -168,11 +171,13 @@ SCENES["priere"] = [                # Marabouts : environ 30 lignes
           "Ta lampe brûle droit dans ta main, la seule flamme qui ne plie pas."),
     ("b",),
     ("d", "Voix des Rab", "Elle est à nous. Elle nous a appelés quand personne ne répondait."),
+    ("d", "{nom}", "Elle n'est à personne. Elle appartient à sa mère, à son champ."),
     ("d", "Thierno Kounta", "Elle vous a appelés parce qu'on ne l'entendait pas. C'est fini."),
     ("s", "impact_sombre", 0.7),
     ("n", "Le sol tremble. Des éclats de roche se détachent du plafond et s'écrasent autour de vous, "
           "mais Thierno ne cesse pas de réciter, et sa voix, pour la première fois, ne tremble pas."),
     ("d", "Sokhna Diaw", "Mère… Aïssatou… Je n'ai pas su garder ton champ…"),
+    ("d", "{nom}", "Tiens bon. Regarde la lumière, regarde-moi."),
     ("s", "fin_rab", 0.9),
     ("n", "Quelque chose cède. Un cri sans bouche traverse la grotte de part en part, puis un silence plus lourd que le bruit."),
     ("d", "Thierno Kounta", "Au nom d'Allah, que ce pacte soit brisé."),
@@ -182,6 +187,7 @@ SCENES["priere"] = [                # Marabouts : environ 30 lignes
           "minuscule, une femme de cinquante ans qui n'a plus rien à venger."),
     ("d", "Sokhna Diaw", "…Dis-leur que ma mère s'appelait Aïssatou. Que c'était notre terre."),
     ("d", "Thierno Kounta", "Je le dirai devant le conseil. Je te le jure sur le Livre."),
+    ("d", "{nom}", "Je serai là, devant le conseil. Je dirai ce que j'ai vu."),
     ("s", "sokhna_pleure", 0.8),
     ("n", "Elle pleure, enfin. Sans bruit d'abord, puis comme on pleure à sept ans, la bouche ouverte, tout le corps secoué. "
           "Thierno s'agenouille devant elle et pose la main sur ses cheveux, sans rien dire."),
@@ -311,15 +317,18 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("n", "Tu reçois la charge de {protecteur} de l'ordre : ta lame sert désormais la sentence des sages."),
     ("n", "Tu prêtes serment sur le Livre, la main à plat, devant les sages. La formule est courte. Ce qu'elle interdit est long."),
     ("d", "Thierno Kounta", "Tu as tenu la lumière quand je n'avais plus de voix. Le Livre n'oublie pas ces choses-là."),
+    ("d", "{nom}", "Je n'ai fait que ce que tu m'as demandé{e}."),
     ("n", "À la porte de la place, Demba Watt, les poings serrés, a tout vu. Ses Ceddos sont derrière lui, tendus comme des cordes."),
     ("d", "Demba Watt", "Un roi sans couronne, un marabout sans partage… Le Cayor n'est pas fait pour s'agenouiller. Je ne t'en veux pas, {soldat}. "
                         "Mais un jour, je reviendrai."),
+    ("d", "{nom}", "Demba… je n'ai rien contre toi. Mais le Cayor a besoin de paix."),
     ("n", "Il crache dans la poussière, sans insulte, comme on scelle un contrat, puis s'éloigne entre ses hommes. "
           "Les lances se relèvent derrière lui, une à une, dans un bruit de bois sec."),
     ("n", "Sur la place, les gens s'écartent devant Demba. Certains lui jettent des regards de reproche, d'autres de soulagement. "
           "Tu ne sais pas lesquels sont les plus nombreux."),
     ("d", "Ndéye Fatou", "Il l'a prise en pitié, lui, la meurtrière de mon père. Et moi ? Il ne m'a même pas regardée. "
                          "Ils ont fait un tribunal de mon deuil.", "sans_combat"),
+    ("d", "{nom}", "Ce n'était pas du pardon, Ndéye. C'était une dette à payer.", "sans_combat"),
     ("d", "Ndéye Fatou", "Tu aurais pu me laisser dehors, comme les autres. Je ne l'oublierai pas, {nom}. "
                          "Mais je ne suis pas sûre que ce qu'ils ont bâti ici ait encore besoin de moi.", "ndeye_allie"),
     ("b",),
@@ -335,6 +344,7 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("n", "Tu marches seul{e} sur les remparts. De là, tu vois au loin les feux des villages ceddo, qui ne s'éteignent plus. "
           "Un garde suit ton regard."),
     ("d", "Garde", "Ils attendent. Ils attendent toujours."),
+    ("d", "{nom}", "Qu'ils attendent. Le jour viendra où il faudra leur répondre."),
     ("n", "On ne chante plus le Damel mort. On l'appelle seulement « le roi d'avant », comme on parle d'une maladie dont on est guéri, "
           "ou que l'on croit guérie."),
     ("n", "Chaque matin, tu rends la justice avec les sages. Ta lame ne tranche plus que ce que le Livre a déjà tranché. "
@@ -352,6 +362,7 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
           "Tu t'aperçois que ta voix a pris la sienne."),
     ("d", "Thierno Kounta", "Une vérité dite à voix haute vaut mieux qu'une victoire. Mais n'oublie pas, {nom} : "
                             "on peut aussi étouffer un pays sous une vérité trop bien gardée."),
+    ("d", "{nom}", "Je m'en souviendrai, Thierno. Même quand tu ne seras plus là."),
     ("x",),
     ("n", "Thierno Kounta s'éteint un matin de saison sèche, en récitant. On le porte en terre sans tambours, comme il l'a demandé. "
           "Sur sa tombe, on grave seulement : Il a tenu parole."),
