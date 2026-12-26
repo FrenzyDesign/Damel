@@ -661,7 +661,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     afficher_message("", Fore.WHITE)
     _couper_ambiances_fin(2500)
     _respire(1.0)
-    afficher_lent(f"  {personnage.nom}, le Cayor se souviendra de toi. Xam sa dëkk.", Fore.YELLOW, delai=0.04)
+    afficher_lent(f"  Le Cayor ne t'oubliera pas, {personnage.nom}. Et toi, tu ne l'oublieras jamais.", Fore.YELLOW, delai=0.04)
     _respire(2.5)
     _sortie_musicale_fin()
     vues = _enregistrer_fin(cle_fin)
