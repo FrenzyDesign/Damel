@@ -1,4 +1,5 @@
 import json
+import re
 import random
 import time
 from colorama import Fore
@@ -462,8 +463,101 @@ def _acc(m, masculin, feminin):
 def _incantation(cle):
     """Parole des classes à incantation (Marabout, Borom Xam-Xam, Griot) : « … » — NOM !"""
     parole, nom = T.INCANTATIONS[cle]
+    _t = _voix_texte(parole)
     afficher_lent(f"  « {parole} »", Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+    _voix_fin(_t)
     afficher_lent(f"  — {nom} !", Fore.YELLOW, delai=0.03)
+
+
+# ── Voix de combat (voix/CB_*.ogg, index voix/index_combat.json) ──────────────────────────
+_VOIX_IDX = None
+_GENRE_JOUEUR = "h"
+
+
+def _voix_index():
+    global _VOIX_IDX
+    if _VOIX_IDX is None:
+        try:
+            import json as _j
+            with open(chemin_ressource("voix/index_combat.json"), encoding="utf-8") as f:
+                _VOIX_IDX = _j.load(f)
+        except Exception:
+            _VOIX_IDX = {"t": {}, "c": {}, "p": {}}
+    return _VOIX_IDX
+
+
+def _slug(s):
+    import re as _re, unicodedata as _u
+    s = _u.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return _re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+
+
+def _norm(t):
+    import re as _re
+    return _re.sub(r"\s+", " ", t.replace("’", "'").replace("\u00a0", " ")).strip().lower()
+
+
+def _id_voix(v):
+    if isinstance(v, dict):
+        return v.get(_GENRE_JOUEUR)
+    return v
+
+
+def _voix_debut(ident):
+    """Lance la voix (musique baissée) sans bloquer ; renvoie un témoin pour _voix_fin, ou None."""
+    if not ident:
+        return None
+    try:
+        import music as _m, os as _os
+        if not _m.VOIX_ACTIVES:
+            return None
+        c = chemin_ressource(f"voix/{ident}.ogg")
+        if not _os.path.exists(c):
+            return None
+        vol = _m.volume_musique_actuel()
+        _m.couper_voix(60)
+        if not _m.jouer_voix(c):
+            return None
+        if vol is not None:
+            _m.volume_musique(vol * 0.55)
+        return (vol,)
+    except Exception:
+        return None
+
+
+def _voix_fin(t):
+    """Laisse la voix finir (20 s max), puis rend le volume de la musique."""
+    if not t:
+        return
+    try:
+        import music as _m, ui as _ui
+        if _ui.FAST:
+            _m.couper_voix(30)
+        else:
+            limite = time.time() + 20
+            while _m.voix_en_cours() and time.time() < limite:
+                time.sleep(0.05)
+        if t[0] is not None:
+            _m.volume_musique(t[0])
+    except Exception:
+        pass
+
+
+def _voix_texte(texte):
+    return _voix_debut(_id_voix(_voix_index()["t"].get(_norm(texte))))
+
+
+def _voix_cri(nom, sous):
+    cle = _slug(nom) + "|" + _slug(sous or "")
+    return _voix_debut(_id_voix(_voix_index()["c"].get(cle)))
+
+
+def _dire(ligne, couleur, **kw):
+    """Affiche une ligne de narration qui contient une réplique « … » et joue la voix de cette réplique."""
+    m = re.search(r"«\s*(.+?)\s*»", ligne)
+    t = _voix_texte(m.group(1)) if m else None
+    afficher_lent(ligne, couleur, **kw)
+    _voix_fin(t)
 
 
 def _espace(texte):
@@ -473,7 +567,9 @@ def _espace(texte):
 
 def _titre_technique(nom, description, couleur=Fore.RED, saut=True):
     """Carte-titre d'une technique : ───  N O M  ·  DESCRIPTION  ───  (puis une ligne vide)."""
+    _t = _voix_cri(nom, description)
     afficher_lent(f"        ───  {_espace(nom)}  ·  {_espace(description)}  ───", couleur, delai=0.02)
+    _voix_fin(_t)
     _pause_tech(PAUSE_IMPACT)
     if saut:
         afficher_message("", Fore.WHITE)
@@ -566,9 +662,9 @@ def _foule_ambiance(marche):
     try:
         import music
         if marche:
-            music.jouer_son_canal("foule_murmure", canal=5, volume=0.45, boucle=True)
+            music.jouer_son_canal("foule_murmure", canal=4, volume=0.45, boucle=True)
         else:
-            music.arreter_canal(5)
+            music.arreter_canal(4)
     except Exception:
         pass
 
@@ -622,7 +718,9 @@ def _passif(personnage, cle):
     if cle in dits:
         return
     dits.add(cle)
+    _t = _voix_debut(_id_voix(_voix_index()["p"].get(cle)))
     afficher_lent(f"  {T.PASSIFS[cle]}", Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+    _voix_fin(_t)
 
 
 def appliquer_capacite(personnage, monstre, capacite, inventaire, utilisations):
@@ -1035,7 +1133,9 @@ def _parole(qui, texte, couleur=Fore.RED, voix=True, son=None):
         bruitage(son)
     elif voix and qui in VOIX_LOCUTEUR:
         bruitage(VOIX_LOCUTEUR[qui])                 # un bruit de voix à chaque réplique
+    _t = _voix_texte(texte)
     afficher_lent(f"  {qui} : « {texte} »", couleur, delai=0.03, mode="lecture", cps=40)
+    _voix_fin(_t)
 
 
 def _carte_technique(boss, cle, couleur=Fore.RED, saut=True):
@@ -1627,11 +1727,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             return
         if monstre["pv"] <= monstre["pv_max"] * 0.15:
             bruitage("voix_demba_hmph")
-            afficher_lent("  " + T.NGOR_VICTOIRE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
+            _dire("  " + T.NGOR_VICTOIRE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
             resultat = "victoire"
         elif personnage.pv <= personnage.pv_max * 0.15:
             bruitage("voix_demba_hmph")
-            afficher_lent("  " + T.NGOR_DEFAITE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
+            _dire("  " + T.NGOR_DEFAITE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
             etat["ngor_dit"] = True
             resultat = "defaite"
 
@@ -1781,10 +1881,10 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 continue
             if dem and choix_o == n_dem:                              # tendre une potion à Demba
                 if dem["soins"] >= dem["soins_max"]:
-                    afficher_lent("  " + T.DEMBA["soin_quota"], Fore.YELLOW, delai=0.025)
+                    _dire("  " + T.DEMBA["soin_quota"], Fore.YELLOW, delai=0.025)
                     continue
                 if not dem["tombe"] and dem["pv"] > dem["pv_max"] * 0.5:
-                    afficher_lent("  " + T.DEMBA["soin_refus"], Fore.YELLOW, delai=0.025)
+                    _dire("  " + T.DEMBA["soin_refus"], Fore.YELLOW, delai=0.025)
                     continue
                 if not inventaire.possede("potion_soin"):
                     afficher_lent("  Tu n'as aucune potion de soin à lui tendre.", Fore.RED, delai=0.025)
@@ -1792,11 +1892,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 inventaire.retirer("potion_soin")
                 dem["soins"] += 1
                 bruitage("soin")
-                afficher_lent("  " + T.DEMBA["soin_ok"], Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+                _dire("  " + T.DEMBA["soin_ok"], Fore.GREEN, delai=0.03, mode="lecture", cps=40)
                 if dem["tombe"]:
                     dem["tombe"] = False
                     dem["pv"] = max(1, int(dem["pv_max"] * REVIVE_DEMBA))
-                    afficher_lent("  " + T.DEMBA["relever"], Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+                    _dire("  " + T.DEMBA["relever"], Fore.GREEN, delai=0.03, mode="lecture", cps=40)
                 else:
                     dem["pv"] = min(dem["pv_max"], dem["pv"] + SOIN_DEMBA)
                 maj_barre_joueur(personnage, inventaire)
@@ -2015,6 +2115,8 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
 
 def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, degats_initiaux=0, allies=None, compagnons=None):
     """Enveloppe : le duel d'honneur se bat à mains nues ; le temps passe pendant le combat."""
+    global _GENRE_JOUEUR
+    _GENRE_JOUEUR = "f" if getattr(personnage, "genre", "") == "Femme" else "h"
     arme_avant = inventaire.arme_equipee if inventaire is not None else None
     duel = cle_monstre == "duel_demba"
     if duel and inventaire is not None:
