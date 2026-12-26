@@ -297,6 +297,23 @@ class PNJ:
             Fore.RED, delai=0.03
         )
 
+    def _rien_a_dire(self):
+        """Fin de discussion sans option utile : le PNJ le dit, puis Entrée avant de revenir à la zone."""
+        import ui as _ui, os as _os
+        titres = ("Prisonnier", "Prisonnière", "Commandant", "Servante", "Aubergiste", "Marchande", "Marchand",
+                  "Forgeron", "Pêcheur", "Gardien", "Garde", "Griot")
+        mots = self.nom.split()
+        court = " ".join(mots[1:]) if len(mots) > 1 and mots[0] in titres else self.nom
+        afficher_lent(f"  {court} n'a rien de plus à te dire pour l'instant.", Fore.WHITE)
+        if _ui.FAST or _ui.VITESSE_TEXTE <= 0 or _os.environ.get("HISTOIRE_AUTO"):
+            return
+        afficher_message("", Fore.WHITE, mode="instant")
+        afficher_message("      ·  ·  ·   [ Entrée pour continuer ]", Fore.GREEN, mode="instant")
+        try:
+            _ui.demander_commande("")
+        except Exception:
+            pass
+
     def _reaction(self, option):
         """Réplique du PNJ qui répond à ce que tu viens de dire, avant que la relation ne change."""
         r = option.get("reaction")
@@ -530,6 +547,17 @@ class PNJ:
                 jouer_son_alea(self.voix, 0.8)
         except Exception:
             pass
+        if not self.est_hostile_a_classe(personnage):
+            self._utilisees_conv = set()
+            try:
+                _opts = self.obtenir_options(personnage, gq, monde, inventaire)
+            except Exception:
+                _opts = [1]
+            if not _opts or all(o.get("effet") == "quitter" for o in _opts):
+                # rien à dire : une seule ligne, sans en-tête de discussion ni séparateurs
+                afficher_message("", Fore.WHITE)
+                self._rien_a_dire()
+                return
         afficher_separateur()
         afficher_lent(f"  Discussion avec {self.nom}", Fore.YELLOW, delai=0.04)
         afficher_separateur()
@@ -574,7 +602,7 @@ class PNJ:
 
             options = self.obtenir_options(personnage, gq, monde, inventaire)
             if not options or all(o.get("effet") == "quitter" for o in options):
-                afficher_lent(f"  {self.nom} n'a rien de plus à te dire pour l'instant.", Fore.WHITE)
+                self._rien_a_dire()
                 break
 
             for i, o in enumerate(options, 1):
