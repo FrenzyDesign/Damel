@@ -25,6 +25,8 @@ DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référen
     "bandit": "Male voice. A rough African man around 30 years old, hoarse and mocking, street-wise bandit, quick and sarcastic, slightly out of breath. Speaks French with a West African accent.",
     "guilde": "Male voice. An African man around 35 years old, flat and cold, low voice, hired thug of a murderous guild, curt and threatening, no emotion. Speaks French with a West African accent.",
     "cultiste": "Male voice. An African man of uncertain age, low whispering voice, hypnotic and eerie, slow, devotional and sinister, a cultist murmuring in the dark. Speaks French with a West African accent.",
+    "sokhna": "Female voice. A mature African woman around 50 years old, hoarse and weary but proud, low rasping voice, bitter and commanding, a sorceress consumed by old resentment. Speaks French with a West African accent.",
+    "loup_garou": "Male voice. A monstrous beast-man, guttural and rasping, a werewolf half-transformed, snarling and breathless. Speaks French with a West African accent.",
     "rab":   "Female voice. An African woman of ageless, mysterious presence, low and breathy voice, calm and slow, ethereal and unearthly, speaking as if from far away, spirit of the ancestors. Speaks French with a West African accent.",
 }
 # Effets appliqués APRÈS génération (ffmpeg) : la voix des esprits = voix de femme plus grave, doublée, avec écho et ton sourd.
@@ -35,8 +37,16 @@ EFFETS = {
 }
 ALIAS = {"figurant_h": "garde"}
 
+# Voix de CRI : « <perso>_cri » = la même voix dessinée, mais criant un nom de technique façon anime (puissant, qui résonne).
+CRI_DESC = (" Now the speaker is SHOUTING a technique name at the top of their lungs, like an anime hero or villain calling out "
+            "a special attack: explosive, powerful, resonant and dramatic, with a long echoing final syllable.")
+CRI_REF_TEXT = "Que la sentence tombe ! Le sang du Cayor ne s'éteindra jamais !"
+CRI_FILTRE = ("aecho=0.8:0.7:120|260:0.35|0.2,equalizer=f=140:t=q:w=1:g=4,"
+              "acompressor=threshold=-20dB:ratio=4:attack=5:release=120,volume=1.5,alimiter=limit=0.95")
+
 # Prononciation : orthographe lue par la synthèse (le texte affiché dans le jeu ne change pas)
-PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sokhna"), ("Ndéye", "Ndèye")]
+PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye")]
+# (validé à l'oreille : Tiéddo, Sorkna, Ndaye ; « Diaw » reste à régler)
 
 
 def prononcer(texte):
@@ -48,13 +58,15 @@ def prononcer(texte):
 DEPOT = "https://raw.githubusercontent.com/FrenzyDesign/Damel/main/outils/voix/../../voix/"
 
 
-def restaurer_ref(nom, fichier_csv, dossier_refs):
+def restaurer_ref(nom, fichiers_csv, dossier_refs):
     """Recrée essais/<nom>.wav (+ .txt) à partir d'une réplique déjà générée de cette voix (récupérée sur GitHub)."""
     import urllib.request, io
-    with open(fichier_csv, encoding="utf-8", newline="") as fh:
-        cands = [l for l in csv.DictReader(fh, delimiter=";") if ALIAS.get(l["voix"], l["voix"]) == nom]
-    cands.sort(key=lambda l: abs(len(l["texte"]) - 130))
-    for l in cands[:12]:
+    cands = []
+    for f in fichiers_csv:
+        with open(f, encoding="utf-8", newline="") as fh:
+            cands += [l for l in csv.DictReader(fh, delimiter=";") if ALIAS.get(l["voix"], l["voix"]) == nom]
+    cands.sort(key=lambda l: (l["id"].startswith("CB_"), abs(len(l["texte"]) - 130)))   # d'abord les répliques déjà publiées (Fin 2…)
+    for l in cands[:40]:
         try:
             data = urllib.request.urlopen(DEPOT.replace("outils/voix/../../", "") + l["id"] + ".ogg", timeout=30).read()
             w, sr = sf.read(io.BytesIO(data))
@@ -71,7 +83,7 @@ def restaurer_ref(nom, fichier_csv, dossier_refs):
 def principal():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refs", default="essais")
-    ap.add_argument("--csv", default="repliques.csv")
+    ap.add_argument("--csv", nargs="+", default=["repliques.csv"])
     ap.add_argument("--filtre", nargs="*", default=[""])
     ap.add_argument("--sortie", default="voix_sortie")
     ap.add_argument("--refaire", action="store_true")
@@ -82,16 +94,30 @@ def principal():
     os.makedirs(a.refs, exist_ok=True)
     os.makedirs(a.sortie, exist_ok=True)
     if a.echanger:
+        marque = os.path.join(a.refs, ".echange_" + "_".join(sorted(a.echanger)))
         pa, pb = (os.path.join(a.refs, n + ".wav") for n in a.echanger)
-        os.replace(pa, pa + ".tmp"); os.replace(pb, pa); os.replace(pa + ".tmp", pb)
-        print("Voix échangées :", a.echanger)
+        if os.path.exists(marque):
+            print("Voix déjà échangées (une seule fois) :", a.echanger)
+        elif os.path.exists(pa) and os.path.exists(pb):
+            os.replace(pa, pa + ".tmp"); os.replace(pb, pa); os.replace(pa + ".tmp", pb)
+            for ext in (".txt",):
+                ta, tb = pa[:-4] + ext, pb[:-4] + ext
+                if os.path.exists(ta) and os.path.exists(tb):
+                    os.replace(ta, ta + ".tmp"); os.replace(tb, ta); os.replace(ta + ".tmp", tb)
+            open(marque, "w").close()
+            print("Voix échangées :", a.echanger)
+        else:
+            print("Échange impossible : références absentes", a.echanger)
     for n in a.redessiner:
         p = os.path.join(a.refs, n + ".wav")
         if os.path.exists(p):
             os.remove(p)
 
-    with open(a.csv, encoding="utf-8", newline="") as fh:
-        lignes = [l for l in csv.DictReader(fh, delimiter=";") if l["voix"] and any(l["id"].startswith(f) for f in a.filtre) and (not a.voix or l["voix"] in a.voix)]
+    toutes = []
+    for f in a.csv:
+        with open(f, encoding="utf-8", newline="") as fh:
+            toutes += list(csv.DictReader(fh, delimiter=";"))
+    lignes = [l for l in toutes if l["voix"] and any(l["id"].startswith(f) for f in a.filtre) and (not a.voix or l["voix"] in a.voix)]
     a_faire = [l for l in lignes if a.refaire or not os.path.exists(os.path.join(a.sortie, l["id"] + ".ogg"))]
     print(f"{len(lignes)} répliques demandées, {len(a_faire)} à générer")
     if not a_faire:
@@ -107,7 +133,11 @@ def principal():
         print("Voix à dessiner :", manquantes)
         design = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cuda:0", dtype=torch.bfloat16)
         for n in manquantes:
-            w, sr = design.generate_voice_design(text=REF_TEXT, language="French", instruct=DESCRIPTIONS[n])
+            if n.endswith("_cri"):
+                w, sr = design.generate_voice_design(text=CRI_REF_TEXT, language="French", instruct=DESCRIPTIONS[n[:-4]] + CRI_DESC)
+                open(os.path.join(a.refs, n + ".txt"), "w", encoding="utf-8").write(CRI_REF_TEXT)
+            else:
+                w, sr = design.generate_voice_design(text=REF_TEXT, language="French", instruct=DESCRIPTIONS[n])
             sf.write(os.path.join(a.refs, n + ".wav"), w[0], sr)
         del design
         torch.cuda.empty_cache()
@@ -123,11 +153,21 @@ def principal():
         w, sr = clone.generate_voice_clone(text=prononcer(l["texte"]), language="French", voice_clone_prompt=prompts[n])
         wav = os.path.join(a.sortie, l["id"] + ".wav")
         sf.write(wav, w[0], sr)
+        base = n[:-4] if n.endswith("_cri") else n
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", wav]
-        if n in EFFETS:
-            cmd += ["-filter_complex", EFFETS[n].format(sr=sr)]
+        if base in EFFETS:
+            cmd += ["-filter_complex", EFFETS[base].format(sr=sr)]
+        if n.endswith("_cri"):
+            if base in EFFETS:                      # effet propre à la voix, puis effet de cri (2e passe)
+                tmp = wav[:-4] + "_b.wav"
+                subprocess.run(cmd + [tmp], check=True)
+                cmd = ["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", CRI_FILTRE]
+            else:
+                cmd += ["-af", CRI_FILTRE]
         subprocess.run(cmd + ["-c:a", "libvorbis", "-q:a", "4", wav[:-4] + ".ogg"], check=True)
         os.remove(wav)
+        if os.path.exists(wav[:-4] + "_b.wav"):
+            os.remove(wav[:-4] + "_b.wav")
         print(f"[{k}/{len(a_faire)}] {l['id']} ({n}, {len(w[0]) / sr:.1f}s)", flush=True)
     print("Terminé.")
 
