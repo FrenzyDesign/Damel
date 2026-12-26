@@ -54,11 +54,11 @@ PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkn
 # « Dérétte », « Dogal » et « Rab bou nioul » sont validés par l'auteur ; les autres suivent ces règles.
 TECHNIQUES_PHONETIQUE = {
     "Rab bu Ñuul": "Rab bou nioul", "Rab bu Nuul": "Rab bou nioul",
-    "Dogal": "Dogal", "Deret": "Dérétte", "Poson": "Poson", "Aar": "Âre", "Tëj": "Teudj", "Ndëpp": "N'deupe",
-    "Lëndëm": "Leundeume", "Woote": "Ouôté", "Feyu": "Fèyou", "Duma dee": "Douma dé", "Tàng-xol": "Tang-khol",
+    "Dogal": "Dogal", "Deret": "Dérétte", "Poson": "Possone", "Aar": "Âre", "Tëj": "Teudj", "Ndëpp": "N'deupe",
+    "Lëndëm": "Leundeume", "Woote": "Ouôté", "Feyu": "Fèyou", "Duma dee": "Douma dé", "Tàng-xol": "Tangue khol",
     "Gaañ": "Gâgne", "Mbott": "Mbotte", "Dagg": "Dague", "Rey": "Rèye", "Simb": "Simbe", "Khirou": "Khirou",
     "Door": "Dôr", "Weñ": "Ouègne", "Moytu": "Moytou", "Loxo-weñ": "Lokho-ouègne", "Tagg": "Tague", "Xas": "Khasse",
-    "Safara": "Safara", "Ñaan": "Gnâne", "Garab": "Garab", "Setlou": "Setlou",
+    "Safara": "Safara", "Ñaan": "Gnane", "Garab": "Garab", "Setlou": "Setlou",
     "Jàpp": "Djappe", "Du la laal": "Dou la lâl", "Bokk": "Bokke",
     "Jàmbaar": "Djambâr", "Dëgër": "Deugueur", "Ngor": "N'gor", "Baraka": "Baraka",
 }
