@@ -371,7 +371,7 @@
             "reaction": "Tu chantes juste, frère de la parole. Mes anciens t'auraient écouté."
           },
           "Wolof": {
-            "texte": "Teranga — Accueillir Samba avec chaleur.",
+            "texte": "Teranga — Lui offrir de l'eau fraîche et le salut d'usage, comme le veut l'hospitalité du Cayor.",
             "effet": "relation+",
             "note": null,
             "exclusif_permanent": true,
@@ -841,6 +841,19 @@
             "effet": "info",
             "info": "Une lame courte, commandée par un homme que je ne connaissais pas. Il payait bien. Trop bien.",
             "note": "Lame courte commandée par un inconnu — Tëgg Moussa"
+          },
+          {
+            "texte": "\"Cet homme, tu sais où je peux le trouver ?\"",
+            "effet": "info",
+            "apres_options": [
+              "\"As-tu forgé quelque chose de spécial récemment ?\""
+            ],
+            "info": "Il a un nom, maintenant que j'y repense : Birane. Un nerveux, qui traîne dans la rue depuis des semaines sans jamais toucher un outil. Il parle beaucoup du palais, pour quelqu'un qui n'y a rien à faire. Tu le trouveras plus bas, près des forges.",
+            "note": "Moussa désigne Birane, un oisif du quartier qui parle beaucoup du palais — c'est lui qui a commandé la lame courte",
+            "coche_objectif": {
+              "quete": "apprehender_suspect",
+              "index": 1
+            }
           },
           {
             "texte": "\"Je veux faire forger une arme sacrée contre les Rab.\"",
@@ -1313,13 +1326,19 @@
             "texte": "\"Y a-t-il quelque chose d'étrange dans ce fleuve ?\"",
             "effet": "info",
             "info": "Au fond, là où le courant ralentit entre les deux rochers... j'y ai plongé une fois. J'ai vu quelque chose briller. Je n'y retournerai jamais. Mais toi, si tu oses, tu peux essayer.",
-            "note": "Quelque chose brille au fond du fleuve entre deux rochers — Alioune accepte de montrer l'endroit"
+            "note": "Quelque chose brille au fond du fleuve entre deux rochers — Alioune accepte de montrer l'endroit",
+            "apres_options": [
+              "\"Que sais-tu du meurtre du Damel ?\""
+            ]
           },
           {
             "texte": "\"Qui est ce Rab dont tu parles ?\"",
             "effet": "info",
             "info": "On l'appelle Mbayang. Les anciens disent qu'elle était là avant le premier village. Nous ne jetons jamais un filet sans lui laisser un peu de poisson sur la rive. Ceux qui l'oublient la sentent, la nuit. Une main froide aux chevilles, et le fleuve qui monte… Ceux-là ne reviennent pas toujours. Si tu vas là-bas, ne lui tourne jamais le dos.",
-            "note": "Mbayang, la Rab du Fleuve : on lui laisse du poisson sur la rive, et on ne lui tourne jamais le dos — Alioune"
+            "note": "Mbayang, la Rab du Fleuve : on lui laisse du poisson sur la rive, et on ne lui tourne jamais le dos — Alioune",
+            "apres_options": [
+              "\"Y a-t-il quelque chose d'étrange dans ce fleuve ?\""
+            ]
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -1335,7 +1354,10 @@
             "quete": "rumeurs_port",
             "condition": "quete_absente:rumeurs_port",
             "note": null,
-            "info": "On dit que des hommes de la Guilde achètent le silence des pêcheurs, du côté du village Lébou. Va voir la guérisseuse Coumba : elle saura si c'est vrai."
+            "info": "On dit que des hommes de la Guilde achètent le silence des pêcheurs, du côté du village Lébou. Va voir la guérisseuse Coumba : elle saura si c'est vrai.",
+            "apres_options": [
+              "\"Qui est ce Rab dont tu parles ?\""
+            ]
           },
           {
             "texte": "\"La guérisseuse confirme : la Guilde paie les pêcheurs pour se taire.\"",

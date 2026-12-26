@@ -34,6 +34,21 @@ def objectifs_visibles(quete):
     return res
 
 
+
+def _son(nom, volume=0.8, delai=0.0):
+    """Jingle de quête/objectif ; jamais bloquant, muet en test."""
+    try:
+        import os
+        if os.environ.get("HISTOIRE_AUTO") or os.environ.get("DAMEL_FAST"):
+            return
+        if delai:
+            import time
+            time.sleep(delai)
+        from music import jouer_son
+        jouer_son(nom, volume)
+    except Exception:
+        pass
+
 PRINCIPALES = ["enquete_meurtre", "choisir_faction", "trouver_document",
                "trouver_gris_gris", "acte3_ceddo", "acte3_marabout",
                "acte3_samba", "acte3_reconciliation", "nourrir_ibou"]
@@ -64,11 +79,7 @@ class GestionnaireQuetes:
             "statut": "active"
         }
         if not silencieux:
-            try:
-                from music import jouer_son
-                jouer_son("check")
-            except Exception:
-                pass
+            _son("quete_nouvelle")
             # Rattrapage : ce que le joueur a déjà fait est coché AVANT l'annonce (sans bruit)
             self._muet = cle
             try:
@@ -193,11 +204,8 @@ class GestionnaireQuetes:
             if all(o["complete"] for o in quete["objectifs"]):
                 self.terminer_quete(cle_quete, self._personnage)
             return
-        try:
-            from music import jouer_son
-            jouer_son("check")
-        except Exception:
-            pass
+        if not all(o["complete"] for o in quete["objectifs"]):      # quête finie : c'est son propre jingle qui sonne
+            _son("objectif_complete")
         afficher_message("", Fore.WHITE)
         afficher_message(f"[ Objectif complété : {objectif['texte']} ]", Fore.GREEN)
         tous_completes = all(o["complete"] for o in quete["objectifs"])
@@ -210,12 +218,14 @@ class GestionnaireQuetes:
                 for i, o in objectifs_visibles(quete):
                     if etape_objectif(quete, i) == apres and not o.get("complete"):
                         afficher_message(f"[ Nouvel objectif : {o['texte']} ]", Fore.YELLOW)
+                        _son("nouvel_objectif", 0.7, delai=0.55)
 
     def terminer_quete(self, cle, personnage=None, inventaire=None):
         if cle not in self.quetes_actives:
             return
         quete = self.quetes_actives[cle]["quete"]
         self.quetes_actives[cle]["statut"] = "terminée"
+        _son("quete_terminee")
         afficher_message(f"[ Quête terminée : {quete['nom']} ]", Fore.GREEN)
         if personnage:
             xp = quete.get("recompense_xp", 0)
@@ -283,7 +293,14 @@ class GestionnaireQuetes:
         afficher_message("", Fore.WHITE)
         afficher_lent("  Les trois gris-gris, le sceau du Damel, les silences du griot : tout s'assemble.", Fore.WHITE, mode="lecture")
         afficher_lent("  Le nom que Samba Laobé refusait de prononcer te vient enfin aux lèvres.", Fore.WHITE, mode="lecture")
-        afficher_lent("  « Sokhna Diaw. »", Fore.RED, mode="lecture")
+        import ui as _ui, os as _os
+        _rapide = _os.environ.get("HISTOIRE_AUTO") or _ui.FAST
+        if not _rapide:
+            _ui.pause(0.8)
+        _son("carte_coup", 1.0)                      # même impact que les cartes de technique (Dagg…)
+        afficher_lent("        ───  " + "   ".join(" ".join(m) for m in "SOKHNA DIAW".split()) + "  ───", Fore.RED, delai=0.02)
+        if not _rapide:
+            _ui.pause(1.3)
         j = getattr(self, "_journal", None)
         if j:
             j.ajouter_indice("Le nom est connu : Sokhna Diaw, du clan Diaw — les trois gris-gris portent sa marque.",

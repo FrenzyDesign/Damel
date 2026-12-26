@@ -294,8 +294,13 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("d", "Demba Watt", "Je n'ai pas de palais dans le cœur, {soldat}. Je prends celui de Mbacké parce qu'il faut bien que quelqu'un dorme "
                         "sous ce toit, et qu'il se souvienne de qui l'a construit."),
     ("b",),
-    ("n", "Ndéye Fatou, debout à l'écart sous le porche du palais, regarde la scène sans bouger. La lettre du Damel est restée dans sa main, "
-          "intacte, inutile. Quand tu passes devant elle, elle ne te salue pas."),
+    ("n", "Ndéye Fatou traverse la foule, la lettre du Damel à la main. Elle la lève devant le conseil ; sa voix tremble, "
+          "mais elle lit jusqu'au bout la volonté du roi mort, noir sur blanc."),
+    ("d", "Ndéye Fatou", "Mon père m'a reconnue. Le trône me revient, par son écriture et par son sang."),
+    ("d", "Demba Watt", "Ton père écrivait bien, Linguère. Mais l'encre ne garde pas une frontière. Dis-moi : qui, sur cette place, lèvera la lance pour ce papier ?"),
+    ("n", "Personne ne répond. Le conseil baisse les yeux ; les Ceddos se resserrent d'un pas derrière leur chef. "
+          "Une lettre ne pèse rien contre des milliers de lances."),
+    ("n", "Ndéye replie le parchemin lentement, sans le déchirer. Quand tu passes devant elle, elle ne te salue pas."),
     ("d", "Ndéye Fatou", "J'aurais pu lui parler, {nom}. Je le voulais. Elle m'aurait écoutée, à la fin. Tu as tué là où je voulais parler.", "combat"),
     ("d", "Ndéye Fatou", "Tu ne m'as pas demandé mon avis. Personne ne me le demande plus, maintenant.", "combat"),
     ("d", "{nom}", "Elle aurait tué encore, Ndéye. Je n'avais pas le temps de te demander.", "combat"),

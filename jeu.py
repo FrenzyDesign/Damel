@@ -196,6 +196,24 @@ def _recuperer_gris_gris_2(personnage, monde, zone, inventaire, journal, gq):
     if not zone.get("gardien_vaincu"):
         afficher_message("", Fore.WHITE)
         afficher_lent("  Une énergie sombre émane de la statuette. Une silhouette se lève dans l'ombre.", Fore.RED, delai=0.03)
+        pause(0.8)
+        nom_j = personnage.nom
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Un homme sort de l'ombre, une lance de bois noir à la main. Les perles de son collier luisent comme des braises.", Fore.WHITE, delai=0.03, mode="lecture")
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Maodo Ka : « Arrête-toi là, étranger. Ce coffre dort sous ce fromager depuis plus de dix saisons des pluies. "
+                      "Ceux qui l'ont approché ne sont pas revenus le raconter. »", Fore.RED, delai=0.03, mode="lecture")
+        afficher_message("", Fore.WHITE)
+        afficher_lent(f"  {nom_j} : « Je ne viens pas voler. Ce gris-gris est lié à la mort du Damel : je dois savoir à qui il parle. »", Fore.GREEN, delai=0.03, mode="lecture")
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Maodo Ka : « Le Damel… Moi aussi, j'ai vu ce que cette amulette a fait de mon pays. On m'a confié ce coffre avec un serment : "
+                      "ne l'ouvrir que pour celui que les ancêtres ont jugé. Je n'ai jamais osé demander qui les ancêtres jugeraient. »", Fore.RED, delai=0.03, mode="lecture")
+        afficher_message("", Fore.WHITE)
+        afficher_lent(f"  {nom_j} : « Alors juge-moi toi-même. »", Fore.GREEN, delai=0.03, mode="lecture")
+        afficher_message("", Fore.WHITE)
+        afficher_lent("  Maodo Ka : « Les ancêtres ne parlent plus par ma bouche, mais par mon bras. Sors ton arme, étranger : "
+                      "si tu es celui qu'ils attendent, ils te le diront eux-mêmes. »", Fore.RED, delai=0.03, mode="lecture")
+        afficher_message("", Fore.WHITE)
         afficher_lent("  Le gardien du gris-gris te fait face. Veux-tu l'affronter ? (O/N)", Fore.YELLOW, delai=0.03)
         if demander_commande() not in ("o", "oui"):
             afficher_lent("  Tu recules. Le gris-gris attend.", Fore.YELLOW, delai=0.03)
@@ -260,6 +278,24 @@ def _recuperer_gris_gris_3(personnage, monde, zone, inventaire, journal, gq):
 # ══════════════════════════════════════════════════════════════════════════
 #  FORGE (Tëgg Moussa) : Glaive sacré, puis Lame de l'Ancêtre
 # ══════════════════════════════════════════════════════════════════════════
+def _bruit_forge():
+    """Marteau sur l'enclume pendant que le texte attend (muet en test)."""
+    import os as _os
+    if _os.environ.get("HISTOIRE_AUTO") or _os.environ.get("DAMEL_FAST"):
+        return
+    try:
+        import music
+        music.jouer_son("forge", 0.9)          # le marteau résonne pendant que le texte s'écrit
+    except Exception:
+        pass
+
+
+def _fin_forge():
+    import os as _os
+    if not (_os.environ.get("HISTOIRE_AUTO") or _os.environ.get("DAMEL_FAST")):
+        pause(2.8)                              # laisse finir les derniers coups avant la suite
+
+
 def _forger(personnage, monde, inventaire, journal, gq):
     if personnage.zone_actuelle != "quartier_forgerons":
         afficher_message("  Tu dois être au Quartier des Forgerons, auprès de Tëgg Moussa.", Fore.RED)
@@ -268,7 +304,9 @@ def _forger(personnage, monde, inventaire, journal, gq):
     if a("fragment_fer_sacre") and a("eau_fleuve_sacree") and not a("glaive_rab") and not a("lame_ibou"):
         afficher_lent("  Tëgg Moussa examine le fer sacré et l'eau du fleuve avec soin.", Fore.WHITE, 0.03)
         pause(1)
+        _bruit_forge()
         afficher_lent("  Il forge jusqu'à l'aube. Le Glaive sacré luit d'une lueur dorée.", Fore.YELLOW, 0.04)
+        _fin_forge()
         inventaire.retirer("fragment_fer_sacre")
         inventaire.retirer("eau_fleuve_sacree")
         inventaire.ajouter("glaive_rab")
@@ -276,7 +314,9 @@ def _forger(personnage, monde, inventaire, journal, gq):
     elif a("glaive_rab") and a("plumes_rab"):
         afficher_lent("  Tëgg Moussa plonge le Glaive sacré dans les plumes de Rab en fusion.", Fore.WHITE, 0.03)
         pause(1)
+        _bruit_forge()
         afficher_lent("  La lame se couvre de signes des Pangool. La Lame de l'Ancêtre est née.", Fore.YELLOW, 0.04)
+        _fin_forge()
         inventaire.retirer("glaive_rab")
         inventaire.retirer("plumes_rab")
         inventaire.ajouter("lame_ibou")
@@ -421,15 +461,8 @@ def _couper_ambiances_fin(fondu=1800):
 
 def _entree_pour_continuer():
     """Respiration entre deux blocs d'une grande scène : le joueur lit à son rythme."""
-    import ui as _ui, os as _os
-    if _ui.FAST or _ui.VITESSE_TEXTE <= 0 or _os.environ.get("HISTOIRE_AUTO"):
-        return
-    afficher_message("", Fore.WHITE, mode="instant")
-    afficher_message("      ·  ·  ·   [ Entrée pour continuer ]", Fore.GREEN, mode="instant")
-    try:
-        _ui.demander_commande("")
-    except Exception:
-        pass
+    import ui as _ui
+    _ui.entree_pour_continuer()
 
 
 def _chemin_voix(identifiant, femme):
@@ -687,11 +720,20 @@ def _fins_du_personnage(personnage):
 
 
 def _afficher_fins_decouvertes(vues, personnage):
+    import sys as _sys, time as _t, os as _os, ui as _ui
+
+    def _l(txt, couleur):
+        """Une ligne à la fois : affichage, flush, petite pause de lecture (muette en test)."""
+        afficher_message(txt, couleur, mode="instant")
+        _sys.stdout.flush()
+        if not (_ui.FAST or _ui.VITESSE_TEXTE <= 0 or _os.environ.get("HISTOIRE_AUTO")):
+            _t.sleep(0.45 if txt.strip() else 0.25)
+
     rang = _fins_du_personnage(personnage)
     nb = sum(1 for k, _ in rang if k in vues)
     afficher_separateur()
-    afficher_message(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN)
-    afficher_message("", Fore.WHITE, mode="instant")
+    _l(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN)
+    _l("", Fore.WHITE)
     moitie = (len(rang) + 1) // 2
 
     def cellule(kv):
@@ -701,23 +743,23 @@ def _afficher_fins_decouvertes(vues, personnage):
     for i in range(moitie):
         gauche = cellule(rang[i])
         droite = cellule(rang[i + moitie]) if i + moitie < len(rang) else ""
-        afficher_message(f"    {gauche:<38}{droite}", Fore.CYAN, mode="instant")
-    afficher_message("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, mode="instant")
-    afficher_message("", Fore.WHITE, mode="instant")
-    afficher_message("    ✘ = pas encore découverte", Fore.WHITE, mode="instant")
-    afficher_message("", Fore.WHITE, mode="instant")
-    afficher_message("  ✦ À savoir : les fins 1 à 6 sont les mêmes pour tous les joueurs.", Fore.YELLOW, mode="instant")
-    afficher_message("    La fin 7 dépend de ton personnage : un homme et une femme", Fore.YELLOW, mode="instant")
-    afficher_message("    n'ont pas la même. Elle ne se débloque que sous certaines conditions.", Fore.YELLOW, mode="instant")
+        _l(f"    {gauche:<38}{droite}", Fore.CYAN)
+    _l("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN)
+    _l("", Fore.WHITE)
+    _l("    ✘ = pas encore découverte", Fore.WHITE)
+    _l("", Fore.WHITE)
+    _l("  ✦ À savoir : les fins 1 à 6 sont les mêmes pour tous les joueurs.", Fore.YELLOW)
+    _l("    La fin 7 dépend de ton personnage : un homme et une femme", Fore.YELLOW)
+    _l("    n'ont pas la même. Elle ne se débloque que sous certaines conditions.", Fore.YELLOW)
     afficher_separateur()
-    afficher_message("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW, mode="instant")
-    afficher_message("", Fore.WHITE, mode="instant")
-    afficher_message("    recommencer   Une nouvelle aventure. Tes fins découvertes sont conservées.", Fore.GREEN, mode="instant")
-    afficher_message("    charger       Reprendre une partie sauvegardée.", Fore.GREEN, mode="instant")
-    afficher_message("    quitter       Fermer le jeu.", Fore.GREEN, mode="instant")
-    afficher_message("", Fore.WHITE, mode="instant")
-    afficher_message("  Tu peux aussi continuer d'explorer le Cayor.", Fore.WHITE, mode="instant")
-    afficher_message("  ➜ Tape ce que tu veux faire : recommencer, charger ou quitter.", Fore.YELLOW, mode="instant")
+    _l("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW)
+    _l("", Fore.WHITE)
+    _l("    recommencer   Une nouvelle aventure. Tes fins découvertes sont conservées.", Fore.GREEN)
+    _l("    charger       Reprendre une partie sauvegardée.", Fore.GREEN)
+    _l("    quitter       Fermer le jeu.", Fore.GREEN)
+    _l("", Fore.WHITE)
+    _l("  Tu peux aussi continuer d'explorer le Cayor.", Fore.WHITE)
+    _l("  ➜ Tape ce que tu veux faire : recommencer, charger ou quitter.", Fore.YELLOW)
     afficher_separateur()
 
 
@@ -1307,9 +1349,7 @@ def _apres_dialogue(cle_pnj, personnage, gq, gpnj):
     # Rencontre des chefs de faction (quête « Choisir ton camp »)
     _cocher_faction_rencontree(cle_pnj, gq)
 
-    # Interroger Moussa (apprehender_suspect, objectif 1)
-    if cle_pnj == "tegg_moussa" and gq.est_active("apprehender_suspect"):
-        gq.completer_objectif("apprehender_suspect", 1)
+    pass
 
 
 def _afficher_factions(personnage, gq):
@@ -1350,8 +1390,8 @@ def _cocher_faction_rencontree(cle_pnj, gq):
             afficher_message("", Fore.WHITE)
             afficher_lent("  ✦ Tu as rencontré les trois chefs : Demba Watt (Ceddos), Thierno Kounta (Marabouts) "
                           "et Ndéye Fatou (Sans-nom).", Fore.YELLOW, delai=0.03)
-            afficher_lent("  Chacun peut maintenant t'accueillir, quand il te fera confiance. Tu peux aussi les refuser "
-                          "tous et marcher seul. Tout choix, comme tout refus, est IRRÉVERSIBLE.", Fore.YELLOW, delai=0.03)
+            afficher_lent("  Tu peux maintenant retourner voir celui dont tu veux rejoindre le camp, quand il te fera confiance, "
+                          "ou les refuser tous et marcher seul. Tout choix, comme tout refus, est IRRÉVERSIBLE.", Fore.YELLOW, delai=0.03)
             afficher_message("  (Commande FACTIONS : avantages et inconvénients de chaque camp.)", Fore.GREEN)
 
 

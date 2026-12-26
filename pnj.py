@@ -95,11 +95,7 @@ class PNJ:
             if gq and "choisir_faction" in gq.quetes_actives:
                 objs = gq.quetes_actives["choisir_faction"]["quete"]["objectifs"]
                 manquants = [i for i, o in enumerate(objs[:3]) if not o.get("complete")]
-                if not manquants:
-                    return True
-                # le dernier chef rencontré l'est dès que la discussion est ouverte (pas à la sortie)
-                rang = {"demba_watt": 0, "thierno_kounta": 1, "ndeye_fatou": 2}.get(self.cle)
-                return manquants == [rang]
+                return not manquants      # l'offre n'apparaît qu'après avoir rencontré les trois chefs
             return False
         if cond.startswith("classe_non:"):
             return personnage.classe != cond.split(":", 1)[1]
@@ -305,14 +301,7 @@ class PNJ:
         mots = self.nom.split()
         court = " ".join(mots[1:]) if len(mots) > 1 and mots[0] in titres else self.nom
         afficher_lent(f"  {court} n'a rien de plus à te dire pour l'instant.", Fore.WHITE)
-        if _ui.FAST or _ui.VITESSE_TEXTE <= 0 or _os.environ.get("HISTOIRE_AUTO"):
-            return
-        afficher_message("", Fore.WHITE, mode="instant")
-        afficher_message("      ·  ·  ·   [ Entrée pour continuer ]", Fore.GREEN, mode="instant")
-        try:
-            _ui.demander_commande("")
-        except Exception:
-            pass
+        _ui.entree_pour_continuer()
 
     def _reaction(self, option):
         """Réplique du PNJ qui répond à ce que tu viens de dire, avant que la relation ne change."""
@@ -651,6 +640,8 @@ class PNJ:
             if resultat == "quitter":
                 afficher_message("", Fore.WHITE)
                 afficher_lent(f"  {self.nom} tourne le regard.", Fore.WHITE, delai=0.03)
+                import ui as _ui
+                _ui.entree_pour_continuer()
                 break
             afficher_message("", Fore.WHITE)          # une ligne d'air avant le menu suivant
 

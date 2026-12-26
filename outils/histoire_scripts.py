@@ -127,23 +127,32 @@ def acte1_faction(faction):
     for k in autres + [chef]:
         fac, commande, zone, titre, idx, desc, rejoindre = CHEFS[k]
         dernier = k == chef
-        voulus = ((["?ngor"] if k == "demba" else []) + [("relation", "Confiant"), rejoindre]) if dernier else (
-            [("relation", "Confiant"), "je vais le trouver"] if k == "ndeye" else [])
+        voulus = (["?ngor"] if k == "demba" and dernier else []) + ([("relation", "Confiant")] if dernier or k == "ndeye" else [])
+        if k == "ndeye":
+            voulus.append("je vais le trouver")
         objectifs = [("Rencontrer " + titre.split(",")[0], f"objectif_complete:choisir_faction:{idx}")]
-        if k == "ndeye" and not dernier:
+        if k == "ndeye":
             objectifs.append(("Quête « Trouver le document scellé » ouverte", "quete_active:trouver_document"))
-        if dernier:
-            objectifs.append((f"Rejoindre {NOMS_FACTION[faction]}", f"faction:{faction}"))
         scenes.append(S(A1, titre,
             "Quête « Choisir ton camp » : trois chefs se disputent le trône ; il faut les rencontrer tous avant de choisir. "
-            + ("Dernier chef : " if dernier else "Rencontre de ") + desc + ".",
-            "Tu rejoins le lieu où " + ("elle" if k == "ndeye" else "il") + " t'attend" + (" ; il te propose de marcher avec lui." if dernier else "."),
-            ([aller(zone), cmd(commande, voulus, ["o"] if dernier else [])] if not (dernier and faction == "sans_nom") else
-             # Sans-nom (héros) : Ndéye exige une preuve : 10 or pour Rokhaya, puis lui dire que c'est fait
-             [aller(zone), cmd(commande, voulus), _donner_or(20), aller("palais_royal"), cmd("parler rokhaya", ["10 pieces"]),
-              cmd(commande, ["rokhaya a ete aidee"]), cmd(commande, ["rejoindre votre cause"], ["o"])]),
-            objectifs,
-            bilan="Les quêtes de l'Acte 1 sont terminées : le jeu passe à l'Acte 2." if dernier else None))
+            + ("Dernier chef : " if k == autres[-1] and False else "Rencontre de ") + desc + ". Les offres de rejoindre un camp n'apparaissent pas encore dans la discussion.",
+            "Tu rejoins le lieu où " + ("elle" if k == "ndeye" else "il") + " t'attend.",
+            [aller(zone), cmd(commande, voulus)],
+            objectifs))
+    fac, commande, zone, titre, idx, desc, rejoindre = CHEFS[chef]
+    if faction == "sans_nom":
+        # Sans-nom (héros) : Ndéye exige une preuve : 10 or pour Rokhaya, puis lui dire que c'est fait
+        actions = [_donner_or(20), aller("palais_royal"), cmd("parler rokhaya", ["10 pieces"]),
+                   cmd(commande, ["rokhaya a ete aidee"]), cmd(commande, ["rejoindre votre cause"], ["o"])]
+    else:
+        actions = [aller(zone), cmd(commande, [rejoindre], ["o"])]
+    scenes.append(S(A1, "Choisir son camp : " + NOMS_FACTION[faction],
+        "Les trois chefs ont été rencontrés : le message du jeu t'invite à retourner voir celui dont tu veux rejoindre le camp. "
+        "C'est maintenant seulement que l'offre apparaît dans sa discussion.",
+        "Tu retournes voir " + titre.split(",")[0] + " pour t'engager.",
+        actions,
+        [(f"Rejoindre {NOMS_FACTION[faction]}", f"faction:{faction}")],
+        bilan="Les quêtes de l'Acte 1 sont terminées : le jeu passe à l'Acte 2."))
     return scenes
 
 
@@ -168,7 +177,7 @@ def acte2(lame=True, document=True):
         S(A2, "Le pêcheur du fleuve",
           "Le troisième gris-gris repose au fond du fleuve : seul Alioune, le pêcheur, sait où chercher.",
           "Tu quittes la ville par la route de Thiès, traverses la forêt et les Hautes Terres jusqu'aux bords du fleuve.",
-          [aller("bords_fleuve"), cmd("parler alioune", ["etrange dans ce fleuve", "qui est ce rab"])],
+          [aller("bords_fleuve"), cmd("parler alioune", ["meurtre du damel", "etrange dans ce fleuve", "qui est ce rab"])],
           [("Apprendre où brille le gris-gris", "indice:brille au fond")]),
         S(A2, "La condition d'Ibrahima",
           "La quête d'Ibou renvoie à Ibrahima : il lèvera l'ordre de détention si tu arrêtes d'abord un agitateur "
@@ -182,9 +191,9 @@ def acte2(lame=True, document=True):
           [aller("quartier_forgerons"),
            ("etat", lambda p, ctx: ctx[3].completer_objectif("apprehender_suspect", 0)),
            _niveau(30),
-           cmd("parler moussa", [("relation", "Neutre")]),
+           cmd("parler moussa", ["forge quelque chose", "ou je peux le trouver"]),
            cmd("parler birane", ["rumeurs sur le palais"])],
-          [("Confondre Birane", "objectif_complete:apprehender_suspect:2")]),
+          [("Retrouver l'homme à la lame courte", "objectif_complete:apprehender_suspect:2")]),
         S(A2, "Ibrahima lève l'ordre",
           "L'agitateur est arrêté : Ibrahima a promis de libérer Ibou à ton retour. Une fois libre, Ibou parle enfin : "
           "la femme est liée aux Rab, et les armes ordinaires ne les blessent pas ; la quête du Glaive sacré s'ouvre.",
@@ -316,7 +325,7 @@ def remise_lettre():
 
 
 def fin_sans_nom():
-    return (acte1_commun() + acte1_suite() + acte1_faction("sans_nom") + acte2(lame=False) + remise_lettre()
+    return (acte1_commun() + acte1_suite() + acte1_faction("sans_nom") + acte2(lame=False, document=False) + remise_lettre()
             + acte3_sanctuaire("parler ndeye", "palais_royal", [("relation", "Allié"), "marchons"],
                                "acte3_reconciliation", ["1", "n", "n"], "Le sanctuaire : la négociation", "sans_nom"))
 

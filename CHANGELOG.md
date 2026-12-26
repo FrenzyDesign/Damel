@@ -32,6 +32,16 @@
 - **Exe** : le dossier `voix/` est embarqué dans `DAMEL.spec`.
 
 
+## Lot « Camps différés, bruitages de quêtes, Fin 1 »
+- Choix de camp : les offres « Rejoindre / Refuser » n'apparaissent dans les discussions qu'APRÈS la rencontre des trois chefs (le message du jeu invite alors à retourner voir le chef choisi).
+- Bruitages (synthèse maison, `outils/sons/generer_sons_quetes.py`) : nouvel objectif, objectif complété, nouvelle quête, quête terminée, forge (Glaive et Lame).
+- Format de pause unifié « · · · [ Entrée pour continuer ] · · · », aussi après « Ma gui dem ».
+- Samba : option Teranga reformulée. Alioune : Damel → fleuve → Rab → rumeurs. Moussa donne la piste vers Birane (objectifs « lame courte » plus de spoiler).
+- Gardien du gris-gris de Thiès : échange de dialogues avant le combat. Révélation du nom de Sokhna : carte-titre + impact.
+- Fin 1 : épilogue allongé (≈ 40 lignes) ; Ndéye tente de faire valoir la lettre mais personne ne lève la lance pour elle (cohérent avec la Fin 6, où le Damel n'a ni armée ni lettre).
+- Écran des fins découvertes affiché ligne par ligne (flush + pauses).
+- Voix Fin 1 : `repliques.csv` régénéré, notebook Colab `generer_voix_fin1_colab.ipynb`.
+
 ## Lot « Cohérence des dialogues et des annonces de quêtes »
 - Samba : texte Neutre neutre ; chaque option de confiance a sa propre réaction (écoute, femme sans nom, Teranga, Griot, Sokhna).
 - Ibrahima : l'arrestation de Birane est annoncée DANS la discussion (option « C'est fait… »), plus après « Ma gui dem ».

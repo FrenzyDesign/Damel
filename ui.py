@@ -368,3 +368,15 @@ def afficher_aide():
     afficher_message("                 VITESSE              — vitesse du texte : lecture / normale / rapide / instantanée", Fore.GREEN)
     afficher_message("                 (taper une touche pendant l'affichage d'un texte l'affiche tout de suite)", Fore.GREEN)
     afficher_separateur()
+
+
+def entree_pour_continuer():
+    """Pause de lecture : ·  ·  ·   [ Entrée pour continuer ]   ·  ·  ·  (muette en test automatique ou texte instantané)."""
+    if FAST or VITESSE_TEXTE <= 0 or os.environ.get("HISTOIRE_AUTO"):
+        return
+    afficher_message("", Fore.WHITE, mode="instant")
+    afficher_message("      ·  ·  ·   [ Entrée pour continuer ]   ·  ·  ·", Fore.GREEN, mode="instant")
+    try:
+        demander_commande("")
+    except Exception:
+        pass
