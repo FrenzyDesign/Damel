@@ -323,8 +323,15 @@ def prechauffer(cles_sons=(), musiques=()):
 def musique_de_zone(cle_zone):
     """Joue (et mémorise) la musique de la zone donnée."""
     global _musique_zone
+    global _zone_cle
+    _zone_cle = cle_zone
     _musique_zone = MUSIQUE_PAR_ZONE.get(cle_zone, "ville")
     jouer_musique(_musique_zone)
+
+_zone_cle = None
+
+def musique_zone_actuelle():
+    return _zone_cle
 
 def reprendre_musique_zone():
     """À appeler en sortie de combat : remet la musique du lieu."""

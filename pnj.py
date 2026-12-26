@@ -470,6 +470,12 @@ class PNJ:
             h = temps.horaires().get(self.cle, (7, 19))
             afficher_message(f"  {self.nom} a fermé pour la nuit. (Ouvert de {h[0]}h à {h[1]}h.)", Fore.YELLOW)
             return
+        try:                                    # la musique du lieu où se trouve ce personnage
+            from music import musique_de_zone, musique_zone_actuelle
+            if self.zone and musique_zone_actuelle() != self.zone:
+                musique_de_zone(self.zone)
+        except Exception:
+            pass
         try:
             from music import jouer_son_alea
             if self.voix:
@@ -791,7 +797,7 @@ def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
     afficher_lent(f"  {pnj_samba.nom} : \"Merci. Assieds-toi.\"", Fore.WHITE, 0.03)
     pause(3)
     try:
-        jouer_musique("histoire")
+        reprendre_musique_zone()
     except Exception:
         pass
     afficher_lent("  Samba Laobé ferme les yeux. Le brouhaha du marché semble s'éloigner.", Fore.WHITE, 0.03)
@@ -930,7 +936,7 @@ def _samba_lore_2(personnage, journal, gq, pnj_samba):
         Fore.WHITE, 0.04
     )
     try:
-        jouer_musique("histoire")
+        reprendre_musique_zone()
     except Exception:
         pass
     pause(1.2)
@@ -1026,7 +1032,7 @@ def _samba_lore_3(personnage, journal, gq, pnj_samba):
         Fore.WHITE, 0.04
     )
     try:
-        jouer_musique("histoire")
+        reprendre_musique_zone()
     except Exception:
         pass
     pause(1.0)

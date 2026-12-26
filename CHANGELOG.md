@@ -7,3 +7,4 @@
 ## Corrections du bilan (26/12/2026)
 - « Mangi dem » → « Ma gui dem » ; PNJ renommés pour lever les doublons : Baye Ibou → Baye Mor, Talibé Moussa → Talibé Ousmane, Guérisseuse Ndèye → Guérisseuse Coumba.
 - Message d'inventaire sans accord de genre ni doublon avec « Vous ramassez » ; option Teranga clarifiée ; Mame Diarra : phrase achevée ; quête « Un prisonnier affamé » classée principale ; descriptions de quêtes corrigées (Marchande Mame Diarra) ; « Tenir la clé » → « Obtenir ».
+- Musique : en parlant à un personnage, on entend la musique du lieu où il se trouve ; le thème « histoire » de Samba est remplacé par la musique de son lieu.
