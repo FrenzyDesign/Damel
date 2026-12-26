@@ -273,23 +273,72 @@ SCENES["ecouter"] = [                # Pacte
 # ══════════════════════════════════════════════════════════════════════════════════════════════════
 EPILOGUES = {}
 
-EPILOGUES["ceddos"] = [
+EPILOGUES["ceddos"] = [               # environ 40 lignes
+    ("a", "foule_tambours", 0.25),
+    ("n", "Le corps de Sokhna Diaw est porté hors de la grotte avant l'aube, sous un linceul de coton écru. Personne ne veut le toucher "
+          "à mains nues, et personne ne veut le laisser seul. Les Ceddos le déposent sur un lit de branches, au pied d'un baobab, "
+          "et reculent en silence."),
+    ("n", "On n'élève pas de tombe. Demba Watt fait seulement tourner sa lance au-dessus de la dépouille, une fois, "
+          "comme on referme une porte qu'on ne rouvrira pas."),
+    ("d", "Demba Watt", "Qu'elle repose. Ce qu'elle a fait, elle l'a payé. Ce qu'on lui a fait, personne ne le paiera jamais."),
+    ("x",),
     ("n", "Trois jours plus tard, les Ceddos se rassemblent sur la place de Mbacké. Ils sont des milliers. Ils ont laissé leurs lances au sol, "
           "pour que chacun voie que personne ne vient en ennemi. Demba Watt se tient au centre, les mains vides."),
+    ("s", "foule_chant", 0.5),
+    ("n", "Les anciens des villages défilent un à un, posent la main sur la terre, puis sur sa poitrine. "
+          "C'est ainsi que les Ceddos reconnaissent un chef : ils ne le couronnent pas, ils lui prêtent leur poids."),
     ("n", "Tu t'agenouilles devant eux, et tu jures le serment ceddo : Ngor, jusqu'à la mort. Puis tu déposes la Lame de l'Ancêtre aux pieds de Demba Watt."),
     ("d", "Demba Watt", "Tu as juré de servir, pas de régner. C'est pour cela que je peux te confier ma vie."),
+    ("s", "foule_acclame", 0.7),
     ("n", "Il lève le poing. Les Ceddos l'acclament : ce n'est pas une lignée qu'ils couronnent, c'est l'épée. Demba Watt est Damel."),
+    ("d", "Demba Watt", "Je n'ai pas de palais dans le cœur, {soldat}. Je prends celui de Mbacké parce qu'il faut bien que quelqu'un dorme "
+                        "sous ce toit, et qu'il se souvienne de qui l'a construit."),
+    ("b",),
     ("n", "Ndéye Fatou, debout à l'écart sous le porche du palais, regarde la scène sans bouger. La lettre du Damel est restée dans sa main, "
           "intacte, inutile. Quand tu passes devant elle, elle ne te salue pas."),
     ("d", "Ndéye Fatou", "J'aurais pu lui parler, {nom}. Je le voulais. Elle m'aurait écoutée, à la fin. Tu as tué là où je voulais parler.", "combat"),
     ("d", "Ndéye Fatou", "Tu ne m'as pas demandé mon avis. Personne ne me le demande plus, maintenant.", "combat"),
-    ("n", "Elle est écartée du palais avant la fin de la semaine. Les Marabouts, accusés d'avoir pactisé avec les Rab, sont chassés de Mbacké. "
+    ("d", "{nom}", "Elle aurait tué encore, Ndéye. Je n'avais pas le temps de te demander.", "combat"),
+    ("d", "Ndéye Fatou", "Il y a toujours le temps de demander. C'est pour cela qu'on a des bouches.", "combat"),
+    ("n", "Elle est écartée du palais avant la fin de la semaine. On lui laisse une maison au bord du marché, un garde à la porte, "
+          "et le droit de ne plus jamais être appelée Linguère."),
+    ("n", "Les Marabouts, accusés d'avoir pactisé avec les Rab, sont chassés de Mbacké. "
           "Les mosquées se vident, les marchés se remplissent d'hommes en armes."),
     ("d", "Thierno Kounta", "Tu as choisi la lance, {nom}. Sache que la lance se retourne toujours contre celui qui la tend. Nous attendrons.", "combat"),
-    ("n", "On te nomme capitaine du Damel. Les griots chantent ton nom ; les enfants rejouent la bataille de la grotte avec des bâtons. "
-          "Chaque soir, on t'invite à la table des chefs, et chaque soir tu cherches, parmi les convives, un visage qui n'y est pas."),
+    ("n", "Il quitte la ville à pied, un sac de cuir sur l'épaule, suivi de ses disciples. Il ne se retourne pas. "
+          "Les vieilles femmes, au bord de la route, se couvrent la tête sur son passage."),
+    ("b",),
+    ("s", "etoffe", 0.6),
+    ("n", "On te nomme capitaine du Damel. On te remet un boubou rouge sombre, la couleur des Ceddos, et une lance à la hampe gravée de ton nom. "
+          "Les griots chantent ton nom ; les enfants rejouent la bataille de la grotte avec des bâtons."),
+    ("n", "Chaque soir, on t'invite à la table des chefs, et chaque soir tu cherches, parmi les convives, un visage qui n'y est pas."),
     ("d", "Demba Watt", "Le Cayor est fort. Il est craint. C'est le prix de la paix, {soldat} : on ne la fabrique pas avec des mots."),
+    ("d", "{nom}", "Et si la paix qu'on fabrique ainsi ne dure que ce que dure la peur ?"),
+    ("d", "Demba Watt", "Alors nous aurons la peur pour sentinelle. J'ai vu pire sentinelle."),
+    ("n", "Ibou, libéré, passe un jour par Mbacké. Il ne dit rien, ne te salue pas ; il regarde la lance à ta ceinture, hoche la tête, et repart vers le sud.", "ibou"),
+    ("b",),
+    ("s", "sabots", 0.5),
+    ("n", "Aux frontières, les cavaliers ceddos remplacent les gardes du Damel. On ne les voit presque jamais sourire, "
+          "mais les caravanes passent sans être pillées, et les marchands, par prudence, ont appris à les saluer."),
+    ("n", "Les premiers mois, les tambours résonnent chaque nuit. Les griots racontent la mort du Damel, la ruse de Sokhna, "
+          "la grotte, la Lame. Chaque griot ajoute un détail, et bientôt personne ne sait plus quelle version est la vraie."),
+    ("n", "Dans les villages marabouts, on prie à voix basse. Les écoles coraniques ferment une à une. Les enfants apprennent à manier la lance "
+          "avant d'apprendre à lire, et les mères n'osent pas s'en plaindre."),
+    ("s", "kora", 0.5),
+    ("n", "Sur la place, un vieux griot accorde sa kora à voix basse. Il chante un air que tu ne connais pas, "
+          "et quand tu t'approches, il s'arrête, sourit sans te regarder, et change de chanson."),
+    ("n", "Tu marches seul{e} sur les remparts. De là, tu vois au loin les feux des villages marabouts, qui ne s'éteignent plus. "
+          "Un garde suit ton regard."),
+    ("d", "Garde", "Ils attendent. Ils attendent toujours."),
+    ("d", "{nom}", "Qu'ils attendent. Le jour viendra où il faudra leur répondre."),
+    ("b",),
+    ("n", "Les années passent. Demba Watt gouverne comme il se bat : de face, sans détour, sans pardonner. "
+          "Les révoltes sont brisées avant d'éclore ; les complots, étouffés avant d'être murmurés."),
+    ("n", "Tu deviens un nom que l'on prononce avec respect, et parfois avec crainte. On dit que tu as tué la femme qui avait tué le roi. "
+          "On ne dit pas ce qu'elle avait perdu avant."),
+    ("s", "foule_tambours", 0.25),
     ("n", "Dans les mosquées, on murmure déjà la guerre qui viendra. Dans la nuit, quelque part, un tambour de griot cesse de jouer."),
+    ("p", "Tu as choisi la lance. Le Cayor est debout, mais il ne sait plus se tenir autrement qu'armé."),
 ]
 
 EPILOGUES["marabouts"] = [           # environ 40 lignes
