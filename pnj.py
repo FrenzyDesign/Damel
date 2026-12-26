@@ -85,6 +85,8 @@ class PNJ:
             ordre = ["Inconnu", "Méfiant", "Neutre", "Confiant", "Allié"]
             mini = cond.split(":", 1)[1]
             return ordre.index(self.relation) >= ordre.index(mini) if self.relation in ordre else False
+        if cond == "deja_parle":
+            return getattr(self, "_nb_discussions", 0) > 0
         if cond == "sans_flag:tissu_achete":
             return not getattr(personnage, "_tissu_samba_achete", False)
         if cond == "trois_chefs_rencontres":
@@ -295,15 +297,24 @@ class PNJ:
             Fore.RED, delai=0.03
         )
 
+    def _reaction(self, option):
+        """Réplique du PNJ qui répond à ce que tu viens de dire, avant que la relation ne change."""
+        r = option.get("reaction")
+        if r:
+            afficher_lent(f"  {self.nom} : \"{r}\"", Fore.WHITE, 0.03)
+            afficher_message("", Fore.WHITE)
+
     def appliquer_effet(self, option, personnage, inventaire, journal, gq, monde=None):
         effet = option["effet"]
         depuis_quete = option in self._options_quete(personnage, gq, monde, inventaire)
 
         match effet:
             case "relation+":
+                self._reaction(option)
                 self.ameliorer_relation()
 
             case "relation++":
+                self._reaction(option)
                 # Double progression, mais JAMAIS au-delà de « Confiant » : l'alliance
                 # (Allié) se gagne par des étapes d'histoire, et le niveau Confiant
                 # porte les choix de faction.
@@ -422,6 +433,9 @@ class PNJ:
 
             case "donner_repas":
                 _donner_repas_ibou(personnage, inventaire, gq, self)
+
+            case "annoncer_arrestation":
+                _annoncer_arrestation(personnage, journal, gq, self)
 
             case "ibrahima_ibou_sequence":
                 _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, self)
@@ -559,8 +573,8 @@ class PNJ:
                 relation_affichee = self.relation
 
             options = self.obtenir_options(personnage, gq, monde, inventaire)
-            if not options:
-                afficher_lent(f"  {self.nom} n'a plus rien à dire.", Fore.WHITE)
+            if not options or all(o.get("effet") == "quitter" for o in options):
+                afficher_lent(f"  {self.nom} n'a rien de plus à te dire pour l'instant.", Fore.WHITE)
                 break
 
             for i, o in enumerate(options, 1):
@@ -612,6 +626,7 @@ class PNJ:
                 break
             afficher_message("", Fore.WHITE)          # une ligne d'air avant le menu suivant
 
+        self._nb_discussions = getattr(self, "_nb_discussions", 0) + 1
         afficher_separateur()
 
 
@@ -685,10 +700,14 @@ def _donner_repas_mariama(personnage, inventaire, gq):
             Fore.WHITE, 0.03
         )
         return
-    afficher_lent(
-        "  Mariama : \"Ah, tu es revenu ! Voilà le repas chaud pour le prisonnier.\"",
-        Fore.WHITE, 0.03
-    )
+    afficher_lent("  Mariama : \"Donne-moi ça. Assieds-toi, ce sera prêt dans un instant.\"", Fore.WHITE, 0.03)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Elle disparaît derrière le comptoir. Le riz mijote, le poisson séché grésille, une odeur "
+                  "d'oignon et de piment envahit la salle.", Fore.YELLOW, 0.03)
+    pause(1.5)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Mariama : \"Voilà le repas chaud pour le prisonnier. Il est brûlant : dis-lui de manger avant "
+                  "qu'il refroidisse.\"", Fore.WHITE, 0.03)
     inventaire.ajouter("repas_ibou")
     if gq and gq.est_active("nourrir_ibou"):
         gq.completer_objectif("nourrir_ibou", 2)
@@ -726,8 +745,6 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
         f"Pourquoi prendrais-je ce risque ? Donne-moi une raison.\"",
         Fore.WHITE, 0.03
     )
-    if gq and gq.est_active("liberer_ibou"):
-        gq.completer_objectif("liberer_ibou", 0)
     pause(0.8)
 
     afficher_message("", Fore.WHITE)
@@ -806,6 +823,19 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
     )
     if gq:
         gq.activer_quete("apprehender_suspect")
+        if gq.est_active("liberer_ibou"):
+            gq.completer_objectif("liberer_ibou", 0)
+
+def _annoncer_arrestation(personnage, journal, gq, pnj):
+    """Tu annonces à Ibrahima que le suspect est arrêté : il lève l'ordre de détention d'Ibou."""
+    afficher_lent(f"  {pnj.nom} : \"Birane est arrêté ? Bien. Un agitateur de moins. Tu as tenu parole : "
+                  f"je lève l'ordre de détention d'Ibou. Il est libre.\"", Fore.WHITE, 0.03)
+    if journal:
+        journal.ajouter_indice("Ibrahima a levé l'ordre de détention d'Ibou — Ibou est libre", "palais_royal")
+    if gq:
+        gq.completer_objectif("apprehender_suspect", 3)
+        if gq.est_active("liberer_ibou"):
+            gq.completer_objectif("liberer_ibou", 1)
 
 def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
     if gq and not gq.est_active("lore_cayor_1") and not gq.est_terminee("lore_cayor_1"):
@@ -1136,12 +1166,13 @@ def _samba_lore_3(personnage, journal, gq, pnj_samba):
 
 def _birane_combat(personnage, inventaire, journal, gq, pnj_birane):
     afficher_lent(
-        f"  {personnage.nom} : \"Je sais qui tu es, Birane. Tes rumeurs s'arrêtent ici.\"",
+        f"  {personnage.nom} : \"Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, "
+        f"et toi, tu es le seul à ne rien en savoir.\"",
         Fore.GREEN, delai=0.03
     )
     pause(0.5)
     afficher_lent(
-        "  Birane se redresse. Son regard change. \"Tu n'aurais pas dû creuser.\"",
+        "  Birane cesse de s'agiter. Son regard change. \"Tu poses trop de questions, toi.\"",
         Fore.RED, delai=0.03
     )
     pause(0.3)
@@ -1172,11 +1203,6 @@ def _birane_combat(personnage, inventaire, journal, gq, pnj_birane):
             if gq.est_active("apprehender_suspect"):
                 gq.completer_objectif("apprehender_suspect", 1)
                 gq.completer_objectif("apprehender_suspect", 2)
-            if gq.est_active("liberer_ibou"):
-                data_li = gq.quetes_actives.get("liberer_ibou", {})
-                obj_li = data_li.get("quete", {}).get("objectifs", [])
-                if len(obj_li) > 1 and not obj_li[1].get("complete"):
-                    gq.completer_objectif("liberer_ibou", 1)
 
 def _cocher_ibou_enquete(gq):
     if gq and gq.est_active("enquete_meurtre"):

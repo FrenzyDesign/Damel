@@ -69,8 +69,14 @@ class GestionnaireQuetes:
                 jouer_son("check")
             except Exception:
                 pass
-            self.annoncer_quete(cle)
-            # Rattrapage : ce que le joueur a déjà fait compte tout de suite
+            # Rattrapage : ce que le joueur a déjà fait est coché AVANT l'annonce (sans bruit)
+            self._muet = cle
+            try:
+                self.synchroniser()
+            finally:
+                self._muet = None
+            if self.quetes_actives.get(cle, {}).get("statut") == "active":
+                self.annoncer_quete(cle)
             self.synchroniser()
 
     def annoncer_quete(self, cle):
@@ -78,9 +84,12 @@ class GestionnaireQuetes:
         quete = self.quetes_actives[cle]["quete"]
         principale = cle in PRINCIPALES
         marque = "★ PRINCIPALE" if principale else "✦ SECONDAIRE"
+        afficher_message("", Fore.WHITE)
         afficher_message(f"[ Nouvelle quête : {quete['nom']} ]  {marque}", Fore.YELLOW)
         for i, o in objectifs_visibles(quete):
-            if not o.get("complete"):
+            if o.get("complete"):
+                afficher_message(f"    ✔ {o['texte']}", Fore.GREEN, mode="info")
+            else:
                 afficher_message(f"    ○ {o['texte']}", Fore.WHITE, mode="info")
 
     # ── Synchronisation état du monde → objectifs ──────────────────────────
@@ -175,6 +184,11 @@ class GestionnaireQuetes:
             return
         cachee = etape_objectif(quete, index_objectif) > etape_courante(quete)
         objectif["complete"] = True
+        if getattr(self, "_muet", None) == cle_quete:   # rattrapage avant l'annonce : on coche sans rien dire
+            if all(o["complete"] for o in quete["objectifs"]):
+                self._muet = None
+                self.terminer_quete(cle_quete, self._personnage)
+            return
         if cachee:                    # étape pas encore découverte : on la cochera sans l'annoncer
             if all(o["complete"] for o in quete["objectifs"]):
                 self.terminer_quete(cle_quete, self._personnage)
@@ -184,6 +198,7 @@ class GestionnaireQuetes:
             jouer_son("check")
         except Exception:
             pass
+        afficher_message("", Fore.WHITE)
         afficher_message(f"[ Objectif complété : {objectif['texte']} ]", Fore.GREEN)
         tous_completes = all(o["complete"] for o in quete["objectifs"])
         if tous_completes:
@@ -265,8 +280,6 @@ class GestionnaireQuetes:
         if utils.NOM_SOKHNA_CONNU:
             return
         utils.definir_nom_sokhna_connu(True)
-        if self.est_active("remonter_a_sokhna"):
-            self.completer_objectif("remonter_a_sokhna", 0)
         afficher_message("", Fore.WHITE)
         afficher_lent("  Les trois gris-gris, le sceau du Damel, les silences du griot : tout s'assemble.", Fore.WHITE, mode="lecture")
         afficher_lent("  Le nom que Samba Laobé refusait de prononcer te vient enfin aux lèvres.", Fore.WHITE, mode="lecture")
@@ -275,6 +288,8 @@ class GestionnaireQuetes:
         if j:
             j.ajouter_indice("Le nom est connu : Sokhna Diaw, du clan Diaw — les trois gris-gris portent sa marque.",
                              "Cayor")
+        if self.est_active("remonter_a_sokhna"):
+            self.completer_objectif("remonter_a_sokhna", 0)
 
     def _afficher_debut_acte(self, acte):
         from ui import afficher_separateur

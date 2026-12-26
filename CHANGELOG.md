@@ -32,6 +32,17 @@
 - **Exe** : le dossier `voix/` est embarqué dans `DAMEL.spec`.
 
 
+## Lot « Cohérence des dialogues et des annonces de quêtes »
+- Samba : texte Neutre neutre ; chaque option de confiance a sa propre réaction (écoute, femme sans nom, Teranga, Griot, Sokhna).
+- Ibrahima : l'arrestation de Birane est annoncée DANS la discussion (option « C'est fait… »), plus après « Ma gui dem ».
+- Birane : approche plus subtile ; objectif « Confondre le suspect » (plus de spoiler).
+- Quêtes : objectifs déjà remplis affichés ✔ à l'annonce, ligne vide avant les messages d'objectif, nom de Sokhna révélé avant l'objectif.
+- Mariama : étape de préparation du repas ; accueil différent après la première visite.
+- Discussions réduites à « Ma gui dem » : fin directe (« n'a rien de plus à te dire »).
+- Acte 3 : répliques de Demba, Thierno, Ndéye et Samba à l'option « Marchons ».
+- Voix : le cri de Feyu de Demba réutilise la voix du cri de Feyu ; titre « L'APPEL DE L'OMBRE » branché sur une voix (CB_C_appel_ombre, audio à générer) ; Bokk : 1 s entre les deux coups.
+- Banc : scènes redondantes retirées, scripts alignés sur le jeu.
+
 ## Corrections du bilan (26/12/2026)
 - « Mangi dem » → « Ma gui dem » ; PNJ renommés pour lever les doublons : Baye Ibou → Baye Mor, Talibé Moussa → Talibé Ousmane, Guérisseuse Ndèye → Guérisseuse Coumba.
 - Message d'inventaire sans accord de genre ni doublon avec « Vous ramassez » ; option Teranga clarifiée ; Mame Diarra : phrase achevée ; quête « Un prisonnier affamé » classée principale ; descriptions de quêtes corrigées (Marchande Mame Diarra) ; « Tenir la clé » → « Obtenir ».

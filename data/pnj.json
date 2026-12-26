@@ -91,6 +91,10 @@
         ],
         "textes_alt": [
           {
+            "condition": "objectif_complete:apprehender_suspect:2&objectif_incomplet:apprehender_suspect:3",
+            "texte": "\"Alors ? Les gardes m'ont dit qu'il y a eu du bruit au Quartier des Forgerons. Tu as du nouveau ?\""
+          },
+          {
             "condition": "possede:cle_fer",
             "texte": "\"Tu as ma clé. Que puis-je faire de plus pour toi ?\""
           }
@@ -109,6 +113,11 @@
             "texte": "\"Je veux que tu libères Ibou.\"",
             "effet": "ibrahima_ibou_sequence",
             "condition": "quete_active:liberer_ibou"
+          },
+          {
+            "texte": "\"C'est fait : l'agitateur du Quartier des Forgerons est arrêté.\"",
+            "effet": "annoncer_arrestation",
+            "condition": "objectif_complete:apprehender_suspect:2&objectif_incomplet:apprehender_suspect:3"
           }
         ]
       }
@@ -291,7 +300,8 @@
             "effet": "quete",
             "quete": "acte3_reconciliation",
             "note": null,
-            "condition": "acte:3"
+            "condition": "acte:3",
+            "info": "Alors allons-y. Je veux la regarder en face, avec la lettre de mon père dans les mains. Conduis-moi aux falaises de Dakar : je marcherai derrière toi."
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -330,19 +340,22 @@
           {
             "texte": "(Rester près de lui et l'écouter sans rien demander.)",
             "effet": "relation+",
-            "note": null
+            "note": null,
+            "reaction": "Tu sais te taire et écouter. C'est rare, chez un soldat."
           },
           {
             "texte": "\"On parle d'une femme que personne ne nomme. Tu sais quelque chose ?\"",
             "effet": "relation+",
             "note": null,
-            "condition": "sans_indice:sokhna"
+            "condition": "sans_indice:sokhna",
+            "reaction": "Chut… pas si fort, sur cette place. Les gens qui prononcent ce genre de choses ne dorment pas longtemps. Mais tu as eu le front de le demander. Approche."
           },
           {
             "texte": "\"Je cherche des informations sur Sokhna Diaw.\"",
             "effet": "relation+",
             "note": null,
-            "condition": "indice:sokhna"
+            "condition": "indice:sokhna",
+            "reaction": "Tu sais déjà ce nom… Alors tu es plus loin que je ne le croyais. Approche."
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -354,18 +367,20 @@
             "texte": "Tagg — Chanter ses louanges pour l'émouvoir.",
             "effet": "relation++",
             "note": "Samba Laobé ému — lien établi",
-            "exclusif_permanent": true
+            "exclusif_permanent": true,
+            "reaction": "Tu chantes juste, frère de la parole. Mes anciens t'auraient écouté."
           },
           "Wolof": {
             "texte": "Teranga — Accueillir Samba avec chaleur.",
             "effet": "relation+",
             "note": null,
-            "exclusif_permanent": true
+            "exclusif_permanent": true,
+            "reaction": "La teranga… Waaw. Ton cœur est large, fils du Cayor. Assieds-toi."
           }
         }
       },
       "Neutre": {
-        "texte": "\"Hm. Tu sais écouter, et c'est rare. Un griot aime ceux qui prennent le temps : demande, je te dirai ce que j'ai vu.\"",
+        "texte": "\"Hm. Soit. Demande, je te dirai ce que j'ai vu. Mais choisis bien tes questions : un griot ne répète pas.\"",
         "options": [
           {
             "texte": "\"La nuit du meurtre — qu'as-tu vu ?\"",
@@ -440,7 +455,8 @@
             "effet": "quete",
             "quete": "acte3_samba",
             "note": null,
-            "condition": "acte:3"
+            "condition": "acte:3",
+            "info": "Alors allons-y. Un griot ne frappe pas : il raconte. J'ai déjà l'histoire en tête ; il me reste à la dire devant elle. Aux falaises de Dakar, soldat."
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -602,6 +618,12 @@
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
+        ],
+        "textes_alt": [
+          {
+            "condition": "deja_parle",
+            "texte": "Mariama essuie le comptoir et te sourit. \"Te revoilà. Que puis-je faire pour toi ?\""
+          }
         ]
       },
       "Quête": {
@@ -724,7 +746,8 @@
             "effet": "quete",
             "quete": "acte3_ceddo",
             "note": null,
-            "condition": "acte:3"
+            "condition": "acte:3",
+            "info": "Alors marchons. Les Ceddos t'attendent aux portes de Mbacké ; à l'aube, nous descendons vers les falaises de Dakar. Reste près de moi, soldat : cette fois, c'est elle qui aura peur."
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -951,7 +974,8 @@
             "effet": "quete",
             "quete": "acte3_marabout",
             "note": null,
-            "condition": "acte:3"
+            "condition": "acte:3",
+            "info": "Alors allons-y, frère. Les prières nous précèdent et les anciens veillent. À Dakar, les falaises gardent une porte : nous la franchirons ensemble, au nom du Très-Haut."
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -1353,7 +1377,7 @@
       "Quête": {
         "options": [
           {
-            "texte": "(Le démasquer comme suspect)",
+            "texte": "\"On dit que les rumeurs sur le palais ont commencé dans ce quartier.\"",
             "effet": "birane_combat",
             "condition": "quete_active:apprehender_suspect"
           }

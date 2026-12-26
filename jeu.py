@@ -1307,16 +1307,6 @@ def _apres_dialogue(cle_pnj, personnage, gq, gpnj):
     # Rencontre des chefs de faction (quête « Choisir ton camp »)
     _cocher_faction_rencontree(cle_pnj, gq)
 
-    # Annonce de l'arrestation au Commandant (apprehender_suspect, objectif 3)
-    if cle_pnj == "commandant_ibrahima" and gq.est_active("apprehender_suspect"):
-        objs = gq.quetes_actives["apprehender_suspect"]["quete"]["objectifs"]
-        if objs[2].get("complete") and not objs[3].get("complete"):
-            afficher_lent("  Ibrahima : \"Birane est arrêté ? Bien. Je lève l'ordre de détention d'Ibou. Il est libre.\"", Fore.WHITE, 0.03)
-            journal_ = getattr(gq, "_journal", None)
-            if journal_:
-                journal_.ajouter_indice("Ibrahima a levé l'ordre de détention d'Ibou — Ibou est libre", "palais_royal")
-            gq.completer_objectif("apprehender_suspect", 3)
-
     # Interroger Moussa (apprehender_suspect, objectif 1)
     if cle_pnj == "tegg_moussa" and gq.est_active("apprehender_suspect"):
         gq.completer_objectif("apprehender_suspect", 1)

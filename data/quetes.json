@@ -367,7 +367,7 @@
   },
   "apprehender_suspect": {
     "nom": "Appréhender le suspect",
-    "description": "Ibrahima a entendu parler d'un homme qui sème la discorde au Quartier des Forgerons. Il faut l'identifier et l'arrêter.",
+    "description": "Ibrahima a entendu parler d'un agitateur qui sème la discorde au Quartier des Forgerons. Il faut l'identifier et l'arrêter.",
     "acte": 1,
     "objectifs": [
       {
@@ -379,7 +379,7 @@
         "complete": false
       },
       {
-        "texte": "Démasquer et vaincre Birane",
+        "texte": "Confondre le suspect",
         "complete": false
       },
       {

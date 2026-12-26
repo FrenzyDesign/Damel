@@ -548,8 +548,12 @@ def _voix_texte(texte):
 
 
 def _voix_cri(nom, sous):
+    cles = _voix_index()["c"]
     cle = _slug(nom) + "|" + _slug(sous or "")
-    return _voix_debut(_id_voix(_voix_index()["c"].get(cle)))
+    ident = cles.get(cle)
+    if ident is None:                      # même technique, sous-titre un peu différent (ex. Feyu de Demba allié)
+        ident = next((v for k, v in cles.items() if k.startswith(_slug(nom) + "|")), None)
+    return _voix_debut(_id_voix(ident))
 
 
 def _dire(ligne, couleur, **kw):
@@ -1586,7 +1590,9 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                     bruitage("tech_appel_ombre_incantation")
                     _pause_tech(max(PAUSE_TECHNIQUE, 1.0))
                     bruitage("tech_appel_ombre_impact")
+                    _t = _voix_cri("L'appel de l'ombre", "")
                     afficher_lent("        ───  L ' A P P E L  D E  L ' O M B R E  ───", Fore.RED, delai=0.02)
+                    _voix_fin(_t)
                     afficher_message("", Fore.WHITE)
                     bruitage(_son_ouverture({"cle": "rab_mauvais", "type": "rab"}))
                     afficher_lent("  Une ombre noire se détache de la roche. Sokhna est protégée par Rab bu Ñuul.", Fore.MAGENTA,
@@ -1737,7 +1743,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                     extra = max(4, min(extra, int(cible["pv_max"] * 0.15)))   # contre un boss : au plus 15 % de ses PV max
                 _demba_carte("bokk", T.DEMBA["bokk"].format(cible=cible["nom"], n=extra, deg=_pl(extra)))
                 bruitage("coup_poing")                               # deux coups : le sien, puis le tien
-                pause(0.25)
+                pause(1.0)
                 _son_attaque(inventaire)
                 _frappe_directe(cible, extra, ennemis)
 

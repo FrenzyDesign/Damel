@@ -107,6 +107,7 @@ for i, t in enumerate(C.BOUCLIER_BRISE, 1):
     ajouter(f"CB_BB_{i:02d}", "maodo_ka", t)
 for i, t in enumerate(C.APPEL_RAB, 1):
     ajouter(f"CB_AR_{i:02d}", "sokhna", t)
+ajouter("CB_C_appel_ombre", "sokhna_cri", cri("L'appel de l'ombre"), cri_cle=("L'appel de l'ombre", ""))
 
 # ── Demba allié ──
 for cle, (parole, nom, _d) in C.DEMBA_TECH.items():

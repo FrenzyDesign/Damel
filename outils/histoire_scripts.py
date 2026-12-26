@@ -127,8 +127,11 @@ def acte1_faction(faction):
     for k in autres + [chef]:
         fac, commande, zone, titre, idx, desc, rejoindre = CHEFS[k]
         dernier = k == chef
-        voulus = ((["?ngor"] if k == "demba" else []) + [("relation", "Confiant"), rejoindre]) if dernier else ([("relation", "Confiant")] if k == "ndeye" else [])
+        voulus = ((["?ngor"] if k == "demba" else []) + [("relation", "Confiant"), rejoindre]) if dernier else (
+            [("relation", "Confiant"), "je vais le trouver"] if k == "ndeye" else [])
         objectifs = [("Rencontrer " + titre.split(",")[0], f"objectif_complete:choisir_faction:{idx}")]
+        if k == "ndeye" and not dernier:
+            objectifs.append(("Quête « Trouver le document scellé » ouverte", "quete_active:trouver_document"))
         if dernier:
             objectifs.append((f"Rejoindre {NOMS_FACTION[faction]}", f"faction:{faction}"))
         scenes.append(S(A1, titre,
@@ -148,15 +151,15 @@ def acte1_faction_ceddos():
     return acte1_faction("ceddos")
 
 
-def acte2(lame=True):
+def acte2(lame=True, document=True):
     A2 = "ACTE 2 · LA VÉRITÉ CACHÉE"
-    scenes = [
+    scenes = ([
         S(A2, "Le document caché",
           "Acte 2. Ndéye Fatou affirme que le Damel l'avait reconnue dans un document scellé : "
           "elle te demande de le retrouver (quête « Trouver le document scellé »).",
-          "Après ton engagement chez les Ceddos, tu repasses au palais ; Ndéye Fatou te parle du document.",
+          "Tu repasses au palais ; Ndéye Fatou, maintenant confiante, te parle du document.",
           [aller("palais_royal"), cmd("parler ndeye", [("relation", "Confiant"), "je vais le trouver"])],
-          [("Quête « Trouver le document scellé » ouverte", "quete_active:trouver_document")]),
+          [("Quête « Trouver le document scellé » ouverte", "quete_active:trouver_document")])] if document else []) + [
         S(A2, "La lettre scellée",
           "La quête du document mène aux appartements du Damel, que la clé d'Ibrahima t'ouvre.",
           "Tu retournes dans la chambre du Damel et fouilles ce que la première visite avait laissé de côté.",
@@ -180,19 +183,17 @@ def acte2(lame=True):
            ("etat", lambda p, ctx: ctx[3].completer_objectif("apprehender_suspect", 0)),
            _niveau(30),
            cmd("parler moussa", [("relation", "Neutre")]),
-           cmd("parler birane", ["demasquer"])],
-          [("Démasquer et vaincre Birane", "objectif_complete:apprehender_suspect:2")]),
+           cmd("parler birane", ["rumeurs sur le palais"])],
+          [("Confondre Birane", "objectif_complete:apprehender_suspect:2")]),
         S(A2, "Ibrahima lève l'ordre",
-          "Birane est arrêté : Ibrahima a promis de libérer Ibou à ton retour.",
-          "Tu rapportes l'arrestation au Commandant, puis tu vas annoncer la bonne nouvelle à Ibou.",
-          [aller("palais_royal"), cmd("parler ibrahima"), aller("prison_royale"), cmd("parler ibou", [("relation", "Confiant")])],
+          "L'agitateur est arrêté : Ibrahima a promis de libérer Ibou à ton retour. Une fois libre, Ibou parle enfin : "
+          "la femme est liée aux Rab, et les armes ordinaires ne les blessent pas ; la quête du Glaive sacré s'ouvre.",
+          "Tu annonces l'arrestation au Commandant, puis tu vas retrouver Ibou, libéré.",
+          [aller("palais_royal"), cmd("parler ibrahima", ["est arrete"]), aller("prison_royale"),
+           cmd("parler ibou", [("relation", "Confiant"), "cette femme", "comment les combattre"])],
           [("Ibrahima informé de l'arrestation", "objectif_complete:apprehender_suspect:3"),
-           ("Annoncer la liberté à Ibou", "relation:prisonnier_ibou:Confiant")]),
-        S(A2, "Ibou connaît le secret du Glaive",
-          "Libéré, Ibou parle enfin : la femme est liée aux Rab, et les armes ordinaires ne les blessent pas. Il connaît le secret d'un glaive béni.",
-          "Tu reviens à la prison royale et gagnes la confiance d'Ibou.",
-          [aller("prison_royale"), cmd("parler ibou", [("relation", "Confiant"), "cette femme", "comment les combattre"])],
-          [("Quête « Le Glaive sacré » ouverte", "quete_active:forger_arme_rab")]),
+           ("Ibou libéré", "relation:prisonnier_ibou:Confiant"),
+           ("Quête « Le Glaive sacré » ouverte", "quete_active:forger_arme_rab")]),
         S(A2, "Le fer sacré et l'eau du fleuve",
           "La quête « Le Glaive sacré » demande un fragment de fer sacré (Hautes Terres) "
           "et de l'eau sacrée du fleuve.",
@@ -245,7 +246,7 @@ def acte3_ceddos():
 
 
 def fin_ceddos():
-    return acte1_commun() + acte1_suite() + acte1_faction_ceddos() + acte2() + acte3_ceddos()
+    return acte1_commun() + acte1_suite() + acte1_faction_ceddos() + acte2(document=False) + acte3_ceddos()
 
 
 FINS_HISTOIRE = {
@@ -301,7 +302,7 @@ def refuser_les_trois():
 
 
 def fin_marabouts():
-    return (acte1_commun() + acte1_suite() + acte1_faction("marabouts") + acte2(lame=False)
+    return (acte1_commun() + acte1_suite() + acte1_faction("marabouts") + acte2(lame=False, document=False)
             + acte3_sanctuaire("parler thierno", "mosquee", [("relation", "Allié"), "marchons ensemble"],
                                "acte3_marabout", ["1"], "Le sanctuaire : la prière", "marabouts"))
 
