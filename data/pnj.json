@@ -345,7 +345,7 @@
         }
       },
       "Neutre": {
-        "texte": "\"Hm. Tu poses les bonnes questions. Un griot aime les gens curieux.\"",
+        "texte": "\"Hm. Tu sais écouter, et tu poses les bonnes questions. Un griot aime les gens curieux : demande, je te dirai ce que j'ai vu.\"",
         "options": [
           {
             "texte": "\"La nuit du meurtre — qu'as-tu vu ?\"",
@@ -361,11 +361,10 @@
             "texte": "(Lui montrer l'amulette d'os trouvée chez le Damel.)",
             "effet": "info",
             "condition": "possede:gris_gris_1",
-            "info": "Où as-tu... Garde-la loin des enfants. Je connais ce travail : celui d'une main qui ne pardonne pas. Il y en a deux autres, j'en suis sûr — un dans la forêt de Thiès, un au fond du fleuve. Je ne dirai pas à qui elle est. Pas encore.",
-            "note": "Amulette d'os — Samba reconnaît un travail sinistre — deux autres gris-gris à trouver (Thiès, fleuve)",
+            "info": "Où as-tu... Garde-la loin des enfants. Je connais ce travail : celui d'une main qui ne pardonne pas. Elle n'est pas seule : il y en a deux autres, j'en suis sûr. Je ne dirai pas à qui elle est. Pas encore.",
+            "note": "Amulette d'os — Samba reconnaît un travail sinistre — il existe deux autres gris-gris",
             "apres_options": [
-              "\"La nuit du meurtre — qu'as-tu vu ?\"",
-              "\"Comment pourrais-je enquêter sur le crime ?\""
+              "\"La nuit du meurtre — qu'as-tu vu ?\""
             ],
             "identifie": "gris_gris_1"
           },
@@ -381,7 +380,10 @@
             "texte": "\"Peux-tu m'aider ?\"",
             "effet": "relation+",
             "note": null,
-            "condition": "possede:gris_gris_1"
+            "condition": "possede:gris_gris_1",
+            "apres_options": [
+              "(Lui montrer l'amulette d'os trouvée chez le Damel.)"
+            ]
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -390,7 +392,7 @@
         ]
       },
       "Confiant": {
-        "texte": "\"Reviens avec les trois gris-gris. Ma parole sera ton arme la plus puissante.\"",
+        "texte": "\"Tu m'as écouté, tu m'as montré l'amulette : je te fais confiance. Il existe trois gris-gris, et ensemble ils diront qui a fait ça. Rapporte-les-moi tous, et ma parole sera ton arme la plus puissante.\"",
         "options": [
           {
             "texte": "\"Où trouver les deux autres ?\"",
@@ -449,7 +451,7 @@
             "effet": "info",
             "note": "Pistes de Samba — Ibrahima et Rokhaya au palais, appartements du Damel (clé), témoin en prison à nourrir, rumeurs du Marché",
             "condition": "objectif_complete:enquete_meurtre:3",
-            "info": "Commence par ceux qui étaient au palais cette nuit-là : le Commandant Ibrahima et la servante Rokhaya. Les appartements du Damel sont fermés à clé, et c'est Ibrahima qui la détient : il ne la confie qu'à ceux en qui il a confiance. On murmure aussi qu'un témoin croupit en prison — il ne parlera pas le ventre vide. Écoute les rumeurs du Marché, et note tout dans ton journal : les indices parlent à qui sait les assembler."
+            "info": "Ne néglige aucune piste : ceux qui étaient au palais cette nuit-là, le Commandant Ibrahima et la servante Rokhaya ; les appartements du Damel, fermés à clé — Ibrahima la détient et ne la confie qu'à ceux en qui il a confiance ; le témoin qui croupit en prison et ne parlera pas le ventre vide ; les rumeurs du Marché. Note tout dans ton journal : les indices parlent à qui sait les assembler."
           }
         ]
       }
