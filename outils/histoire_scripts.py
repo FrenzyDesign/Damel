@@ -66,7 +66,7 @@ def acte1_commun():
           "Tu franchis la porte nord ; les bougies brûlent encore, l'odeur du sang et de l'encens flotte.",
           [aller("appartements_damel"), cmd("examiner bougie"), cmd("examiner amulette"), cmd("prendre amulette")],
           [("Examiner la scène de crime", "objectif_complete:enquete_meurtre:2"),
-           ("Trouver le premier gris-gris", "possede:gris_gris_1")]),
+           ("Prendre l'amulette trouvée dans les appartements", "possede:gris_gris_1")]),
         S(A1, "Le griot",
           "Les indices mènent à une femme du clan Diaw : seul Samba Laobé, le griot, peut dire ce qu'il a vu.",
           "Tu quittes le palais et gagnes la place du Marché, où Samba est assis près d'un étal de tissus.",
@@ -97,7 +97,7 @@ def acte1_suite():
           "Tu portes le repas chaud que Mariama a préparé : Ibou a promis de parler s'il mange.",
           "Tu retournes à la prison, le repas encore tiède entre les mains.",
           [aller("prison_royale"), cmd("parler ibou", ["apporte de quoi manger", ("relation", "Neutre")])],
-          [("Donner à manger à Ibou", "objectif_complete:enquete_meurtre:4")]),
+          [("Obtenir le témoignage d'Ibou", "objectif_complete:enquete_meurtre:4")]),
     ]
 
 
@@ -125,7 +125,7 @@ def acte1_faction(faction):
         scenes.append(S(A1, titre,
             "Quête « Choisir ton camp » : trois chefs se disputent le trône ; il faut les rencontrer tous avant de choisir. "
             + ("Dernier chef : " if dernier else "Rencontre de ") + desc + ".",
-            "Tu rejoins " + ("le lieu où " if True else "") + "il t'attend" + (" ; il te propose de marcher avec lui." if dernier else "."),
+            "Tu rejoins le lieu où " + ("elle" if k == "ndeye" else "il") + " t'attend" + (" ; il te propose de marcher avec lui." if dernier else "."),
             [aller(zone), cmd(commande, voulus, ["o"] if dernier else [])],
             objectifs,
             bilan="Les quêtes de l'Acte 1 sont terminées : le jeu passe à l'Acte 2." if dernier else None))

@@ -64,7 +64,7 @@ class Monde:
             afficher_message("Zone actuelle introuvable.", Fore.RED)
             return False
         if direction not in zone["sorties"]:
-            afficher_message("Vous ne pouvez pas aller dans cette direction.", Fore.RED)
+            afficher_message("Tu ne peux pas aller dans cette direction.", Fore.RED)
             return False
 
         cle_destination = zone["sorties"][direction]
@@ -76,7 +76,7 @@ class Monde:
             afficher_message("Cette zone n'est pas encore accessible.", Fore.RED)
             return False
         if destination["faction_requise"] not in (None, personnage.faction):
-            afficher_message("On vous barre le passage.", Fore.RED)
+            afficher_message("On te barre le passage.", Fore.RED)
             return False
 
         try:

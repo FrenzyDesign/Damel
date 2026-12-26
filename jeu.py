@@ -196,7 +196,7 @@ def _recuperer_gris_gris_2(personnage, monde, zone, inventaire, journal, gq):
     if not zone.get("gardien_vaincu"):
         afficher_message("", Fore.WHITE)
         afficher_lent("  Une énergie sombre émane de la statuette. Une silhouette se lève dans l'ombre.", Fore.RED, delai=0.03)
-        afficher_lent("  Le gardien du gris-gris te fait face. Voulez-vous l'affronter ? (O/N)", Fore.YELLOW, delai=0.03)
+        afficher_lent("  Le gardien du gris-gris te fait face. Veux-tu l'affronter ? (O/N)", Fore.YELLOW, delai=0.03)
         if demander_commande() not in ("o", "oui"):
             afficher_lent("  Tu recules. Le gris-gris attend.", Fore.YELLOW, delai=0.03)
             return
@@ -237,6 +237,16 @@ def _recuperer_gris_gris_3(personnage, monde, zone, inventaire, journal, gq):
     pause(1)
     afficher_lent("  L'eau est froide et noire. Tes poumons brûlent.", Fore.WHITE, 0.03)
     pause(0.5)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  Une masse sombre surgit du fond du fleuve !", Fore.RED, delai=0.04)
+    afficher_lent("  ⚠  Un Rab du Fleuve t'attaque ! La fuite est impossible !", Fore.RED, delai=0.04)
+    resultat = lancer_combat(personnage, "rab_fleuve", inventaire, forcer_fuite_impossible=True)
+    if resultat != "victoire":
+        afficher_lent("  Tu n'as pas pu atteindre le gris-gris : il reste au fond du fleuve.", Fore.RED, 0.03)
+        _gerer_issue_combat(resultat, personnage, monde)
+        return
+    afficher_lent("  Le Rab s'effondre en bulles noires. Tu replonges.", Fore.WHITE, 0.03)
+    pause(0.5)
     afficher_lent("  Tes doigts se referment sur le collier de coquillages.", Fore.GREEN, 0.03)
     pause(0.5)
     afficher_lent("  Tu remontes à la surface, haletant.", Fore.WHITE, 0.03)
@@ -245,21 +255,6 @@ def _recuperer_gris_gris_3(personnage, monde, zone, inventaire, journal, gq):
     if "gris_gris_3" in zone["objets"]:
         zone["objets"].remove("gris_gris_3")
     gq.synchroniser()
-    afficher_message("", Fore.WHITE)
-    afficher_lent("  Une masse sombre surgit du fleuve !", Fore.RED, delai=0.04)
-    afficher_lent("  ⚠  Un Rab du Fleuve vous attaque ! La fuite est impossible !", Fore.RED, delai=0.04)
-    resultat = lancer_combat(personnage, "rab_fleuve", inventaire, forcer_fuite_impossible=True)
-    if resultat != "victoire":
-        # Le gris-gris retombe à l'eau et l'objectif est décoché
-        if inventaire.possede("gris_gris_3"):
-            inventaire.retirer("gris_gris_3")
-            zone["objets"].append("gris_gris_3")
-            if gq.est_active("trouver_gris_gris"):
-                obj = gq.quetes_actives["trouver_gris_gris"]["quete"]["objectifs"]
-                if len(obj) > 2:
-                    obj[2]["complete"] = False
-        afficher_lent("  Le gris-gris glisse de tes doigts et retombe dans le fleuve...", Fore.RED, 0.03)
-        _gerer_issue_combat(resultat, personnage, monde)
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -1039,11 +1034,11 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             zone = monde.obtenir_zone(personnage.zone_actuelle)
             cle_trouvee = _trouver_objet_zone(terme, zone, inventaire)
             if not cle_trouvee:
-                afficher_message(f"  Vous ne voyez pas '{terme}' ici.", Fore.RED)
+                afficher_message(f"  Tu ne vois pas '{terme}' ici.", Fore.RED)
                 return "ok"
             objet = inventaire.obtenir_objet(cle_trouvee)
             if not objet:
-                afficher_message(f"  Vous examinez {cle_trouvee}.", Fore.WHITE)
+                afficher_message(f"  Tu examines {cle_trouvee}.", Fore.WHITE)
                 return "ok"
             afficher_message(f"  {objet['description']}", Fore.WHITE, mode="lecture")
             if not hasattr(personnage, "objets_examines"):
@@ -1077,7 +1072,7 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                         objet_trouve = cle
                         break
             if not objet_trouve:
-                afficher_message(f"  Vous ne possédez pas '{nom_saisi}'.", Fore.RED)
+                afficher_message(f"  Tu ne possèdes pas '{nom_saisi}'.", Fore.RED)
             elif verbe == "utiliser":
                 inventaire.utiliser(objet_trouve, personnage)
             else:
@@ -1095,7 +1090,7 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                     afficher_message("  Cet objet ne peut pas être pris.", Fore.RED)
                     return "ok"
             if not cle_trouvee:
-                afficher_message(f"  Vous ne voyez pas '{terme}' ici.", Fore.RED)
+                afficher_message(f"  Tu ne vois pas '{terme}' ici.", Fore.RED)
                 return "ok"
             objet = inventaire.obtenir_objet(cle_trouvee)
             if not objet or objet.get("type") == "indice":
@@ -1136,11 +1131,11 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                                   Fore.YELLOW, delai=0.03)
                     if demander_commande() in ("o", "oui"):
                         inventaire.retirer(cle_obj)
-                        afficher_message(f"  Vous abandonnez {objet['nom']}.", Fore.WHITE)
+                        afficher_message(f"  Tu abandonnes {objet['nom']}.", Fore.WHITE)
                     else:
-                        afficher_message("  Vous le gardez.", Fore.WHITE)
+                        afficher_message("  Tu le gardes.", Fore.WHITE)
             else:
-                afficher_message(f"  Vous ne portez pas '{terme}'.", Fore.RED)
+                afficher_message(f"  Tu ne portes pas '{terme}'.", Fore.RED)
             return "ok"
 
         afficher_message("Commande inconnue. Tapez AIDE.", Fore.RED)
@@ -1280,7 +1275,7 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
 
         case "quitter":
             afficher_message("", Fore.WHITE)
-            afficher_lent("  Voulez-vous sauvegarder avant de quitter ? (O/N)", Fore.YELLOW, delai=0.03)
+            afficher_lent("  Veux-tu sauvegarder avant de quitter ? (O/N)", Fore.YELLOW, delai=0.03)
             rep = demander_commande().lower()
             if rep in ("o", "oui"):
                 sauvegarder(personnage, inventaire, journal, gq, gpnj, monde)
@@ -1301,6 +1296,8 @@ def _avant_dialogue(cle_pnj, personnage, gq, gpnj):
         afficher_message("", Fore.WHITE)
         afficher_lent("  Le Gardien Oumar ouvre la cellule : l'ordre de libération est tombé.", Fore.WHITE, 0.03)
         afficher_lent("  Ibou ferme les yeux un instant. \"Libre... Xam nga, je n'y croyais plus. Merci, soldat. Tu as ma parole — je témoignerai.\"", Fore.WHITE, 0.03)
+        afficher_lent("  Il ne retourne pas dans sa cellule : il reste près de l'entrée, libre, à la disposition du Commandant.", Fore.WHITE, 0.03)
+        ibou.nom = "Ibou"
         gq.completer_objectif("liberer_ibou", 2)
         if ibou.relation == "Neutre":
             ibou.ameliorer_relation()

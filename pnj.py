@@ -12,6 +12,20 @@ NOMS_FACTIONS = {
     "rab":       "Les Rab",
 }
 
+
+def _min(nom):
+    """« Les Ceddos de Watt » -> « les Ceddos de Watt » (en milieu de phrase)."""
+    return nom[:1].lower() + nom[1:] if nom.startswith(("Les ", "L'")) else nom
+
+
+def _de(nom):
+    """« de » + nom : « des Ceddos de Watt », « de l'Ordre de Thierno Kounta »."""
+    if nom.startswith("Les "):
+        return "des " + nom[4:]
+    if nom.startswith("L'"):
+        return "de l'" + nom[2:]
+    return "de " + nom
+
 OBJECTIFS_ENQUETE_AUTO = {
     "commandant_ibrahima": 0,
     "servante_rokhaya":    1,
@@ -130,6 +144,13 @@ class PNJ:
             return False
         if cond == "prison_visitee":
             return monde.zones.get("prison_royale", {}).get("visite", False) if monde else False
+        if cond == "ingredients_a_acheter":      # l'offre disparaît une fois les ingrédients achetés
+            if getattr(personnage, "_ingredients_achetes", False):
+                return False
+            if gq and "nourrir_ibou" in gq.quetes_actives:
+                obj = gq.quetes_actives["nourrir_ibou"]["quete"]["objectifs"]
+                return len(obj) > 1 and obj[0].get("complete", False) and not obj[1].get("complete", False)
+            return False
         if cond == "ingredients_achetes":
             return getattr(personnage, "_ingredients_achetes", False)
         return True
@@ -466,6 +487,8 @@ class PNJ:
 
     def parler(self, personnage, inventaire, journal, gq, monde=None):
         import temps
+        if self.cle == "prisonnier_ibou" and gq and gq.est_terminee("liberer_ibou"):
+            self.nom = "Ibou"                              # il n'est plus prisonnier
         if getattr(personnage, "compte_actif", False) and not temps.est_ouvert(self.cle, personnage):
             h = temps.horaires().get(self.cle, (7, 19))
             afficher_message(f"  {self.nom} a fermé pour la nuit. (Ouvert de {h[0]}h à {h[1]}h.)", Fore.YELLOW)
@@ -687,22 +710,17 @@ def _donner_repas_ibou(personnage, inventaire, gq, pnj_ibou):
 def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
     nom = personnage.nom
     afficher_lent(
-        f"  {pnj_ibrahima.nom} : \"Il colportait des rumeurs. En temps de crise, les rumeurs "
-        f"tuent. C'était pour le protéger autant que pour maintenir l'ordre.\"",
+        f"  {pnj_ibrahima.nom} : \"Le libérer ? Un homme qui sème des rumeurs en pleine crise… "
+        f"Pourquoi prendrais-je ce risque ? Donne-moi une raison.\"",
         Fore.WHITE, 0.03
     )
-    if journal:
-        journal.ajouter_indice(
-            "Ibrahima dit avoir emprisonné Ibou 'pour le protéger' — version officielle douteuse",
-            pnj_ibrahima.zone
-        )
     if gq and gq.est_active("liberer_ibou"):
         gq.completer_objectif("liberer_ibou", 0)
     pause(0.8)
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. (Lui expliquer la situation)", Fore.GREEN, delai=0.02)
-    afficher_lent("  2. Ma gui dem.", Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "expliquer"):
         return
 
@@ -718,7 +736,7 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. \"Quoi exactement ?\"", Fore.GREEN, delai=0.02)
-    afficher_lent("  2. Ma gui dem.", Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "quoi"):
         return
 
@@ -739,7 +757,7 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. \"As-tu une idée de l'endroit où il peut se trouver ?\"", Fore.GREEN, delai=0.02)
-    afficher_lent("  2. Ma gui dem.", Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "où", "ou"):
         return
 
@@ -763,7 +781,7 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. \"Baxna, je vais voir ce que je peux faire.\"", Fore.GREEN, delai=0.02)
-    afficher_lent("  2. Ma gui dem.", Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "baxna", "ok"):
         return
 
@@ -1195,26 +1213,26 @@ def _gerer_choix_faction(option, personnage, inventaire, journal, gq):
     if personnage.faction and personnage.faction != nouvelle_faction:
         nom_actuelle = NOMS_FACTIONS.get(personnage.faction, personnage.faction)
         nom_nouvelle  = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
-        afficher_lent(f"  Vous êtes déjà membre de {nom_actuelle}.", Fore.YELLOW)
-        afficher_lent(f"  Trahir votre faction pour rejoindre {nom_nouvelle} ? (O/N)", Fore.RED)
+        afficher_lent(f"  Tu es déjà membre de {_min(nom_actuelle)}.", Fore.YELLOW)
+        afficher_lent(f"  Trahir ta faction pour rejoindre {_min(nom_nouvelle)} ? (O/N)", Fore.RED)
         if demander_commande() != "o":
-            afficher_lent("  Vous restez fidèle à votre faction.", Fore.YELLOW)
+            afficher_lent("  Tu restes fidèle à ta faction.", Fore.YELLOW)
             return
         _appliquer_penalite_trahison(personnage.faction, personnage, gq)
     elif personnage.faction == nouvelle_faction:
         afficher_lent(
-            f"  Vous faites déjà partie de {NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)}.",
+            f"  Tu fais déjà partie {_de(NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction))}.",
             Fore.YELLOW
         )
         return
     else:
         afficher_lent(
-            f"  Rejoindre {NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)} ? "
+            f"  Rejoindre {_min(NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction))} ? "
             f"Ce choix est IRRÉVERSIBLE. (O/N)",
             Fore.YELLOW
         )
         if demander_commande() != "o":
-            afficher_lent("  Vous hésitez et reculez.", Fore.WHITE)
+            afficher_lent("  Tu hésites et tu recules.", Fore.WHITE)
             return
     _rejoindre_faction(nouvelle_faction, personnage, gq)
 
@@ -1297,7 +1315,7 @@ def _rejoindre_faction(nouvelle_faction, personnage, gq):
     personnage.faction = nouvelle_faction
     personnage.factions_refusees |= ({"ceddos", "marabouts", "sans_nom"} - {nouvelle_faction})
     nom_affiche = NOMS_FACTIONS.get(nouvelle_faction, nouvelle_faction)
-    afficher_lent(f"  ✦ Vous rejoignez {nom_affiche}.", Fore.YELLOW)
+    afficher_lent(f"  ✦ Tu rejoins {_min(nom_affiche)}.", Fore.YELLOW)
     lignes = {
         "ceddos":    "  Demba Watt pose la main sur ton épaule. \"Le sang des Ceddos coule en toi.\"",
         "marabouts": "  Thierno Kounta lève les mains. \"Allah guidera tes pas.\"",

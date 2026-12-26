@@ -59,6 +59,22 @@ def _choisir_option(options, pnj=None):
     return len(options)
 
 
+def _noter_choix_manuel(opts, pnj, rep):
+    """En mode manuel, ce que tu choisis compte comme « réplique voulue obtenue » (plus d'avertissement inutile)."""
+    try:
+        if opts and str(rep).strip().isdigit() and 1 <= int(rep) <= len(opts):
+            texte = _sans_accent_min(opts[int(rep) - 1]["texte"])
+            for w in list(VOULUS):
+                if not isinstance(w, tuple) and _sans_accent_min(w) in texte:
+                    VOULUS.remove(w)
+        if pnj is not None:
+            for w in list(VOULUS):
+                if isinstance(w, tuple) and ORDRE_REL.index(pnj.relation) >= ORDRE_REL.index(w[1]):
+                    VOULUS.remove(w)
+    except Exception:
+        pass
+
+
 def _installer_saisies(B):
     """Les réponses programmées passent avant le clavier ; le reste (combats…) se joue à la main."""
     if getattr(B.InterfaceConsole, "_histoire_installee", False):
@@ -77,8 +93,11 @@ def _installer_saisies(B):
     def obtenir(self, prompt="> ", purger=True):
         rep = None
         if MODE["manuel"] and not AUTO:           # mode manuel : tu saisis toi-même (les réponses programmées sont ignorées)
+            opts, pn = COURANT["opts"], COURANT.get("pnj")
             COURANT["opts"] = None
-            return orig(self, prompt)
+            rep = orig(self, prompt)
+            _noter_choix_manuel(opts, pn, rep)
+            return rep
         if COURANT["opts"] is not None:
             opts, COURANT["opts"] = COURANT["opts"], None
             rep = str(_choisir_option(opts, COURANT.get("pnj")))

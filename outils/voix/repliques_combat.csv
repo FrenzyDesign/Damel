@@ -23,22 +23,22 @@ CB_D_sokhna_diaw_boss_mort_demba_01;Sokhna Diaw;sokhna;0.5;0.5;Le Cayor… ne se
 CB_D_sokhna_diaw_boss_mort_demba_02;Demba Watt;demba;0.5;0.5;C'est fini, Sokhna.
 CB_D_sokhna_diaw_boss_mort_seul_01;Sokhna Diaw;sokhna;0.5;0.5;Le Cayor… ne se laissera pas… tenir…
 CB_T_dogal;Malal;malal;0.5;0.5;La Guilde a rendu sa sentence : ta vie s'arrête ici !
-CB_C_dogal;Malal;malal_cri;0.5;0.5;Dogal !
+CB_C_dogal;Malal;malal_cri;0.5;0.5;Dogal ! La sentence !
 CB_T_poson;Malal;malal;0.5;0.5;Cette lame boit le venin de la Guilde : il est déjà dans ta chair !
-CB_C_poson;Malal;malal_cri;0.5;0.5;Poson !
+CB_C_poson;Malal;malal_cri;0.5;0.5;Poson ! Le venin !
 CB_T_aar;Maodo Ka;maodo_ka;0.5;0.5;Esprits de mes pères, couvrez-moi de votre ombre !
-CB_C_aar;Maodo Ka;maodo_ka_cri;0.5;0.5;Aar !
+CB_C_aar;Maodo Ka;maodo_ka_cri;0.5;0.5;Aar ! Le voile des ancêtres !
 CB_T_tej;Maodo Ka;maodo_ka;0.5;0.5;Ce qui s'ouvre, je le referme : ta première force m'est interdite !
-CB_C_tej;Maodo Ka;maodo_ka_cri;0.5;0.5;Tëj !
-CB_C_ndepp;Mbayang;mbayang_cri;0.5;0.5;Ndëpp !
-CB_C_lendem;Rab;rab_cri;0.5;0.5;Lëndëm !
-CB_C_woote;Loup-Garou;loup_garou_cri;0.5;0.5;Woote !
-CB_C_feyu;Demba Watt;demba_cri;0.5;0.5;Feyu !
-CB_C_duma;Loup-Garou;loup_garou_cri;0.5;0.5;Duma dee !
+CB_C_tej;Maodo Ka;maodo_ka_cri;0.5;0.5;Tëj ! Le sceau !
+CB_C_ndepp;Mbayang;mbayang_cri;0.5;0.5;Ndëpp ! L'emprise du fleuve !
+CB_C_lendem;Rab;rab_cri;0.5;0.5;Lëndëm ! Les ténèbres !
+CB_C_woote;Loup-Garou;loup_garou_cri;0.5;0.5;Woote ! L'appel de la meute !
+CB_C_feyu;Demba Watt;demba_cri;0.5;0.5;Feyu ! L'esquive qui riposte !
+CB_C_duma;Loup-Garou;loup_garou_cri;0.5;0.5;Duma dee ! Le refus de mourir !
 CB_T_deret;Sokhna Diaw;sokhna;0.5;0.5;Sang des vivants, sang des morts, entends ma voix : tourne-toi contre celui qui te porte !
-CB_C_deret;Sokhna Diaw;sokhna_cri;0.5;0.5;Deret !
+CB_C_deret;Sokhna Diaw;sokhna_cri;0.5;0.5;Deret ! Malédiction du sang !
 CB_T_tang_xol;Sokhna Diaw;sokhna;0.5;0.5;Vous voulez ma colère ? Alors goûtez-la !
-CB_C_tang_xol;Sokhna Diaw;sokhna_cri;0.5;0.5;Tàng-xol !
+CB_C_tang_xol;Sokhna Diaw;sokhna_cri;0.5;0.5;Tàng-xol ! La rage !
 CB_BB_01;Maodo Ka;maodo_ka;0.5;0.5;Mon sceau ! Tu oses déchirer ce que les anciens ont tissé !
 CB_BB_02;Maodo Ka;maodo_ka;0.5;0.5;Impossible… le voile des pères ne cède jamais !
 CB_BB_03;Maodo Ka;maodo_ka;0.5;0.5;Les ancêtres me tournent le dos…
@@ -49,12 +49,12 @@ CB_AR_01;Sokhna Diaw;sokhna;0.5;0.5;Ombre sans visage, toi qui dors dans la pier
 CB_AR_02;Sokhna Diaw;sokhna;0.5;0.5;Par le sang de mes pères et la nuit qui m'obéit : Rab bu Ñuul, sors de ton sommeil et dévore-les !
 CB_AR_03;Sokhna Diaw;sokhna;0.5;0.5;Ce que le jour refuse, la nuit me le donne : Rab bu Ñuul, mon ombre, mon bouclier… viens !
 CB_DT_japp;Demba Watt;demba;0.5;0.5;Reste là !
-CB_CD_japp;Demba Watt;demba_cri;0.5;0.5;Jàpp !
+CB_CD_japp;Demba Watt;demba_cri;0.5;0.5;Jàpp ! L'étreinte !
 CB_DT_feyu;Demba Watt;demba;0.5;0.5;Frappe-moi, si tu l'oses !
 CB_DT_du_la_laal;Demba Watt;demba;0.5;0.5;DU LA LAAL ! Pas lui !
-CB_CD_du_la_laal;Demba Watt;demba_cri;0.5;0.5;Du la laal !
+CB_CD_du_la_laal;Demba Watt;demba_cri;0.5;0.5;Du la laal ! Le bouclier !
 CB_DT_bokk;Demba Watt;demba;0.5;0.5;Ensemble, Ceddo ! Un seul élan, une seule lance !
-CB_CD_bokk;Demba Watt;demba_cri;0.5;0.5;Bokk !
+CB_CD_bokk;Demba Watt;demba_cri;0.5;0.5;Bokk ! Le coup à deux !
 CB_DA_soin_ok;Demba Watt;demba;0.5;0.5;Je te dois une vie, frère.
 CB_DA_soin_refus;Demba Watt;demba;0.5;0.5;Garde-la pour toi, frère. Je tiens encore.
 CB_DA_soin_quota;Demba Watt;demba;0.5;0.5;Tu m'as déjà soigné. Ménage tes forces.
@@ -80,28 +80,28 @@ CB_FR_soldat_ronde;Garde;garde;0.5;0.5;Déserteur ! Le Commandant Ibrahima enten
 CB_FR_garde_palais;Garde;garde;0.5;0.5;Déserteur ! Le Commandant Ibrahima entendra parler de ta fuite.
 CB_FR_cultiste;Cultiste;cultiste;0.5;0.5;Fuis… la nuit finira par te retrouver.
 CB_FR_rab_mauvais;Rab;rab;0.5;0.5;Le rab rit dans ton dos : les eaux te rappelleront.
-CB_PJ_dagg_h;Joueur;joueur_h_cri;0.5;0.5;Dagg !
-CB_PJ_dagg_f;Joueur;joueur_f_cri;0.5;0.5;Dagg !
-CB_PJ_rey_h;Joueur;joueur_h_cri;0.5;0.5;Rey !
-CB_PJ_rey_f;Joueur;joueur_f_cri;0.5;0.5;Rey !
-CB_PJ_gaan_h;Joueur;joueur_h_cri;0.5;0.5;Gaañ !
-CB_PJ_gaan_f;Joueur;joueur_f_cri;0.5;0.5;Gaañ !
-CB_PJ_mbott_h;Joueur;joueur_h_cri;0.5;0.5;Mbott !
-CB_PJ_mbott_f;Joueur;joueur_f_cri;0.5;0.5;Mbott !
-CB_PJ_simb_h;Joueur;joueur_h_cri;0.5;0.5;Simb !
-CB_PJ_simb_f;Joueur;joueur_f_cri;0.5;0.5;Simb !
-CB_PJ_khirou_h;Joueur;joueur_h_cri;0.5;0.5;Khirou !
-CB_PJ_khirou_f;Joueur;joueur_f_cri;0.5;0.5;Khirou !
-CB_PJ_khirou_esprit_h;Joueur;joueur_h_cri;0.5;0.5;Khirou !
-CB_PJ_khirou_esprit_f;Joueur;joueur_f_cri;0.5;0.5;Khirou !
-CB_PJ_door_h;Joueur;joueur_h_cri;0.5;0.5;Door !
-CB_PJ_door_f;Joueur;joueur_f_cri;0.5;0.5;Door !
-CB_PJ_wen_h;Joueur;joueur_h_cri;0.5;0.5;Weñ !
-CB_PJ_wen_f;Joueur;joueur_f_cri;0.5;0.5;Weñ !
-CB_PJ_moytu_h;Joueur;joueur_h_cri;0.5;0.5;Moytu !
-CB_PJ_moytu_f;Joueur;joueur_f_cri;0.5;0.5;Moytu !
-CB_PJ_loxo_wen_h;Joueur;joueur_h_cri;0.5;0.5;Loxo-weñ !
-CB_PJ_loxo_wen_f;Joueur;joueur_f_cri;0.5;0.5;Loxo-weñ !
+CB_PJ_dagg_h;Joueur;joueur_h_cri;0.5;0.5;Dagg ! Le Croc du Ceddo !
+CB_PJ_dagg_f;Joueur;joueur_f_cri;0.5;0.5;Dagg ! Le Croc du Ceddo !
+CB_PJ_rey_h;Joueur;joueur_h_cri;0.5;0.5;Rey ! Le Coup de Grâce !
+CB_PJ_rey_f;Joueur;joueur_f_cri;0.5;0.5;Rey ! Le Coup de Grâce !
+CB_PJ_gaan_h;Joueur;joueur_h_cri;0.5;0.5;Gaañ ! Le Poing du Bélier !
+CB_PJ_gaan_f;Joueur;joueur_f_cri;0.5;0.5;Gaañ ! Le Poing du Bélier !
+CB_PJ_mbott_h;Joueur;joueur_h_cri;0.5;0.5;Mbott ! La Prise du Lutteur !
+CB_PJ_mbott_f;Joueur;joueur_f_cri;0.5;0.5;Mbott ! La Prise du Lutteur !
+CB_PJ_simb_h;Joueur;joueur_h_cri;0.5;0.5;Simb ! Le Bond du Lion !
+CB_PJ_simb_f;Joueur;joueur_f_cri;0.5;0.5;Simb ! Le Bond du Lion !
+CB_PJ_khirou_h;Joueur;joueur_h_cri;0.5;0.5;Khirou ! Le Cri de la Savane !
+CB_PJ_khirou_f;Joueur;joueur_f_cri;0.5;0.5;Khirou ! Le Cri de la Savane !
+CB_PJ_khirou_esprit_h;Joueur;joueur_h_cri;0.5;0.5;Khirou ! Le Cri de la Savane !
+CB_PJ_khirou_esprit_f;Joueur;joueur_f_cri;0.5;0.5;Khirou ! Le Cri de la Savane !
+CB_PJ_door_h;Joueur;joueur_h_cri;0.5;0.5;Door ! Le Marteau de Forge !
+CB_PJ_door_f;Joueur;joueur_f_cri;0.5;0.5;Door ! Le Marteau de Forge !
+CB_PJ_wen_h;Joueur;joueur_h_cri;0.5;0.5;Weñ ! La Lame Rougie !
+CB_PJ_wen_f;Joueur;joueur_f_cri;0.5;0.5;Weñ ! La Lame Rougie !
+CB_PJ_moytu_h;Joueur;joueur_h_cri;0.5;0.5;Moytu ! L'Œil de l'Enclume !
+CB_PJ_moytu_f;Joueur;joueur_f_cri;0.5;0.5;Moytu ! L'Œil de l'Enclume !
+CB_PJ_loxo_wen_h;Joueur;joueur_h_cri;0.5;0.5;Loxo-weñ ! Les Poings de Fer !
+CB_PJ_loxo_wen_f;Joueur;joueur_f_cri;0.5;0.5;Loxo-weñ ! Les Poings de Fer !
 CB_PJ_ngor_h;Joueur;joueur_h_cri;0.5;0.5;Ngor !
 CB_PJ_ngor_f;Joueur;joueur_f_cri;0.5;0.5;Ngor !
 CB_PJ_jambaar_h;Joueur;joueur_h_cri;0.5;0.5;Jàmbaar !
@@ -111,30 +111,30 @@ CB_PJ_degher_f;Joueur;joueur_f_cri;0.5;0.5;Dëgër !
 CB_PJ_baraka_h;Joueur;joueur_h_cri;0.5;0.5;Baraka !
 CB_PJ_baraka_f;Joueur;joueur_f_cri;0.5;0.5;Baraka !
 CB_INC_safara_soin_h;Joueur;joueur_h;0.5;0.5;Au nom du Très-Haut, Celui qui guérit et qui apaise : que cette eau bénie referme mes plaies !
-CB_CN_safara_h;Joueur;joueur_h_cri;0.5;0.5;Safara !
+CB_CN_safara_h;Joueur;joueur_h_cri;0.5;0.5;Safara ! Le Souffle Sacré !
 CB_INC_safara_soin_f;Joueur;joueur_f;0.5;0.5;Au nom du Très-Haut, Celui qui guérit et qui apaise : que cette eau bénie referme mes plaies !
-CB_CN_safara_f;Joueur;joueur_f_cri;0.5;0.5;Safara !
+CB_CN_safara_f;Joueur;joueur_f_cri;0.5;0.5;Safara ! Le Souffle Sacré !
 CB_INC_safara_rab_h;Joueur;joueur_h;0.5;0.5;Par le Nom que les rabs redoutent, que cette eau bénie vous consume, vous qui hantez les eaux et les nuits !
 CB_INC_safara_rab_f;Joueur;joueur_f;0.5;0.5;Par le Nom que les rabs redoutent, que cette eau bénie vous consume, vous qui hantez les eaux et les nuits !
 CB_INC_safara_sokhna_h;Joueur;joueur_h;0.5;0.5;Par le Nom du Très-Haut, Celui qui voit ce qui se cache : ombre qui la tiens captive, lâche ta proie ou brûle sous l'eau sainte !
 CB_INC_safara_sokhna_f;Joueur;joueur_f;0.5;0.5;Par le Nom du Très-Haut, Celui qui voit ce qui se cache : ombre qui la tiens captive, lâche ta proie ou brûle sous l'eau sainte !
 CB_INC_naan_h;Joueur;joueur_h;0.5;0.5;Seigneur, Maître des mondes, étends ton voile sur ton serviteur : que nul fer ni nul souffle mauvais ne franchisse ta protection !
-CB_CN_naan_h;Joueur;joueur_h_cri;0.5;0.5;Ñaan !
+CB_CN_naan_h;Joueur;joueur_h_cri;0.5;0.5;Ñaan ! Le Voile de Dieu !
 CB_INC_naan_f;Joueur;joueur_f;0.5;0.5;Seigneur, Maître des mondes, étends ton voile sur ton serviteur : que nul fer ni nul souffle mauvais ne franchisse ta protection !
-CB_CN_naan_f;Joueur;joueur_f_cri;0.5;0.5;Ñaan !
+CB_CN_naan_f;Joueur;joueur_f_cri;0.5;0.5;Ñaan ! Le Voile de Dieu !
 CB_INC_garab_h;Joueur;joueur_h;0.5;0.5;Par la racine et par la feuille, par la sève que les anciens m'ont confiée : que le mal quitte ce corps !
-CB_CN_garab_h;Joueur;joueur_h_cri;0.5;0.5;Garab !
+CB_CN_garab_h;Joueur;joueur_h_cri;0.5;0.5;Garab ! Le Souffle du Guérisseur !
 CB_INC_garab_f;Joueur;joueur_f;0.5;0.5;Par la racine et par la feuille, par la sève que les anciens m'ont confiée : que le mal quitte ce corps !
-CB_CN_garab_f;Joueur;joueur_f_cri;0.5;0.5;Garab !
+CB_CN_garab_f;Joueur;joueur_f_cri;0.5;0.5;Garab ! Le Souffle du Guérisseur !
 CB_INC_setlou_h;Joueur;joueur_h;0.5;0.5;Par la calebasse percée et le fleuve qui s'enfuit : que ta force coule hors de toi comme l'eau d'entre les doigts !
-CB_CN_setlou_h;Joueur;joueur_h_cri;0.5;0.5;Setlou !
+CB_CN_setlou_h;Joueur;joueur_h_cri;0.5;0.5;Setlou ! Le Mauvais Œil !
 CB_INC_setlou_f;Joueur;joueur_f;0.5;0.5;Par la calebasse percée et le fleuve qui s'enfuit : que ta force coule hors de toi comme l'eau d'entre les doigts !
-CB_CN_setlou_f;Joueur;joueur_f_cri;0.5;0.5;Setlou !
+CB_CN_setlou_f;Joueur;joueur_f_cri;0.5;0.5;Setlou ! Le Mauvais Œil !
 CB_INC_tagg_h;Joueur;joueur_h;0.5;0.5;Je chante mon nom et mes aïeux s'en souviennent : le sang des braves ne s'éteint pas !
-CB_CN_tagg_h;Joueur;joueur_h_cri;0.5;0.5;Tagg !
+CB_CN_tagg_h;Joueur;joueur_h_cri;0.5;0.5;Tagg ! Le Chant des Anciens !
 CB_INC_tagg_f;Joueur;joueur_f;0.5;0.5;Je chante mon nom et mes aïeux s'en souviennent : le sang des braves ne s'éteint pas !
-CB_CN_tagg_f;Joueur;joueur_f_cri;0.5;0.5;Tagg !
+CB_CN_tagg_f;Joueur;joueur_f_cri;0.5;0.5;Tagg ! Le Chant des Anciens !
 CB_INC_xas_h;Joueur;joueur_h;0.5;0.5;Tout ton lignage rougit de toi, et jusqu'aux enfants de ton village savent ta honte !
-CB_CN_xas_h;Joueur;joueur_h_cri;0.5;0.5;Xas !
+CB_CN_xas_h;Joueur;joueur_h_cri;0.5;0.5;Xas ! La Parole Qui Blesse !
 CB_INC_xas_f;Joueur;joueur_f;0.5;0.5;Tout ton lignage rougit de toi, et jusqu'aux enfants de ton village savent ta honte !
-CB_CN_xas_f;Joueur;joueur_f_cri;0.5;0.5;Xas !
+CB_CN_xas_f;Joueur;joueur_f_cri;0.5;0.5;Xas ! La Parole Qui Blesse !

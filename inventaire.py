@@ -144,7 +144,7 @@ class Inventaire:
                 soin = int(round(objet["valeur_effet"] * personnage.trait("potion", 1)))
                 personnage.soigner(soin)
                 self.retirer(cle_effective)
-                afficher_message(f"  Vous utilisez {objet['nom']} — +{soin} PV.", Fore.GREEN)
+                afficher_message(f"  Tu utilises {objet['nom']} — +{soin} PV.", Fore.GREEN)
             elif effet in ("nourriture", "eau"):
                 import besoins
                 try:
@@ -182,7 +182,7 @@ class Inventaire:
                 prot = objet["valeur_effet"]
                 personnage._bouclier = getattr(personnage, '_bouclier', 0) + prot
                 self.retirer(cle_effective)
-                afficher_message(f"  Vous utilisez {objet['nom']} — prochain coup réduit de {prot}.", Fore.GREEN)
+                afficher_message(f"  Tu utilises {objet['nom']} — prochain coup réduit de {prot}.", Fore.GREEN)
             elif effet in ("buff_force", "buff_garde", "buff_forge", "charge_classe"):
                 if not getattr(personnage, "_en_combat", False):
                     afficher_message("  À garder pour un combat : l'effet ne dure pas.", Fore.YELLOW)
@@ -198,20 +198,20 @@ class Inventaire:
                 val, tours = objet["valeur_effet"], objet.get("tours", 3)
                 if effet == "buff_force":
                     personnage._buff_force, personnage._buff_force_tours = val, tours
-                    afficher_message(f"  Vous buvez {objet['nom']} — +{val} dégâts pendant {tours} tours.", Fore.GREEN)
+                    afficher_message(f"  Tu bois {objet['nom']} — +{val} dégâts pendant {tours} tours.", Fore.GREEN)
                 elif effet == "buff_garde":
                     personnage._buff_garde, personnage._buff_garde_tours = val, tours
-                    afficher_message(f"  Vous utilisez {objet['nom']} — coups reçus réduits de {val} pendant {tours} tours.", Fore.GREEN)
+                    afficher_message(f"  Tu utilises {objet['nom']} — coups reçus réduits de {val} pendant {tours} tours.", Fore.GREEN)
                 elif effet == "buff_forge":
                     personnage._bonus_combat = getattr(personnage, "_bonus_combat", 0) + val
                     personnage._buff_garde, personnage._buff_garde_tours = val, tours
-                    afficher_message(f"  Vous serrez {objet['nom']} — +{val} dégâts pour le combat, coups reçus réduits de {val} pendant {tours} tours.", Fore.GREEN)
+                    afficher_message(f"  Tu serres {objet['nom']} — +{val} dégâts pour le combat, coups reçus réduits de {val} pendant {tours} tours.", Fore.GREEN)
                 else:
                     charges = getattr(personnage, "_charges", None)
                     if charges is None:
                         charges = personnage._charges = set()
                     charges.add(objet["charge"])
-                    afficher_message(f"  Vous préparez {objet['nom']} — ta prochaine technique de classe sera renforcée.", Fore.GREEN)
+                    afficher_message(f"  Tu prépares {objet['nom']} — ta prochaine technique de classe sera renforcée.", Fore.GREEN)
                 self.retirer(cle_effective)
             else:
                 afficher_message("  Cet objet ne peut pas être utilisé directement.", Fore.RED)

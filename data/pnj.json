@@ -517,7 +517,7 @@
             "cout": 15,
             "info": "Riz, poisson séché, légumes... Pour 15 pièces d'or, je te prépare tout ce qu'il faut.",
             "note": "Ingrédients achetés chez Mame Diarra pour le repas d'Ibou",
-            "condition": "objectif_complete:nourrir_ibou:0",
+            "condition": "ingredients_a_acheter",
             "permanent": false
           },
           {

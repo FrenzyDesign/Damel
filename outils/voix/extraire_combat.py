@@ -43,10 +43,14 @@ def ajouter(id_, voix, texte, perso=None):
         lignes.append([id_, perso or NOMS.get(voix.replace("_cri", ""), voix), voix, "0.5", "0.5", texte])
 
 
-def cri(nom):
-    """Nom de technique crié : « DOGAL » -> « Dogal ! »."""
+def cri(nom, sous=None):
+    """Nom de technique crié, suivi de son sous-titre : « DOGAL » + « La sentence » -> « Dogal ! La sentence ! »."""
     n = nom.strip().rstrip("!").strip()
-    return n[:1].upper() + n[1:].lower() + " !"
+    n = n[:1].upper() + n[1:].lower()
+    if sous:
+        s = sous.strip().rstrip("!.").strip()
+        return f"{n} ! {s[:1].upper() + s[1:]} !"
+    return n + " !"
 
 
 def tirer_replique(texte):
@@ -75,7 +79,7 @@ for cle, (texte, nom, _desc, parole) in C.TECHNIQUES.items():
     v = TECH_VOIX[cle]
     if parole:
         ajouter(f"CB_T_{cle}", v, texte)
-    ajouter(f"CB_C_{cle}", v + "_cri", cri(nom))
+    ajouter(f"CB_C_{cle}", v + "_cri", cri(nom, _desc))
 
 # ── Maodo Ka : bouclier brisé ; Sokhna : appel de Rab bu Ñuul ──
 for i, t in enumerate(C.BOUCLIER_BRISE, 1):
@@ -87,7 +91,7 @@ for i, t in enumerate(C.APPEL_RAB, 1):
 for cle, (parole, nom, _d) in C.DEMBA_TECH.items():
     ajouter(f"CB_DT_{slug(cle)}", "demba", parole)
     if slug(cle) != "feyu":
-        ajouter(f"CB_CD_{slug(cle)}", "demba_cri", cri(nom))
+        ajouter(f"CB_CD_{slug(cle)}", "demba_cri", cri(nom, _d))
 for cle in ("soin_ok", "soin_refus", "soin_quota", "relever"):
     r = tirer_replique(C.DEMBA[cle])
     if r:
@@ -111,11 +115,19 @@ for ennemi, (_q, texte) in C.FUITE_REUSSIE.items():
     ajouter(f"CB_FR_{ennemi}", ENNEMI_VOIX[ennemi], texte)
 
 # ── Le joueur : cris des techniques de classe et des passifs, incantations ──
+try:
+    import combat as _CB
+    CARTES = {slug(k): v for k, v in _CB.CARTES_PERSO.items()}
+except Exception:
+    CARTES = {}
+
+
 def cris_joueur(dico):
     for cle, texte in dico.items():
         nom = texte.split("!")[0]
+        sous = (CARTES.get(slug(cle)) or CARTES.get(slug(cle).split("_")[0]) or (None, None))[1]
         for g in ("h", "f"):
-            ajouter(f"CB_PJ_{slug(cle)}_{g}", f"joueur_{g}_cri", cri(nom), "Joueur")
+            ajouter(f"CB_PJ_{slug(cle)}_{g}", f"joueur_{g}_cri", cri(nom, sous), "Joueur")
 
 
 cris_joueur(C.NARRATION)
@@ -125,7 +137,7 @@ for cle, (parole, nom) in C.INCANTATIONS.items():
     for g in ("h", "f"):
         ajouter(f"CB_INC_{slug(cle)}_{g}", f"joueur_{g}", parole, "Joueur")
         if nom not in vus:
-            ajouter(f"CB_CN_{slug(nom)}_{g}", f"joueur_{g}_cri", cri(nom), "Joueur")
+            ajouter(f"CB_CN_{slug(nom)}_{g}", f"joueur_{g}_cri", cri(nom, CARTES.get(slug(nom), (None, None))[1]), "Joueur")
     vus.add(nom)
 
 chemin = os.path.join(os.path.dirname(__file__), "repliques_combat.csv")

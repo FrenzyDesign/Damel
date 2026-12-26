@@ -49,9 +49,27 @@ PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkn
 # (validé à l'oreille : Tiéddo, Sorkna, Ndaye ; « Diaw » reste à régler)
 
 
+# Noms de techniques et mots wolof : respelling à la française (règles du wolof : ë = « eu », x = « kh », c = « tch »,
+# j = « dj », ñ = « gn », w = « ou », g toujours dur, voyelle doublée = longue, consonne doublée = appuyée).
+# « Dérétte », « Dogal » et « Rab bou nioul » sont validés par l'auteur ; les autres suivent ces règles.
+TECHNIQUES_PHONETIQUE = {
+    "Rab bu Ñuul": "Rab bou nioul", "Rab bu Nuul": "Rab bou nioul",
+    "Dogal": "Dogal", "Deret": "Dérétte", "Poson": "Poson", "Aar": "Âre", "Tëj": "Teudj", "Ndëpp": "N'deupe",
+    "Lëndëm": "Leundeume", "Woote": "Ouôté", "Feyu": "Fèyou", "Duma dee": "Douma dé", "Tàng-xol": "Tang-khol",
+    "Gaañ": "Gâgne", "Mbott": "Mbotte", "Dagg": "Dague", "Rey": "Rèye", "Simb": "Simbe", "Khirou": "Khirou",
+    "Door": "Dôr", "Weñ": "Ouègne", "Moytu": "Moytou", "Loxo-weñ": "Lokho-ouègne", "Tagg": "Tague", "Xas": "Khasse",
+    "Safara": "Safara", "Ñaan": "Gnâne", "Garab": "Garab", "Setlou": "Setlou",
+    "Jàpp": "Djappe", "Du la laal": "Dou la lâl", "Bokk": "Bokke",
+    "Jàmbaar": "Djambâr", "Dëgër": "Deugueur", "Ngor": "N'gor", "Baraka": "Baraka",
+}
+
+
 def prononcer(texte):
+    import re
     for a, b in PRONONCIATION:
         texte = texte.replace(a, b)
+    for a, b in sorted(TECHNIQUES_PHONETIQUE.items(), key=lambda kv: -len(kv[0])):
+        texte = re.sub(r"(?<!\w)" + re.escape(a) + r"(?!\w)", b, texte, flags=re.IGNORECASE)
     return texte
 
 

@@ -940,12 +940,12 @@ def gerer_defaite(personnage, difficulte, son_defaite="defaite"):
         pause(1)
         return "evanoui"
     elif diff == "Guerrier":
-        afficher_lent("  Vous vous évanouissez...", Fore.RED, delai=0.025)
+        afficher_lent("  Tu t'évanouis...", Fore.RED, delai=0.025)
         afficher_lent("  Chargement de la dernière sauvegarde.", Fore.YELLOW, delai=0.025)
         pause(1)
         return "sauvegarde"
     else:  # Damel
-        afficher_lent("  Vous tombez. Le Cayor n'aura pas son héros.", Fore.RED, delai=0.025)
+        afficher_lent("  Tu tombes. Le Cayor n'aura pas son héros.", Fore.RED, delai=0.025)
         afficher_lent("  DAMEL — Mort permanente. Fin de partie.", Fore.RED, delai=0.04)
         pause(2)
         return "mort_permanente"
@@ -961,7 +961,7 @@ MUSIQUE_BOSS = {"sokhna_diaw_boss": "boss", "rab_fleuve": "rab_fleuve", "execute
 
 
 def _intro_combat(monstre, son_debut, fuite_impossible=False):
-    """Début de combat posé : bruit d'ouverture, « quelque chose se dresse devant vous », puis le nom
+    """Début de combat posé : bruit d'ouverture, « quelque chose se dresse devant toi », puis le nom
     de l'ennemi qui apparaît lentement. Une touche quelconque saute les pauses."""
     import ui
     attendre = (lambda t: None) if getattr(ui, "FAST", False) else ui._attendre
@@ -981,7 +981,7 @@ def _intro_combat(monstre, son_debut, fuite_impossible=False):
     attendre(0.7)
     if son_debut:                       # le bruitage accompagne « se dresse devant vous »
         bruitage(son_debut)
-    afficher_lent(f"  {sujet} se dresse devant vous !", Fore.RED, delai=0.04, mode="lecture", cps=36)
+    afficher_lent(f"  {sujet} se dresse devant toi !", Fore.RED, delai=0.04, mode="lecture", cps=36)
     attendre(1.0)
     print()                                                           # ligne vide avant l'en-tête
     type_txt = f"{TYPES_COURTS.get(monstre.get('type'), 'Adversaire')} · {monstre['pv_max']} PV"
@@ -1108,6 +1108,9 @@ def _protegee(cible, ennemis):
 def _bouclier_brise(cible):
     """Le voile du Gardien cède : il proteste, jamais deux fois la même phrase de suite."""
     cible["bouclier_tours"] = 0
+    if cible.get("pv", 1) <= 0:                  # coup mortel : le voile se déchire, mais il n'a plus la force de protester
+        afficher_lent("  → " + T.REACTION_VOILE, Fore.YELLOW, delai=0.02)
+        return
     choix = [i for i in range(len(T.BOUCLIER_BRISE)) if i != cible.get("derniere_brisure")]
     i = random.choice(choix)
     cible["derniere_brisure"] = i
@@ -1709,7 +1712,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 continue
             lignes, vus = [], {}
             for o in inventaire.objets:
-                if o.get("objet_quete") or o.get("type") not in ("consommable", "arme", "armure"):
+                if o.get("type") not in ("consommable", "arme", "armure") or (o.get("objet_quete") and o.get("type") == "consommable"):   # les armes de quête (Glaive sacré) restent équipables en combat
                     continue
                 cle_o = _cle_objet(inventaire, o)
                 if not cle_o or (o["type"] in ("arme", "armure") and o["nom"] in (inventaire.arme_equipee, inventaire.armure_equipee)):
@@ -1843,7 +1846,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                         elif monstre.get("type") == "animal":
                             afficher_lent(f"  {T.FUITE_REUSSIE_ANIMAL}", Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
                     afficher_lent(f"  {T.FUITE_REUSSIE_TOI}", Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
-                    afficher_lent("  Vous fuyez le combat !", Fore.YELLOW, delai=0.025)
+                    afficher_lent("  Tu fuis le combat !", Fore.YELLOW, delai=0.025)
                     resultat = "fuite"
                 else:
                     afficher_lent("  Tu tentes de fuir... mais l'ennemi te bloque !", Fore.RED, delai=0.025)
@@ -1995,7 +1998,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         _butin_perdu(monstre)
         arreter_musique()
         bruitage("fuite")
-        afficher_lent("  Vous avez fui le combat.", Fore.YELLOW, delai=0.025)
+        afficher_lent("  Tu as fui le combat.", Fore.YELLOW, delai=0.025)
     elif resultat == "bandit_fuit":
         arreter_musique()
         afficher_lent("  Il s'est enfui : ton butin est perdu. Tu ne l'auras pas rattrapé.", Fore.RED, delai=0.03)
