@@ -49,7 +49,8 @@ class Monde:
         if not gpnj:
             return list(zone["presents"])
         noms_pnj = {p.nom: p for p in gpnj.pnj.values()}
-        res = [n for n in zone["presents"] if n not in noms_pnj or noms_pnj[n].zone == cle]
+        anciens = {p.nom_initial for p in gpnj.pnj.values() if getattr(p, "nom_initial", p.nom) != p.nom}
+        res = [n for n in zone["presents"] if n not in anciens and (n not in noms_pnj or noms_pnj[n].zone == cle)]
         res += [p.nom for p in gpnj.pnj.values() if p.zone == cle and p.nom not in res]
         perso = (self.session or {}).get("personnage")
         if perso is not None and getattr(perso, "compte_actif", False):

@@ -138,6 +138,9 @@ def _verifier(cond, p, ctx):
         elif c.startswith("fin:"):
             if getattr(p, "_fin", None) != c.split(":", 1)[1]:
                 return False
+        elif c.startswith("refus:"):
+            if c.split(":", 1)[1] not in getattr(p, "factions_refusees", set()):
+                return False
         elif c.startswith("zone:"):
             if p.zone_actuelle != c.split(":", 1)[1]:
                 return False
@@ -288,7 +291,7 @@ def jouer_histoire(B, scenes, p, ctx, titre):
 # ── Menu du banc ───────────────────────────────────────────────────────────────────────────────
 FACTION_DE_FIN = {"ceddos": "Ceddo", "ceddos_sans": "Ceddo", "marabouts": "Marabout", "sans_nom": None, "mariage": None}
 # classe dont la faction est hostile à la fin choisie (voir les inconvénients de classe)
-CLASSE_HOSTILE = {"ceddos": "Marabout", "ceddos_sans": "Marabout", "marabouts": "Ceddo"}
+CLASSE_HOSTILE = {"ceddos": "Marabout", "ceddos_sans": "Marabout", "marabouts": "Ceddo", "sans_nom": None}
 
 
 def menu_histoire(mem, B):

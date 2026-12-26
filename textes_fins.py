@@ -52,7 +52,7 @@ OUVERTURE = {
     "sans_nom": [
         ("n", "Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. "
               "À l'entrée, derrière toi, Ndéye Fatou s'est arrêtée : elle ne franchit pas le seuil, mais elle écoute."),
-        ("d", "Sokhna Diaw", "Tu portes la lettre du Damel… et trois gris-gris qui ne sont pas à toi. Les gris-gris de mon clan. "
+        ("d", "Sokhna Diaw", "Tu m'amènes la fille du Damel, sa lettre… et trois gris-gris qui ne sont pas à toi. Les gris-gris de mon clan. "
                              "Qui t'a dit que tu pouvais les toucher ?"),
         ("d", "Sokhna Diaw", "Le Damel m'a pris ma terre ; je lui ai pris la vie. Parle. Je n'ai plus beaucoup de patience."),
     ],

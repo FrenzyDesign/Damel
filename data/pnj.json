@@ -165,6 +165,16 @@
             "note": "Femme chantante — minuit — appartements — Rokhaya témoin"
           },
           {
+            "texte": "(Donner 10 pièces d'or à Rokhaya pour sa famille.)",
+            "effet": "don_or",
+            "montant": 10,
+            "quete": "preuve_ndeye",
+            "index": 0,
+            "permanent": true,
+            "reaction": "Rokhaya serre les pièces sans oser te regarder. \"Personne ne m'a jamais aidée sans rien demander... Je le dirai à Ndéye Fatou.\"",
+            "condition": "quete_active:preuve_ndeye&objectif_incomplet:preuve_ndeye:0"
+          },
+          {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }

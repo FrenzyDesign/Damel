@@ -31,6 +31,12 @@ def _donner(*cles):
     return ("etat", f)
 
 
+def _donner_or(n):
+    def f(p, ctx):
+        p.or_pieces += n
+    return ("etat", f)
+
+
 def S(acte, titre, origine, entre, etapes, objectifs, bilan=None, essais=3):
     return dict(acte=acte, titre=titre, origine=origine, entre=entre, etapes=etapes,
                 objectifs=objectifs, bilan=bilan, essais=essais)
@@ -126,7 +132,10 @@ def acte1_faction(faction):
             "Quête « Choisir ton camp » : trois chefs se disputent le trône ; il faut les rencontrer tous avant de choisir. "
             + ("Dernier chef : " if dernier else "Rencontre de ") + desc + ".",
             "Tu rejoins le lieu où " + ("elle" if k == "ndeye" else "il") + " t'attend" + (" ; il te propose de marcher avec lui." if dernier else "."),
-            [aller(zone), cmd(commande, voulus, ["o"] if dernier else [])],
+            ([aller(zone), cmd(commande, voulus, ["o"] if dernier else [])] if not (dernier and faction == "sans_nom") else
+             # Sans-nom (héros) : Ndéye exige une preuve : 10 or pour Rokhaya, puis lui dire que c'est fait
+             [aller(zone), cmd(commande, voulus), _donner_or(20), aller("palais_royal"), cmd("parler rokhaya", ["10 pieces"]),
+              cmd(commande, ["rokhaya a ete aidee"]), cmd(commande, ["rejoindre votre cause"], ["o"])]),
             objectifs,
             bilan="Les quêtes de l'Acte 1 sont terminées : le jeu passe à l'Acte 2." if dernier else None))
     return scenes
@@ -244,3 +253,121 @@ def fin_ceddos():
 FINS_HISTOIRE = {
     "ceddos": ("Fin 1 · Ceddos (avec la Lame, Demba à tes côtés)", fin_ceddos),
 }
+
+
+def etat_sanctuaire(p, ctx):
+    import banc_histoire
+    banc_histoire.musique_sanctuaire()
+
+
+def acte3_sanctuaire(commande_chef, zone_chef, chef_voulus, objectif_quete, rep_sokhna, titre_scene, fin, allie_demba=False):
+    """Acte 3 : le chef te convoque (quête d'acte 3), puis le sanctuaire ; rep_sokhna = réponses O/N / choix."""
+    A3 = "ACTE 3 · LE SANCTUAIRE"
+    etapes_chef = [aller(zone_chef), cmd(commande_chef, chef_voulus)] if commande_chef else []
+    scenes = []
+    if commande_chef:
+        scenes.append(S(A3, "Acte 3 : le chef t'attend",
+            "Acte 3. Le chef de ton camp te propose de marcher sur le sanctuaire (quête d'acte 3).",
+            "Tu retournes le voir.", etapes_chef,
+            [("Quête d'acte 3 ouverte", f"quete_active:{objectif_quete}")]))
+    etapes = [_niveau(80), aller("falaises_dakar"), aller("sanctuaire_sokhna"), ("etat", etat_sanctuaire)]
+    if allie_demba:
+        etapes.append(("etat", lambda p, ctx: setattr(p, "_allie_demba", True)))
+    etapes.append(cmd("parler sokhna", [], rep_sokhna))
+    scenes.append(S(A3, titre_scene, "La quête mène au sanctuaire de Sokhna Diaw.",
+        "Tu descends les Falaises de Dakar jusqu'à la grotte.", etapes,
+        [(f"La fin « {fin} » est atteinte", f"fin:{fin}")]))
+    return scenes
+
+
+def refuser_les_trois():
+    """Rencontrer les trois chefs jusqu'à la Confiance, puis refuser chacun : le chemin sans camp."""
+    A1 = "ACTE 1 · L'ENQUÊTE"
+    scenes = []
+    ordre = ["thierno", "demba", "ndeye"]
+    for k in ordre:
+        fac, commande, zone, titre, idx, desc, rejoindre = CHEFS[k]
+        scenes.append(S(A1, titre,
+            "Quête « Choisir ton camp » : rencontrer " + titre.split(",")[0] + ".",
+            "Tu rejoins le lieu où se trouve ce chef.",
+            [aller(zone), cmd(commande, [("relation", "Confiant")])],
+            [("Rencontrer " + titre.split(",")[0], f"objectif_complete:choisir_faction:{idx}")]))
+    for k in ordre:
+        fac, commande, zone, titre, idx, desc, rejoindre = CHEFS[k]
+        scenes.append(S(A1, "Refuser : " + titre.split(",")[0],
+            "Les trois chefs rencontrés, tu peux refuser leur offre (irréversible).",
+            "Tu retournes lui dire non.",
+            [aller(zone), cmd(commande, ["je ne rejoindrai pas"], ["o"])],
+            [("Refuser " + NOMS_FACTION[fac], f"refus:{fac}")]))
+    return scenes
+
+
+def fin_marabouts():
+    return (acte1_commun() + acte1_suite() + acte1_faction("marabouts") + acte2(lame=False)
+            + acte3_sanctuaire("parler thierno", "mosquee", [("relation", "Allié"), "marchons ensemble"],
+                               "acte3_marabout", ["1"], "Le sanctuaire : la prière", "marabouts"))
+
+
+def remise_lettre():
+    return [S("ACTE 2 · LA VÉRITÉ CACHÉE", "La lettre est remise à Ndéye",
+              "Les Sans-nom doivent remettre la lettre scellée à Ndéye Fatou en main propre.",
+              "Tu retournes au palais et lui tends la lettre.",
+              [aller("palais_royal"), cmd("remettre", [], ["o"])],
+              [("Lettre remise", "histoire:lettre_remise")])]
+
+
+def fin_sans_nom():
+    return (acte1_commun() + acte1_suite() + acte1_faction("sans_nom") + acte2(lame=False) + remise_lettre()
+            + acte3_sanctuaire("parler ndeye", "palais_royal", [("relation", "Allié"), "marchons"],
+                               "acte3_reconciliation", ["1", "n", "n"], "Le sanctuaire : la négociation", "sans_nom"))
+
+
+def fin_pacte():
+    return (acte1_commun() + acte1_suite() + refuser_les_trois() + acte2(lame=False)
+            + acte3_sanctuaire(None, None, [], None, ["3", "o"], "Le sanctuaire : écouter les Rab", "pacte"))
+
+
+FINS_HISTOIRE.update({
+    "marabouts": ("Fin 2 · Marabouts (prière)", fin_marabouts),
+    "sans_nom": ("Fin 3 · Sans-nom (réconciliation, lettre remise)", fin_sans_nom),
+    "pacte": ("Fin 4 · Pacte (trois refus, Ibou libéré)", fin_pacte),
+})
+
+
+def samba_allie():
+    """Sans camp : Samba devient Allié (récit du Cayor, tissu…) puis ouvre la quête d'acte 3."""
+    A3 = "ACTE 3 · LE SANCTUAIRE"
+    return [S(A3, "Samba Laobé : la Parole du Griot",
+              "Sans camp, la Parole du Griot est une voie : Samba doit être Allié.",
+              "Tu retournes sur la place du Marché.",
+              [aller("place_marche"), cmd("parler samba", [("relation", "Allié"), "affronter sokhna"])],
+              [("Quête d'acte 3 de Samba ouverte", "quete_active:acte3_samba")], essais=4)]
+
+
+def fin_seul_armes():
+    return (acte1_commun() + acte1_suite() + refuser_les_trois() + acte2(lame=True)
+            + acte3_sanctuaire(None, None, [], None, ["1"], "Le sanctuaire : les armes en solitaire", "seul"))
+
+
+def fin_seul_sceller():
+    return (acte1_commun() + acte1_suite() + refuser_les_trois() + acte2(lame=True)
+            + acte3_sanctuaire(None, None, [], None, ["2", "o"], "Le sanctuaire : sceller le Rab", "seul"))
+
+
+def fin_mains_vides():
+    return (acte1_commun() + acte1_suite() + refuser_les_trois() + acte2(lame=True) + remise_lettre()
+            + acte3_sanctuaire(None, None, [], None, ["2", "o"], "Le sanctuaire : sceller le Rab", "mains_vides"))
+
+
+def fin_parole():
+    return (acte1_commun() + acte1_suite() + refuser_les_trois() + acte2(lame=False) + samba_allie()
+            + acte3_sanctuaire(None, None, [], None, ["2"], "Le sanctuaire : la Parole du Griot", "seul"))
+
+
+FINS_HISTOIRE.update({
+    "seul": ("Fin 5 · Damel seul (armes en solitaire, tu gardes la lettre)", fin_seul_armes),
+    "seul_sceller": ("Fin 5 · Damel seul (sceau)", fin_seul_sceller),
+    "mains_vides": ("Fin 6 · Mains vides (sceau, la lettre est chez Ndéye)", fin_mains_vides),
+    "seul_parole": ("Fin 5 · Damel seul (Parole du Griot)", fin_parole),
+})
+

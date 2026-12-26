@@ -48,6 +48,7 @@ class PNJ:
     def __init__(self, cle, data):
         self.cle = cle
         self.nom = data["nom"]
+        self.nom_initial = data["nom"]                 # le nom peut changer (Ibou libéré) : la liste des présents l'ignore alors
         self.zone = data["zone"]
         self.relation = data["relation"]
         self.faction = data["faction"]
@@ -96,6 +97,8 @@ class PNJ:
             return False
         if cond.startswith("offre_faction:"):
             fac = cond.split(":", 1)[1]
+            if getattr(personnage, "faction", None):          # déjà engagé : l'offre n'a plus lieu d'être
+                return False
             return fac not in getattr(personnage, "factions_refusees", set())
         if cond == "histoire_a_ecouter":
             # Récit du Cayor : une fois seulement ; la demande de tissu n'est dite qu'une fois

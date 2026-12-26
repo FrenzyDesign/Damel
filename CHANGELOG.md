@@ -1,3 +1,10 @@
+# Lot « Audit des fins » (26/12/2026)
+- **Factions** : une fois la faction rejointe, les options « Rejoindre… / Je ne rejoindrai pas » (Demba, Thierno, Ndéye…) ne s'affichent plus.
+- **Prison** : après la libération, la liste des présents n'affiche plus « Prisonnier Ibou » ET « Ibou ».
+- **Rokhaya** : l'option du don de 10 pièces (preuve pour Ndéye) existe aussi au palier Confiant : la voie Sans-nom n'est plus bloquée.
+- **Sokhna (fin 3)** : elle n'accuse plus de porter « la lettre du Damel » ; elle parle de la fille du Damel et de sa lettre.
+- **Banc de test** : scripts de fins 2, 3, 4, 5 (armes, sceau, Parole du Griot) et 6.
+
 # Lot « Voix de combat » (26/12/2026)
 - **Fichiers** : 139 répliques et cris de combat (`voix/CB_*.ogg`, voix Qwen3-TTS) + 16 répliques de la Fin 2 régénérées (Dyaw, Tiéddo, Sorkna, Ndaye). `voix/index_combat.json` relie chaque texte/cri à son fichier (prêt pour le branchement).
 - **Ordre** : bruitage du locuteur, 1,2 s de silence, puis la voix.
