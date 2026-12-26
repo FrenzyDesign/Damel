@@ -498,6 +498,16 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
         elif it[0] in ("n", "p"):                      # narration : voix du narrateur, <section>_N<NNN>
             _kn += 1
             ids_voix[id(it)] = f"{prefixe}_N{_kn:03d}" if prefixe else None
+    # Scène parlée : la musique passe au second plan pour que les voix restent claires (rétablie à la fin de la scène)
+    vol_avant = None
+    try:
+        import music as _m
+        if prefixe and _m.VOIX_ACTIVES and any(_chemin_voix(v, femme) for v in ids_voix.values() if v):
+            vol_avant = _m.volume_musique_actuel()
+            if vol_avant:
+                _m.volume_musique(vol_avant * 0.4)
+    except Exception:
+        vol_avant = None
     ancien = _ui.DUREE_MAX_LIGNE
     _ui.DUREE_MAX_LIGNE = 24.0
     depuis_coupure = 0                           # éléments joués depuis la dernière coupure « Entrée »
@@ -569,6 +579,12 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
                 afficher_message("", Fore.WHITE, mode="instant")      # ligne vide entre deux interventions
     finally:
         _ui.DUREE_MAX_LIGNE = ancien
+        if vol_avant:
+            try:
+                import music as _m
+                _m.volume_musique(vol_avant)
+            except Exception:
+                pass
 
 
 def _drapeaux_fin(personnage, inventaire, gq, gpnj, combat=False, samba=False):
@@ -623,7 +639,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     afficher_separateur()
     try:
         from music import jouer_musique
-        jouer_musique("fin_sombre" if cle_fin in FINS_SOMBRES else "fin", volume=0.5, boucle=True, fondu=1500, force=True)   # refrain de fin, en boucle jusqu'à la fin de l'épilogue
+        jouer_musique("fin_sombre" if cle_fin in FINS_SOMBRES else "fin", volume=0.3, boucle=True, fondu=1500, force=True)   # refrain de fin, en boucle jusqu'à la fin de l'épilogue
     except Exception:
         pass
     _respire(1.2)

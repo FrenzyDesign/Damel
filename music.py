@@ -267,6 +267,15 @@ def couper_voix(fondu=250):
     except Exception:
         pass
 
+def volume_musique_actuel():
+    if not _pygame_ok:
+        return None
+    import pygame
+    try:
+        return pygame.mixer.music.get_volume()
+    except Exception:
+        return None
+
 def jouer_son_canal(cle, canal=1, volume=0.7, boucle=False):
     if not _init_pygame():
         return
