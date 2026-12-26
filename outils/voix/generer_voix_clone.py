@@ -45,8 +45,8 @@ CRI_FILTRE = ("aecho=0.8:0.7:120|260:0.35|0.2,equalizer=f=140:t=q:w=1:g=4,"
               "acompressor=threshold=-20dB:ratio=4:attack=5:release=120,volume=1.5,alimiter=limit=0.95")
 
 # Prononciation : orthographe lue par la synthèse (le texte affiché dans le jeu ne change pas)
-PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye")]
-# (validé à l'oreille : Tiéddo, Sorkna, Ndaye ; « Diaw » reste à régler)
+PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw")]
+# (validé à l'oreille : Tiéddo, Sorkna, Ndaye, Dyaw)
 
 
 # Noms de techniques et mots wolof : respelling à la française (règles du wolof : ë = « eu », x = « kh », c = « tch »,
@@ -135,6 +135,13 @@ def principal():
     for f in a.csv:
         with open(f, encoding="utf-8", newline="") as fh:
             toutes += list(csv.DictReader(fh, delimiter=";"))
+    filtres = []
+    for f in a.filtre:                       # « @fichier.txt » : un identifiant (ou préfixe) par ligne
+        if f.startswith("@"):
+            filtres += [x.strip() for x in open(f[1:], encoding="utf-8") if x.strip()]
+        else:
+            filtres.append(f)
+    a.filtre = filtres or [""]
     lignes = [l for l in toutes if l["voix"] and any(l["id"].startswith(f) for f in a.filtre) and (not a.voix or l["voix"] in a.voix)]
     a_faire = [l for l in lignes if a.refaire or not os.path.exists(os.path.join(a.sortie, l["id"] + ".ogg"))]
     print(f"{len(lignes)} répliques demandées, {len(a_faire)} à générer")
