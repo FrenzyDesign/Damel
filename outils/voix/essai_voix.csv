@@ -1,0 +1,17 @@
+id;personnage;voix;exaggeration;cfg_weight;texte
+PR_sokhna_1;narrateur;narrateur;0.5;0.5;Sorkhna Diaw se tient droite entre les bougies.
+PR_sokhna_2;narrateur;narrateur;0.5;0.5;Sorkna Diaw se tient droite entre les bougies.
+PR_sokhna_3;narrateur;narrateur;0.5;0.5;Sokhrna Diaw se tient droite entre les bougies.
+PR_sokhna_4;narrateur;narrateur;0.5;0.5;Sokhna Diaw se tient droite entre les bougies.
+PR_ceddo_1;narrateur;narrateur;0.5;0.5;Les Tiéddos attendent devant la porte.
+PR_ceddo_2;narrateur;narrateur;0.5;0.5;Les Thiéddos attendent devant la porte.
+PR_ceddo_3;narrateur;narrateur;0.5;0.5;Les Tchéddos attendent devant la porte.
+PR_ndeye_1;narrateur;narrateur;0.5;0.5;Ndèye Fatou s'avance dans la grotte.
+PR_ndeye_2;narrateur;narrateur;0.5;0.5;Ndaye Fatou s'avance dans la grotte.
+PR_ndeye_3;narrateur;narrateur;0.5;0.5;Ndèhye Fatou s'avance dans la grotte.
+CB_malal;malal;malal;0.5;0.5;Tu as reçu ta sentence. La Guilde t'avait nommé : désormais, ce nom est rayé.
+CB_maodo_ka;maodo_ka;maodo_ka;0.5;0.5;Le coffre n'est pas à toi. Passe sur mon corps, ou renonce.
+CB_mbayang;mbayang;mbayang;0.5;0.5;Les eaux te rappelleront. Elles se souviennent de tous ceux qui les ont traversées.
+CB_bandit;bandit;bandit;0.5;0.5;Cours, mouton ! Le chemin te connaît, lui !
+CB_guilde;guilde;guilde;0.5;0.5;La Guilde n'oublie pas les fuyards.
+CB_cultiste;cultiste;cultiste;0.5;0.5;Fuis… la nuit finira par te retrouver.

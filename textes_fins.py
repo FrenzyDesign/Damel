@@ -332,7 +332,7 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("d", "Ndéye Fatou", "Tu aurais pu me laisser dehors, comme les autres. Je ne l'oublierai pas, {nom}. "
                          "Mais je ne suis pas sûre que ce qu'ils ont bâti ici ait encore besoin de moi.", "ndeye_allie"),
     ("b",),
-    ("s", "muezzin", 0.45),
+    ("s", "muezzin", 0.85),
     ("n", "Le soir, la ville est calme. Il n'y a plus de tambours dans les rues, plus de griots sur les places, "
           "seulement la voix des muezzins et le pas régulier des gardes."),
     ("n", "Les premiers temps, on t'honore. On t'offre du lait caillé, des dattes, des étoffes. "

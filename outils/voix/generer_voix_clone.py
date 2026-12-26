@@ -18,14 +18,31 @@ DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référen
     "narrateur": "Male voice. An African storyteller, a griot, around 55 years old, warm medium-low voice, calm and slow, measured and expressive storytelling cadence, intimate and grave, like telling an ancient legend at night. Speaks French with a light West African accent.",
     "joueur_h": "Male voice. A young African man around 25 years old, clear medium voice, steady and determined, slightly tense, a soldier who keeps his calm. Speaks French with a West African accent.",
     "joueur_f": "Female voice. A young African woman around 25 years old, clear medium-low voice, firm and determined, controlled, a warrior who keeps her calm. Speaks French with a West African accent.",
+    # ── Combattants qui parlent en combat ──
+    "malal": "Male voice. An African man around 40 years old, cold and precise, medium-low voice, clipped and slow, quietly menacing, the calm of a professional executioner who has never raised his voice. Speaks French with a West African accent.",
+    "maodo_ka": "Male voice. An African man around 55 years old, very deep and solemn voice, ritual and incantatory rhythm, a mystic guardian of a sacred chest, slow, resonant, grave and proud. Speaks French with a West African accent.",
+    "mbayang": "Female voice. An ageless African woman, a river spirit, soft and liquid voice, whispering and airy, slow, slightly unreal and seductive-yet-cold, as if speaking from under the water. Speaks French with a West African accent.",
+    "bandit": "Male voice. A rough African man around 30 years old, hoarse and mocking, street-wise bandit, quick and sarcastic, slightly out of breath. Speaks French with a West African accent.",
+    "guilde": "Male voice. An African man around 35 years old, flat and cold, low voice, hired thug of a murderous guild, curt and threatening, no emotion. Speaks French with a West African accent.",
+    "cultiste": "Male voice. An African man of uncertain age, low whispering voice, hypnotic and eerie, slow, devotional and sinister, a cultist murmuring in the dark. Speaks French with a West African accent.",
     "rab":   "Female voice. An African woman of ageless, mysterious presence, low and breathy voice, calm and slow, ethereal and unearthly, speaking as if from far away, spirit of the ancestors. Speaks French with a West African accent.",
 }
 # Effets appliqués APRÈS génération (ffmpeg) : la voix des esprits = voix de femme plus grave, doublée, avec écho et ton sourd.
 EFFETS = {
+    "mbayang": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.9,aresample={sr},atempo=1.111,volume=0.5[pd];[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.85:90|180:0.35|0.25,lowpass=f=5000,volume=1.2",
     "rab": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.79,aresample={sr},atempo=1.266,volume=0.75[pd];"
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
 }
 ALIAS = {"figurant_h": "garde"}
+
+# Prononciation : orthographe lue par la synthèse (le texte affiché dans le jeu ne change pas)
+PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sokhna"), ("Ndéye", "Ndèye")]
+
+
+def prononcer(texte):
+    for a, b in PRONONCIATION:
+        texte = texte.replace(a, b)
+    return texte
 
 
 def principal():
@@ -73,7 +90,7 @@ def principal():
 
     for k, l in enumerate(a_faire, 1):
         n = ALIAS.get(l["voix"], l["voix"])
-        w, sr = clone.generate_voice_clone(text=l["texte"], language="French", voice_clone_prompt=prompts[n])
+        w, sr = clone.generate_voice_clone(text=prononcer(l["texte"]), language="French", voice_clone_prompt=prompts[n])
         wav = os.path.join(a.sortie, l["id"] + ".wav")
         sf.write(wav, w[0], sr)
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", wav]
