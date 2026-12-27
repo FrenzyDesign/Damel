@@ -989,6 +989,8 @@ def lancer_fenetre():
     except Exception:
         pass
     ui.set_interface(INTERFACE_GUI)
+    # une touche tapée dans la fenêtre saute les pauses et finit le texte (comme dans le jeu), sauf si l'option est sur NON
+    INTERFACE_GUI.saisie.bind("<Key>", lambda e: INTERFACE_GUI._touche() if SAUT else None)
     _GUI_SORTIE = sys.stdout = _Tee(io.StringIO())
     builtins.print, builtins.input = _gui_print, _gui_input
 
