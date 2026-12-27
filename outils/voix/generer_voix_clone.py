@@ -34,7 +34,7 @@ DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référen
 }
 # Effets appliqués APRÈS génération (ffmpeg) : la voix des esprits = voix de femme plus grave, doublée, avec écho et ton sourd.
 EFFETS = {
-    "damel_mort": "[0:a]lowpass=f=4800,aecho=0.85:0.7:140|310:0.4|0.25,volume=1.1",     # voix du roi mort : lointaine, avec un écho de caveau
+    "damel_mort": "[0:a]lowpass=f=4800,aecho=0.85:0.7:140|310:0.4|0.25,volume=2.2,alimiter=limit=0.95",     # voix du roi mort : lointaine, avec un écho de caveau
     "mbayang": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.9,aresample={sr},atempo=1.111,volume=0.5[pd];[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.85:90|180:0.35|0.25,lowpass=f=5000,volume=1.2",
     "rab": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.79,aresample={sr},atempo=1.266,volume=0.75[pd];"
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
