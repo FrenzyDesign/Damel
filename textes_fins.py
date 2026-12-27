@@ -71,27 +71,36 @@ OUVERTURE_PACTE = [
 SCENES = {}
 
 SCENES["armes_ceddos"] = [          # après le combat, avec Demba
+    ("s", "arme_enfonce", 0.9),
     ("n", "La Lame de l'Ancêtre s'enfonce une dernière fois, et la grotte se fige. Sokhna Diaw reste debout un instant, "
           "les deux mains sur la lame, comme si elle voulait la retenir. Puis ses genoux cèdent."),
+    ("s", "ecroulement_corps", 0.6),
     ("d", "Sokhna Diaw", "Aïssatou… c'était ma mère. Elle s'appelait Aïssatou. Quelqu'un doit savoir qu'elle avait un nom."),
     ("d", "Demba Watt", "Je le dirai. Je le dirai aux griots. Mais il n'y aura pas de grâce, Sokhna. Pas pour celle qui a tué le roi."),
     ("d", "Sokhna Diaw", "Un roi… qui a pris un champ à une veuve pour agrandir son verger. Vous les appelez comme vous voulez, vos rois."),
+    ("s", "bougie_souffle", 0.9),
+    ("s", "fin_rab", 0.8),
     ("n", "Les bougies s'éteignent, une à une, comme si la grotte retenait son souffle. Le Rab se dissout dans la pierre. "
           "Le dernier cri n'est pas celui d'une sorcière : c'est celui d'une enfant."),
+    ("s", "detresse_sokhna_2", 0.6),
     ("n", "Demba Watt se tient près de toi, le visage couvert de poussière et de sang. Il pose la main sur ton épaule, "
           "une seule seconde, comme un homme qui hésite à toucher ce qu'il vient de voir."),
     ("d", "Demba Watt", "Je n'aurais pas pu porter ce coup. Ni mon poing, ni mon honneur ne l'auraient porté. Toi, si."),
 ]
 
 SCENES["armes_seul"] = [            # après le combat, sans camp
+    ("s", "arme_enfonce", 0.9),
     ("n", "La Lame de l'Ancêtre s'enfonce une dernière fois, et la grotte se fige. Sokhna Diaw s'adosse à la pierre, glisse, "
           "s'assied au milieu des bougies éteintes. Personne ne te tient la main, personne ne te félicite. "
           "Il n'y a que ton souffle, et le sien qui s'éteint."),
+    ("s", "ecroulement_corps", 0.5),
     ("d", "Sokhna Diaw", "Tu ne dis rien… C'est bien. Ceux qui parlent après avoir tué mentent toujours."),
     ("d", "Sokhna Diaw", "Écoute : ma mère s'appelait Aïssatou. Le Damel avait un verger, et elle avait un champ. Voilà toute l'histoire."),
     ("n", "Elle sourit, et c'est presque doux. Ses cauris glissent de ses cheveux, un à un, sur la roche."),
     ("d", "Sokhna Diaw", "Tu es seul{e}. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. "
                          "Quelqu'un finit toujours par demander ce que cela a coûté."),
+    ("s", "bougie_souffle", 0.9),
+    ("s", "fin_rab", 0.8),
     ("n", "Le Rab se dissout dans la roche avec un cri que seuls les morts entendent. La grotte devient pierre et silence."),
     ("n", "Tu restes un long moment à genoux, la lame sur les cuisses. Personne ne t'attend à la sortie."),
 ]
@@ -196,19 +205,27 @@ SCENES["priere"] = [                # Marabouts : environ 30 lignes
 ]
 
 SCENES["reconciliation_negocie"] = [   # Sans-nom : première partie, avant la demande en mariage éventuelle
+    ("a", "ambiance_grotte", 0.28),
+    ("s", "pas", 0.5),
     ("n", "Ndéye Fatou franchit le seuil. Elle tient la lettre scellée du Damel contre sa poitrine ; ses doigts tremblent, "
           "mais sa voix ne tremble pas."),
     ("d", "Ndéye Fatou", "Sokhna Diaw. Je suis la fille de l'homme que tu as tué. Je ne viens pas te demander ta vie. Je viens te donner ce qu'on t'a volé."),
     ("d", "Sokhna Diaw", "Une fille de roi qui me parle de justice. Comme c'est commode."),
     ("d", "Ndéye Fatou", "Lis. Pas à haute voix, si tu ne veux pas. Lis."),
+    ("s", "livre_pages", 0.6),
     ("n", "Elle déroule la lettre. Le sceau du Damel est brisé. Sokhna ne la prend pas ; elle la regarde, longtemps, "
           "comme on regarde un objet dont on a trop rêvé."),
     ("d", "Ndéye Fatou", "Il avait écrit. Un an avant sa mort. Il reconnaît ton clan, la terre prise, le nom d'Aïssatou. "
                          "Il demande pardon. Il ne l'a jamais envoyée parce qu'il avait peur."),
     ("d", "Sokhna Diaw", "…Peur. Lui qui n'avait jamais peur des autres."),
+    ("s", "drop", 0.6),
+    ("s", "sort", 0.4),
     ("n", "Tu déposes les trois gris-gris devant elle, l'un après l'autre. Ils retrouvent la lumière de la pierre. "
           "Le Rab, privé de la rancœur qui le nourrissait, se retire de la grotte comme une marée basse."),
+    ("s", "fin_rab", 0.6),
+    ("x",),
     ("n", "Sokhna Diaw baisse enfin les mains. Elle s'agenouille. La lettre tombe sur ses genoux, ouverte."),
+    ("s", "sokhna_pleure", 0.5),
     ("d", "Sokhna Diaw", "On ne tue pas une promesse tenue. Je… je ne savais pas qu'il y en avait une."),
 ]
 
@@ -242,10 +259,13 @@ SCENES["garde_serment"] = [          # fin 7 de l'héroïne : le serment de sœu
 ]
 
 SCENES["reconciliation_fin"] = [     # Sans-nom sans mariage
+    ("s", "pas", 0.5),
+    ("s", "livre_pages", 0.5),
     ("n", "Le conseil entre à son tour, les torches basses, et personne ne parle fort. Ndéye Fatou lit la lettre jusqu'au bout, "
           "d'une voix qu'elle contrôle à peine."),
     ("n", "Sa voix faiblit, puis se tait. Et dans la grotte, c'est une autre voix qui continue, grave, lasse, venue de très loin : "
           "celle du roi mort, comme si le papier lui-même se mettait à parler."),
+    ("s", "vent_grotte", 0.35),
     ("d", "Voix du Damel", "Ma fille Ndéye. Si tu lis ces mots, je ne suis plus là pour te les dire, et la peur qui m'a fait taire toute ma vie ne me retient plus."),
     ("d", "Voix du Damel", "Je te reconnais devant le Cayor. Tu es ma fille, de mon sang et de mon nom, et ce qui fut à moi te revient. Je n'ai pas osé l'écrire plus tôt."),
     ("d", "Voix du Damel", "J'ai pris à une veuve du clan Diaw son champ, au bord du fleuve, pour agrandir mon verger. Elle s'appelait Aïssatou. "
@@ -253,6 +273,7 @@ SCENES["reconciliation_fin"] = [     # Sans-nom sans mariage
     ("d", "Voix du Damel", "Que cette fille sache que je regrette. Qu'on lui rende la terre. Qu'on grave le nom d'Aïssatou sur la pierre du puits. "
                             "Et qu'on ne verse pas de sang pour racheter le mien."),
     ("d", "Voix du Damel", "Gouverne par la loi, ma fille, et non par la peur. Pardonne-moi. Lat Soukabé, Damel du Cayor."),
+    ("x",),
     ("n", "La dernière phrase reste suspendue sous la voûte, puis s'éteint. Pendant un long moment, personne n'ose rompre le silence."),
     ("d", "Ndéye Fatou", "Voilà la parole du Damel. Voilà ce qu'il avait écrit, et ce que nous n'avons pas voulu lire."),
     ("n", "Sokhna Diaw est conduite devant le conseil, sans chaînes, sans cris. Aucune goutte de sang ne coule."),
@@ -288,6 +309,7 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("n", "Le corps de Sokhna Diaw est porté hors de la grotte avant l'aube, sous un linceul de coton écru. Personne ne veut le toucher "
           "à mains nues, et personne ne veut le laisser seul. Les Ceddos le déposent sur un lit de branches, au pied d'un baobab, "
           "et reculent en silence."),
+    ("s", "pas", 0.4),
     ("n", "On n'élève pas de tombe. Demba Watt fait seulement tourner sa lance au-dessus de la dépouille, une fois, "
           "comme on referme une porte qu'on ne rouvrira pas."),
     ("d", "Demba Watt", "Qu'elle repose. Ce qu'elle a fait, elle l'a payé. Ce qu'on lui a fait, personne ne le paiera jamais."),
@@ -295,11 +317,13 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("d", "Demba Watt", "Je tiendrai. Les griots le chanteront, mais ils le chanteront bas. Un nom n'est pas une grâce."),
     ("x",),
     ("l", "PLACE DE MBACKÉ"),
+    ("s", "foule_murmure", 0.35),
     ("n", "Trois jours plus tard, les Ceddos se rassemblent sur la place de Mbacké. Ils sont des milliers. Ils ont laissé leurs lances au sol, "
           "pour que chacun voie que personne ne vient en ennemi. Demba Watt se tient au centre, les mains vides."),
     ("s", "foule_chant", 0.5),
     ("n", "Les anciens des villages défilent un à un, posent la main sur la terre, puis sur sa poitrine. "
           "C'est ainsi que les Ceddos reconnaissent un chef : ils ne le couronnent pas, ils lui prêtent leur poids."),
+    ("s", "plaque_metal", 0.35),
     ("n", "Tu t'agenouilles devant eux, et tu jures le serment ceddo : Ngor, jusqu'à la mort. Puis tu déposes la Lame de l'Ancêtre aux pieds de Demba Watt."),
     ("d", "Demba Watt", "Tu as juré de servir, pas de régner. C'est pour cela que je peux te confier ma vie."),
     ("d", "{nom}", "Je ne veux pas régner, Demba. Je veux seulement que ce serment vaille quelque chose."),
@@ -313,6 +337,7 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
           "mais elle lit jusqu'au bout la volonté du roi mort, noir sur blanc."),
     ("d", "Ndéye Fatou", "Mon père m'a reconnue. Le trône me revient, par son écriture et par son sang."),
     ("d", "Demba Watt", "Ton père écrivait bien, Linguère. Mais l'encre ne garde pas une frontière. Dis-moi : qui, sur cette place, lèvera la lance pour ce papier ?"),
+    ("s", "foule_stupeur", 0.5),
     ("n", "Personne ne répond. Le conseil baisse les yeux ; les Ceddos se resserrent d'un pas derrière leur chef. "
           "Une lettre ne pèse rien contre des milliers de lances."),
     ("n", "Ndéye replie le parchemin lentement, sans le déchirer. Quand tu passes devant elle, elle ne te salue pas."),
@@ -331,6 +356,7 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("d", "Thierno Kounta", "Tu as choisi la lance, {nom}. Sache que la lance se retourne toujours contre celui qui la tend. Nous attendrons.", "combat"),
     ("d", "{nom}", "J'ai choisi de finir ce qui devait finir, Thierno. Je n'ai pas choisi de vous haïr."),
     ("d", "Thierno Kounta", "Garde cela longtemps : c'est rare. Que Dieu te garde de devenir ce que tu as combattu."),
+    ("s", "pas", 0.5),
     ("n", "Il quitte la ville à pied, un sac de cuir sur l'épaule, suivi de ses disciples. Il ne se retourne pas. "
           "Les vieilles femmes, au bord de la route, se couvrent la tête sur son passage."),
     ("b",),
@@ -359,6 +385,7 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("n", "Sur la place, un vieux griot accorde sa kora à voix basse. Il chante un air que tu ne connais pas, "
           "et quand tu t'approches, il s'arrête, sourit sans te regarder, et change de chanson."),
     ("l", "REMPARTS DE MBACKÉ"),
+    ("s", "vent_grotte", 0.25),
     ("n", "Tu marches seul{e} sur les remparts. De là, tu vois au loin les feux des villages marabouts, qui ne s'éteignent plus. "
           "Un garde suit ton regard."),
     ("d", "Garde", "Ils attendent. Ils attendent toujours."),
@@ -467,10 +494,12 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
 
 EPILOGUES["sans_nom"] = [             # environ 40 lignes
     ("l", "SALLE DU CONSEIL DE MBACKÉ"),
+    ("a", "foule_murmure", 0.22),
     ("n", "Ndéye Fatou est proclamée Linguère devant le conseil réuni. Le trône reste vide : elle gouverne en régente, au nom d'un roi mort "
           "dont elle porte désormais, noir sur blanc, le repentir."),
     ("n", "Les anciens défilent devant elle, un à un, et posent la main sur la lettre avant de la poser sur son front. "
           "Ce n'est pas un couronnement : c'est un serment de bonne foi, que chacun sait fragile."),
+    ("s", "livre_pages", 0.5),
     ("d", "Ndéye Fatou", "Je ne veux pas du trône. Je veux d'un pays où l'on puisse lire une lettre sans craindre de la lire."),
     ("d", "{nom}", "Alors commence par ceci : que personne ne soit jugé sans avoir été entendu. Pas même elle."),
     ("d", "Ndéye Fatou", "Tu es mon bras droit, {nom}. Mais je te demande une chose : ne me demande jamais de choisir entre la loi et mon père."),
@@ -479,9 +508,12 @@ EPILOGUES["sans_nom"] = [             # environ 40 lignes
     ("d", "Ndéye Fatou", "C'est exactement ce que j'attends de toi."),
     ("b",),
     ("l", "PUITS DE MBACKÉ"),
+    ("x",),
+    ("s", "pas", 0.4),
     ("n", "Sokhna Diaw est condamnée sans qu'une goutte de sang ne coule : la terre de sa mère lui est rendue, le nom d'Aïssatou gravé "
           "sur la pierre du puits de Mbacké. Elle y vit seule, entourée de vieilles femmes qui lui apportent du lait caillé et ne lui parlent pas."),
     ("n", "Le jour où la pierre est posée, tu accompagnes Ndéye jusqu'au puits. Le nom est gravé en creux, et la poussière rouge le remplit déjà."),
+    ("s", "ataya_verse", 0.4),
     ("n", "Sokhna est là, pieds nus, un bol de lait caillé entre les mains. Elle ne le boit pas : elle le pose au pied de la pierre, "
           "comme on dépose une offrande."),
     ("d", "Sokhna Diaw", "Elle avait un nom. Maintenant, tout le monde peut le lire."),
@@ -490,17 +522,20 @@ EPILOGUES["sans_nom"] = [             # environ 40 lignes
     ("n", "Sokhna ne répond pas. Elle essuie le sable sur le nom, du pouce, avec le soin qu'on réserve aux enfants endormis."),
     ("b",),
     ("l", "PALAIS ROYAL DE MBACKÉ"),
+    ("s", "foule_tambours", 0.2),
     ("n", "Les Ceddos grondent. Les Marabouts réclament leur part. Ni armée, ni clergé derrière vous : votre pouvoir ne tient qu'à la vérité, "
           "et la vérité est lente."),
     ("d", "Demba Watt", "Une Linguère sans épée, une loi sans poing… Je vous laisse un an. Ensuite, nous reparlerons du Cayor."),
     ("d", "{nom}", "Laisse-lui cette année, Demba. Si le Cayor tient sans qu'on lève une seule lance, tu auras gagné toi aussi."),
     ("d", "Demba Watt", "Je ne gagne que ce que je prends, {soldat}. Mais je sais compter. Un an."),
+    ("s", "chapelet", 0.5),
     ("n", "Thierno Kounta vient à son tour, un livre sous le bras et une requête : que les écoles coraniques rouvrent, et que les tambours "
           "restent à leur place."),
     ("d", "Thierno Kounta", "Un pays se lit comme un livre, Linguère. On ne déchire pas les pages qui dérangent."),
     ("d", "Ndéye Fatou", "Alors nous les relirons ensemble, Thierno. Les tambours le jour, les prières à l'heure. Personne n'aura tout, et personne ne sera chassé."),
     ("b",),
     ("l", "PLACE DE MBACKÉ"),
+    ("a", "foule_murmure", 0.2),
     ("n", "Les premiers mois sont lents. Sous le grand arbre de la place, Ndéye tient audience en public : plaintes de veuves, disputes de champs, "
           "vieilles dettes que personne n'osait plus réclamer. Le conseil s'impatiente. Elle écoute quand même, jusqu'au dernier."),
     ("d", "{nom}", "Tu les écoutes tous. Tu n'as pas peur qu'ils en profitent ?"),
@@ -510,6 +545,9 @@ EPILOGUES["sans_nom"] = [             # environ 40 lignes
           "mais plus personne ne règle rien par le fer."),
     ("b",),
     ("l", "TERRASSE DU PALAIS"),
+    ("x",),
+    ("s", "ataya_verse", 0.5),
+    ("a", "vent_grotte", 0.2),
     ("n", "Un soir de pluie, vous vous retrouvez sur la terrasse du palais, Ndéye et toi, devant une théière d'ataya refroidie."),
     ("d", "Ndéye Fatou", "Tu crois qu'il m'aurait aimée, mon père, s'il avait osé envoyer la lettre ?"),
     ("d", "{nom}", "Je crois qu'il a aimé ce qu'il n'a pas su dire. C'est peut-être la même chose."),
@@ -517,6 +555,8 @@ EPILOGUES["sans_nom"] = [             # environ 40 lignes
     ("d", "{nom}", "Je resterai tant qu'il y aura quelqu'un à entendre. Les soldats servent aussi à ça."),
     ("n", "Elle sourit à moitié, pour la première fois depuis la mort de son père. La pluie tombe sur la terrasse, et la théière refroidie "
           "reste sur la table, intacte, comme un témoin."),
+    ("s", "kora", 0.4),
+    ("x",),
     ("p", "Le Cayor respire. Il ne dort pas."),
 ]
 
