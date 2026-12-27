@@ -311,6 +311,7 @@ class InterfaceJeu:
         pas_ms, taille = self._rythme(len(texte), duree)
 
         def _pas():
+          try:
             if self._skip or etat["i"] >= len(texte):
                 reste = texte[etat["i"]:]
                 self.zone.configure(state="normal")
@@ -327,12 +328,21 @@ class InterfaceJeu:
             self.zone.configure(state="disabled")
             self.zone.see(tk.END)
             self.root.after(pas_ms, _pas)
+          except Exception:
+            fini.set()
 
         try:
             self.root.after(0, _pas)
         except Exception:
             return
-        fini.wait(timeout=duree + 2.0)
+        # on attend la FIN réelle de la ligne (sinon, si Tk est occupé, les lignes suivantes se mélangent à celle-ci)
+        self._lent = getattr(self, "_lent", 0) + 1                # la carte laisse la priorité au texte pendant ce temps
+        try:
+            while not fini.wait(0.25):
+                if self._ferme:
+                    return
+        finally:
+            self._lent = max(0, self._lent - 1)
 
     def _noter(self, texte):
         if len(self._transcript) < 30000:
@@ -545,6 +555,8 @@ class InterfaceJeu:
             pass
         duree = (time.time() - t0) * 1000.0
         cible = 24 if self._anim is not None else 40
+        if getattr(self, "_lent", 0):
+            cible = 60                                          # texte en cours d'écriture : la carte se calme
         delai = int(max(cible - duree, duree * 0.7, 8))
         try:
             self.root.after(delai, self._boucle_carte)
