@@ -76,6 +76,93 @@ def _rrect(cv, x0, y0, x1, y1, r, **kw):
     return cv.create_polygon(pts, smooth=True, **kw)
 
 
+# ── Icônes dessinées (besoins, objets du sac) : couleurs du jeu, lisibles même sans emoji ──
+
+def _ic_lune(cv, x, y, col, bg):
+    cv.create_oval(x + 1, y - 7, x + 15, y + 7, fill=col, outline="")
+    cv.create_oval(x + 6, y - 9, x + 20, y + 5, fill=bg, outline="")
+    cv.create_oval(x + 11, y - 6, x + 13, y - 4, fill=col, outline="")
+
+
+def _ic_bol(cv, x, y, col, bg):
+    cv.create_arc(x + 1, y - 6, x + 15, y + 8, start=180, extent=180, fill=col, outline="")
+    cv.create_line(x + 0.5, y + 1, x + 15.5, y + 1, fill=col, width=2, capstyle="round")
+    for dx in (5, 10):
+        cv.create_line(x + dx, y - 1, x + dx - 1, y - 4, x + dx + 1, y - 7, fill=col, smooth=True, width=1.2)
+
+
+def _ic_goutte(cv, x, y, col, bg):
+    cv.create_polygon(x + 8, y - 8, x + 13, y - 1, x + 13.5, y + 2, x + 11.5, y + 6, x + 8, y + 7.5,
+                      x + 4.5, y + 6, x + 2.5, y + 2, x + 3, y - 1, smooth=True, fill=col, outline="")
+    cv.create_line(x + 6, y + 3, x + 6.5, y + 5, fill=bg, width=1.2)
+
+
+def _ic_sac(cv, x, y, col, bg):
+    cv.create_arc(x + 4.5, y - 9, x + 11.5, y - 1, start=0, extent=180, style="arc", outline=col, width=1.6)
+    _rrect(cv, x + 2, y - 4, x + 14, y + 8, 3, fill=col, outline="")
+    cv.create_line(x + 3.5, y + 1, x + 12.5, y + 1, fill=bg, width=1)
+    cv.create_rectangle(x + 6, y + 2.5, x + 10, y + 5.5, outline=bg, width=1)
+
+
+def _categorie_objet(o):
+    t, e = o.get("type"), o.get("effet")
+    if t == "arme": return "arme"
+    if t == "armure": return "armure"
+    if e == "soin": return "soin"
+    if e == "nourriture": return "nourriture"
+    if e == "eau": return "eau"
+    if e == "protection": return "amulette"
+    if t == "consommable": return "potion"
+    if t == "cle": return "cle"
+    if t == "document": return "document"
+    if t == "objet_quete": return "quete"
+    if t == "indice": return "indice"
+    return "materiau"
+
+
+def _ic_objet(cv, x, y, cat, bg):
+    """Petite icône d'objet (14 px) selon sa catégorie."""
+    P = {"arme": "#C9CED6", "armure": "#8EA6B8", "soin": "#E0526A", "nourriture": "#E0A050", "eau": "#4DA3E0",
+         "amulette": "#C8A830", "potion": "#B58CF0", "cle": "#D4AC0D", "document": "#E8DCB5",
+         "quete": "#2ECC71", "indice": "#9AA79F", "materiau": "#B8814A"}
+    c = P.get(cat, "#B8814A")
+    if cat == "arme":
+        cv.create_line(x + 3, y + 6, x + 12, y - 5, fill=c, width=2, capstyle="round")
+        cv.create_line(x + 3, y + 1, x + 7, y + 5, fill="#B8814A", width=2, capstyle="round")
+    elif cat == "armure":
+        cv.create_polygon(x + 2, y - 6, x + 13, y - 6, x + 13, y + 1, x + 7.5, y + 7, x + 2, y + 1, fill=c, outline="")
+        cv.create_line(x + 7.5, y - 5, x + 7.5, y + 5, fill=bg, width=1)
+    elif cat == "soin":
+        cv.create_rectangle(x + 6, y - 6, x + 9, y + 6, fill=c, outline="")
+        cv.create_rectangle(x + 2, y - 2, x + 13, y + 1, fill=c, outline="")
+    elif cat == "nourriture":
+        _ic_bol(cv, x - 1, y, c, bg)
+    elif cat == "eau":
+        _ic_goutte(cv, x - 1, y, c, bg)
+    elif cat == "amulette":
+        cv.create_oval(x + 3, y - 3, x + 12, y + 6, outline=c, width=2)
+        cv.create_line(x + 7.5, y - 3, x + 7.5, y - 7, fill=c, width=1.5)
+    elif cat == "potion":
+        cv.create_rectangle(x + 6, y - 7, x + 9, y - 3, fill=c, outline="")
+        cv.create_oval(x + 2, y - 4, x + 13, y + 7, fill=c, outline="")
+    elif cat == "cle":
+        cv.create_oval(x + 2, y - 5, x + 8, y + 1, outline=c, width=2)
+        cv.create_line(x + 8, y - 2, x + 14, y - 2, fill=c, width=2)
+        cv.create_line(x + 12, y - 2, x + 12, y + 1, fill=c, width=2)
+    elif cat == "document":
+        cv.create_rectangle(x + 3, y - 6, x + 12, y + 6, fill=c, outline="")
+        for dy in (-3, 0, 3):
+            cv.create_line(x + 5, y + dy, x + 10, y + dy, fill=bg, width=1)
+    elif cat == "quete":
+        cv.create_polygon(x + 7.5, y - 7, x + 9.4, y - 2, x + 14, y - 2, x + 10.3, y + 1.3, x + 11.8, y + 6.5,
+                          x + 7.5, y + 3.5, x + 3.2, y + 6.5, x + 4.7, y + 1.3, x + 1, y - 2, x + 5.6, y - 2, fill=c, outline="")
+    elif cat == "indice":
+        cv.create_oval(x + 2, y - 6, x + 10, y + 2, outline=c, width=2)
+        cv.create_line(x + 9, y + 1, x + 13, y + 6, fill=c, width=2, capstyle="round")
+    else:
+        cv.create_polygon(x + 7.5, y - 6, x + 13, y - 1, x + 7.5, y + 7, x + 2, y - 1, fill=c, outline="")
+
+
 class _Cap(tk.Canvas):
     """Capsule : fond arrondi + suite de segments.
     Segments : ("ic", fonction_icone, couleur) · ("t", texte, couleur, police) · ("badge", texte, couleur, police) · ("gap", px)."""
@@ -163,6 +250,7 @@ class InterfaceJeu:
         self._etoiles = None
 
         self._construire()
+        self._habiller_fenetre(self.root)
         self.root.protocol("WM_DELETE_WINDOW", self._fermer)
 
     # ── Construction : le « livre » du format 6 ─────────────────────────────
@@ -254,10 +342,17 @@ class InterfaceJeu:
         self._chrono_val = 0.0
 
         # ── Le livre : cuir, trois pages séparées par une reliure sombre
-        livre = tk.Frame(self.root, bg=self.CUIR)
+        livre = tk.Canvas(self.root, bg=FOND, bd=0, highlightthickness=0)
         livre.pack(fill=tk.BOTH, expand=True, padx=24, pady=(0, 8))
         pages = tk.Frame(livre, bg=self.CUIR)
-        pages.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        fen_pages = livre.create_window(10, 10, window=pages, anchor="nw")
+
+        def _cuir(e):
+            livre.delete("cuir")
+            _rrect(livre, 0, 0, e.width, e.height, 14, fill=self.CUIR, outline="", tags="cuir")
+            livre.tag_lower("cuir")
+            livre.itemconfigure(fen_pages, width=max(10, e.width - 20), height=max(10, e.height - 20))
+        livre.bind("<Configure>", _cuir)
         reliure = "#0B1A10"
         pg_g = tk.Frame(pages, bg=C["fond_barre"], width=260)
         pg_g.pack(side=tk.LEFT, fill=tk.Y)
@@ -273,6 +368,14 @@ class InterfaceJeu:
             pg.grid_columnconfigure(0, weight=1)
         self._pg_g, self._pg_d, self._panneau = pg_g, pg_d, pg_d
         self._charge_val = (0, 10)
+        # coins extérieurs des pages arrondis (gauche : haut-gauche et bas-gauche ; droite : haut-droit et bas-droit)
+        self._masques = []
+        for pg, coins in ((pg_g, ("nw", "sw")), (pg_d, ("ne", "se"))):
+            for coin in coins:
+                mk = tk.Canvas(pg, width=8, height=8, bg=self.CUIR, bd=0, highlightthickness=0)
+                mk.place(relx=1.0 if "e" in coin else 0.0, rely=1.0 if "s" in coin else 0.0, anchor=coin)
+                self._masques.append((mk, coin))
+        self._dessiner_masques()
 
         sig = tk.Canvas(livre, width=18, height=46, bg=self.CUIR, bd=0, highlightthickness=0)
         sig.create_polygon(0, 0, 18, 0, 18, 46, 9, 37, 0, 46, fill="#A82A2A", outline="")
@@ -356,6 +459,34 @@ class InterfaceJeu:
 
     # ── Éléments du livre ───────────────────────────────────────────────────
 
+    def mode_combat(self, nom=None):
+        """Pendant un combat, le titre du lieu devient « COMBAT — adversaire » (rouge) ; None le rétablit."""
+        self._combat_nom = nom
+        try:
+            self.root.after(0, self._maj_titre_lieu)
+        except Exception:
+            pass
+
+    def _maj_titre_lieu(self):
+        nom = getattr(self, "_combat_nom", None)
+        if nom:
+            self._titre_lieu.config(text=f"⚔  COMBAT — {str(nom).upper()}  ⚔", fg="#E74C3C")
+        else:
+            self._titre_lieu.config(text=f"✦  {getattr(self, '_zone_aff', '')}  ✦", fg=self.OR)
+
+    def _dessiner_masques(self):
+        try:
+            pal = self._couleurs()
+            for mk, coin in self._masques:
+                mk.delete("all")
+                r = 8
+                ox = 0 if "w" in coin else -r
+                oy = 0 if "n" in coin else -r
+                mk.create_oval(ox, oy, ox + 2 * r, oy + 2 * r, fill=pal["panel"], outline=pal["panel"])
+                mk.lift()
+        except Exception:
+            pass
+
     def _orn(self, parent, ligne, haut=12):
         """Filet doré qui s'efface aux extrémités."""
         o = tk.Canvas(parent, height=1, bg=C["fond_barre"], bd=0, highlightthickness=0)
@@ -403,6 +534,32 @@ class InterfaceJeu:
         for texte, tag in segments:
             widget.insert("end", texte, tag)
         widget.configure(state="disabled")
+
+    def _remplir_sac(self, objets):
+        """Sac : une petite icône dessinée devant chaque objet, puis la charge."""
+        cle = (tuple(objets), tuple(self._charge_val))
+        if self._cache_txt.get("sac") == cle:
+            return
+        self._cache_txt["sac"] = cle
+        t = self._txt_sac
+        for w in getattr(self, "_icones_sac", []):
+            try:
+                w.destroy()
+            except Exception:
+                pass
+        self._icones_sac = []
+        t.configure(state="normal")
+        t.delete("1.0", "end")
+        for nom, k, equipe, cat in objets:
+            ic = tk.Canvas(t, width=16, height=14, bg=C["fond_barre"], bd=0, highlightthickness=0)
+            _ic_objet(ic, 1, 7, cat, self._couleurs()["panel"])
+            self._icones_sac.append(ic)
+            t.window_create("end", window=ic, padx=2, align="center")
+            t.insert("end", " " + nom + (f" ×{k}" if k > 1 else "") + (" (équipé)" if equipe else "") + "\n", "blanc")
+        if not objets:
+            t.insert("end", "Le sac est vide.\n", "dim")
+        t.insert("end", f"Charge {self._charge_val[0]} / {self._charge_val[1]}", "dim")
+        t.configure(state="disabled")
 
     def _regler_chip(self, chip, icone, col, texte):
         chip.regler([("ic", icone, col), ("gap", 6), ("t", texte, "#E8DCB5", self._F(POLICE, 10))],
@@ -864,6 +1021,9 @@ class InterfaceJeu:
             pass
         try:
             self._tic = getattr(self, "_tic", 0) + 1
+            if getattr(self, "_combat_nom", None) and self._tic % 3 == 0:        # le titre de combat bat comme un cœur
+                k = 0.5 + 0.5 * math.sin(time.time() * 5)
+                self._titre_lieu.config(fg=self._m("#8A1C1C", "#FF6B5B", k))
             if self._tic % 4 == 0 and any(v >= 75 for v in self._besoins_val):
                 self._dessiner_besoins()                  # pulsation des besoins critiques
         except Exception:
@@ -1139,18 +1299,19 @@ class InterfaceJeu:
             L = max(cv.winfo_width(), 160); H = max(cv.winfo_height(), 60)
             poids, maxi = self._charge_val
             maxi = max(1, int(maxi))
-            lignes = [("Fatigue", self._besoins_val[0], f"{int(self._besoins_val[0])}/100"),
-                      ("Faim", self._besoins_val[1], f"{int(self._besoins_val[1])}/100"),
-                      ("Soif", self._besoins_val[2], f"{int(self._besoins_val[2])}/100"),
-                      ("Charge", poids / maxi * 100, f"{poids}/{maxi}")]
+            lignes = [("Fatigue", self._besoins_val[0], f"{int(self._besoins_val[0])}/100", _ic_lune, "#8EA6E8"),
+                      ("Faim", self._besoins_val[1], f"{int(self._besoins_val[1])}/100", _ic_bol, "#E0A050"),
+                      ("Soif", self._besoins_val[2], f"{int(self._besoins_val[2])}/100", _ic_goutte, "#4DA3E0"),
+                      ("Charge", poids / maxi * 100, f"{poids}/{maxi}", _ic_sac, "#B8814A")]
             pas = H / 4.0
             fnt, fv = self._F(POLICE, 9), self._F(POLICE, 9)
             xv = L - max(fv.measure("100/100"), fv.measure(f"{poids}/{maxi}")) - 4
-            bx0, bx1 = 62, xv - 8
-            for i, (nom, v, txt) in enumerate(lignes):
+            bx0, bx1 = 84, xv - 8
+            for i, (nom, v, txt, ico, cic) in enumerate(lignes):
                 cy = pas * i + pas / 2
                 niv = max(0.0, min(100.0, v))
-                cv.create_text(0, cy, anchor="w", text=nom, fill=self.TEXTE, font=fnt)
+                ico(cv, 0, cy, cic, pal["panel"])
+                cv.create_text(22, cy, anchor="w", text=nom, fill=self.TEXTE, font=fnt)
                 _rrect(cv, bx0, cy - 4, bx1, cy + 4, 4, fill="#050805", outline="")
                 if niv > 0:
                     w = max(8, (bx1 - bx0) * niv / 100.0)
@@ -1210,6 +1371,7 @@ class InterfaceJeu:
             self.zone.configure(bg=pal["panel"])
             for o in self._orns:
                 self._dessiner_orn(o)
+            self._dessiner_masques()
         except Exception:
             pass
         self._dessiner_besoins()
@@ -1272,7 +1434,8 @@ class InterfaceJeu:
         try:
             from collections import Counter
             noms = Counter(o["nom"] for o in inv.objets)
-            d["sac"] = [(n, k, n == inv.arme_equipee, n == inv.armure_equipee) for n, k in noms.items()]
+            cat = {o["nom"]: _categorie_objet(o) for o in inv.objets}
+            d["sac"] = [(n, k, n == inv.arme_equipee or n == inv.armure_equipee, cat.get(n, "materiau")) for n, k in noms.items()]
         except Exception:
             pass
         try:
@@ -1307,13 +1470,7 @@ class InterfaceJeu:
         if d["objets"] is not None:
             self._lbl_objets.configure(text="Objets ici : " + (", ".join(d["objets"]) if d["objets"] else "aucun"))
         if d["sac"] is not None:
-            seg = []
-            for n, k, arme, armure in d["sac"]:
-                seg.append((n + (f" ×{k}" if k > 1 else "") + (" (équipé)" if (arme or armure) else "") + "\n", "blanc"))
-            if not seg:
-                seg = [("Le sac est vide.\n", "dim")]
-            seg.append((f"Charge {self._charge_val[0]} / {self._charge_val[1]}", "dim"))
-            self._remplir(self._txt_sac, seg)
+            self._remplir_sac(d["sac"])
         if d["relations"] is not None:
             seg = []
             for nom, rel in d["relations"]:
@@ -1368,7 +1525,8 @@ class InterfaceJeu:
             self._dessiner_besoins()
             self._lbl_nom.config(text=personnage.nom)
             self._lbl_classe.config(text=f"{personnage.classe} {personnage.race} · Niv.{personnage.niveau}")
-            self._titre_lieu.config(text=f"✦  {zone_nom.upper()}  ✦")
+            self._zone_aff = zone_nom.upper()
+            self._maj_titre_lieu()
             if arme is not None:
                 self._regler_chip(self._chip_arme, _ic_epee, self.OR, arme)
             self._regler_chip(self._chip_or, _ic_piece, self.OR, f"{personnage.or_pieces} or")
@@ -1417,6 +1575,32 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    def _habiller_fenetre(self, win):
+        """Icône du jeu et barre de titre aux couleurs du jeu (Windows : mode sombre, couleur brune sur Windows 11)."""
+        try:
+            from utils import chemin_ressource
+            win.iconbitmap(chemin_ressource("damel.ico"))
+        except Exception:
+            pass
+        def _dwm():
+            try:
+                import sys
+                if sys.platform != "win32":
+                    return
+                import ctypes
+                win.update_idletasks()
+                hwnd = ctypes.windll.user32.GetParent(win.winfo_id()) or win.winfo_id()
+                dwm = ctypes.windll.dwmapi.DwmSetWindowAttribute
+                for attr, val in ((20, 1), (19, 1), (35, 0x0009141B), (36, 0x0030A8C8), (34, 0x0020586B)):
+                    v = ctypes.c_int(val)
+                    dwm(hwnd, attr, ctypes.byref(v), 4)     # mode sombre · couleur, texte et filet de la barre de titre
+            except Exception:
+                pass
+        try:
+            win.after(80, _dwm)
+        except Exception:
+            pass
+
     def _afficher_fenetre_carte(self):
         fen = getattr(self, "_fenetre_carte", None)
         try:
@@ -1428,82 +1612,33 @@ class InterfaceJeu:
             pass
         fen = tk.Toplevel(self.root)
         fen.title("DAMEL — Carte du Cayor")
-        fen.configure(bg=C["fond"])
-        fen.geometry("820x760")
+        fen.configure(bg=self.FOND)
+        fen.geometry("940x760")
+        fen.minsize(640, 520)
         fen.protocol("WM_DELETE_WINDOW", self._fermer_carte)
         self._fenetre_carte = fen
-        self._canvas_carte = tk.Canvas(fen, bg=C["fond"], highlightthickness=0)
+        self._habiller_fenetre(fen)
+        self._canvas_carte = tk.Canvas(fen, bg=self.FOND, highlightthickness=0)
         self._canvas_carte.pack(fill=tk.BOTH, expand=True)
         self._canvas_carte.bind("<Configure>", lambda e: self._dessiner_carte())
+        fen.bind("<Escape>", lambda e: self._fermer_carte())
         self._dessiner_carte()
+        self._boucle_grande_carte()
         self.saisie.focus_set()
 
-    def _fermer_carte(self):
+    def _boucle_grande_carte(self):
+        """Fait respirer la grande carte (anneau de la position) tant que la fenêtre existe."""
         fen = getattr(self, "_fenetre_carte", None)
-        self._fenetre_carte = None
-        if fen is not None:
-            try:
-                fen.destroy()
-            except Exception:
-                pass
-
-    def _dessiner_carte(self):
-        cv = getattr(self, "_canvas_carte", None)
-        d = getattr(self, "_donnees_carte", None)
-        if cv is None or d is None or getattr(self, "_fenetre_carte", None) is None:
+        if self._ferme or fen is None:
             return
         try:
-            cv.delete("all")
-            noeuds = d["noeuds"]
-            xs = [n["x"] for n in noeuds]; ys = [n["y"] for n in noeuds]
-            nx = max(xs) - min(xs) + 1; ny = max(ys) - min(ys) + 1
-            L = max(cv.winfo_width(), 400); H = max(cv.winfo_height(), 400)
-            marge_h, marge_b = 46, 52
-            cw = (L - 20) / nx; ch = (H - marge_h - marge_b) / ny
-            bw = min(cw * 0.82, 170); bh = min(ch * 0.62, 64)
-            def centre(n):
-                return (10 + (n["x"] - min(xs) + 0.5) * cw, marge_h + (n["y"] - min(ys) + 0.5) * ch)
-            par_cle = {n["cle"]: n for n in noeuds}
-            cv.create_text(L / 2, 20, text=f"CARTE DU CAYOR — Acte {d['acte']}",
-                           fill=C["or"], font=(POLICE, 13, "bold"))
-            for a, b in d["liens"]:
-                (x1, y1), (x2, y2) = centre(par_cle[a]), centre(par_cle[b])
-                cv.create_line(x1, y1, x2, y2, fill=C["vert_dim"], width=2)
-            couleurs = {
-                "actuelle": (C["or"], "#2A2410", C["or"]),
-                "visitee":  (C["vert"], "#0D1A0D", C["blanc"]),
-                "inconnue": ("#555555", "#111111", "#888888"),
-                "acte":     ("#552222", "#150A0A", "#775555"),
-            }
-            for n in noeuds:
-                x, y = centre(n)
-                bord, fond, txt = couleurs[n["etat"]]
-                cv.create_rectangle(x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2,
-                                    outline=bord, fill=fond, width=3 if n["etat"] == "actuelle" else 2)
-                nom = n["nom"].replace("Palais Royal de Mbacké", "Palais Royal")
-                cv.create_text(x, y - 8, text=nom, fill=txt, width=bw - 8,
-                               font=(POLICE, 9, "bold"), justify="center")
-                sous = {"actuelle": "★ Vous êtes ici", "visitee": "✓ visité",
-                        "inconnue": "non exploré", "acte": f"🔒 Acte {n['acte']}"}[n["etat"]]
-                if n["cle_requise"]:
-                    sous += "  🗝"
-                cv.create_text(x, y + bh / 2 - 12, text=sous, fill=bord, font=(POLICE, 8))
-            cv.create_text(L / 2, H - 28,
-                           text="★ position   ✓ visité   🔒 pas encore accessible   🗝 clé de fer requise",
-                           fill=C["or_dim"], font=(POLICE, 9))
-            cv.create_text(L / 2, H - 10, text="Nord en haut · Est à droite", fill=C["or_dim"], font=(POLICE, 8))
+            if not fen.winfo_exists():
+                return
+            self._dessiner_carte()
+            fen.after(90, self._boucle_grande_carte)
         except Exception:
             pass
 
-    # ── Cycle de vie ──────────────────────────────────────────────────────────
-
-    def lancer(self, fonction_jeu):
-        # La boucle Tk démarre d'abord ; le titre s'anime ; ensuite seulement le thread de jeu.
-        def _demarrer():
-            self._animer_titre(lambda: threading.Thread(target=fonction_jeu, daemon=True).start())
-        self.root.after(300, _demarrer)
-        self.root.mainloop()
-
     def _fermer_carte(self):
         fen = getattr(self, "_fenetre_carte", None)
         self._fenetre_carte = None
@@ -1514,50 +1649,103 @@ class InterfaceJeu:
                 pass
 
     def _dessiner_carte(self):
+        """Grande carte : même langage que l'interface (cadre de cuir, disques à icône, liens avec durées, brume des zones inconnues)."""
         cv = getattr(self, "_canvas_carte", None)
         d = getattr(self, "_donnees_carte", None)
         if cv is None or d is None or getattr(self, "_fenetre_carte", None) is None:
             return
         try:
+            from temps import duree_trajet
+        except Exception:
+            duree_trajet = None
+        try:
+            F = self._F
+            m = self._m
+            OR, DIM = self.OR, self.DIM
+            now = time.time()
             cv.delete("all")
+            L = max(cv.winfo_width(), 400); H = max(cv.winfo_height(), 400)
+            # cuir + panneau intérieur
+            _rrect(cv, 6, 6, L - 6, H - 6, 14, fill=self.CUIR, outline="")
+            x0, y0, x1, y1 = 20, 20, L - 20, H - 20
+            _rrect(cv, x0, y0, x1, y1, 8, fill="#0A1A0A", outline=m("#0A1A0A", OR, .4))
+            self._coins(cv, L, H, m("#0A1A0A", OR, .9), n=16, ep=2)
+            # titre
+            cv.create_text(L / 2, y0 + 26, text="✦  " + self._esp("CARTE DU CAYOR") + "  ✦", fill=OR, font=F(POLICE, 13, "bold"))
+            cv.create_text(L / 2, y0 + 48, text=f"Acte {d['acte']}", fill=DIM, font=F(POLICE, 9))
+            for i in range(28):
+                t = 1 - abs((i + .5) / 28 * 2 - 1)
+                cv.create_line(L * .15 + (L * .7) * i / 28, y0 + 62, L * .15 + (L * .7) * (i + 1) / 28 + 1, y0 + 62,
+                               fill=m("#0A1A0A", OR, .53 * t))
+            # zone de dessin
+            gx0, gy0, gx1, gy1 = x0 + 40, y0 + 78, x1 - 40, y1 - 62
             noeuds = d["noeuds"]
             xs = [n["x"] for n in noeuds]; ys = [n["y"] for n in noeuds]
             nx = max(xs) - min(xs) + 1; ny = max(ys) - min(ys) + 1
-            L = max(cv.winfo_width(), 400); H = max(cv.winfo_height(), 400)
-            marge_h, marge_b = 46, 52
-            cw = (L - 20) / nx; ch = (H - marge_h - marge_b) / ny
-            bw = min(cw * 0.82, 170); bh = min(ch * 0.62, 64)
-            def centre(n):
-                return (10 + (n["x"] - min(xs) + 0.5) * cw, marge_h + (n["y"] - min(ys) + 0.5) * ch)
+            cw = (gx1 - gx0) / nx; ch = (gy1 - gy0) / ny
+            rayon = max(18, min(cw * 0.20, ch * 0.22, 40))
+            centre = lambda n: (gx0 + (n["x"] - min(xs) + 0.5) * cw, gy0 + (n["y"] - min(ys) + 0.5) * ch)
             par_cle = {n["cle"]: n for n in noeuds}
-            cv.create_text(L / 2, 20, text=f"CARTE DU CAYOR — Acte {d['acte']}",
-                           fill=C["or"], font=(POLICE, 13, "bold"))
-            for a, b in d["liens"]:
-                (x1, y1), (x2, y2) = centre(par_cle[a]), centre(par_cle[b])
-                cv.create_line(x1, y1, x2, y2, fill=C["vert_dim"], width=2)
-            couleurs = {
-                "actuelle": (C["or"], "#2A2410", C["or"]),
-                "visitee":  (C["vert"], "#0D1A0D", C["blanc"]),
-                "inconnue": ("#555555", "#111111", "#888888"),
-                "acte":     ("#552222", "#150A0A", "#775555"),
-            }
+            connus = lambda n: n["etat"] != "inconnue"
+            # brume autour des zones connues
             for n in noeuds:
-                x, y = centre(n)
-                bord, fond, txt = couleurs[n["etat"]]
-                cv.create_rectangle(x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2,
-                                    outline=bord, fill=fond, width=3 if n["etat"] == "actuelle" else 2)
+                if connus(n):
+                    cx, cy = centre(n)
+                    for k in range(5, 0, -1):
+                        rr = rayon * (1.3 + k * 0.42)
+                        cv.create_oval(cx - rr, cy - rr, cx + rr, cy + rr, fill=m("#0A1A0A", "#2ECC71", 0.022 * (6 - k)), outline="")
+            # liens
+            for a, b in d["liens"]:
+                na, nb = par_cle[a], par_cle[b]
+                (xa, ya), (xb, yb) = centre(na), centre(nb)
+                sur = connus(na) and connus(nb)
+                cv.create_line(xa, ya, xb, yb, fill=m("#0A1A0A", "#2ECC71", .55 if sur else .22), width=2 if sur else 1,
+                               dash=() if sur else (4, 5))
+                if sur and duree_trajet:
+                    try:
+                        mn = duree_trajet(a, b)
+                        mx, my = (xa + xb) / 2, (ya + yb) / 2
+                        t = f"{mn} min"
+                        w = F(POLICE, 8).measure(t) + 14
+                        _rrect(cv, mx - w / 2, my - 9, mx + w / 2, my + 9, 8, fill="#0F2A18", outline=m("#0F2A18", OR, .5))
+                        cv.create_text(mx, my, text=t, fill=OR, font=F(POLICE, 8))
+                    except Exception:
+                        pass
+            # zones
+            for n in noeuds:
+                cx, cy = centre(n)
+                etat = n["etat"]
                 nom = n["nom"].replace("Palais Royal de Mbacké", "Palais Royal")
-                cv.create_text(x, y - 8, text=nom, fill=txt, width=bw - 8,
-                               font=(POLICE, 9, "bold"), justify="center")
-                sous = {"actuelle": "★ Vous êtes ici", "visitee": "✓ visité",
-                        "inconnue": "non exploré", "acte": f"🔒 Acte {n['acte']}"}[n["etat"]]
-                if n["cle_requise"]:
+                verrou = n.get("acte", 0) > d["acte"]
+                if etat == "inconnue":
+                    cv.create_oval(cx - rayon, cy - rayon, cx + rayon, cy + rayon, outline=m("#0A1A0A", "#2ECC71", .35),
+                                   dash=(3, 4), fill="#0A1A0A")
+                    cv.create_text(cx, cy, text="?", fill=m("#0A1A0A", "#2ECC71", .5), font=F(POLICE, int(rayon * .8), "bold"))
+                    cv.create_text(cx, cy + rayon + 12, text="non exploré", fill=m("#0A1A0A", DIM, .6), font=F(POLICE, 8))
+                    continue
+                if etat == "actuelle":
+                    ph = (now % 1.8) / 1.8
+                    rp = rayon * (1.0 + 0.7 * ph)
+                    cv.create_oval(cx - rp, cy - rp, cx + rp, cy + rp, outline=m("#0A1A0A", "#D03030", .9 * (1 - ph)), width=2)
+                    cv.create_oval(cx - rayon - 3, cy - rayon - 3, cx + rayon + 3, cy + rayon + 3, outline="#D03030", width=2)
+                    cv.create_oval(cx - rayon, cy - rayon, cx + rayon, cy + rayon, fill="#2A1A05", outline=OR, width=2)
+                else:
+                    cv.create_oval(cx - rayon, cy - rayon, cx + rayon, cy + rayon, fill="#0F2A18",
+                                   outline="#2ECC71", width=2)
+                cv.create_text(cx, cy, text=self.ICONES.get(n["cle"], "●"), fill=OR if etat == "actuelle" else "#E8DCB5",
+                               font=F("Segoe UI Symbol", int(rayon * .85)))
+                cv.create_text(cx, cy + rayon + 14, text=nom, fill=OR if etat == "actuelle" else "#E8DCB5",
+                               font=F(POLICE, 10, "bold"), width=cw * .9, justify="center")
+                sous = "★ Vous êtes ici" if etat == "actuelle" else "✓ visité"
+                if verrou:
+                    sous = f"🔒 Acte {n['acte']}"
+                if n.get("cle_requise"):
                     sous += "  🗝"
-                cv.create_text(x, y + bh / 2 - 12, text=sous, fill=bord, font=(POLICE, 8))
-            cv.create_text(L / 2, H - 28,
-                           text="★ position   ✓ visité   🔒 pas encore accessible   🗝 clé de fer requise",
-                           fill=C["or_dim"], font=(POLICE, 9))
-            cv.create_text(L / 2, H - 10, text="Nord en haut · Est à droite", fill=C["or_dim"], font=(POLICE, 8))
+                cv.create_text(cx, cy + rayon + 31, text=sous, fill=OR if etat == "actuelle" else DIM, font=F(POLICE, 8))
+            # légende
+            leg = "★ position    ✓ visité    ? non exploré    🔒 pas encore accessible    🗝 clé de fer requise"
+            cv.create_text(L / 2, y1 - 30, text=leg, fill=DIM, font=F(POLICE, 9))
+            cv.create_text(L / 2, y1 - 12, text="Nord en haut · Est à droite   ·   Échap pour fermer", fill=m("#0A1A0A", DIM, .7), font=F(POLICE, 8))
         except Exception:
             pass
 

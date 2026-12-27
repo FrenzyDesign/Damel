@@ -1,5 +1,12 @@
 # Lot « Dialogues Ibou / Samba / Demba »
 
+## Interface : icônes, coins, grande carte, combat
+- Coins du livre arrondis (cuir et pages).
+- Icônes dessinées sur chaque jauge des besoins (lune, bol, goutte, sac) et devant chaque objet du sac (arme, armure, soin, nourriture, eau, amulette, potion, clé, document, quête, indice, matériau).
+- Nouvelle grande carte (M ou clic sur la carte) : cadre de cuir, disques à icône, brume, durées de trajet, zones inconnues en pointillés, anneau qui bat sur la position ; Échap pour fermer.
+- Icône du jeu sur la barre de titre des fenêtres ; barre de titre sombre (Windows 10) et brune (Windows 11) ; damel.ico ajouté aux .spec.
+- Pendant un combat, le titre du lieu devient « ⚔ COMBAT — adversaire ⚔ » en rouge qui bat, puis revient au nom du lieu.
+
 ## Interface : le livre à trois colonnes (format 6)
 - Disposition Journal + apparence Grimoire : cadre de cuir, signet rouge, trois pages.
   - Page de gauche : nom, classe, barre de PV (rouge) au-dessus de la barre d'XP, besoins, sac, relations (personnages déjà rencontrés).

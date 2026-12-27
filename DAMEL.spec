@@ -9,6 +9,7 @@ a = Analysis(
         ('music',  'music'),
         ('sounds',  'sounds'),
         ('voix',    'voix'),
+        ('damel.ico', '.'),
     ],
     hiddenimports=[
         'pygame',

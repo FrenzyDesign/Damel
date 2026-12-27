@@ -2154,9 +2154,23 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     if duel and inventaire is not None:
         inventaire.arme_equipee = None
         afficher_lent("  Un duel d'honneur se bat à mains nues : tu poses ton arme.", Fore.YELLOW, delai=0.03)
+    _itf = None
+    try:
+        from ui import get_interface
+        _itf = get_interface()
+        if _itf is not None and hasattr(_itf, "mode_combat"):
+            try:
+                _nom = charger_monstre(cle_monstre).get("nom", "")
+            except Exception:
+                _nom = ""
+            _itf.mode_combat(_nom or "adversaire")      # le titre du lieu devient « COMBAT — … »
+    except Exception:
+        _itf = None
     try:
         return _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible, degats_initiaux, allies, compagnons)
     finally:
+        if _itf is not None and hasattr(_itf, "mode_combat"):
+            _itf.mode_combat(None)
         if duel:
             _foule_ambiance(False)
         personnage._en_combat = False
