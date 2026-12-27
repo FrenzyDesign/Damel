@@ -58,8 +58,8 @@ class InterfaceJeu:
         self.root = tk.Tk()
         self.root.title("DAMEL — Le jeu de texte RPG du Cayor")
         self.root.configure(bg=C["fond"])
-        self.root.geometry("1200x740")
-        self.root.minsize(980, 600)
+        self.root.geometry("1240x760")
+        self.root.minsize(1100, 660)
 
         self.attente_saisie = threading.Event()      # conservé pour compatibilité
         self.commande_en_attente = None
@@ -89,20 +89,33 @@ class InterfaceJeu:
 
     # ── Construction ────────────────────────────────────────────────────────
 
+    # Couleurs fixes du « livre » (cuir, or, boutons)
+    CUIR = "#2B1D0D"
+    BTN_FOND, BTN_TEXTE, BTN_BORD = "#183222", "#E8DCB5", "#6B5820"
+    OFF_FOND, OFF_TEXTE, OFF_BORD = "#0B1A10", "#4A5A4F", "#26382C"
+    COULEUR_RELATION = {"Allié": "#2ECC71", "Confiant": "#7BD88F", "Neutre": "#9AA79F",
+                        "Méfiant": "#D4AC0D", "Inconnu": "#6B7A70"}
+    ORDRE_RELATION = {"Allié": 4, "Confiant": 3, "Neutre": 2, "Méfiant": 1, "Inconnu": 0}
+    QUETES_PRINCIPALES = ("enquete_meurtre", "choisir_faction", "trouver_document", "trouver_gris_gris",
+                          "acte3_ceddo", "acte3_marabout", "acte3_samba", "acte3_reconciliation", "nourrir_ibou")
+
     def _construire(self):
-        # Barre titre haut (style Silverbrook)
-        barre = tk.Frame(self.root, bg=C["barre_fond"], height=36)
+        self._cache = tk.Frame(self.root)            # widgets de compatibilité, jamais affichés
+        self.label_barre = tk.Label(self._cache, text=BARRE_CMD)
+        self.explo = False                           # True quand le jeu attend une commande d'exploration (le dock est actif)
+        self._sorties = set()
+        self._pnj_presents = None
+        self._cache_txt = {}
+        self._pv_val = (0, 1)
+        self._xp_val = (0.0, "XP")
+        self._monde_ref = None
+
+        # ── Haut : titre, compte à rebours au centre, arme et or à droite
+        barre = tk.Frame(self.root, bg=C["barre_fond"], height=44)
         barre.pack(fill=tk.X, side=tk.TOP)
         barre.pack_propagate(False)
-
-        tk.Label(barre, text=" ✦", bg=C["barre_fond"], fg=C["barre_or"],
-                 font=(POLICE, 13, "bold")).pack(side=tk.LEFT, padx=(10, 4))
-        tk.Label(barre, text="D A M E L", bg=C["barre_fond"], fg=C["barre_or"],
-                 font=(POLICE, 13, "bold")).pack(side=tk.LEFT, padx=(0, 8))
-        tk.Label(barre, text="✦", bg=C["barre_fond"], fg=C["barre_or"],
-                 font=(POLICE, 13, "bold")).pack(side=tk.LEFT, padx=(0, 12))
-        tk.Label(barre, text="Chroniques du Cayor", bg=C["barre_fond"], fg=C["barre_dim"],
-                 font=(POLICE, 10)).pack(side=tk.LEFT)
+        tk.Label(barre, text="✦ D A M E L ✦", bg=C["barre_fond"], fg=C["barre_or"],
+                 font=(POLICE, 13, "bold")).pack(side=tk.LEFT, padx=(14, 6))
 
         # Outil de développement : copie tout le texte de la partie dans le presse-papiers
         try:
@@ -112,62 +125,143 @@ class InterfaceJeu:
         if MODE_DEV:
             tk.Button(barre, text="📋 Copier la partie", command=self.copier_session,
                       bg=C["fond_barre"], fg=C["or"], activebackground=C["or_dim"],
-                      relief="flat", bd=0, font=(POLICE, 9), cursor="hand2").pack(side=tk.LEFT, padx=(16, 0))
+                      relief="flat", bd=0, font=(POLICE, 9), cursor="hand2").pack(side=tk.LEFT, padx=(8, 0))
 
-        # Barre joueur (nom, PV, arme, or, zone) à droite du bandeau
-        self.frame_joueur = tk.Frame(barre, bg=C["barre_fond"])
-        self.frame_joueur.pack(side=tk.RIGHT, padx=12)
         self._lbl = {}
-        for cle in ["nom", "xp", "pv_ic", "pv", "arme_ic", "arme", "or_ic", "or", "zone"]:
-            police_cle = ("Segoe UI Emoji", 10) if cle.endswith("_ic") else (POLICE, 10)
-            self._lbl[cle] = tk.Label(self.frame_joueur, text="", bg=C["barre_fond"],
-                                      fg=C["barre_or"], font=police_cle)
-            self._lbl[cle].pack(side=tk.LEFT)
-
-        # Séparateur or sous la barre titre
-        tk.Frame(self.root, bg=C["or_dim"], height=1).pack(fill=tk.X)
+        chips = tk.Frame(barre, bg=C["barre_fond"])
+        chips.pack(side=tk.RIGHT, padx=(0, 12))
+        for ic_cle, txt_cle, col in (("arme_ic", "arme", "#E8DCB5"), ("or_ic", "or", "#D4AC0D")):
+            f = tk.Frame(chips, bg=C["barre_fond"], highlightthickness=1, highlightbackground=C["or_dim"])
+            f.pack(side=tk.LEFT, padx=4)
+            self._lbl[ic_cle] = tk.Label(f, text="", bg=C["barre_fond"], fg=col, font=("Segoe UI Emoji", 10))
+            self._lbl[ic_cle].pack(side=tk.LEFT, padx=(8, 2))
+            self._lbl[txt_cle] = tk.Label(f, text="", bg=C["barre_fond"], fg="#E8DCB5", font=(POLICE, 10))
+            self._lbl[txt_cle].pack(side=tk.LEFT, padx=(0, 8), pady=3)
 
         # Bandeau du compte à rebours (jours avant le couronnement)
-        self._bandeau_jours = tk.Label(self.root, text="", bg="#2A1A05", fg="#FFD27A",
-                                       font=(POLICE, 11, "bold"), pady=3)
-        self._bandeau_jours.pack(fill=tk.X)
-        # frise du temps : les 7 jours, avancement et marqueur soleil / lune
+        self._bandeau_jours = tk.Label(barre, text="", bg="#2A1A05", fg="#FFD27A",
+                                       font=(POLICE, 11, "bold"), pady=2)
+        self._bandeau_jours.pack(side=tk.LEFT, expand=True, fill=tk.BOTH, padx=14, pady=6)
+
+        # Séparateur or sous la barre titre
+        tk.Frame(self.root, bg=C["or_dim"], height=1).pack(fill=tk.X, side=tk.TOP)
+
+        # ── Bas (empilé de bas en haut) : dock de commandes, « parler à », saisie, frise du temps
+        dock = tk.Frame(self.root, bg=C["fond_barre"])
+        dock.pack(fill=tk.X, side=tk.BOTTOM)
+        self._construire_dock(dock)
+
+        ligne = tk.Frame(self.root, bg=C["fond_barre"])
+        ligne.pack(fill=tk.X, side=tk.BOTTOM, padx=12, pady=(4, 0))
+        tk.Label(ligne, text="PARLER À", bg=C["fond_barre"], fg=C["or_dim"],
+                 font=(POLICE, 9, "bold")).pack(side=tk.LEFT, padx=(2, 8))
+        self._chips = tk.Frame(ligne, bg=C["fond_barre"])
+        self._chips.pack(side=tk.LEFT)
+        self._lbl_objets = tk.Label(ligne, text="", bg=C["fond_barre"], fg=C["or_dim"], font=(POLICE, 9), anchor="e")
+        self._lbl_objets.pack(side=tk.RIGHT)
+
+        cadre_saisie = tk.Frame(self.root, bg=C["fond_saisie"], pady=6, highlightthickness=1,
+                                highlightbackground=C["vert_dim"])
+        cadre_saisie.pack(fill=tk.X, side=tk.BOTTOM, padx=12, pady=(6, 0))
+        tk.Label(cadre_saisie, text=">", bg=C["fond_saisie"], fg=C["prompt"],
+                 font=(POLICE, 13, "bold")).pack(side=tk.LEFT, padx=(8, 8))
+        tk.Label(cadre_saisie, text="Entrée pour envoyer", bg=C["fond_saisie"], fg=C["or_dim"],
+                 font=(POLICE, 9)).pack(side=tk.RIGHT, padx=10)
+        self.saisie = tk.Entry(cadre_saisie, bg=C["fond_saisie"], fg=C["prompt"],
+                               font=(POLICE, 12), insertbackground=C["curseur"],
+                               bd=0, highlightthickness=0, relief="flat")
+        self.saisie.pack(side=tk.LEFT, fill=tk.X, expand=True)
+        self.saisie.bind("<Return>", self._soumettre)
+        self.saisie.bind("<Up>",     self._hist_haut)
+        self.saisie.bind("<Down>",   self._hist_bas)
+        self.saisie.bind("<Key>",    self._touche)
+
+        # frise du temps : les 7 jours, avancement et marqueur soleil / lune (sous le livre)
         self._chrono = tk.Canvas(self.root, height=9, bg="#1A1004", bd=0, highlightthickness=0)
-        self._chrono.pack(fill=tk.X)
+        self._chrono.pack(fill=tk.X, side=tk.BOTTOM, padx=12, pady=(6, 0))
         self._chrono.bind("<Configure>", lambda e: self._dessiner_chrono())
         self._chrono_val = 0.0
 
-        # Zone texte principale
-        corps = tk.Frame(self.root, bg=C["fond"])
-        corps.pack(fill=tk.BOTH, expand=True)
+        # ── Le livre : cuir, trois pages (joueur · récit · carte et quêtes)
+        livre = tk.Frame(self.root, bg=self.CUIR)
+        livre.pack(fill=tk.BOTH, expand=True, padx=12, pady=(8, 0))
+        pages = tk.Frame(livre, bg=self.CUIR)
+        pages.pack(fill=tk.BOTH, expand=True, padx=8, pady=8)
 
-        # Colonne de droite : mini-carte (silhouette complète, noms des zones visitées seulement)
-        panneau = tk.Frame(corps, bg=C["fond_barre"], width=270)
-        panneau.pack(side=tk.RIGHT, fill=tk.Y)
-        panneau.pack_propagate(False)
-        self._panneau = panneau
+        pg_g = tk.Frame(pages, bg=C["fond_barre"], width=260, highlightthickness=1, highlightbackground=C["or_dim"])
+        pg_g.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 3))
+        pg_g.pack_propagate(False)
+        pg_g.grid_propagate(False)               # les éléments des pages sont en grille
+        pg_d = tk.Frame(pages, bg=C["fond_barre"], width=340, highlightthickness=1, highlightbackground=C["or_dim"])
+        pg_d.pack(side=tk.RIGHT, fill=tk.Y, padx=(3, 0))
+        pg_d.pack_propagate(False)
+        pg_d.grid_propagate(False)
+        pg_c = tk.Frame(pages, bg=C["fond"], highlightthickness=1, highlightbackground=C["or_dim"])
+        pg_c.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        self._pg_g, self._pg_d, self._panneau = pg_g, pg_d, pg_d
         self._charge = None
         self._charge_val = (0, 10)
-        # carte en haut (zone orange), besoins en bas (zone rouge), un vide entre les deux : placés en proportion de la fenêtre
-        self._besoins = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0)
-        self._besoins.place(relx=0, rely=1 - self.FRAC_BESOINS, relwidth=1, relheight=self.FRAC_BESOINS)
+
+        # signet rouge
+        sig = tk.Canvas(livre, width=18, height=44, bg=self.CUIR, bd=0, highlightthickness=0)
+        sig.create_polygon(0, 0, 18, 0, 18, 44, 9, 35, 0, 44, fill="#A82A2A", outline="")
+        sig.place(x=8 + 260 - 10, y=0)               # sur la reliure, entre la page de gauche et le récit
+        self._signet = sig
+
+        # ── Page de gauche : profil, besoins, sac, relations
+        pg_g.grid_columnconfigure(0, weight=1)
+        prof = tk.Frame(pg_g, bg=C["fond_barre"])
+        prof.grid(row=0, column=0, sticky="ew", padx=10, pady=(10, 4))
+        self._lbl_nom = tk.Label(prof, text="", bg=C["fond_barre"], fg="#E8DCB5", font=(POLICE, 13, "bold"), anchor="center")
+        self._lbl_nom.pack(fill=tk.X)
+        self._lbl_classe = tk.Label(prof, text="", bg=C["fond_barre"], fg=C["or_dim"], font=(POLICE, 9), anchor="center")
+        self._lbl_classe.pack(fill=tk.X, pady=(0, 6))
+        self._barre_pv = tk.Canvas(prof, height=17, bg=C["fond_barre"], bd=0, highlightthickness=0)
+        self._barre_pv.pack(fill=tk.X, pady=(0, 4))
+        self._barre_xp = tk.Canvas(prof, height=15, bg=C["fond_barre"], bd=0, highlightthickness=0)
+        self._barre_xp.pack(fill=tk.X)
+        self._barre_pv.bind("<Configure>", lambda e: self._dessiner_barres())
+        self._barre_xp.bind("<Configure>", lambda e: self._dessiner_barres())
+
+        self._besoins = tk.Canvas(pg_g, height=196, bg=C["fond_barre"], bd=0, highlightthickness=0)
+        self._besoins.grid(row=1, column=0, sticky="nsew", padx=6, pady=2)
         self._besoins.bind("<Configure>", lambda e: self._dessiner_besoins())
         self._besoins_val = (0, 0, 0)
-        self._mini = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, cursor="hand2")
-        self._mini.place(relx=0, rely=0, relwidth=1, relheight=self.FRAC_CARTE)
+        pg_g.grid_rowconfigure(1, weight=5)
+
+        self._titre_section(pg_g, "SAC", 2)
+        self._txt_sac = self._petit_texte(pg_g, 3, 3)
+        self._titre_section(pg_g, "RELATIONS", 4)
+        self._txt_rel = self._petit_texte(pg_g, 5, 3)
+        pg_g.grid_rowconfigure(3, weight=2)
+        pg_g.grid_rowconfigure(5, weight=2)
+
+        # ── Page de droite : carte, quêtes
+        pg_d.grid_columnconfigure(0, weight=1)
+        self._mini = tk.Canvas(pg_d, height=210, bg=C["fond_barre"], bd=0, highlightthickness=0, cursor="hand2")
+        self._mini.grid(row=0, column=0, sticky="nsew", padx=6, pady=(6, 2))
         self._mini.bind("<Configure>", lambda e: self._dessiner_mini())
+        self._mini.bind("<Button-1>", lambda e: self._ouvrir_grande_carte())
+        pg_d.grid_rowconfigure(0, weight=5)
+        self._titre_section(pg_d, "QUÊTES", 1)
+        self._txt_quetes = self._petit_texte(pg_d, 2, 5)
+        pg_d.grid_rowconfigure(2, weight=3)
+        self._donnees_mini = None
         self.root.after(200, self._boucle_carte)
         self.root.bind("<Configure>", self._ajuster_panneau, add="+")
-        self._mini.bind("<Button-1>", lambda e: self._ouvrir_grande_carte())
-        self._donnees_mini = None
 
-        cadre_texte = tk.Frame(corps, bg=C["fond"])
-        cadre_texte.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        # ── Page du milieu : lieu et récit
+        self._titre_lieu = tk.Label(pg_c, text="", bg=C["fond"], fg=C["or"], font=(POLICE, 12, "bold"), pady=6)
+        self._titre_lieu.pack(fill=tk.X)
+        tk.Frame(pg_c, bg=C["or_dim"], height=1).pack(fill=tk.X, padx=18)
+
+        cadre_texte = tk.Frame(pg_c, bg=C["fond"])
+        cadre_texte.pack(fill=tk.BOTH, expand=True)
 
         self.zone = tk.Text(
             cadre_texte, bg=C["fond"], fg=C["or"],
             font=(POLICE, 11), state="disabled", wrap=tk.WORD,
-            bd=0, padx=18, pady=14, cursor="arrow",
+            bd=0, padx=18, pady=10, cursor="arrow",
             highlightthickness=0, relief="flat",
             selectbackground="#1A3A1A", spacing1=1, spacing3=1,
         )
@@ -196,36 +290,153 @@ class InterfaceJeu:
         self.zone.tag_configure("sous_titre", foreground=C["or_dim"],
                                 font=(POLICE, 10))
 
-        # Séparateur + barre commandes (bas)
-        tk.Frame(self.root, bg=C["vert_dim"], height=1).pack(fill=tk.X)
-
-        cadre_barre = tk.Frame(self.root, bg=C["fond_barre"])
-        cadre_barre.pack(fill=tk.X, side=tk.BOTTOM)
-        self.label_barre = tk.Label(cadre_barre, text=BARRE_CMD,
-                                    bg=C["fond_barre"], fg=C["or"],
-                                    font=(POLICE, 9), pady=5)
-        self.label_barre.pack()
-
-        tk.Frame(self.root, bg=C["vert_dim"], height=1).pack(
-            fill=tk.X, side=tk.BOTTOM)
-
-        # Zone saisie
-        cadre_saisie = tk.Frame(self.root, bg=C["fond_saisie"], pady=7)
-        cadre_saisie.pack(fill=tk.X, side=tk.BOTTOM, padx=10)
-
-        tk.Label(cadre_saisie, text=">", bg=C["fond_saisie"], fg=C["prompt"],
-                 font=(POLICE, 13, "bold")).pack(side=tk.LEFT, padx=(4, 8))
-
-        self.saisie = tk.Entry(cadre_saisie, bg=C["fond_saisie"], fg=C["prompt"],
-                               font=(POLICE, 12), insertbackground=C["curseur"],
-                               bd=0, highlightthickness=0, relief="flat")
-        self.saisie.pack(side=tk.LEFT, fill=tk.X, expand=True)
-        self.saisie.bind("<Return>", self._soumettre)
-        self.saisie.bind("<Up>",     self._hist_haut)
-        self.saisie.bind("<Down>",   self._hist_bas)
-        self.saisie.bind("<Key>",    self._touche)
         self.zone.bind("<Button-1>", lambda e: self.root.after(1, self.saisie.focus_set))
         self.saisie.focus_set()
+        self._maj_dock()
+
+    # ── Éléments du livre ───────────────────────────────────────────────────
+
+    def _titre_section(self, parent, texte, ligne):
+        f = tk.Frame(parent, bg=C["fond_barre"])
+        f.grid(row=ligne, column=0, sticky="ew", padx=10, pady=(6, 0))
+        tk.Frame(f, bg=C["or_dim"], height=1).pack(fill=tk.X)
+        tk.Label(f, text=f"✦ {texte} ✦", bg=C["fond_barre"], fg=C["or"],
+                 font=(POLICE, 9, "bold")).pack(pady=(3, 0))
+
+    def _petit_texte(self, parent, ligne, hauteur):
+        t = tk.Text(parent, bg=C["fond_barre"], fg=C["blanc"], font=(POLICE, 9), height=hauteur,
+                    wrap=tk.WORD, bd=0, highlightthickness=0, relief="flat", cursor="arrow",
+                    padx=4, pady=2, spacing1=2, state="disabled", selectbackground="#1A3A1A")
+        t.grid(row=ligne, column=0, sticky="nsew", padx=10, pady=(0, 6))
+        for tag, fg, style in (("titre", C["or"], "bold"), ("dim", "#8C8470", ""), ("blanc", C["blanc"], ""),
+                               ("vert", C["vert"], ""), ("rouge", "#E0526A", ""), ("ambre", "#D4AC0D", ""),
+                               ("gris", "#9AA79F", ""), ("fait", "#6B7A70", "")):
+            t.tag_configure(tag, foreground=fg, font=(POLICE, 9, style) if style else (POLICE, 9))
+        t.bind("<Button-1>", lambda e: (self.root.after(1, self.saisie.focus_set), "break")[1])
+        return t
+
+    def _remplir(self, widget, segments):
+        """Réécrit un petit panneau de texte seulement si son contenu a changé (le défilement reste en place)."""
+        if self._cache_txt.get(id(widget)) == segments:
+            return
+        self._cache_txt[id(widget)] = segments
+        widget.configure(state="normal")
+        widget.delete("1.0", "end")
+        for texte, tag in segments:
+            widget.insert("end", texte, tag)
+        widget.configure(state="disabled")
+
+    def _construire_dock(self, dock):
+        dk = tk.Frame(dock, bg=C["fond_barre"])
+        dk.pack(fill=tk.X, padx=12, pady=7)
+        tk.Label(dk, text="ALLER", bg=C["fond_barre"], fg=C["or_dim"], font=(POLICE, 9, "bold")).pack(side=tk.LEFT, padx=(2, 6))
+        self._touches_dir = {}
+        for lettre, direction in (("N", "nord"), ("O", "ouest"), ("E", "est"), ("S", "sud")):
+            l = tk.Label(dk, text=lettre, width=3, font=(POLICE, 11, "bold"), bd=0, highlightthickness=1, pady=3)
+            l.pack(side=tk.LEFT, padx=2)
+            l.bind("<Button-1>", lambda e, c=lettre.lower(), d=direction: self._clic_dock(c, d))
+            self._touches_dir[direction] = l
+        tk.Frame(dk, bg=self.BTN_BORD, width=1).pack(side=tk.LEFT, fill=tk.Y, padx=10, pady=2)
+        self._boutons = []
+        def bouton(parent, cote, glyphe, texte, touche, cmd):
+            b = tk.Label(parent, text=f"{glyphe} {texte}  {touche}", font=(POLICE, 10), bd=0,
+                         highlightthickness=1, padx=8, pady=4)
+            b.pack(side=cote, padx=3)
+            b.bind("<Button-1>", lambda e, c=cmd: self._clic_dock(c))
+            b.bind("<Enter>", lambda e, w=b: self._survol(w, True))
+            b.bind("<Leave>", lambda e, w=b: self._survol(w, False))
+            self._boutons.append(b)
+            return b
+        for glyphe, texte, touche, cmd in (("◉", "Regarder", "R", "regarder"), ("❝", "Parler", "P", "parler"),
+                                           ("▣", "Inventaire", "I", "inventaire"), ("❖", "Journal", "J", "journal"),
+                                           ("✦", "Carte", "M", "carte")):
+            bouton(dk, tk.LEFT, glyphe, texte, touche, cmd)
+        bouton(dk, tk.RIGHT, "⏻", "Quitter", "Q", "quitter")
+        bouton(dk, tk.RIGHT, "?", "Aide", "A", "aide")
+
+    def _actif(self):
+        return bool(self.explo and self._attend)
+
+    def _survol(self, w, dans):
+        if self._actif():
+            w.configure(bg="#24452E" if dans else self.BTN_FOND)
+
+    def _maj_dock(self):
+        if self._ferme:
+            return
+        try:
+            actif = self._actif()
+            for b in self._boutons:
+                if actif:
+                    b.configure(bg=self.BTN_FOND, fg=self.BTN_TEXTE, highlightbackground=self.BTN_BORD, cursor="hand2")
+                else:
+                    b.configure(bg=self.OFF_FOND, fg=self.OFF_TEXTE, highlightbackground=self.OFF_BORD, cursor="arrow")
+            for direction, l in self._touches_dir.items():
+                if actif and direction in self._sorties:
+                    l.configure(bg="#2A1A05", fg="#FFD27A", highlightbackground="#C8A830", cursor="hand2")
+                else:
+                    l.configure(bg=self.OFF_FOND, fg=self.OFF_TEXTE, highlightbackground=self.OFF_BORD, cursor="arrow")
+            for l in self._chips.winfo_children():
+                l.configure(fg=self.BTN_TEXTE if actif else self.OFF_TEXTE, cursor="hand2" if actif else "arrow")
+        except Exception:
+            pass
+
+    def _clic_dock(self, cmd, direction=None):
+        """Un clic équivaut à taper la commande : seulement quand le jeu attend une commande d'exploration."""
+        if not self._actif():
+            return
+        if direction is not None and direction not in self._sorties:
+            return
+        if cmd == "parler":
+            if self._pnj_presents and len(self._pnj_presents) == 1:
+                cmd = "parler " + self._pnj_presents[0]
+            else:
+                self.saisie.delete(0, tk.END)
+                self.saisie.insert(0, "parler ")
+                self.saisie.focus_set()
+                self.saisie.icursor(tk.END)
+                return
+        self.saisie.delete(0, tk.END)
+        self.saisie.insert(0, cmd)
+        self._soumettre()
+        self.saisie.focus_set()
+
+    def _maj_chips(self, noms):
+        if noms == self._pnj_presents:
+            return
+        self._pnj_presents = noms
+        for w in self._chips.winfo_children():
+            w.destroy()
+        if not noms:
+            tk.Label(self._chips, text="personne ici", bg=C["fond_barre"], fg=C["or_dim"], font=(POLICE, 9)).pack(side=tk.LEFT)
+        for n in noms:
+            l = tk.Label(self._chips, text=n, bg=self.OFF_FOND, fg=self.OFF_TEXTE, font=(POLICE, 9), padx=9, pady=2,
+                         highlightthickness=1, highlightbackground=self.BTN_BORD)
+            l.pack(side=tk.LEFT, padx=3)
+            l.bind("<Button-1>", lambda e, nom=n: self._clic_dock("parler " + nom))
+        self._maj_dock()
+
+    def _dessiner_barres(self):
+        """Barres PV (rouge) et XP (vert), coins arrondis, valeur écrite dessus."""
+        try:
+            from theme import melange
+            pal = self._couleurs()
+            for cv, (frac, texte), c1, c2 in ((self._barre_pv, (self._pv_val[0] / max(1, self._pv_val[1]),
+                                                                f"♥ {self._pv_val[0]}/{self._pv_val[1]}"), "#A82A2A", "#E0526A"),
+                                              (self._barre_xp, self._xp_val, "#1E7A44", "#2ECC71")):
+                cv.configure(bg=pal["panel"])
+                cv.delete("all")
+                L = max(cv.winfo_width(), 60); H = max(cv.winfo_height(), 10)
+                self._rrect(cv, 1, 1, L - 1, H - 1, H / 2, fill="#050805", outline=melange(pal["panel"], pal["acc"], .35))
+                frac = max(0.0, min(1.0, frac))
+                if frac > 0:
+                    w = max(H - 2, (L - 4) * frac)
+                    self._rrect(cv, 2, 2, 2 + w, H - 2, (H - 4) / 2, fill=melange(c1, c2, .6), outline="")
+                    cv.create_line(2 + (H - 4) / 2, 4, 2 + w - (H - 4) / 2, 4, fill=melange(c2, "#ffffff", .35))
+                cv.create_text(L / 2, H / 2, text=texte, fill="#F2EBD0", font=self._F(POLICE, 8, "bold"))
+        except Exception:
+            pass
+
 
     # ── Animation titre ──────────────────────────────────────────────────────
 
@@ -397,6 +608,7 @@ class InterfaceJeu:
 
         self._attend = False
         self._file.put(cmd)
+        self.root.after(0, self._maj_dock)
 
     def obtenir_commande(self, prompt="> ", purger=True):
         while purger and not self._file.empty():     # touches validées pendant l'animation : jetées
@@ -412,6 +624,7 @@ class InterfaceJeu:
         self._skip = False
         self._attend = True
         try:
+            self.root.after(0, self._maj_dock)
             self.root.after(0, self.saisie.focus_set)
         except Exception:
             pass
@@ -500,17 +713,17 @@ class InterfaceJeu:
             return palette(self._heure)
         return self._pal
 
-    FRAC_LARGEUR = 0.27               # colonne de droite : 27 % de la fenêtre
-    FRAC_CARTE = 0.62                 # carte : tout l'espace au-dessus des besoins (y compris l'ancien vide)
-    FRAC_BESOINS = 0.36               # besoins : 36 % de la hauteur, en bas
-
     def _ajuster_panneau(self, event=None):
+        """Largeur des pages latérales : proportionnelle à la fenêtre (page de gauche 21 %, page de droite 27 %)."""
         if event is not None and event.widget is not self.root:
             return
         try:
-            larg = int(max(270, min(640, self.root.winfo_width() * self.FRAC_LARGEUR)))
-            if abs(larg - int(self._panneau.cget("width"))) > 2:
-                self._panneau.configure(width=larg)
+            W = self.root.winfo_width()
+            for pg, frac, mini, maxi in ((self._pg_g, 0.21, 235, 330), (self._pg_d, 0.27, 290, 520)):
+                larg = int(max(mini, min(maxi, W * frac)))
+                if abs(larg - int(pg.cget("width"))) > 2:
+                    pg.configure(width=larg)
+            self._signet.place(x=8 + int(self._pg_g.cget("width")) - 10, y=0)
         except Exception:
             pass
 
@@ -947,6 +1160,8 @@ class InterfaceJeu:
         except Exception:
             pass
         self._dessiner_besoins()
+        self._dessiner_barres()
+        self._maj_dock()
 
     def _couleur_bandeau(self, personnage):
         pal = self._couleurs()
@@ -984,8 +1199,87 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    def _instantane(self, personnage, inventaire, monde):
+        """(thread de jeu) Lit les données du livre : sorties, présents, objets, sac, relations, quêtes."""
+        monde = monde or self._monde_ref
+        if monde is not None:
+            self._monde_ref = monde
+        sess = (getattr(monde, "session", None) or {}) if monde is not None else {}
+        gpnj = sess.get("gpnj") or getattr(personnage, "_gpnj", None)
+        gq = sess.get("gq")
+        inv = inventaire or sess.get("inventaire")
+        d = {"sorties": None, "presents": None, "objets": None, "sac": None, "relations": None, "quetes": None}
+        try:
+            zone = monde.obtenir_zone(personnage.zone_actuelle)
+            d["sorties"] = set(zone["sorties"].keys())
+            d["presents"] = [n.replace(" (fermé)", "") for n in monde.presents_de(personnage.zone_actuelle)]
+            cat = inv.catalogue if inv is not None else {}
+            d["objets"] = [cat[c]["nom"] if c in cat else c for c in zone.get("objets", [])]
+        except Exception:
+            pass
+        try:
+            from collections import Counter
+            noms = Counter(o["nom"] for o in inv.objets)
+            d["sac"] = [(n, k, n == inv.arme_equipee, n == inv.armure_equipee) for n, k in noms.items()]
+        except Exception:
+            pass
+        try:
+            rel = [(p.nom, p.relation) for p in gpnj.pnj.values() if getattr(p, "_nb_discussions", 0) > 0]
+            rel.sort(key=lambda x: (-self.ORDRE_RELATION.get(x[1], 0), x[0]))
+            d["relations"] = rel
+        except Exception:
+            pass
+        try:
+            from quetes import objectifs_visibles
+            q = []
+            for cle, data in gq.quetes_actives.items():
+                if data.get("statut") != "active":
+                    continue
+                quete = data["quete"]
+                objs = [(o.get("texte", ""), bool(o.get("complete"))) for _, o in objectifs_visibles(quete)]
+                cachees = len(quete.get("objectifs", [])) - len(objs)
+                q.append((cle in self.QUETES_PRINCIPALES, quete["nom"], objs, cachees > 0))
+            q.sort(key=lambda x: (not x[0]))
+            d["quetes"] = q
+        except Exception:
+            pass
+        return d
+
+    def _appliquer_instantane(self, d):
+        """(thread Tk) Affiche l'instantané dans les trois pages et le dock."""
+        if d["sorties"] is not None:
+            self._sorties = d["sorties"]
+        if d["presents"] is not None:
+            self._maj_chips(list(d["presents"]))
+        if d["objets"] is not None:
+            self._lbl_objets.configure(text="Objets ici : " + (", ".join(d["objets"]) if d["objets"] else "aucun"))
+        if d["sac"] is not None:
+            seg = []
+            for n, k, arme, armure in d["sac"]:
+                seg.append(("• " + n + (f" ×{k}" if k > 1 else ""), "blanc"))
+                if arme or armure:
+                    seg.append(("  (équipé)", "vert"))
+                seg.append(("\n", "blanc"))
+            self._remplir(self._txt_sac, seg or [("Le sac est vide.", "dim")])
+        if d["relations"] is not None:
+            seg = []
+            for nom, rel in d["relations"]:
+                tag = {"Allié": "vert", "Confiant": "vert", "Méfiant": "ambre"}.get(rel, "gris")
+                seg += [(nom, "blanc"), ("  ·  ", "dim"), (rel, tag), ("\n", "blanc")]
+            self._remplir(self._txt_rel, seg or [("Personne ne te connaît encore.", "dim")])
+        if d["quetes"] is not None:
+            seg = []
+            for princ, nom, objs, plus in d["quetes"]:
+                seg.append((("★ " if princ else "☆ ") + nom + "\n", "titre"))
+                for texte, fait in objs:
+                    seg.append((("   ● " if fait else "   ○ ") + texte + "\n", "fait" if fait else "blanc"))
+                if plus:
+                    seg.append(("   ○ …\n", "dim"))
+            self._remplir(self._txt_quetes, seg or [("Aucune quête active.", "dim")])
+        self._maj_dock()
+
     def mettre_a_jour_joueur(self, personnage, inventaire=None, monde=None):
-        """Rafraîchit la barre joueur. Appelable depuis le thread de jeu."""
+        """Rafraîchit le livre (profil, besoins, sac, relations, quêtes, dock). Appelable depuis le thread de jeu."""
         if self._ferme or not personnage or not hasattr(self, "_lbl"):
             return
         arme = None
@@ -1006,26 +1300,29 @@ class InterfaceJeu:
             bas = seuils.get(personnage.niveau - 1, 0)
             if haut:
                 frac = max(0.0, min(1.0, (personnage.xp - bas) / max(1, haut - bas)))
-                pleins = int(round(frac * 8))
-                texte_xp = f"XP {personnage.xp}/{haut} " + "▮" * pleins + "▯" * (8 - pleins) + "  "
+                xp_val = (frac, f"XP {personnage.xp}/{haut}")
             else:
-                texte_xp = f"XP {personnage.xp} (niveau max)  "
+                xp_val = (1.0, f"XP {personnage.xp} (niveau max)")
         except Exception:
-            texte_xp = ""
+            xp_val = (0.0, "XP")
 
         self._besoins_val = (getattr(personnage, "fatigue", 0), getattr(personnage, "faim", 0), getattr(personnage, "soif", 0))
+        d = self._instantane(personnage, inventaire, monde)
 
         def _maj():
-            self._lbl["xp"].config(text=texte_xp)
+            self._pv_val = (personnage.pv, personnage.pv_max)
+            self._xp_val = xp_val
+            self._dessiner_barres()
             self._dessiner_charge()
             self._dessiner_besoins()
-            sep = "  "
-            self._lbl["nom"].config(text=f"{personnage.nom}{sep}{personnage.classe} {personnage.race} Niv.{personnage.niveau}{sep}")
-            self._lbl["pv_ic"].config(text="💖")
-            self._lbl["pv"].config(text=f"{personnage.pv}/{personnage.pv_max}{sep}")
+            self._lbl_nom.config(text=personnage.nom)
+            self._lbl_classe.config(text=f"{personnage.classe} {personnage.race} · Niv.{personnage.niveau}")
+            self._titre_lieu.config(text=f"✦  {zone_nom.upper()}  ✦")
             self._lbl["arme_ic"].config(text="🗡")
             if arme is not None:
-                self._lbl["arme"].config(text=f"{arme}{sep}")
+                self._lbl["arme"].config(text=arme)
+            self._lbl["or_ic"].config(text="◉")
+            self._lbl["or"].config(text=f"{personnage.or_pieces} or")
             try:
                 import temps as _t
                 self._bandeau_jours.config(text=_t.texte_bandeau(personnage))
@@ -1042,9 +1339,7 @@ class InterfaceJeu:
                     self._appliquer_theme(h)
             except Exception:
                 pass
-            self._lbl["or_ic"].config(text="◉")
-            self._lbl["or"].config(text=f"{personnage.or_pieces} or{sep}")
-            self._lbl["zone"].config(text="")
+            self._appliquer_instantane(d)
         try:
             self.root.after(0, _maj)
         except Exception:

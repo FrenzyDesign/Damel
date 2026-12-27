@@ -1,5 +1,15 @@
 # Lot « Dialogues Ibou / Samba / Demba »
 
+## Interface : le livre à trois colonnes (format 6)
+- Disposition Journal + apparence Grimoire : cadre de cuir, signet rouge, trois pages.
+  - Page de gauche : nom, classe, barre de PV (rouge) au-dessus de la barre d'XP, besoins, sac, relations (personnages déjà rencontrés).
+  - Page du milieu : nom du lieu en titre, récit (inchangé : machine à écrire, défilement, saut de pause).
+  - Page de droite : la carte dynamique et les quêtes actives (★ principales, ☆ secondaires, objectifs visibles).
+- Bandeau du haut allégé : compte à rebours au centre, arme équipée (nom) et or à droite.
+- Bas : frise des 7 jours sous le livre, saisie, « Parler à » (pastilles cliquables des personnages présents, objets de la zone), dock de commandes cliquable (N/O/E/S selon les sorties réelles, Regarder, Parler, Inventaire, Journal, Carte, Aide, Quitter).
+- Les boutons ne fonctionnent que sur l'invite d'exploration ; ils se grisent pendant les dialogues, combats et menus.
+- Fenêtre minimale 1100x660.
+
 ## Interface : bandeau, carte, besoins
 - Bandeau : `⏳ Couronnement dans 5 jours · Jour 3/7 · 🌙 22h30`, avec une icône par moment (🌅 Fajar, ☀️ Matin, 🌞 Midi, 🌤️ Après-midi, 🌄 Timis, 🌙 Nuit).
 - Colonne de droite = 27 % de la fenêtre : carte en haut (36 % de la hauteur), besoins en bas (36 %), un vide entre les deux. Besoins sobres (polices et barres presque à taille fixe).

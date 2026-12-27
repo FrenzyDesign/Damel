@@ -1422,7 +1422,14 @@ def boucle_jeu(personnage, monde, inventaire, journal, gq, gpnj):
             from ui import get_interface as _gi
             if not _gi():
                 afficher_commandes_bas()
-            commande = demander_commande()
+            _itf = _gi()
+            if _itf is not None:
+                _itf.explo = True               # les boutons du dock ne servent que sur ce prompt
+            try:
+                commande = demander_commande()
+            finally:
+                if _itf is not None:
+                    _itf.explo = False
             resultat = traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
             if resultat == "menu":
                 return "menu"                       # retour à l'écran de départ (main.py relance)
