@@ -39,8 +39,7 @@ EFFETS = {
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
 }
 # Incantation de Sokhna : voix DOUBLE et hypnotique (la voix, une seconde plus grave et légèrement en retard, un fantôme aigu murmuré, écho)
-EFFETS["sokhna_incant"] = ("[0:a]asplit=2[d][p];[p]adelay=55|55,volume=0.35[pd];"
-                           "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.6:80|170:0.25|0.15,volume=1.2")
+# (incantation de Sokhna : aucun effet ; l'écho laissait un son parasite dans les pauses)
 ALIAS = {"figurant_h": "garde"}
 
 # Voix à ÉMOTION : « <perso>_<ton> » = la même voix dessinée, mais jouée avec ce ton (le clonage recopie le ton de la référence :
