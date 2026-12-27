@@ -32,21 +32,31 @@ def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None, cps=None):
         chemin = None
     if chemin:
         try:
-            import music, ui as _ui, threading
+            import music, ui as _ui, threading, re as _re
             music.couper_voix(120)
-            # la voix commence avec la citation, pas avec la description (« Ibrahima te toise froidement. « … » »)
             avant = texte[:texte.index('"')] if '"' in texte else ""
-            attente = 0.0 if _ui.FAST else min(len(avant) / (cps or _ui.CARACTERES_PAR_SECONDE), _ui.DUREE_MAX_LIGNE) * _ui.VITESSE_TEXTE
-            if len(avant.strip()) < 12:          # « Nom : » ou citation seule : tout de suite
-                attente = 0.0
-            if attente > 0:
+            # « Nom : "…" » ou citation seule : la voix part avec la ligne (le texte se cale déjà sur elle, voir ui._presenter).
+            # Description + citation (« Ibrahima te regarde froidement. "…" ») : la voix part quand la citation commence,
+            # et le texte est réglé (cps) pour que la citation s'écrive pendant que la voix parle.
+            if _ui.FAST or _re.fullmatch(r"\s*[^.!?\"]*:?\s*", avant):
+                music.jouer_voix(chemin)
+            else:
+                import pygame
+                duree = pygame.mixer.Sound(chemin).get_length()
+                n_citation = max(1, len(texte) - len(avant))
+                if duree > 0.3:
+                    cps = n_citation * _ui.VITESSE_TEXTE / (duree * 0.95)
+                    cps = max(10.0, min(cps, 60.0))
+                attente = min(len(avant) / cps, _ui.DUREE_MAX_LIGNE) * _ui.VITESSE_TEXTE
                 _t0 = threading.Timer(attente, lambda: music.jouer_voix(chemin))
                 _t0.daemon = True
                 _t0.start()
-            else:
-                music.jouer_voix(chemin)
         except Exception:
-            chemin = None
+            try:
+                import music
+                music.jouer_voix(chemin)
+            except Exception:
+                chemin = None
     kw = {"mode": mode, "cps": cps}
     _afficher_lent_brut(texte, couleur, delai, **{k: v for k, v in kw.items() if v is not None})
     if chemin:
