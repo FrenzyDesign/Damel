@@ -127,15 +127,20 @@ def _ic_objet(cv, x, y, cat, bg):
          "amulette": "#C8A830", "potion": "#B58CF0", "cle": "#D4AC0D", "document": "#E8DCB5",
          "quete": "#2ECC71", "indice": "#9AA79F", "materiau": "#B8814A"}
     c = P.get(cat, "#B8814A")
-    if cat == "arme":
-        cv.create_line(x + 3, y + 6, x + 12, y - 5, fill=c, width=2, capstyle="round")
-        cv.create_line(x + 3, y + 1, x + 7, y + 5, fill="#B8814A", width=2, capstyle="round")
+    if cat == "arme":                       # sabre : lame pointue, garde, poignée, pommeau
+        cv.create_polygon(x + 5.2, y + 2.6, x + 11.6, y - 6.2, x + 13.8, y - 6.8, x + 13.2, y - 4.4, x + 7.0, y + 4.4,
+                          fill=c, outline="")
+        cv.create_line(x + 3.6, y + 1.6, x + 8.2, y + 5.8, fill="#D4AC0D", width=2, capstyle="round")
+        cv.create_line(x + 5.6, y + 4.6, x + 2.8, y + 6.2, fill="#B8814A", width=2, capstyle="round")
+        cv.create_oval(x + 1.2, y + 5.4, x + 3.4, y + 7.0, fill="#D4AC0D", outline="")
     elif cat == "armure":
         cv.create_polygon(x + 2, y - 6, x + 13, y - 6, x + 13, y + 1, x + 7.5, y + 7, x + 2, y + 1, fill=c, outline="")
         cv.create_line(x + 7.5, y - 5, x + 7.5, y + 5, fill=bg, width=1)
-    elif cat == "soin":
-        cv.create_rectangle(x + 6, y - 6, x + 9, y + 6, fill=c, outline="")
-        cv.create_rectangle(x + 2, y - 2, x + 13, y + 1, fill=c, outline="")
+    elif cat == "soin":                     # fiole rouge marquée d'une croix
+        cv.create_rectangle(x + 6, y - 7, x + 9, y - 3, fill="#C9CED6", outline="")
+        cv.create_oval(x + 2, y - 4, x + 13, y + 7, fill=c, outline="")
+        cv.create_line(x + 7.5, y - 1, x + 7.5, y + 5, fill="#F6E9D0", width=1.6)
+        cv.create_line(x + 4.5, y + 2, x + 10.5, y + 2, fill="#F6E9D0", width=1.6)
     elif cat == "nourriture":
         _ic_bol(cv, x - 1, y, c, bg)
     elif cat == "eau":
@@ -144,8 +149,9 @@ def _ic_objet(cv, x, y, cat, bg):
         cv.create_oval(x + 3, y - 3, x + 12, y + 6, outline=c, width=2)
         cv.create_line(x + 7.5, y - 3, x + 7.5, y - 7, fill=c, width=1.5)
     elif cat == "potion":
-        cv.create_rectangle(x + 6, y - 7, x + 9, y - 3, fill=c, outline="")
+        cv.create_rectangle(x + 6, y - 7, x + 9, y - 3, fill="#C9CED6", outline="")
         cv.create_oval(x + 2, y - 4, x + 13, y + 7, fill=c, outline="")
+        cv.create_oval(x + 4, y - 1, x + 6, y + 1, fill="#E6D5FA", outline="")
     elif cat == "cle":
         cv.create_oval(x + 2, y - 5, x + 8, y + 1, outline=c, width=2)
         cv.create_line(x + 8, y - 2, x + 14, y - 2, fill=c, width=2)

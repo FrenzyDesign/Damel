@@ -74,7 +74,7 @@ CRI_FILTRE = ("aecho=0.8:0.7:120|260:0.35|0.2,equalizer=f=140:t=q:w=1:g=4,"
               "acompressor=threshold=-20dB:ratio=4:attack=5:release=120,volume=1.5,alimiter=limit=0.95")
 
 # Prononciation : orthographe lue par la synthèse (le texte affiché dans le jeu ne change pas)
-PRONONCIATION = [("Linguère", "Lingaire"), ("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw")]
+PRONONCIATION = [("Ma gui dem", "Ma gui dèm"), ("Linguère", "Lingaire"), ("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw")]
 # (validé à l'oreille : Tiéddo, Sorkna, Ndaye, Dyaw)
 
 

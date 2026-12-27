@@ -5,7 +5,7 @@ Une scène = titre, acte, origine (qui / quoi la déclenche), entre-temps (ce qu
 et objectifs (conditions du jeu) à remplir avant de passer à la scène suivante.
 
 Répliques voulues : un morceau du texte de l'option (sans accents ni majuscules), ou ("relation", "Allié") pour poser
-les questions du palier jusqu'à ce que la relation atteigne ce niveau. La discussion se ferme (« Ma gui dèm »)
+les questions du palier jusqu'à ce que la relation atteigne ce niveau. La discussion se ferme (« Ma gui dem »)
 quand plus rien de voulu n'est proposé.
 """
 

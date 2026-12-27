@@ -14,7 +14,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -44,7 +44,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -64,7 +64,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -85,7 +85,7 @@
             "info": "Trouve le coupable. C'est tout ce qui compte. Je garderai tes arrières."
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -149,7 +149,7 @@
             "condition": "quete_active:preuve_ndeye&objectif_incomplet:preuve_ndeye:0"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -184,7 +184,7 @@
             "condition": "quete_active:preuve_ndeye&objectif_incomplet:preuve_ndeye:0"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -207,7 +207,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -234,7 +234,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -281,7 +281,7 @@
             }
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -304,7 +304,7 @@
             "info": "Alors allons-y. Je veux la regarder en face, avec la lettre de mon père dans les mains. Conduis-moi aux falaises de Dakar : je marcherai derrière toi."
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -358,7 +358,7 @@
             "reaction": "Tu sais déjà de qui l'on ne parle pas… Alors tu es plus loin que je ne le croyais. Approche."
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -421,7 +421,7 @@
             ]
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -442,7 +442,7 @@
             "condition": "acte:3"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -459,7 +459,7 @@
             "info": "Alors allons-y. Un griot ne frappe pas : il raconte. J'ai déjà l'histoire en tête ; il me reste à la dire devant elle. Aux falaises de Dakar, soldat."
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -535,7 +535,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -615,7 +615,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -678,7 +678,7 @@
             "condition": "classe_non:Ceddo"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -727,7 +727,7 @@
             "condition": "faction:ceddos"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -750,7 +750,7 @@
             "info": "Alors marchons. Les Ceddos t'attendent aux portes de Mbacké ; à l'aube, nous descendons vers les falaises de Dakar. Reste près de moi, soldat : cette fois, c'est elle qui aura peur."
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -780,7 +780,7 @@
         "texte": "Noble Amadou te toise avec dédain. \"Un soldat de basse extraction qui pose des questions. Va voir ailleurs.\"",
         "options": [
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -864,7 +864,7 @@
             "condition": "quete_active:forger_arme_rab"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -919,7 +919,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -968,7 +968,7 @@
             "condition": "faction:marabouts"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -991,7 +991,7 @@
             "info": "Alors allons-y, frère. Les prières nous précèdent et les anciens veillent. À Dakar, les falaises gardent une porte : nous la franchirons ensemble, au nom du Très-Haut."
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ],
@@ -1054,7 +1054,7 @@
             "note": "Ibou n'a pas mangé depuis deux jours — refuse de parler sans nourriture"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1082,7 +1082,7 @@
         "texte": "Ibou se recroqueville dans sa cellule. \"Je n'ai rien fait. Je ne dirai rien. Pas sans manger. J'ai faim depuis deux jours.\"",
         "options": [
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1136,7 +1136,7 @@
             ]
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1176,7 +1176,7 @@
             "condition": "acte:3"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1191,7 +1191,7 @@
             "note": "Ibou sera présent au sanctuaire comme allié"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1225,7 +1225,7 @@
             "note": "Clan Diaw — terres confisquées il y a 15 ans — mobile de vengeance — Abdou"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1248,7 +1248,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1284,7 +1284,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1341,7 +1341,7 @@
             ]
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1391,7 +1391,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1449,7 +1449,7 @@
             "note": "Mourtada — formé par Thierno mais en disgrâce — présence suspecte à la mosquée"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1486,7 +1486,7 @@
             "permanent": true
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1531,7 +1531,7 @@
             "note": null
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1589,7 +1589,7 @@
             "condition": "faction:marabouts"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1624,7 +1624,7 @@
             "note": "Talibé Ousmane : une femme en indigo, odeur de mer, au Fajar — elle évitait le sol de la mosquée"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1665,7 +1665,7 @@
             "condition": "faction:ceddos"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1699,7 +1699,7 @@
             "info": "Ne marche pas la nuit hors de la ville : les bêtes rôdent, les Rab aussi. Dors à l'auberge. Et mange, bois : un soldat qui a faim frappe moins fort."
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1740,7 +1740,7 @@
             "condition": "faction:sans_nom"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]
@@ -1769,7 +1769,7 @@
             "note": "Khady Mbaye : le Damel voyait Ndéye en secret et a écrit son souhait quelque part"
           },
           {
-            "texte": "\"Ma gui dèm.\"",
+            "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
         ]

@@ -251,7 +251,7 @@ class PNJ:
         return resultat
 
     def obtenir_options(self, personnage, gq=None, monde=None, inventaire=None):
-        """Options du dialogue normal + options Quête insérées avant Ma gui dèm."""
+        """Options du dialogue normal + options Quête insérées avant Ma gui dem."""
         dialogue = self.obtenir_dialogue_actuel()
         if not dialogue:
             return []
@@ -293,7 +293,7 @@ class PNJ:
         if any(self._est_contenu(o) for o in normales):
             normales = [o for o in normales if not self._est_suite(o)]
 
-        # Insérer les options Quête avant Ma gui dèm
+        # Insérer les options Quête avant Ma gui dem
         options_quete = self._options_quete(personnage, gq, monde, inventaire)
 
         resultat = normales + options_quete
@@ -837,7 +837,7 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. (Lui expliquer la situation)", Fore.GREEN, delai=0.02)
-    afficher_lent('  2. "Ma gui dèm."', Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "expliquer"):
         return
 
@@ -853,7 +853,7 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. \"Quoi exactement ?\"", Fore.GREEN, delai=0.02)
-    afficher_lent('  2. "Ma gui dèm."', Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "quoi"):
         return
 
@@ -874,7 +874,7 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. \"As-tu une idée de l'endroit où il peut se trouver ?\"", Fore.GREEN, delai=0.02)
-    afficher_lent('  2. "Ma gui dèm."', Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "où", "ou"):
         return
 
@@ -898,7 +898,7 @@ def _ibrahima_ibou_sequence(personnage, inventaire, journal, gq, pnj_ibrahima):
 
     afficher_message("", Fore.WHITE)
     afficher_lent("  1. \"Baxna, je vais voir ce que je peux faire.\"", Fore.GREEN, delai=0.02)
-    afficher_lent('  2. "Ma gui dèm."', Fore.GREEN, delai=0.02)
+    afficher_lent('  2. "Ma gui dem."', Fore.GREEN, delai=0.02)
     if demander_commande() not in ("1", "baxna", "ok"):
         return
 
