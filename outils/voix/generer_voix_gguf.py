@@ -95,7 +95,7 @@ def main():
                 icl = ["--ref-rvq", b + ".rvq", "--ref-text", os.path.join(a.refs, PROSODIE["sokhna_menace"] + ".txt")]
             sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, *icl, "--lang", "French", "--seed", str(graine),
                 "-o", "_seg.wav"], stdin=open("_seg.txt", encoding="utf-8"), stdout=subprocess.DEVNULL)
-            sh(["ffmpeg", "-v", "error", "-y", "-i", "_seg.wav", "-af", f"atempo={RYTHME}", "_seg_l.wav"])
+            sh(["ffmpeg", "-v", "error", "-y", "-i", "_seg.wav", "-af", f"atempo={RYTHME},afftdn=nr=10:nf=-45,silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse,afade=t=in:d=0.015", "_seg_l.wav"])
             w, sr = _sf.read("_seg_l.wav")
             audio.append(w)
             fin = m[-1] if m[-1] in PAUSES else ","
