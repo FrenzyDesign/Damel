@@ -2167,6 +2167,9 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
                 _nom = masquer_nom(charger_monstre(cle_monstre).get("nom", ""))      # le nom de Sokhna reste caché jusqu'à l'Acte 3
             except Exception:
                 _nom = ""
+            _surnoms = {"executeur_guilde": "Exécuteur de la Guilde", "gardien_coffre": "Gardien du gris-gris", "rab_fleuve": "Le Rab du fleuve"}
+            if _nom and cle_monstre in _surnoms:
+                _nom = f"{_nom} — {_surnoms[cle_monstre]}"           # les boss portent leur surnom dans le titre
             _itf.mode_combat(_nom or "adversaire")      # le titre du lieu devient « COMBAT — … »
     except Exception:
         _itf = None
