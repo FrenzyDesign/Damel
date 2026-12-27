@@ -181,19 +181,19 @@
     "ennemis_aleatoires": {
       "initie": [
         [
-          "sbire_guilde",
+          "garde_palais",
           0.0
         ]
       ],
       "guerrier": [
         [
-          "sbire_guilde",
+          "garde_palais",
           0.1
         ]
       ],
       "damel": [
         [
-          "sbire_guilde",
+          "garde_palais",
           0.2
         ]
       ]

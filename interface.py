@@ -499,12 +499,32 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    @staticmethod
+    def _rrect(cv, x0, y0, x1, y1, r, **kw):
+        """Rectangle à coins arrondis."""
+        r = max(1, min(r, (x1 - x0) / 2, (y1 - y0) / 2))
+        pts = [x0 + r, y0, x1 - r, y0, x1, y0, x1, y0 + r, x1, y1 - r, x1, y1, x1 - r, y1, x0 + r, y1,
+               x0, y1, x0, y1 - r, x0, y0 + r, x0, y0]
+        return cv.create_polygon(pts, smooth=True, **kw)
+
+    @staticmethod
+    def _coins(cv, L, H, col, n=14, ep=2):
+        """Ornements d'angle dorés."""
+        for (x, y, dx, dy) in ((3, 3, 1, 1), (L - 3, 3, -1, 1), (3, H - 3, 1, -1), (L - 3, H - 3, -1, -1)):
+            cv.create_line(x, y + dy * n, x, y, x + dx * n, y, fill=col, width=ep)
+
     def _boucle_carte(self):
         """Une seule boucle : anneau qui pulse, glissement du curseur, étoiles. Rythme lent au repos."""
         if self._ferme:
             return
         try:
             self._dessiner_mini()
+        except Exception:
+            pass
+        try:
+            self._tic = getattr(self, "_tic", 0) + 1
+            if self._tic % 3 == 0 and any(v >= 75 for v in self._besoins_val):
+                self._dessiner_besoins()                  # pulsation des besoins critiques
         except Exception:
             pass
         actif = self._anim is not None
@@ -632,11 +652,16 @@ class InterfaceJeu:
                 if lo > 0.05:
                     mx, my = (x1 + x2) / 2, (y1 + y2) / 2
                     vert = abs(x1 - x2) < 1
-                    tx_, ty_ = mx + (7 * ech if vert else 0), my + (3 * ech if vert else -7 * ech)
+                    tx_, ty_ = mx + (8 * ech if vert else 0), my + (0 if vert else -9 * ech)
                     anc = "w" if vert else "center"
-                    for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                        cv.create_text(tx_ + ox * 1.5, ty_ + oy * 1.5, text=f"{m} min", anchor=anc, fill=pal["map"], font=(POLICE, px_(8)))
-                    cv.create_text(tx_, ty_, text=f"{m} min", anchor=anc, fill=mixe(pal["acc"], lo), font=(POLICE, px_(8)))
+                    txt_m = f"{m} min"
+                    lw = len(txt_m) * 4.3 * ech + 8
+                    xa = tx_ if vert else tx_ - lw / 2
+                    hh = 6.5 * ech
+                    self._rrect(cv, xa - 3, ty_ - hh, xa + lw - 3, ty_ + hh, 5 * ech,
+                                fill=mixe(pal["map"], 1.0 - 0.0), outline=mixe(pal["acc"], .35 * lo))
+                    cv.create_text(xa + (lw - 6) / 2, ty_, text=txt_m, anchor="center", fill=mixe(pal["acc"], lo),
+                                   font=(POLICE, px_(7.5)))
             # zones
             for k, n in noeuds.items():
                 on = k in montre
@@ -657,17 +682,26 @@ class InterfaceJeu:
                 sc = st["pop"][k] if on else 1.0
                 dsc = st["disc"][k]
                 if dsc < 0.98:
+                    rq = 12 * ech
+                    cv.create_oval(x - rq, y - rq, x + rq, y + rq, outline=mixe(pal["dim"], op * (1 - dsc) * .45), dash=(2, 3))
                     cv.create_text(x, y, text="?", fill=mixe(pal["dim"], op * (1 - dsc) * .75),
-                                   font=(POLICE, px_(18), "bold"))
+                                   font=(POLICE, px_(15), "bold"))
                 if dsc > 0.02:
                     col = mixe(pal["acc"], op * dsc)
-                    cv.create_text(x, y, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", px_(18 * sc)))
+                    if k != pos:
+                        rd = 13 * ech * sc
+                        cv.create_oval(x - rd, y - rd, x + rd, y + rd, fill=mixe(pal["acc"], .10 * op * dsc),
+                                       outline=mixe(pal["acc"], .5 * op * dsc), width=1)
+                    cv.create_text(x, y, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", px_(17 * sc)))
                     nom = n.get("court", n["nom"])
                     for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                        cv.create_text(x + ox * 1.5, y + 25 * ech * sc + oy * 1.5, text=nom, fill=pal["map"], font=(POLICE, px_(8)))
-                    cv.create_text(x, y + 25 * ech * sc, text=nom, fill=col, font=(POLICE, px_(8)))
-            # curseur : anneau plein, anneau qui pulse en s'élargissant, flèches de sortie
+                        cv.create_text(x + ox * 1.5, y + 24 * ech * sc + oy * 1.5, text=nom, fill=pal["map"], font=(POLICE, px_(8)))
+                    cv.create_text(x, y + 24 * ech * sc, text=nom, fill=col, font=(POLICE, px_(8)))
+            # curseur : halo, anneau plein, anneau qui pulse en s'élargissant, flèches de sortie
             r0 = 15 * ech
+            for fct, al in ((2.1, .05), (1.7, .08), (1.35, .12)):
+                rg = r0 * fct
+                cv.create_oval(pcx - rg, pcy - rg, pcx + rg, pcy + rg, fill=mixe("#d03030", al), outline="")
             ph = (now % 1.8) / 1.8
             rp = r0 * (0.7 + 1.3 * ph)
             cv.create_oval(pcx - rp, pcy - rp, pcx + rp, pcy + rp, outline=mixe("#d03030", .9 * (1 - ph)), width=max(2, 2 * ech))
@@ -683,7 +717,24 @@ class InterfaceJeu:
                            (1, 0): [h2, -w, h2, w, h1, 0], (-1, 0): [-h2, -w, -h2, w, -h1, 0]}[(dx, dy)]
                     cv.create_polygon(*[pcx + c if i % 2 == 0 else pcy + c for i, c in enumerate(pts)],
                                       fill=mixe("#d03030", .95), outline="")
-            cv.create_text(L / 2, H - 8, text="clic ou M : carte complète", fill=pal["dim"], font=(POLICE, px_(7)))
+            # cartouche : nom du lieu, entre deux filets
+            nom_lieu = str(actuelle.get("nom", "")).upper()
+            ty = 15 * min(ech, 1.4)
+            lg = len(nom_lieu) * 6.4 * min(ech, 1.4) + 40
+            for sgn in (-1, 1):
+                cv.create_line(L / 2 + sgn * (lg / 2 + 6), ty, L / 2 + sgn * (lg / 2 + 6 + 44 * min(ech, 1.4)), ty,
+                               fill=mixe(pal["acc"], .45))
+            for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                cv.create_text(L / 2 + ox * 1.5, ty + oy * 1.5, text="✦  " + nom_lieu + "  ✦", fill=pal["map"],
+                               font=(POLICE, -max(9, int(10 * min(ech, 1.4))), "bold"))
+            cv.create_text(L / 2, ty, text="✦  " + nom_lieu + "  ✦", fill=pal["acc"],
+                           font=(POLICE, -max(9, int(10 * min(ech, 1.4))), "bold"))
+            # cadre : bords qui s'assombrissent + ornements d'angle
+            for i in range(7):
+                cv.create_rectangle(i, i, L - 1 - i, H - 1 - i, outline=melange(pal["map"], "#000000", .55 * (1 - i / 7.0)))
+            cv.create_rectangle(0, 0, L - 1, H - 1, outline=mixe(pal["acc"], .35))
+            self._coins(cv, L, H, mixe(pal["acc"], .9))
+            cv.create_text(L - 10, H - 9, anchor="e", text="⤢ clic · M", fill=mixe(pal["dim"], .8), font=(POLICE, px_(7)))
         except Exception:
             pass
 
@@ -714,26 +765,69 @@ class InterfaceJeu:
         if cv is None:
             return
         try:
+            from theme import melange
             pal = self._couleurs()
             cv.configure(bg=pal["panel"])
             cv.delete("all")
-            L = max(cv.winfo_width(), 120); H = max(cv.winfo_height(), 100)
-            cv.create_rectangle(0, 0, L - 1, H - 1, outline=pal["map"])
-            k = max(1.0, min(1.25, L / 400.0))                  # presque pas d'agrandissement : sobre, comme l'aperçu
-            cv.create_text(12, 14, anchor="w", text="TES BESOINS", fill=pal["acc"], font=(POLICE, int(9 * k), "bold"))
+            L = max(cv.winfo_width(), 160); H = max(cv.winfo_height(), 100)
+            mix = lambda a, b, t: melange(a, b, t)
+            fond = pal["panel"]
+            # cadre : bords qui s'assombrissent + ornements
+            for i in range(6):
+                cv.create_rectangle(i, i, L - 1 - i, H - 1 - i, outline=mix(fond, "#000000", .5 * (1 - i / 6.0)))
+            cv.create_rectangle(0, 0, L - 1, H - 1, outline=mix(fond, pal["acc"], .35))
+            self._coins(cv, L, H, mix(fond, pal["acc"], .9))
+            k = max(1.0, min(1.25, L / 400.0))
+            # titre entre deux filets
+            cv.create_text(L / 2, 16 * k, text="✦  TES BESOINS  ✦", fill=pal["acc"], font=(POLICE, int(9 * k), "bold"))
+            for sgn in (-1, 1):
+                cv.create_line(L / 2 + sgn * 78 * k, 16 * k, L / 2 + sgn * (78 + 60) * k, 16 * k, fill=mix(fond, pal["acc"], .4))
             poids, maxi = self._charge_val
             maxi = max(1, int(maxi))
-            lignes = [(n, v, f"{int(v)}/100", v) for n, v in zip(("Fatigue", "Faim", "Soif"), self._besoins_val)]
-            lignes.append(("Charge", poids / maxi * 100, f"{poids}/{maxi}", poids / maxi * 100))
-            pas = min(30 * k, (H - 32) / len(lignes))
-            for i, (nom, v, txt, niveau) in enumerate(lignes):
-                y = 38 + i * pas
-                col = "#C0392B" if niveau >= 75 else ("#D4AC0D" if niveau >= 50 else "#2E9E4F")
-                cv.create_text(12, y, anchor="w", text=nom, fill=pal["dim"], font=(POLICE, int(9 * k)))
-                x0, x1 = 12 + 66 * k, L - 12 - 52 * k
-                cv.create_rectangle(x0, y - 5, x1, y + 5, outline="#2a2a2a", fill="#000000")
-                cv.create_rectangle(x0, y - 5, x0 + (x1 - x0) * min(100, v) / 100.0, y + 5, outline=col, fill=col)
-                cv.create_text(L - 12, y, anchor="e", text=txt, fill=pal["fg"], font=(POLICE, int(8 * k)))
+            def etat(niv, mots):
+                return mots[0] if niv < 25 else mots[1] if niv < 50 else mots[2] if niv < 75 else mots[3]
+            mots = ("Frais", "Correct", "Gêné", "Critique")
+            mots_c = ("Léger", "Chargé", "Lourd", "Surchargé")
+            lignes = [("💤", "Fatigue", self._besoins_val[0], f"{int(self._besoins_val[0])}/100", mots),
+                      ("🍲", "Faim", self._besoins_val[1], f"{int(self._besoins_val[1])}/100", mots),
+                      ("💧", "Soif", self._besoins_val[2], f"{int(self._besoins_val[2])}/100", mots),
+                      ("🎒", "Charge", poids / maxi * 100, f"{poids}/{maxi}", mots_c)]
+            haut0 = 34 * k
+            dispo = H - haut0 - 10
+            ch = min(52 * k, (dispo - 3 * 8) / 4)               # hauteur d'une carte
+            ec = min(10, (dispo - 4 * ch) / 3) if dispo > 4 * ch else 6
+            pulse = 0.5 + 0.5 * math.sin(time.time() * 5)
+            for i, (ic, nom, v, txt, jeu_mots) in enumerate(lignes):
+                y0 = haut0 + i * (ch + ec); y1 = y0 + ch
+                niv = max(0.0, min(100.0, v))
+                crit = niv >= 75
+                col = "#C0392B" if crit else ("#D4AC0D" if niv >= 50 else "#2E9E4F")
+                self._rrect(cv, 10, y0, L - 10, y1, 9 * k, fill=mix(fond, "#000000", .28),
+                            outline=mix(fond, "#C0392B" if crit else pal["acc"], (.35 + .45 * pulse) if crit else .15))
+                cv.create_text(24, (y0 + y1) / 2 - ch * .12, text=ic, font=("Segoe UI Emoji", int(13 * k)), fill=pal["fg"])
+                cv.create_text(44 * k, y0 + ch * .30, anchor="w", text=nom, fill=pal["fg"], font=(POLICE, int(9 * k), "bold"))
+                cv.create_text(L - 20, y0 + ch * .30, anchor="e", text=txt, fill=pal["dim"], font=(POLICE, int(8 * k)))
+                bx0, bx1 = 44 * k, L - 20
+                by = y0 + ch * .68
+                ep = max(4, ch * .13)
+                cv.create_line(bx0, by, bx1, by, width=ep * 2, capstyle="round", fill="#050805")
+                w = (bx1 - bx0) * niv / 100.0
+                if w > 1:
+                    n = max(2, int(w // 6))
+                    for j in range(n):                            # dégradé vert → jaune → rouge selon la position
+                        t0 = j / n; t1 = (j + 1) / n
+                        pos0 = (niv * t0) / 100.0
+                        c = mix("#2E9E4F", "#D4AC0D", min(1, pos0 / .5)) if pos0 < .5 else mix("#D4AC0D", "#C0392B", min(1, (pos0 - .5) / .5))
+                        cv.create_line(bx0 + w * t0, by, bx0 + w * t1 + 1, by, width=ep * 2, fill=c, capstyle="butt")
+                    cv.create_oval(bx0 - ep, by - ep, bx0 + ep, by + ep, fill="#2E9E4F", outline="")
+                    cv.create_oval(bx0 + w - ep, by - ep, bx0 + w + ep, by + ep, fill=col, outline="")
+                    cv.create_line(bx0 + 2, by - ep * .45, bx0 + w - 2, by - ep * .45, width=1, fill=mix(col, "#ffffff", .35))
+                for q in (.25, .5, .75):                           # graduations
+                    xq = bx0 + (bx1 - bx0) * q
+                    cv.create_line(xq, by - ep, xq, by + ep, fill=mix("#050805", "#ffffff", .12))
+                cv.create_text(bx1, y0 + ch * .30 + 0, anchor="e", text="", fill=col)
+                cv.create_text(L - 20 - 52 * k, y0 + ch * .30, anchor="e", text=etat(niv, jeu_mots), fill=col,
+                               font=(POLICE, int(8 * k), "bold"))
         except Exception:
             pass
 

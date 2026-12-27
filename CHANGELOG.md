@@ -4,6 +4,8 @@
 - Bandeau : `⏳ Couronnement dans 5 jours · Jour 3/7 · 🌙 22h30`, avec une icône par moment (🌅 Fajar, ☀️ Matin, 🌞 Midi, 🌤️ Après-midi, 🌄 Timis, 🌙 Nuit).
 - Colonne de droite = 27 % de la fenêtre : carte en haut (36 % de la hauteur), besoins en bas (36 %), un vide entre les deux. Besoins sobres (polices et barres presque à taille fixe).
 - Mini-carte refaite d'après `apercu_carte_fluide2` : zoom fixe, caméra douce, zones et liens en fondu, cercle de rayon dégradé, anneau qui pulse en s'élargissant, piste rouge qui reste sur les liens parcourus, flèches de sortie, noms cerclés.
+- Prison royale : les rencontres sont des gardes du palais (plus de Sbire de la Guilde dans la prison du Damel).
+- Panneaux carte et besoins embellis : cadres à ornements dorés, cartouche du lieu, disques sous les icônes, étiquettes de durée en pastille, halo du curseur ; besoins en cartes arrondies avec icône, état (Frais/Gêné/Critique), barre dégradée vert-jaune-rouge et pulsation quand c'est critique.
 - Duel d'honneur perdu : la musique du duel s'arrête et celle du lieu revient.
 - La carte glisse dès que tu tapes une direction + Entrée, pendant le bruit de pas (plus après l'affichage de la zone).
 
