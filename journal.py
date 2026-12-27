@@ -38,7 +38,7 @@ class Journal:
             "Waaw":          "Oui",
             "Déedéet":       "Non",
             "Jaàmrëkk":     "Paix / Salutation",
-            "Ma gui dem":     "Je pars",
+            "Ma gui dèm":     "Je pars",
             "Dëkk":          "Ville / Royaume",
             "Xam":           "Savoir / Connaître",
             "Damel":         "Roi du Cayor",
