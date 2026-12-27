@@ -10,6 +10,16 @@ Les fichiers déjà générés sont ignorés : on peut relancer sans tout refair
 import argparse, csv, os, re, subprocess, sys
 
 
+# Prononciation : orthographe lue par la synthèse (le texte affiché dans le jeu ne change pas). Validée à l'oreille.
+PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw")]
+
+
+def prononcer(texte):
+    for a, b in PRONONCIATION:
+        texte = texte.replace(a, b)
+    return texte
+
+
 def decouper(texte, maxi=240):
     """Découpe un texte long en phrases (le modèle supporte mal plus de ~300 caractères d'un coup)."""
     if len(texte) <= maxi:
@@ -59,7 +69,7 @@ def principal():
             print(f"  (voix absente : {ref}) → {l['id']} ignorée")
             continue
         morceaux = []
-        for t in decouper(l["texte"]):
+        for t in decouper(prononcer(l["texte"])):
             w = modele.generate(t, language_id="fr", audio_prompt_path=ref,
                                 exaggeration=float(l["exaggeration"]), cfg_weight=float(l["cfg_weight"]))
             morceaux.append(w)
