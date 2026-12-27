@@ -79,6 +79,20 @@ def main():
     import re as _re, numpy as _np, soundfile as _sf
     RYTHME = 0.96                          # débit de chaque morceau (1 = normal) : hauteur et timbre inchangés
     PAUSES = {",": 0.30, ";": 0.40, ":": 0.50, ".": 0.65, "?": 0.65, "!": 0.55, "…": 0.50}
+    def _nettoyer(w, sr):
+        """Chaque morceau brut commence par un « clac » de 20-40 ms puis un souffle très bas : on coupe le clac, on rogne le silence
+        (fenêtres de 20 ms sous -40 dB) au début et à la fin, et on ajoute de courts fondus."""
+        w = w[int(sr * 0.08):]
+        h = int(sr * 0.02)
+        niv = [20 * _np.log10(_np.sqrt(_np.mean(w[i:i + h] ** 2)) + 1e-9) for i in range(0, max(1, len(w) - h), h)]
+        ok = [i for i, v in enumerate(niv) if v > -40]
+        if not ok:
+            return w
+        d, f = max(0, ok[0] * h - int(sr * 0.02)), min(len(w), (ok[-1] + 1) * h + int(sr * 0.05))
+        w = w[d:f].copy()
+        fi, fo = int(sr * 0.02), int(sr * 0.08)
+        w[:fi] *= _np.linspace(0, 1, fi); w[-fo:] *= _np.linspace(1, 0, min(fo, len(w)))[-len(w[-fo:]):]
+        return w
     def dire_par_etapes(texte, spk, sortie, graine):
         """Sokhna parle étape par étape : un morceau de phrase à la fois, débit lent, vrai silence entre les morceaux."""
         morceaux = _re.findall(r"[^,;:.?!…]+[,;:.?!…]*", texte)
@@ -87,15 +101,23 @@ def main():
             m = m.strip()
             if not _re.search(r"\w", m):
                 continue
-            with open("_seg.txt", "w", encoding="utf-8") as f:
-                f.write(m)
-            icl = []
-            if os.environ.get("SOKHNA_ICL"):      # variante : on garde aussi le jeu de la référence actuelle (timbre exact)
-                b = spk[:-4]
-                icl = ["--ref-rvq", b + ".rvq", "--ref-text", os.path.join(a.refs, PROSODIE["sokhna_menace"] + ".txt")]
-            sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, *icl, "--lang", "French", "--seed", str(graine),
-                "-o", "_seg.wav"], stdin=open("_seg.txt", encoding="utf-8"), stdout=subprocess.DEVNULL)
-            sh(["ffmpeg", "-v", "error", "-y", "-i", "_seg.wav", "-af", f"atempo={RYTHME},afftdn=nr=10:nf=-45,silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse,afade=t=in:d=0.015", "_seg_l.wav"])
+            import hashlib
+            os.makedirs(os.path.join(a.refs, "segs"), exist_ok=True)
+            cle = hashlib.md5((m + str(graine) + str(bool(os.environ.get("SOKHNA_ICL"))) + spk).encode()).hexdigest()[:12]
+            brut = os.path.join(a.refs, "segs", cle + ".wav")      # morceau brut gardé : on peut régler le nettoyage sans tout régénérer
+            if not os.path.exists(brut):
+                with open("_seg.txt", "w", encoding="utf-8") as f:
+                    f.write(m)
+                icl = []
+                if os.environ.get("SOKHNA_ICL"):      # on garde aussi le jeu de la référence actuelle (timbre exact)
+                    b = spk[:-4]
+                    icl = ["--ref-rvq", b + ".rvq", "--ref-text", os.path.join(a.refs, PROSODIE["sokhna_menace"] + ".txt")]
+                sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, *icl, "--lang", "French", "--seed", str(graine),
+                    "-o", brut], stdin=open("_seg.txt", encoding="utf-8"), stdout=subprocess.DEVNULL)
+            w, sr = _sf.read(brut)
+            w = _nettoyer(w, sr)
+            _sf.write("_seg_n.wav", w, sr)
+            sh(["ffmpeg", "-v", "error", "-y", "-i", "_seg_n.wav", "-af", f"atempo={RYTHME}", "_seg_l.wav"])
             w, sr = _sf.read("_seg_l.wav")
             audio.append(w)
             fin = m[-1] if m[-1] in PAUSES else ","
