@@ -32,6 +32,10 @@
 - **Exe** : le dossier `voix/` est embarqué dans `DAMEL.spec`.
 
 
+## Voix de la Fin 1 (Ceddos)
+- 56 répliques ajoutées dans `voix/` : ouverture, scène des armes, épilogue (narrateur, Sokhna, Demba, Ndéye Fatou, Thierno, joueur H/F, garde).
+- Références de Demba, Ndéye et Thierno tirées des voix existantes ; prononciation validée (Tiéddo, Sorkna, Ndaye, Dyaw) appliquée par le script Chatterbox.
+
 ## Lot « Camps différés, bruitages de quêtes, Fin 1 »
 - Choix de camp : les offres « Rejoindre / Refuser » n'apparaissent dans les discussions qu'APRÈS la rencontre des trois chefs (le message du jeu invite alors à retourner voir le chef choisi).
 - Bruitages (synthèse maison, `outils/sons/generer_sons_quetes.py`) : nouvel objectif, objectif complété, nouvelle quête, quête terminée, forge (Glaive et Lame).
