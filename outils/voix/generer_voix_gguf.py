@@ -16,7 +16,7 @@ G = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(G)
 SR = 24000
 # Voix à TIMBRE conservé mais INTONATION nouvelle : l'empreinte du locuteur (.spk) vient de la voix actuelle ; le « jeu » (rythme, diction)
 # vient d'une référence VoiceDesign décrite par EMOTIONS[voix] (codes .rvq + texte). PROSODIE : voix -> voix dont on garde le timbre.
-PROSODIE = {"sokhna_menace": "sokhna_menace", "sokhna_incant": "sokhna_menace"}
+PROSODIE = {"sokhna_incant": "sokhna_menace"}
 def sh(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
@@ -103,15 +103,13 @@ def main():
                 continue
             import hashlib
             os.makedirs(os.path.join(a.refs, "segs"), exist_ok=True)
-            cle = hashlib.md5((m + str(graine) + str(bool(os.environ.get("SOKHNA_ICL"))) + spk).encode()).hexdigest()[:12]
+            cle = hashlib.md5((m + str(graine) + "icl" + spk).encode()).hexdigest()[:12]
             brut = os.path.join(a.refs, "segs", cle + ".wav")      # morceau brut gardé : on peut régler le nettoyage sans tout régénérer
             if not os.path.exists(brut):
                 with open("_seg.txt", "w", encoding="utf-8") as f:
                     f.write(m)
-                icl = []
-                if os.environ.get("SOKHNA_ICL"):      # on garde aussi le jeu de la référence actuelle (timbre exact)
-                    b = spk[:-4]
-                    icl = ["--ref-rvq", b + ".rvq", "--ref-text", os.path.join(a.refs, PROSODIE["sokhna_menace"] + ".txt")]
+                b = spk[:-4]       # timbre ET jeu de la référence actuelle de Sokhna
+                icl = ["--ref-rvq", b + ".rvq", "--ref-text", b[:-4] + ".txt"]
                 sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, *icl, "--lang", "French", "--seed", str(graine),
                     "-o", brut], stdin=open("_seg.txt", encoding="utf-8"), stdout=subprocess.DEVNULL)
             w, sr = _sf.read(brut)
