@@ -15,6 +15,7 @@ REF_TEXT = "Le Damel m'a pris ma terre, mon nom, mon clan. Le Rab, lui, m'a tout
 DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référence manque (ou avec --redessiner)
     "garde": "Homme africain d'environ 30 ans, voix neutre, ferme et lasse de soldat de garde, débit mesuré.",
     "demba": "Male voice. A grown African man, around 45 years old, deep baritone, low masculine chest voice, rough and powerful, authoritative and hard, slow measured speech. Clearly a man, not a woman. Speaks French with a West African accent.",
+    "ibrahima": "Male voice. A grown African man, around 50 years old, commander of the royal guard, deep firm baritone, controlled and clipped military diction, calm and cold suspicion, never warm, never shouting, a hard watchful man who measures every word. Speaks French with a West African accent.",
     "narrateur": "Male voice. An African storyteller, a griot, around 55 years old, warm medium-low voice, calm and slow, measured and expressive storytelling cadence, intimate and grave, like telling an ancient legend at night. Speaks French with a light West African accent.",
     "joueur_h": "Male voice. A young African man around 25 years old, clear medium voice, steady and determined, slightly tense, a soldier who keeps his calm. Speaks French with a West African accent.",
     "joueur_f": "Female voice. A young African woman around 25 years old, clear medium-low voice, firm and determined, controlled, a warrior who keeps her calm. Speaks French with a West African accent.",

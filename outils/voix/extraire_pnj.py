@@ -1,0 +1,76 @@
+"""Extrait les répliques parlées d'une conversation avec un PNJ vers repliques_pnj.csv (mêmes colonnes que repliques.csv).
+
+Usage (racine du projet) :  python outils/voix/extraire_pnj.py commandant_ibrahima [autre_pnj ...]
+Les identifiants viennent de voix_pnj.py (empreinte du texte) : le jeu retrouve la voix sans table de correspondance.
+"""
+import csv, json, os, re, sys
+RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, RACINE)
+import voix_pnj as V
+
+VOIX_PNJ = {"commandant_ibrahima": ("Commandant Ibrahima", "ibrahima")}
+# Répliques écrites dans le code (pnj.py) : (qui, texte)
+EN_DUR = {"commandant_ibrahima": [
+    ("pnj", "Le libérer ? Un homme qui sème des rumeurs en pleine crise… Pourquoi prendrais-je ce risque ? Donne-moi une raison."),
+    ("pnj", "Ibou ? S'il a coopéré avec ton enquête... soit. Je lèverai l'ordre de détention, mais avant, j'aimerais que tu fasses quelque chose pour moi."),
+    ("joueur", "Quoi exactement ?"),
+    ("pnj", "J'ai eu vent d'une autre personne suspecte qui répand des rumeurs et sème le désordre dans le royaume."),
+    ("joueur", "As-tu une idée de l'endroit où il peut se trouver ?"),
+    ("pnj", "D'après mes sources, les rumeurs auraient commencé à se propager au Quartier des Forgerons. Tu devrais commencer par là-bas."),
+    ("joueur", "Baxna, je vais voir ce que je peux faire."),
+    ("pnj", "Démal. Si tu l'arrêtes, à ton retour, je libérerai Ibou."),
+    ("pnj", "Birane est arrêté ? Bien. Un agitateur de moins. Tu as tenu parole : je lève l'ordre de détention d'Ibou. Il est libre."),
+]}
+
+
+def citations(chaine):
+    return V.citation(chaine) if '"' in chaine else None
+
+
+def principal():
+    cles = sys.argv[1:] or ["commandant_ibrahima"]
+    donnees = json.load(open(os.path.join(RACINE, "data", "pnj.json"), encoding="utf-8"))
+    lignes, vus = [], set()
+
+    def ajouter(ident, perso, voix, texte):
+        if ident in vus:
+            return
+        vus.add(ident)
+        lignes.append([ident, perso, voix, "0.5", "0.5", texte])
+
+    def joueur(texte):
+        ident = V.identifiant("", texte, joueur=True)
+        ajouter(ident + "_h", "Joueur", "joueur_h", texte)
+        ajouter(ident + "_f", "Joueur", "joueur_f", texte)
+
+    for cle in cles:
+        nom, voix = VOIX_PNJ[cle]
+        p = donnees[cle]
+
+        def pnj(texte):
+            ajouter(V.identifiant(cle, texte), nom, voix, texte)
+        for rel, d in p["dialogues"].items():
+            for t in [d.get("texte")] + [a.get("texte") for a in d.get("textes_alt", [])]:
+                c = citations(t or "")
+                if c:
+                    pnj(c)
+            for o in d.get("options", []):
+                c = citations(o.get("texte", ""))
+                if c and not o["texte"].lstrip().startswith("("):
+                    joueur(c)
+                if o.get("effet") == "info" and o.get("info"):
+                    pnj(o["info"])
+                if o.get("reaction"):
+                    pnj(o["reaction"])
+        for qui, texte in EN_DUR.get(cle, []):
+            (pnj if qui == "pnj" else joueur)(texte)
+    sortie = os.path.join(os.path.dirname(__file__), "repliques_pnj.csv")
+    with open(sortie, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter=";", lineterminator="\r\n")
+        w.writerow(["id", "personnage", "voix", "exaggeration", "cfg_weight", "texte"])
+        w.writerows(lignes)
+    print(len(lignes), "lignes ->", sortie)
+
+
+if __name__ == "__main__":
+    principal()

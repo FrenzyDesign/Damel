@@ -1,0 +1,46 @@
+id;personnage;voix;exaggeration;cfg_weight;texte
+PN_commandant_ibrahima_76f79042;Commandant Ibrahima;ibrahima;0.5;0.5;Tu étais de garde cette nuit-là. Ne t'avise pas de quitter la ville.
+PN_J_e0413b6a_h;Joueur;joueur_h;0.5;0.5;Je n'ai rien fait.
+PN_J_e0413b6a_f;Joueur;joueur_f;0.5;0.5;Je n'ai rien fait.
+PN_J_c15ea2cf_h;Joueur;joueur_h;0.5;0.5;Ma gui dem.
+PN_J_c15ea2cf_f;Joueur;joueur_f;0.5;0.5;Ma gui dem.
+PN_commandant_ibrahima_c48eebb8;Commandant Ibrahima;ibrahima;0.5;0.5;Tu enquêtes encore ? Soit. Mais ne me fais pas perdre mon temps.
+PN_J_7f661930_h;Joueur;joueur_h;0.5;0.5;Avez-vous vu quelque chose d'inhabituel ?
+PN_J_7f661930_f;Joueur;joueur_f;0.5;0.5;Avez-vous vu quelque chose d'inhabituel ?
+PN_commandant_ibrahima_84fa7c87;Commandant Ibrahima;ibrahima;0.5;0.5;La porte des appartements était forcée avant mon arrivée. Quelqu'un avait une clé.
+PN_J_531efbde_h;Joueur;joueur_h;0.5;0.5;Qui d'autre était présent cette nuit-là ?
+PN_J_531efbde_f;Joueur;joueur_f;0.5;0.5;Qui d'autre était présent cette nuit-là ?
+PN_commandant_ibrahima_d2a0ca64;Commandant Ibrahima;ibrahima;0.5;0.5;Un homme en boubou sombre est sorti par la porte nord vers minuit. Je n'ai pas vu son visage.
+PN_J_99dc7314_h;Joueur;joueur_h;0.5;0.5;Je cherche des alliés.
+PN_J_99dc7314_f;Joueur;joueur_f;0.5;0.5;Je cherche des alliés.
+PN_commandant_ibrahima_58226f45;Commandant Ibrahima;ibrahima;0.5;0.5;Entre nous — je soupçonne Demba Watt. Mais je ne peux rien prouver sans témoin.
+PN_J_9b1ee1f3_h;Joueur;joueur_h;0.5;0.5;Pourquoi Demba Watt ?
+PN_J_9b1ee1f3_f;Joueur;joueur_f;0.5;0.5;Pourquoi Demba Watt ?
+PN_commandant_ibrahima_e0485fd0;Commandant Ibrahima;ibrahima;0.5;0.5;Il était dans le couloir une heure avant le meurtre. Il prétend chercher le Damel.
+PN_J_89a7cb6d_h;Joueur;joueur_h;0.5;0.5;Je veux t'aider à trouver la vérité.
+PN_J_89a7cb6d_f;Joueur;joueur_f;0.5;0.5;Je veux t'aider à trouver la vérité.
+PN_commandant_ibrahima_13d5b76b;Commandant Ibrahima;ibrahima;0.5;0.5;Je suis avec toi. Tu as prouvé ta valeur. Prends cette clé.
+PN_commandant_ibrahima_d6967e20;Commandant Ibrahima;ibrahima;0.5;0.5;Alors ? Les gardes m'ont dit qu'il y a eu du bruit au Quartier des Forgerons. Tu as du nouveau ?
+PN_commandant_ibrahima_56359376;Commandant Ibrahima;ibrahima;0.5;0.5;Tu as ma clé. Que puis-je faire de plus pour toi ?
+PN_J_9cfc11b5_h;Joueur;joueur_h;0.5;0.5;Qu'attends-tu de moi maintenant ?
+PN_J_9cfc11b5_f;Joueur;joueur_f;0.5;0.5;Qu'attends-tu de moi maintenant ?
+PN_commandant_ibrahima_ce3233b4;Commandant Ibrahima;ibrahima;0.5;0.5;Trouve le coupable. C'est tout ce qui compte. Je garderai tes arrières.
+PN_J_c11cb181_h;Joueur;joueur_h;0.5;0.5;Pourquoi as-tu emprisonné Ibou ?
+PN_J_c11cb181_f;Joueur;joueur_f;0.5;0.5;Pourquoi as-tu emprisonné Ibou ?
+PN_commandant_ibrahima_11c964da;Commandant Ibrahima;ibrahima;0.5;0.5;Il colportait des rumeurs. En temps de crise, les rumeurs tuent. C'était pour le protéger autant que pour maintenir l'ordre.
+PN_J_0caf0199_h;Joueur;joueur_h;0.5;0.5;Je veux que tu libères Ibou.
+PN_J_0caf0199_f;Joueur;joueur_f;0.5;0.5;Je veux que tu libères Ibou.
+PN_J_40108118_h;Joueur;joueur_h;0.5;0.5;C'est fait : l'agitateur du Quartier des Forgerons est arrêté.
+PN_J_40108118_f;Joueur;joueur_f;0.5;0.5;C'est fait : l'agitateur du Quartier des Forgerons est arrêté.
+PN_commandant_ibrahima_636f499d;Commandant Ibrahima;ibrahima;0.5;0.5;Le libérer ? Un homme qui sème des rumeurs en pleine crise… Pourquoi prendrais-je ce risque ? Donne-moi une raison.
+PN_commandant_ibrahima_a00521a7;Commandant Ibrahima;ibrahima;0.5;0.5;Ibou ? S'il a coopéré avec ton enquête... soit. Je lèverai l'ordre de détention, mais avant, j'aimerais que tu fasses quelque chose pour moi.
+PN_J_5a534785_h;Joueur;joueur_h;0.5;0.5;Quoi exactement ?
+PN_J_5a534785_f;Joueur;joueur_f;0.5;0.5;Quoi exactement ?
+PN_commandant_ibrahima_7431f88d;Commandant Ibrahima;ibrahima;0.5;0.5;J'ai eu vent d'une autre personne suspecte qui répand des rumeurs et sème le désordre dans le royaume.
+PN_J_c6e6315c_h;Joueur;joueur_h;0.5;0.5;As-tu une idée de l'endroit où il peut se trouver ?
+PN_J_c6e6315c_f;Joueur;joueur_f;0.5;0.5;As-tu une idée de l'endroit où il peut se trouver ?
+PN_commandant_ibrahima_7e86ad74;Commandant Ibrahima;ibrahima;0.5;0.5;D'après mes sources, les rumeurs auraient commencé à se propager au Quartier des Forgerons. Tu devrais commencer par là-bas.
+PN_J_a36845a9_h;Joueur;joueur_h;0.5;0.5;Baxna, je vais voir ce que je peux faire.
+PN_J_a36845a9_f;Joueur;joueur_f;0.5;0.5;Baxna, je vais voir ce que je peux faire.
+PN_commandant_ibrahima_67243ab1;Commandant Ibrahima;ibrahima;0.5;0.5;Démal. Si tu l'arrêtes, à ton retour, je libérerai Ibou.
+PN_commandant_ibrahima_ba6ad563;Commandant Ibrahima;ibrahima;0.5;0.5;Birane est arrêté ? Bien. Un agitateur de moins. Tu as tenu parole : je lève l'ordre de détention d'Ibou. Il est libre.

@@ -1,9 +1,57 @@
 import json
 import time
 from colorama import Fore
-from ui import afficher_lent, afficher_message, afficher_separateur, demander_commande, pause
+from ui import afficher_lent as _afficher_lent_brut, afficher_message, afficher_separateur, demander_commande, pause
 from utils import chemin_ressource
 from music import jouer_musique, reprendre_musique_zone
+
+_CTX = {"pnj": None, "perso": None}      # conversation en cours (pour les voix)
+
+
+def afficher_lent(texte, couleur=Fore.WHITE, delai=0.025, mode=None, cps=None):
+    """Comme ui.afficher_lent ; si une voix existe pour cette réplique (voix_pnj.py), elle est jouée pendant l'affichage
+    puis on la laisse finir. Réplique du joueur « Nom : "…" », du PNJ « Nom : "…" » ou citation seule (ouverture du dialogue)."""
+    chemin = None
+    try:
+        pnj, perso = _CTX["pnj"], _CTX["perso"]
+        if pnj is not None and perso is not None and '"' in texte and not texte.lstrip()[:2].rstrip(". ").isdigit():
+            import voix_pnj, os, sys
+            inner = voix_pnj.citation(texte)
+            if inner:
+                joueur = texte.lstrip().startswith(f"{perso.nom} :")
+                ident = voix_pnj.identifiant(pnj.cle, inner, joueur)
+                femme = getattr(perso, "genre", "") == "Femme"
+                base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+                suffixes = (("_f" if femme else "_h"), "") if joueur else ("",)
+                for s in suffixes:
+                    c = os.path.join(base, "voix", ident + s + ".ogg")
+                    if os.path.exists(c):
+                        chemin = c
+                        break
+    except Exception:
+        chemin = None
+    if chemin:
+        try:
+            import music
+            music.couper_voix(120)
+            music.jouer_voix(chemin)
+        except Exception:
+            chemin = None
+    kw = {"mode": mode, "cps": cps}
+    _afficher_lent_brut(texte, couleur, delai, **{k: v for k, v in kw.items() if v is not None})
+    if chemin:
+        try:
+            import music, ui as _ui, time as _t
+            if _ui.FAST:
+                music.couper_voix(50)
+            else:
+                limite = _t.time() + 25
+                while music.voix_en_cours() and _t.time() < limite:
+                    _t.sleep(0.05)
+                _t.sleep(0.35)
+        except Exception:
+            pass
+
 
 NOMS_FACTIONS = {
     "ceddos":    "Les Ceddos de Watt",
@@ -517,6 +565,14 @@ class PNJ:
         return "ok"
 
     def parler(self, personnage, inventaire, journal, gq, monde=None):
+        import temps
+        _CTX["pnj"], _CTX["perso"] = self, personnage
+        try:
+            return self._parler(personnage, inventaire, journal, gq, monde)
+        finally:
+            _CTX["pnj"] = _CTX["perso"] = None
+
+    def _parler(self, personnage, inventaire, journal, gq, monde=None):
         import temps
         if self.cle == "prisonnier_ibou" and gq and gq.est_terminee("liberer_ibou"):
             self.nom = "Ibou"                              # il n'est plus prisonnier
