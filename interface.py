@@ -626,8 +626,12 @@ class InterfaceJeu:
         tk.Label(ligne, text="PARLER À", bg=fond, fg=DIM, font=(POLICE, 9)).pack(side=tk.LEFT, padx=(0, 8))
         self._chips = tk.Frame(ligne, bg=fond)
         self._chips.pack(side=tk.LEFT)
-        self._lbl_objets = tk.Label(ligne, text="", bg=fond, fg=DIM, font=(POLICE, 9), anchor="e")
-        self._lbl_objets.pack(side=tk.RIGHT)
+        self._objets_cadre = tk.Frame(ligne, bg=fond)
+        self._objets_cadre.pack(side=tk.RIGHT)
+        self._objets_noms = None
+        self._menu_obj = None
+        self._zone_cle = ""
+        self.root.bind("<Button-1>", self._fermer_menu_obj, add="+")
 
         # dock : fond brun sombre, filet doré, coins arrondis
         dk = tk.Frame(bas, bg="#14100A", height=44, highlightthickness=1,
@@ -701,14 +705,14 @@ class InterfaceJeu:
         return None, []
 
     def _empiler_bas(self, choix_visible):
-        """Ordre du bas : choix, « parler à », dock. Pendant un dialogue ou un combat, seuls les choix restent (hauteur gagnée)."""
+        """Bas de l'écran : exploration = « parler à / objets » puis dock ; dialogue ou combat = les options prennent la place de « parler à / objets » ; le dock reste dessous, grisé."""
         for w in (self._choix_cadre, self._ligne_parler, self._dock_cadre):
             w.pack_forget()
         if choix_visible:
-            self._choix_cadre.pack(fill=tk.X, pady=(0, 2 if self._dock_masque else 6))
-        if not self._dock_masque:
+            self._choix_cadre.pack(fill=tk.X, pady=(0, 6))
+        else:
             self._ligne_parler.pack(fill=tk.X, pady=(0, 6))
-            self._dock_cadre.pack(fill=tk.X)
+        self._dock_cadre.pack(fill=tk.X)
 
     def _maj_choix(self):
         if self._ferme:
@@ -720,7 +724,7 @@ class InterfaceJeu:
                     w.destroy()
                 if self._dock_masque:
                     self._dock_masque = False
-                self._empiler_bas(False)
+                    self._empiler_bas(False)
                 return
             if not self._attend:                                  # le jeu écrit : on garde l'état, boutons éteints
                 for w in self._choix_cadre.winfo_children():
@@ -774,9 +778,11 @@ class InterfaceJeu:
                 b.actif(actif)
             for direction, k in self._touches_dir.items():
                 k.actif(actif and direction in self._sorties)
-            for c in self._chips.winfo_children():
+            for c in list(self._chips.winfo_children()) + list(self._objets_cadre.winfo_children()):
                 if isinstance(c, _Cap):
                     c.actif(actif)
+            if not actif:
+                self._fermer_menu_obj()
         except Exception:
             pass
 
@@ -799,6 +805,91 @@ class InterfaceJeu:
         self.saisie.insert(0, cmd)
         self._soumettre()
         self.saisie.focus_set()
+
+    def _maj_objets(self, noms):
+        if noms == self._objets_noms:
+            return
+        self._objets_noms = noms
+        self._fermer_menu_obj()
+        for w in self._objets_cadre.winfo_children():
+            w.destroy()
+        tk.Label(self._objets_cadre, text="OBJETS ICI", bg=self.FOND, fg=self.DIM, font=(POLICE, 9)).pack(side=tk.LEFT, padx=(0, 8))
+        if not noms:
+            tk.Label(self._objets_cadre, text="aucun", bg=self.FOND, fg=self.DIM, font=(POLICE, 9)).pack(side=tk.LEFT)
+        for n in noms:
+            c = _Cap(self._objets_cadre, self.FOND, h=22, rayon=11)
+            c.regler([("t", n, "#E8DCB5", self._F(POLICE, 9))], fill="#0B1A10",
+                     bord=self._m("#0B1A10", self.OR, .40), pad=10)
+            c.pack(side=tk.LEFT, padx=(8, 0))
+            c.bind("<Button-1>", lambda e, nom=n, w=c: self._ouvrir_menu_obj(nom, w))
+        self._maj_dock()
+
+    def _fermer_menu_obj(self, event=None):
+        m = self._menu_obj
+        if m is None:
+            return
+        if event is not None:
+            w = event.widget
+            while w is not None:
+                if w is m or w in getattr(self, "_menu_obj_chips", ()):
+                    return                              # clic dans le menu ou sur sa pastille : géré ailleurs
+                w = getattr(w, "master", None)
+        try:
+            m.destroy()
+        except Exception:
+            pass
+        self._menu_obj = None
+
+    def _ouvrir_menu_obj(self, nom, chip):
+        """Clic sur un objet de la zone : petit menu Examiner / Prendre, seulement quand le jeu attend une commande d'exploration."""
+        if not self._actif():
+            return
+        ouvert = self._menu_obj is not None
+        self._fermer_menu_obj()
+        if ouvert:
+            return
+        self._menu_obj_chips = list(self._objets_cadre.winfo_children())
+        fond = "#14291D"
+        m = tk.Frame(self.root, bg=fond, highlightthickness=1, highlightbackground=self.OR)
+        tk.Label(m, text=nom, bg=fond, fg=self.DIM, font=(POLICE, 9), anchor="w", padx=12, pady=3).pack(fill=tk.X)
+        mot = nom.split()[0].lower()
+        for glyphe, lib, cmds in (("◉", "Examiner", [f"examiner {mot}"]), ("▣", "Prendre", [f"prendre {mot}"])):
+            b = tk.Label(m, text=f"{glyphe}   {lib}", bg=fond, fg="#E8DCB5", font=(POLICE, 10), anchor="w",
+                         padx=12, pady=3, cursor="hand2")
+            b.pack(fill=tk.X)
+            b.bind("<Enter>", lambda e, w=b: w.configure(bg="#1E3A2A"))
+            b.bind("<Leave>", lambda e, w=b: w.configure(bg=fond))
+            b.bind("<Button-1>", lambda e, c=cmds, l=lib: self._action_objet(l, c, mot))
+        self._menu_obj = m
+        self.root.update_idletasks()
+        x = chip.winfo_rootx() - self.root.winfo_rootx() + chip.winfo_width() - m.winfo_reqwidth()
+        y = chip.winfo_rooty() - self.root.winfo_rooty() - m.winfo_reqheight() - 6
+        m.place(x=max(8, x), y=max(8, y))
+        m.lift()
+
+    def _action_objet(self, lib, cmds, mot):
+        self._fermer_menu_obj()
+        if not self._actif():
+            return
+        suite = list(cmds)
+        if lib == "Prendre" and self._zone_cle == "appartements_damel":
+            suite.insert(0, f"examiner {mot}")           # pièce à conviction : on l'examine d'abord, automatiquement
+        self._envoyer_suite(suite)
+
+    def _envoyer_suite(self, cmds, essais=0):
+        """Envoie les commandes l'une après l'autre : la suivante part quand le jeu attend de nouveau une commande."""
+        if not cmds:
+            return
+        if not self._actif():
+            if essais < 80:
+                self.root.after(150, lambda: self._envoyer_suite(cmds, essais + 1))
+            return
+        premiere, reste = cmds[0], cmds[1:]
+        self.saisie.delete(0, tk.END)
+        self.saisie.insert(0, premiere)
+        self._soumettre()
+        if reste:
+            self.root.after(300, lambda: self._envoyer_suite(reste))
 
     def _maj_chips(self, noms):
         if noms == self._pnj_presents:
@@ -1616,7 +1707,7 @@ class InterfaceJeu:
         if d["presents"] is not None:
             self._maj_chips(list(d["presents"]))
         if d["objets"] is not None:
-            self._lbl_objets.configure(text="Objets ici : " + (", ".join(d["objets"]) if d["objets"] else "aucun"))
+            self._maj_objets(list(d["objets"]))
         if d["sac"] is not None:
             self._remplir_sac(d["sac"])
         if d["relations"] is not None:
@@ -1677,6 +1768,7 @@ class InterfaceJeu:
                 self._lieu_force = None            # on a vraiment changé de lieu : le titre imposé par une scène de fin tombe
                 self._zone_vue = personnage.zone_actuelle
             self._zone_aff = zone_nom.upper()
+            self._zone_cle = personnage.zone_actuelle
             self._maj_titre_lieu()
             self._regler_chip_acte(max(1, int(getattr(personnage, "acte", 1) or 1)))
             if arme is not None:
