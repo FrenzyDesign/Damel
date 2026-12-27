@@ -187,10 +187,25 @@ def _presenter(texte, couleur, mode, cps=None):
         return
     if mode == "lecture" and hasattr(_interface, "ecrire_lent"):
         duree = min(len(texte) / (cps or CARACTERES_PAR_SECONDE), DUREE_MAX_LIGNE) * VITESSE_TEXTE
+        try:                                   # une voix parle : le texte s'écrit à son rythme, pour qu'ils finissent ensemble
+            import music as _m
+            reste = _m.voix_restante()
+            if reste:
+                duree = min(reste * 0.95, 40.0)
+        except Exception:
+            pass
         _interface.ecrire_lent(texte, tag=tag, duree=duree)
     else:
         _interface.ecrire(texte, tag=tag)
     _attendre(_pause_apres(mode, texte, couleur))
+
+
+def definir_lieu(nom):
+    """Change le titre du lieu affiché (épilogues : la scène quitte le sanctuaire). None : retour au lieu réel."""
+    if _interface and hasattr(_interface, "definir_lieu"):
+        _interface.definir_lieu(nom)
+    elif nom:
+        print(f"{Fore.YELLOW}── {nom} ──{Style.RESET_ALL}")
 
 
 def afficher_message(texte, couleur=None, mode=None):

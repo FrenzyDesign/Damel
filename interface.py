@@ -475,12 +475,21 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    def definir_lieu(self, nom=None):
+        """Titre du lieu imposé (scènes de fin) ; None le rétablit. Appelable depuis le thread de jeu."""
+        self._lieu_force = (str(nom).upper() if nom else None)
+        try:
+            self.root.after(0, self._maj_titre_lieu)
+        except Exception:
+            pass
+
     def _maj_titre_lieu(self):
         nom = getattr(self, "_combat_nom", None)
         if nom:
             self._titre_lieu.config(text=f"⚔  COMBAT — {str(nom).upper()}  ⚔", fg="#E74C3C")
         else:
-            self._titre_lieu.config(text=f"✦  {getattr(self, '_zone_aff', '')}  ✦", fg=self.OR)
+            lieu = getattr(self, "_lieu_force", None) or getattr(self, "_zone_aff", "")
+            self._titre_lieu.config(text=f"✦  {lieu}  ✦", fg=self.OR)
 
     def _dessiner_masques(self):
         try:
@@ -1551,6 +1560,9 @@ class InterfaceJeu:
             self._dessiner_besoins()
             self._lbl_nom.config(text=personnage.nom)
             self._lbl_classe.config(text=f"{personnage.classe} {personnage.race} · Niv.{personnage.niveau}")
+            if getattr(self, "_zone_vue", None) != personnage.zone_actuelle:
+                self._lieu_force = None            # on a vraiment changé de lieu : le titre imposé par une scène de fin tombe
+                self._zone_vue = personnage.zone_actuelle
             self._zone_aff = zone_nom.upper()
             self._maj_titre_lieu()
             if arme is not None:

@@ -37,6 +37,20 @@ EFFETS = {
 }
 ALIAS = {"figurant_h": "garde"}
 
+# Voix à ÉMOTION : « <perso>_<ton> » = la même voix dessinée, mais jouée avec ce ton (le clonage recopie le ton de la référence :
+# une référence plate donne des répliques plates). (suite de la description, texte lu pour la référence)
+EMOTIONS = {
+    "sokhna_menace": (" Now she speaks with cold, seething menace: low, slow and dangerous, every word loaded with contempt and old hatred, "
+                      "a sorceress toying with her prey, voice rasping and intense, strong dramatic emphasis.",
+                      "Tu oses entrer chez moi, petit ? Je t'ai senti venir. Je sens déjà ta peur, et elle a un goût de fer."),
+    "sokhna_rage": (" Now she is screaming with fury: ferocious, explosive anger, voice cracking and rising, shouting the words, "
+                    "wild and terrifying, a sorceress calling down a curse with all her force.",
+                    "Vous voulez ma colère ? Alors goûtez-la ! Je vous ferai tous payer, jusqu'au dernier !"),
+    "sokhna_brisee": (" Now she is broken and dying: trembling, breathless and tearful, voice cracking, almost whispering, "
+                      "long sighs, overwhelmed by grief and exhaustion, raw and vulnerable emotion.",
+                      "Ma mère… elle avait un nom. Je n'ai pas su garder son champ… Pardonne-moi, mère…"),
+}
+
 # Voix de CRI : « <perso>_cri » = la même voix dessinée, mais criant un nom de technique façon anime (puissant, qui résonne).
 CRI_DESC = (" Now the speaker is SHOUTING a technique name at the top of their lungs, like an anime hero or villain calling out "
             "a special attack: explosive, powerful, resonant and dramatic, with a long echoing final syllable.")
@@ -45,7 +59,7 @@ CRI_FILTRE = ("aecho=0.8:0.7:120|260:0.35|0.2,equalizer=f=140:t=q:w=1:g=4,"
               "acompressor=threshold=-20dB:ratio=4:attack=5:release=120,volume=1.5,alimiter=limit=0.95")
 
 # Prononciation : orthographe lue par la synthèse (le texte affiché dans le jeu ne change pas)
-PRONONCIATION = [("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw")]
+PRONONCIATION = [("Linguère", "Lingaire"), ("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw")]
 # (validé à l'oreille : Tiéddo, Sorkna, Ndaye, Dyaw)
 
 
@@ -159,7 +173,11 @@ def principal():
         print("Voix à dessiner :", manquantes)
         design = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cuda:0", dtype=torch.bfloat16)
         for n in manquantes:
-            if n.endswith("_cri"):
+            if n in EMOTIONS:
+                suite, ref = EMOTIONS[n]
+                w, sr = design.generate_voice_design(text=ref, language="French", instruct=DESCRIPTIONS[n.split("_")[0]] + suite)
+                open(os.path.join(a.refs, n + ".txt"), "w", encoding="utf-8").write(ref)
+            elif n.endswith("_cri"):
                 w, sr = design.generate_voice_design(text=CRI_REF_TEXT, language="French", instruct=DESCRIPTIONS[n[:-4]] + CRI_DESC)
                 open(os.path.join(a.refs, n + ".txt"), "w", encoding="utf-8").write(CRI_REF_TEXT)
             else:

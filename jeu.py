@@ -539,7 +539,7 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
     ancien = _ui.DUREE_MAX_LIGNE
     _ui.DUREE_MAX_LIGNE = 24.0
     depuis_coupure = 0                           # éléments joués depuis la dernière coupure « Entrée »
-    visibles = [it for it in items if it[0] in ("b", "s", "a", "v", "x") or not (len(it) > 3 or (it[0] != "d" and len(it) > 2))
+    visibles = [it for it in items if it[0] in ("b", "s", "a", "v", "x", "l") or not (len(it) > 3 or (it[0] != "d" and len(it) > 2))
                 or it[-1] in drapeaux]
     try:
         for n, it in enumerate(visibles):
@@ -558,6 +558,9 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
                 continue
             if it[0] == "x":                        # ("x",) : coupe les ambiances en fondu
                 _couper_ambiances_fin()
+                continue
+            if it[0] == "l":                        # ("l", "NOM DU LIEU") : le titre du lieu change
+                _ui.definir_lieu(it[1])
                 continue
             # Une scène longue sans coupure d'auteur : on en place une toutes les 9 interventions
             if depuis_coupure >= 9 and it[0] == "n" and len(visibles) > 20:
@@ -602,7 +605,7 @@ def _jouer_texte_fin(items, personnage, pause_n=None, prefixe=None):
                     _attendre_fin_voix()
                 _respire(3.0)
             depuis_coupure += 1
-            suite = next((x for x in visibles[n + 1:] if x[0] not in ("s", "a", "v", "x")), None)
+            suite = next((x for x in visibles[n + 1:] if x[0] not in ("s", "a", "v", "x", "l")), None)
             if suite is not None and suite[0] != "b":
                 afficher_message("", Fore.WHITE, mode="instant")      # ligne vide entre deux interventions
     finally:
@@ -840,11 +843,15 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
                 decalage = 12
             allies = None
             if faction == "ceddos":
-                afficher_lent("  Demba Watt entre derrière toi, la main sur la poitrine : « Ngor. Je ne te laisserai pas seul avec elle. »", Fore.GREEN, 0.03)
+                _voix_replique(_chemin_voix("ENT_ceddos_demba", False))
+                afficher_lent("  Demba Watt entre derrière toi, la main sur la poitrine : « Ngor. Je ne te laisserai pas seul avec elle. »", Fore.GREEN, 0.03, mode="lecture", cps=19)
+                _attendre_fin_voix()
                 allies = ["demba"]
             else:
                 afficher_lent("  Personne ne se tient à tes côtés. Tu t'avances seul entre les bougies.", Fore.WHITE, 0.04)
-            afficher_lent("  Sokhna Diaw : \"Alors meurs, soldat.\"", Fore.RED, 0.03)
+            _voix_replique(_chemin_voix("ENT_armes_sokhna", False))
+            afficher_lent("  Sokhna Diaw : \"Alors meurs, soldat.\"", Fore.RED, 0.03, mode="lecture", cps=19)
+            _attendre_fin_voix()
             _drapeaux_fin(personnage, inventaire, gq, gpnj, combat=True)
             resultat = lancer_combat(personnage, "sokhna_diaw_boss", inventaire, degats_initiaux=decalage, allies=allies)
             if resultat == "victoire":

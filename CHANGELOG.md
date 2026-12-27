@@ -1,3 +1,9 @@
+## Fins : titre du lieu, voix de Sokhna, accord voix / texte
+- Épilogues des 8 fins : le titre du lieu change avec la scène (place de Mbacké, salle du conseil, remparts, terrasse du palais…) au lieu de rester « sanctuaire de Sokhna » ; il revient au vrai lieu dès qu'on bouge.
+- Début du combat final : « Ngor. Je ne te laisserai pas seul avec elle. » (Demba) et « Alors meurs, soldat. » (Sokhna) ont maintenant une voix (ENT_*).
+- Quand une voix parle, le texte s'écrit à son rythme (il finit avec elle) quelle que soit la vitesse du texte.
+- Voix de Sokhna : trois tons (menace, rage, brisée) au lieu d'une seule référence plate ; `outils/voix/regler_voix_sokhna.py` + notebook `generer_voix_sokhna_colab.ipynb`. « Linguère » se lit « Lingaire ».
+
 # Lot « Dialogues Ibou / Samba / Demba »
 
 ## Interface : icônes, coins, grande carte, combat

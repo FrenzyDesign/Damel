@@ -1,3 +1,4 @@
+import time
 """
 music.py — Musique de fond + effets sonores avec pygame
 FIX EXE : les chemins sont calculés À L'APPEL des fonctions,
@@ -261,11 +262,23 @@ def jouer_voix(chemin, volume=1.0, fondu=0):
     try:
         c = pygame.mixer.Channel(CANAL_VOIX)
         c.set_volume(volume)
-        c.play(pygame.mixer.Sound(chemin), fade_ms=int(fondu))
+        son = pygame.mixer.Sound(chemin)
+        c.play(son, fade_ms=int(fondu))
+        global _voix_fin_prevue
+        _voix_fin_prevue = time.time() + son.get_length()
         return True
     except Exception as e:
         print(f"[Voix] Erreur lecture {chemin} : {e}")
         return False
+
+_voix_fin_prevue = 0.0
+
+def voix_restante():
+    """Secondes qu'il reste à la voix en cours (None si aucune) : le texte s'y cale pour rester en harmonie."""
+    if not voix_en_cours():
+        return None
+    r = _voix_fin_prevue - time.time()
+    return r if r > 0.4 else None
 
 def voix_en_cours():
     if not _pygame_ok:

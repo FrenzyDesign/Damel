@@ -9,19 +9,19 @@ CB_D_gardien_coffre_debut_01;Maodo Ka;maodo_ka;0.5;0.5;Le coffre ne s'ouvre qu'�
 CB_D_gardien_coffre_50_01;Maodo Ka;maodo_ka;0.5;0.5;Mes pères me protègent. Ton fer n'est qu'un souffle de vent !
 CB_D_gardien_coffre_mort_01;Maodo Ka;maodo_ka;0.5;0.5;Les pères… m'ont abandonné…
 CB_D_sokhna_diaw_boss_debut_demba_01;Demba Watt;demba;0.5;0.5;Ce n'est pas la première fois que ton sang goûte à la terre du Cayor, Sokhna. Ce sera la dernière.
-CB_D_sokhna_diaw_boss_debut_demba_02;Sokhna Diaw;sokhna;0.5;0.5;Demba Watt… le chien des Ceddos, fidèle jusqu'à la tombe.
-CB_D_sokhna_diaw_boss_debut_marabouts_01;Sokhna Diaw;sokhna;0.5;0.5;Un marabout… Tu portes les versets du Très-Haut comme un bouclier de paille. Ici, ces mots ne brûleront que ta langue !
-CB_D_sokhna_diaw_boss_debut_sans_nom_01;Sokhna Diaw;sokhna;0.5;0.5;Les Sans-nom… les oubliés, les sans-père, les sans-terre. Même eux se dressent contre moi ? Alors le Cayor est plus malade que je le croyais.
-CB_D_sokhna_diaw_boss_debut_seul_01;Sokhna Diaw;sokhna;0.5;0.5;Seul devant Sokhna Diaw ? Le courage a un goût amer, étranger. Tu en connaîtras bientôt la fin.
-CB_D_sokhna_diaw_boss_rab_mort_01;Sokhna Diaw;sokhna;0.5;0.5;Mon rab… Tu me le paieras !
-CB_D_sokhna_diaw_boss_75_01;Sokhna Diaw;sokhna;0.5;0.5;Tu saignes mon sol, et tu crois déjà tenir la victoire ?
-CB_D_sokhna_diaw_boss_50_01;Sokhna Diaw;sokhna;0.5;0.5;Les anciens m'avaient prévenue : le Cayor engendre des têtus. Voyons ton sang.
-CB_D_sokhna_diaw_boss_25_01;Sokhna Diaw;sokhna;0.5;0.5;Non… pas ici… pas devant ces gens !
-CB_D_sokhna_diaw_boss_demba_tombe_01;Sokhna Diaw;sokhna;0.5;0.5;Voilà ton chien couché. Seras-tu le prochain ?
+CB_D_sokhna_diaw_boss_debut_demba_02;Sokhna Diaw;sokhna_menace;0.5;0.5;Demba Watt… le chien des Ceddos, fidèle jusqu'à la tombe.
+CB_D_sokhna_diaw_boss_debut_marabouts_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Un marabout… Tu portes les versets du Très-Haut comme un bouclier de paille. Ici, ces mots ne brûleront que ta langue !
+CB_D_sokhna_diaw_boss_debut_sans_nom_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Les Sans-nom… les oubliés, les sans-père, les sans-terre. Même eux se dressent contre moi ? Alors le Cayor est plus malade que je le croyais.
+CB_D_sokhna_diaw_boss_debut_seul_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Seul devant Sokhna Diaw ? Le courage a un goût amer, étranger. Tu en connaîtras bientôt la fin.
+CB_D_sokhna_diaw_boss_rab_mort_01;Sokhna Diaw;sokhna_rage;0.5;0.5;Mon rab… Tu me le paieras !
+CB_D_sokhna_diaw_boss_75_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Tu saignes mon sol, et tu crois déjà tenir la victoire ?
+CB_D_sokhna_diaw_boss_50_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Les anciens m'avaient prévenue : le Cayor engendre des têtus. Voyons ton sang.
+CB_D_sokhna_diaw_boss_25_01;Sokhna Diaw;sokhna_brisee;0.5;0.5;Non… pas ici… pas devant ces gens !
+CB_D_sokhna_diaw_boss_demba_tombe_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Voilà ton chien couché. Seras-tu le prochain ?
 CB_D_sokhna_diaw_boss_demba_tombe_02;Demba Watt;demba;0.5;0.5;Je ne suis… pas fini. Ngor.
-CB_D_sokhna_diaw_boss_mort_demba_01;Sokhna Diaw;sokhna;0.5;0.5;Le Cayor… ne se laissera pas… tenir…
+CB_D_sokhna_diaw_boss_mort_demba_01;Sokhna Diaw;sokhna_brisee;0.5;0.5;Le Cayor… ne se laissera pas… tenir…
 CB_D_sokhna_diaw_boss_mort_demba_02;Demba Watt;demba;0.5;0.5;C'est fini, Sokhna.
-CB_D_sokhna_diaw_boss_mort_seul_01;Sokhna Diaw;sokhna;0.5;0.5;Le Cayor… ne se laissera pas… tenir…
+CB_D_sokhna_diaw_boss_mort_seul_01;Sokhna Diaw;sokhna_brisee;0.5;0.5;Le Cayor… ne se laissera pas… tenir…
 CB_T_dogal;Malal;malal;0.5;0.5;La Guilde a rendu sa sentence : ta vie s'arrête ici !
 CB_C_dogal;Malal;malal_cri;0.5;0.5;Dogal ! La sentence !
 CB_T_poson;Malal;malal;0.5;0.5;Cette lame boit le venin de la Guilde : il est déjà dans ta chair !
@@ -35,9 +35,9 @@ CB_C_lendem;Rab;rab_cri;0.5;0.5;Lëndëm ! Les ténèbres !
 CB_C_woote;Loup-Garou;loup_garou_cri;0.5;0.5;Woote ! L'appel de la meute !
 CB_C_feyu;Demba Watt;demba_cri;0.5;0.5;Feyu ! L'esquive qui riposte !
 CB_C_duma;Loup-Garou;loup_garou_cri;0.5;0.5;Duma dee ! Le refus de mourir !
-CB_T_deret;Sokhna Diaw;sokhna;0.5;0.5;Sang des vivants, sang des morts, entends ma voix : tourne-toi contre celui qui te porte !
+CB_T_deret;Sokhna Diaw;sokhna_rage;0.5;0.5;Sang des vivants, sang des morts, entends ma voix : tourne-toi contre celui qui te porte !
 CB_C_deret;Sokhna Diaw;sokhna_cri;0.5;0.5;Deret ! Malédiction du sang !
-CB_T_tang_xol;Sokhna Diaw;sokhna;0.5;0.5;Vous voulez ma colère ? Alors goûtez-la !
+CB_T_tang_xol;Sokhna Diaw;sokhna_rage;0.5;0.5;Vous voulez ma colère ? Alors goûtez-la !
 CB_C_tang_xol;Sokhna Diaw;sokhna_cri;0.5;0.5;Tàng-xol ! La rage !
 CB_BB_01;Maodo Ka;maodo_ka;0.5;0.5;Mon sceau ! Tu oses déchirer ce que les anciens ont tissé !
 CB_BB_02;Maodo Ka;maodo_ka;0.5;0.5;Impossible… le voile des pères ne cède jamais !
@@ -45,9 +45,9 @@ CB_BB_03;Maodo Ka;maodo_ka;0.5;0.5;Les ancêtres me tournent le dos…
 CB_BB_04;Maodo Ka;maodo_ka;0.5;0.5;Tu brises le voile, mais pas ma garde !
 CB_BB_05;Maodo Ka;maodo_ka;0.5;0.5;Encore ! Je le refermerai autant de fois qu'il faudra.
 CB_BB_06;Maodo Ka;maodo_ka;0.5;0.5;Le fer d'un impie… les pères sont en colère !
-CB_AR_01;Sokhna Diaw;sokhna;0.5;0.5;Ombre sans visage, toi qui dors dans la pierre et bois la lumière des vivants : éveille-toi ! Rab bu Ñuul… viens !
-CB_AR_02;Sokhna Diaw;sokhna;0.5;0.5;Par le sang de mes pères et la nuit qui m'obéit : Rab bu Ñuul, sors de ton sommeil et dévore-les !
-CB_AR_03;Sokhna Diaw;sokhna;0.5;0.5;Ce que le jour refuse, la nuit me le donne : Rab bu Ñuul, mon ombre, mon bouclier… viens !
+CB_AR_01;Sokhna Diaw;sokhna_rage;0.5;0.5;Ombre sans visage, toi qui dors dans la pierre et bois la lumière des vivants : éveille-toi ! Rab bu Ñuul… viens !
+CB_AR_02;Sokhna Diaw;sokhna_rage;0.5;0.5;Par le sang de mes pères et la nuit qui m'obéit : Rab bu Ñuul, sors de ton sommeil et dévore-les !
+CB_AR_03;Sokhna Diaw;sokhna_rage;0.5;0.5;Ce que le jour refuse, la nuit me le donne : Rab bu Ñuul, mon ombre, mon bouclier… viens !
 CB_C_appel_ombre;Sokhna Diaw;sokhna_cri;0.5;0.5;L'appel de l'ombre !
 CB_DT_japp;Demba Watt;demba;0.5;0.5;Reste là !
 CB_CD_japp;Demba Watt;demba_cri;0.5;0.5;Jàpp ! L'étreinte !
@@ -64,8 +64,8 @@ CB_DF_executeur_guilde;Malal;malal;0.5;0.5;Tu as reçu ta sentence. La Guilde t'
 CB_DF_gardien_coffre;Maodo Ka;maodo_ka;0.5;0.5;Le coffre garde son secret. Que les ancêtres te jugent.
 CB_DF_rab_fleuve;Mbayang;mbayang;0.5;0.5;Reste avec moi… dans le fleuve.
 CB_DF_duel_demba;Demba Watt;demba;0.5;0.5;Relève-toi, Ceddo. Reviens quand ton cœur sera prêt.
-CB_DF_sokhna_seul;Sokhna Diaw;sokhna;0.5;0.5;Voilà ce que vaut le fer des Ceddos contre le sang du Cayor. Tu croyais porter la lumière ? Les ancêtres m'ont donné la nuit, et la nuit ne perd jamais. Dors, têtu : le sanctuaire garde les siens… et il gardera ton nom.
-CB_DF_sokhna_demba;Sokhna Diaw;sokhna;0.5;0.5;Et toi, chien des Ceddos, tu verras tomber ton compagnon avant de rejoindre la terre. Le Cayor m'appartient. Dormez, têtus : nul ne m'a jamais défiée deux fois.
+CB_DF_sokhna_seul;Sokhna Diaw;sokhna_menace;0.5;0.5;Voilà ce que vaut le fer des Ceddos contre le sang du Cayor. Tu croyais porter la lumière ? Les ancêtres m'ont donné la nuit, et la nuit ne perd jamais. Dors, têtu : le sanctuaire garde les siens… et il gardera ton nom.
+CB_DF_sokhna_demba;Sokhna Diaw;sokhna_menace;0.5;0.5;Et toi, chien des Ceddos, tu verras tomber ton compagnon avant de rejoindre la terre. Le Cayor m'appartient. Dormez, têtus : nul ne m'a jamais défiée deux fois.
 CB_DF_demba_sokhna;Demba Watt;demba;0.5;0.5;Ceddo ! … Non…
 CB_NG_victoire;Demba Watt;demba;0.5;0.5;Ce coup, je l'ai senti jusqu'aux ancêtres. Le duel est à toi, Ceddo. Ngor.
 CB_NG_defaite;Demba Watt;demba;0.5;0.5;Un Ceddo ne frappe pas un homme à terre. Relève-toi, on se mesurera encore.
@@ -73,7 +73,7 @@ CB_FT_executeur_guilde;Malal;malal;0.5;0.5;Fuir ? La Guilde a un nom pour chaque
 CB_FT_gardien_coffre;Maodo Ka;maodo_ka;0.5;0.5;Fuir ? Le sceau que je porte garde ce lieu depuis plus longtemps que ta lignée. Ce qui entre ici ne ressort que si le coffre y consent.
 CB_FT_rab_fleuve;Mbayang;mbayang;0.5;0.5;Le fleuve ne lâche pas ce qu'il a goûté. Cours, si tu veux : l'eau est déjà dans tes pas, et elle est patiente.
 CB_FT_duel_demba;Demba Watt;demba;0.5;0.5;On ne tourne pas le dos à un duel d'honneur, Ceddo. Reste. Si tu dois tomber, tombe en face.
-CB_FT_sokhna_diaw_boss;Sokhna Diaw;sokhna;0.5;0.5;Où irais-tu, petit ? Les murs de ce sanctuaire ont déjà bu le sang de ceux qui voulaient partir. Tu es venu jusqu'ici : finis ce que tu as commencé.
+CB_FT_sokhna_diaw_boss;Sokhna Diaw;sokhna_menace;0.5;0.5;Où irais-tu, petit ? Les murs de ce sanctuaire ont déjà bu le sang de ceux qui voulaient partir. Tu es venu jusqu'ici : finis ce que tu as commencé.
 CB_FR_bandit;Bandit;bandit;0.5;0.5;Cours, mouton ! Le chemin te connaît, lui !
 CB_FR_sbire_guilde;Guilde;guilde;0.5;0.5;La Guilde n'oublie pas les fuyards.
 CB_FR_homme_main_guilde;Guilde;guilde;0.5;0.5;La Guilde n'oublie pas les fuyards.

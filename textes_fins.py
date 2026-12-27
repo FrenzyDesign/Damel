@@ -533,3 +533,24 @@ EPILOGUES["garde"] = [
           "AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé."),
     ("p", "Le Cayor respire. Il ne dort pas."),
 ]
+
+
+# ── Titre du lieu pendant les épilogues ─────────────────────────────────────────────────────────────
+# Les épilogues quittent le sanctuaire : on insère des éléments ("l", "NOM DU LIEU") avant l'élément d'indice i
+# (indices de la liste d'origine, sans les marqueurs). Le jeu change alors le titre de la page ; muet pour les voix.
+_SALLE = "SALLE DU CONSEIL DE MBACKÉ"
+_LIEUX_EPILOGUES = {
+    "ceddos": {5: "PLACE DE MBACKÉ", 28: "PALAIS ROYAL DE MBACKÉ", 36: "FRONTIÈRES DU CAYOR", 40: "PLACE DU MARCHÉ",
+               42: "REMPARTS DE MBACKÉ", 46: "PALAIS ROYAL DE MBACKÉ"},
+    "marabouts": {1: "PLACE DE MBACKÉ", 12: _SALLE, 18: "PLACE DE MBACKÉ", 27: "MBACKÉ", 31: "PLACE DU MARCHÉ",
+                  33: "REMPARTS DE MBACKÉ", 36: _SALLE, 39: "ROUTE DE MBACKÉ", 42: "BORD DU FLEUVE", 45: _SALLE},
+    "sans_nom": {0: _SALLE, 6: "TERRASSE DU PALAIS"},
+    "pacte": {3: "ROUTE DE THIÈS", 4: "LE CAYOR"},
+    "seul": {0: _SALLE, 3: "APPARTEMENTS DU DAMEL", 7: "MBACKÉ"},
+    "mains_vides": {0: "APPARTEMENTS DU DAMEL", 1: _SALLE, 7: "ROUTE DE MBACKÉ"},
+    "mariage": {0: _SALLE, 4: "TERRASSE DU PALAIS", 6: "CIMETIÈRE DE MBACKÉ"},
+    "garde": {0: _SALLE, 5: "TERRASSE DU PALAIS", 7: "CIMETIÈRE DE MBACKÉ"},
+}
+for _cle, _lieux in _LIEUX_EPILOGUES.items():
+    for _i in sorted(_lieux, reverse=True):
+        EPILOGUES[_cle].insert(_i, ("l", _lieux[_i]))

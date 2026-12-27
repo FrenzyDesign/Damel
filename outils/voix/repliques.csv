@@ -1,59 +1,59 @@
 id;personnage;voix;exaggeration;cfg_weight;texte
 OUV_sans_camp_N001_h;Narrateur;narrateur;0.5;0.5;Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. Elle ne se retourne pas : elle t'a entendu bien avant que tu n'atteignes la roche.
 OUV_sans_camp_N001_f;Narrateur;narrateur;0.5;0.5;Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. Elle ne se retourne pas : elle t'a entendue bien avant que tu n'atteignes la roche.
-OUV_sans_camp_01_h;Sokhna Diaw;sokhna;0.5;0.5;Personne ne vient jusqu'ici sans que le Rab l'ait laissé venir. Tu n'as ni bannière, ni prière, ni roi derrière toi. Seul devant moi… Tu sais au moins ce que tu es venu chercher ?
-OUV_sans_camp_01_f;Sokhna Diaw;sokhna;0.5;0.5;Personne ne vient jusqu'ici sans que le Rab l'ait laissé venir. Tu n'as ni bannière, ni prière, ni roi derrière toi. Seule devant moi… Tu sais au moins ce que tu es venue chercher ?
-OUV_sans_camp_02;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, toi ?"
+OUV_sans_camp_01_h;Sokhna Diaw;sokhna_menace;0.5;0.5;Personne ne vient jusqu'ici sans que le Rab l'ait laissé venir. Tu n'as ni bannière, ni prière, ni roi derrière toi. Seul devant moi… Tu sais au moins ce que tu es venu chercher ?
+OUV_sans_camp_01_f;Sokhna Diaw;sokhna_menace;0.5;0.5;Personne ne vient jusqu'ici sans que le Rab l'ait laissé venir. Tu n'as ni bannière, ni prière, ni roi derrière toi. Seule devant moi… Tu sais au moins ce que tu es venue chercher ?
+OUV_sans_camp_02;Sokhna Diaw;sokhna_menace;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, toi ?"
 OUV_ceddos_N001;Narrateur;narrateur;0.65;0.40;Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. Elle renifle l'air comme un chien de chasse.
-OUV_ceddos_01;Sokhna Diaw;sokhna;0.75;0.35;Je sens la poussière des Ceddos sur tes épaules et le fer de Demba Watt dans ton ombre. Il t'envoie finir ce que son roi n'a jamais osé commencer ?
-OUV_ceddos_02_h;Sokhna Diaw;sokhna;0.75;0.35;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, soldat ?"
-OUV_ceddos_02_f;Sokhna Diaw;sokhna;0.75;0.35;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, guerrière ?"
+OUV_ceddos_01;Sokhna Diaw;sokhna_menace;0.75;0.35;Je sens la poussière des Ceddos sur tes épaules et le fer de Demba Watt dans ton ombre. Il t'envoie finir ce que son roi n'a jamais osé commencer ?
+OUV_ceddos_02_h;Sokhna Diaw;sokhna_menace;0.75;0.35;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, soldat ?"
+OUV_ceddos_02_f;Sokhna Diaw;sokhna_menace;0.75;0.35;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu, guerrière ?"
 OUV_marabouts_N001;Narrateur;narrateur;0.5;0.5;La grotte sent la cire, le sel et quelque chose de plus vieux : une terre qui se souvient. Les murs sont couverts de signes que personne ne sait lire, tracés à la main, couche sur couche, pendant des années de nuits sans sommeil.
 OUV_marabouts_N002;Narrateur;narrateur;0.5;0.5;Au centre, entre les bougies, Sokhna Diaw se tient droite. Boubou indigo, cauris dans les cheveux. Les flammes se couchent un instant, comme devant une prière que personne n'a encore dite.
-OUV_marabouts_01;Sokhna Diaw;sokhna;0.5;0.5;De l'encens… et du papier sacré. J'en ai le goût de cendre sur la langue.
+OUV_marabouts_01;Sokhna Diaw;sokhna_menace;0.5;0.5;De l'encens… et du papier sacré. J'en ai le goût de cendre sur la langue.
 OUV_marabouts_N003;Narrateur;narrateur;0.5;0.5;Elle tourne enfin la tête. Elle a le visage creusé de ceux qui ne dorment plus, et des yeux qui ne cillent pas. Derrière toi, à l'entrée, Thierno Kounta est resté sur le seuil, le chapelet serré dans le poing. Il ne franchit pas encore la pierre.
-OUV_marabouts_02;Sokhna Diaw;sokhna;0.5;0.5;Thierno Kounta t'a mis son Livre dans la main, et c'est toi qu'on m'envoie pour me demander pardon ?
-OUV_marabouts_03_h;Sokhna Diaw;sokhna;0.5;0.5;Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie un inconnu avec des versets plein les poches.
-OUV_marabouts_03_f;Sokhna Diaw;sokhna;0.5;0.5;Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie une inconnue avec des versets plein les poches.
+OUV_marabouts_02;Sokhna Diaw;sokhna_menace;0.5;0.5;Thierno Kounta t'a mis son Livre dans la main, et c'est toi qu'on m'envoie pour me demander pardon ?
+OUV_marabouts_03_h;Sokhna Diaw;sokhna_menace;0.5;0.5;Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie un inconnu avec des versets plein les poches.
+OUV_marabouts_03_f;Sokhna Diaw;sokhna_menace;0.5;0.5;Ses pères ont brûlé mes pères. Et lui, aujourd'hui, m'envoie une inconnue avec des versets plein les poches.
 OUV_marabouts_N004;Narrateur;narrateur;0.5;0.5;Elle rit, un rire bref, sans joie, qui se brise sur la roche et revient en écho. Les bougies tremblent. Dans l'ombre, quelque chose se déplace, patient, comme un animal qui reconnaît l'odeur d'un ancien ennemi.
-OUV_marabouts_04;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?"
+OUV_marabouts_04;Sokhna Diaw;sokhna_menace;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Que veux-tu ?"
 OUV_marabouts_N005;Narrateur;narrateur;0.5;0.5;Le silence qui suit est plein. Tu entends l'eau couler quelque part dans la roche, et ton propre cœur, qui bat plus fort que tu ne voudrais.
 OUV_marabouts_N006;Narrateur;narrateur;0.5;0.5;Elle attend ta réponse sans bouger, les mains ouvertes, et tu comprends qu'elle te laisse choisir : personne, avant toi, n'a eu ce droit ici.
 OUV_sans_nom_N001;Narrateur;narrateur;0.5;0.5;Au centre de la grotte, Sokhna Diaw se tient entre les bougies. Boubou indigo, cauris dans les cheveux. À l'entrée, derrière toi, Ndéye Fatou s'est arrêtée : elle ne franchit pas le seuil, mais elle écoute.
-OUV_sans_nom_01;Sokhna Diaw;sokhna;0.5;0.5;Tu m'amènes la fille du Damel, sa lettre… et trois gris-gris qui ne sont pas à toi. Les gris-gris de mon clan. Qui t'a dit que tu pouvais les toucher ?
-OUV_sans_nom_02;Sokhna Diaw;sokhna;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Parle. Je n'ai plus beaucoup de patience."
+OUV_sans_nom_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Tu m'amènes la fille du Damel, sa lettre… et trois gris-gris qui ne sont pas à toi. Les gris-gris de mon clan. Qui t'a dit que tu pouvais les toucher ?
+OUV_sans_nom_02;Sokhna Diaw;sokhna_menace;0.5;0.5;"Le Damel m'a pris ma terre ; je lui ai pris la vie. Parle. Je n'ai plus beaucoup de patience."
 OUV_pacte_N001;Narrateur;narrateur;0.5;0.5;Sous le murmure des bougies, une voix sans corps, venue de la roche, t'appelle par ton nom. Pas celui de ton père. Pas celui qu'on t'a donné. Un autre, plus ancien.
 OUV_pacte_01_h;Voix des Rab;rab;0.7;0.3;Nous t'avons suivi de la fosse au fleuve, de la forge à la falaise. Tu n'as dit oui à personne. Nous savons pourquoi.
 OUV_pacte_01_f;Voix des Rab;rab;0.7;0.3;Nous t'avons suivie de la fosse au fleuve, de la forge à la falaise. Tu n'as dit oui à personne. Nous savons pourquoi.
 SC_armes_ceddos_N001;Narrateur;narrateur;0.80;0.35;La Lame de l'Ancêtre s'enfonce une dernière fois, et la grotte se fige. Sokhna Diaw reste debout un instant, les deux mains sur la lame, comme si elle voulait la retenir. Puis ses genoux cèdent.
-SC_armes_ceddos_01;Sokhna Diaw;sokhna;0.90;0.30;Aïssatou… c'était ma mère. Elle s'appelait Aïssatou. Quelqu'un doit savoir qu'elle avait un nom.
+SC_armes_ceddos_01;Sokhna Diaw;sokhna_brisee;0.90;0.30;Aïssatou… c'était ma mère. Elle s'appelait Aïssatou. Quelqu'un doit savoir qu'elle avait un nom.
 SC_armes_ceddos_02;Demba Watt;demba;0.85;0.30;Je le dirai. Je le dirai aux griots. Mais il n'y aura pas de grâce, Sokhna. Pas pour celle qui a tué le roi.
-SC_armes_ceddos_03;Sokhna Diaw;sokhna;0.90;0.30;Un roi… qui a pris un champ à une veuve pour agrandir son verger. Vous les appelez comme vous voulez, vos rois.
+SC_armes_ceddos_03;Sokhna Diaw;sokhna_brisee;0.90;0.30;Un roi… qui a pris un champ à une veuve pour agrandir son verger. Vous les appelez comme vous voulez, vos rois.
 SC_armes_ceddos_N002;Narrateur;narrateur;0.80;0.35;Les bougies s'éteignent, une à une, comme si la grotte retenait son souffle. Le Rab se dissout dans la pierre. Le dernier cri n'est pas celui d'une sorcière : c'est celui d'une enfant.
 SC_armes_ceddos_N003;Narrateur;narrateur;0.80;0.35;Demba Watt se tient près de toi, le visage couvert de poussière et de sang. Il pose la main sur ton épaule, une seule seconde, comme un homme qui hésite à toucher ce qu'il vient de voir.
 SC_armes_ceddos_04;Demba Watt;demba;0.85;0.30;Je n'aurais pas pu porter ce coup. Ni mon poing, ni mon honneur ne l'auraient porté. Toi, si.
 SC_armes_seul_N001;Narrateur;narrateur;0.5;0.5;La Lame de l'Ancêtre s'enfonce une dernière fois, et la grotte se fige. Sokhna Diaw s'adosse à la pierre, glisse, s'assied au milieu des bougies éteintes. Personne ne te tient la main, personne ne te félicite. Il n'y a que ton souffle, et le sien qui s'éteint.
-SC_armes_seul_01;Sokhna Diaw;sokhna;0.5;0.5;Tu ne dis rien… C'est bien. Ceux qui parlent après avoir tué mentent toujours.
-SC_armes_seul_02;Sokhna Diaw;sokhna;0.5;0.5;Écoute : ma mère s'appelait Aïssatou. Le Damel avait un verger, et elle avait un champ. Voilà toute l'histoire.
+SC_armes_seul_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Tu ne dis rien… C'est bien. Ceux qui parlent après avoir tué mentent toujours.
+SC_armes_seul_02;Sokhna Diaw;sokhna_brisee;0.5;0.5;Écoute : ma mère s'appelait Aïssatou. Le Damel avait un verger, et elle avait un champ. Voilà toute l'histoire.
 SC_armes_seul_N002;Narrateur;narrateur;0.5;0.5;Elle sourit, et c'est presque doux. Ses cauris glissent de ses cheveux, un à un, sur la roche.
-SC_armes_seul_03_h;Sokhna Diaw;sokhna;0.5;0.5;Tu es seul. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. Quelqu'un finit toujours par demander ce que cela a coûté.
-SC_armes_seul_03_f;Sokhna Diaw;sokhna;0.5;0.5;Tu es seule. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. Quelqu'un finit toujours par demander ce que cela a coûté.
+SC_armes_seul_03_h;Sokhna Diaw;sokhna_brisee;0.5;0.5;Tu es seul. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. Quelqu'un finit toujours par demander ce que cela a coûté.
+SC_armes_seul_03_f;Sokhna Diaw;sokhna_brisee;0.5;0.5;Tu es seule. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. Quelqu'un finit toujours par demander ce que cela a coûté.
 SC_armes_seul_N003;Narrateur;narrateur;0.5;0.5;Le Rab se dissout dans la roche avec un cri que seuls les morts entendent. La grotte devient pierre et silence.
 SC_armes_seul_N004;Narrateur;narrateur;0.5;0.5;Tu restes un long moment à genoux, la lame sur les cuisses. Personne ne t'attend à la sortie.
 SC_parole_N001;Narrateur;narrateur;0.5;0.5;Samba Laobé pose son tambour sur la roche, sans un mot. Ses doigts hésitent, puis frappent : un battement lent, comme un cœur qui ne sait pas s'il doit repartir.
 SC_parole_01;Samba Laobé;samba;0.5;0.5;Je ne te chante pas la gloire, Sokhna Diaw. Je te chante ce que tu as perdu. Écoute-moi.
 SC_parole_N002;Narrateur;narrateur;0.5;0.5;Il raconte. Le champ de mil au bord du fleuve, la maison d'argile à toit de paille, la veuve Aïssatou qui vendait des beignets au marché pour payer l'eau. Le verger du Damel qui s'agrandissait chaque saison, les gardes, les rires, la charrue des soldats dans les sillons. Une petite fille qui regarde, cachée derrière un mur.
-SC_parole_02;Sokhna Diaw;sokhna;0.7;0.3;…Arrête.
+SC_parole_02;Sokhna Diaw;sokhna_brisee;0.7;0.3;…Arrête.
 SC_parole_03;Samba Laobé;samba;0.5;0.5;Je ne peux pas. Une histoire dite à moitié est un mensonge. Elle regardait. Elle avait neuf ans. Elle a juré de ne plus jamais regarder sans agir.
 SC_parole_N003;Narrateur;narrateur;0.5;0.5;Chaque mot dissout un enchantement. Les bougies vacillent, les symboles se fendent sur les murs. Le Rab gémit dans la pierre, comme un chien qu'on prive de sa gamelle.
-SC_parole_04;Sokhna Diaw;sokhna;0.5;0.5;Personne n'a jamais raconté ça. Personne. Même pas moi.
+SC_parole_04;Sokhna Diaw;sokhna_brisee;0.5;0.5;Personne n'a jamais raconté ça. Personne. Même pas moi.
 SC_parole_N004;Narrateur;narrateur;0.5;0.5;Elle s'agenouille. Pas par défaite : par fatigue. Le dernier cauri tombe de ses cheveux.
 SC_parole_N005;Narrateur;narrateur;0.5;0.5;Samba range son tambour. Il te regarde, et il y a dans ses yeux quelque chose qui n'y était pas hier : une distance.
 SC_parole_05;Samba Laobé;samba;0.5;0.5;Je t'ai servi parce que la vérité devait être dite. Elle l'est. Mais un griot ne chante pas celui que personne ne suit. Ne m'en veux pas. Je ne reste pas.
 SC_parole_N006;Narrateur;narrateur;0.5;0.5;Il passe devant toi, et la grotte ne garde que le bruit de ses sandales sur la roche, qui s'éloigne, puis rien.
 SC_sceller_N001;Narrateur;narrateur;0.5;0.5;Tu poses les trois gris-gris au sol, en cercle, comme on te l'a enseigné. La roche frémit. Sokhna Diaw recule d'un pas, puis de deux.
-SC_sceller_01;Sokhna Diaw;sokhna;0.5;0.5;Tu ne sais pas ce que tu fais. Ce sont les os de mon clan. Si tu les assembles, tu enfermes aussi ce qu'il y a en moi.
-SC_sceller_02;Sokhna Diaw;sokhna;0.5;0.5;Tu me tuerais, de cette façon ? Lentement ? Sans même une lame ?
+SC_sceller_01;Sokhna Diaw;sokhna_rage;0.5;0.5;Tu ne sais pas ce que tu fais. Ce sont les os de mon clan. Si tu les assembles, tu enfermes aussi ce qu'il y a en moi.
+SC_sceller_02;Sokhna Diaw;sokhna_menace;0.5;0.5;Tu me tuerais, de cette façon ? Lentement ? Sans même une lame ?
 SC_sceller_N002;Narrateur;narrateur;0.5;0.5;Tu ne réponds pas. Les cauris au sol s'allument d'une lueur verte, la même que dans les yeux du Rab. Sa voix vient de partout : d'abord un grondement, puis une plainte.
 SC_sceller_03;Voix des Rab;rab;0.7;0.3;Ne… ne fais pas ça… Elle nous a nourris. Elle nous a gardés. Nous n'avons que… elle…
 SC_sceller_N003;Narrateur;narrateur;0.5;0.5;La grotte se referme sur le Rab, pierre après pierre. Sokhna crie, une seule fois, un cri d'enfant arraché à un jeu, et la lumière quitte ses yeux.
@@ -62,12 +62,12 @@ SC_sceller_N005_h;Narrateur;narrateur;0.5;0.5;Les bougies s'éteignent d'elles-m
 SC_sceller_N005_f;Narrateur;narrateur;0.5;0.5;Les bougies s'éteignent d'elles-mêmes. Tu restes seule, debout, avec la certitude d'avoir fait ce qu'il fallait. Et rien d'autre.
 SC_priere_N001;Narrateur;narrateur;0.5;0.5;Thierno Kounta franchit le seuil le premier, son chapelet serré dans le poing. Les bougies vacillent à son passage, comme si la flamme elle-même hésitait à le reconnaître. Sokhna ne se retourne pas.
 SC_priere_N002;Narrateur;narrateur;0.5;0.5;"Il avance lentement, sans arme, sans escorte. Ses sandales claquent sur la pierre humide ; chaque pas résonne dans la grotte comme un battement de cœur trop lent."
-SC_priere_01;Sokhna Diaw;sokhna;0.5;0.5;Un marabout dans la maison des Rab ? Thierno Kounta… Tes pères ont brûlé mes pères.
+SC_priere_01;Sokhna Diaw;sokhna_menace;0.5;0.5;Un marabout dans la maison des Rab ? Thierno Kounta… Tes pères ont brûlé mes pères.
 SC_priere_02;Thierno Kounta;thierno;0.5;0.5;Mes pères ont eu tort de brûler. Et moi, j'ai eu tort de te laisser seule vingt ans avec ta rancœur. Mais ce que tu portes n'est plus de la rancœur, Sokhna. C'est un pacte. Et il te dévore.
-SC_priere_03;Sokhna Diaw;sokhna;0.5;0.5;Le Damel m'a pris ma terre, mon nom, mon clan. Le Rab, lui, m'a tout rendu.
+SC_priere_03;Sokhna Diaw;sokhna_menace;0.5;0.5;Le Damel m'a pris ma terre, mon nom, mon clan. Le Rab, lui, m'a tout rendu.
 SC_priere_04;Thierno Kounta;thierno;0.5;0.5;Il t'a rendu la colère. Regarde tes mains.
 SC_priere_N003;Narrateur;narrateur;0.5;0.5;Elle baisse les yeux. Ses doigts sont gris, presque transparents, comme si la pierre de la grotte les avait déjà reprises.
-SC_priere_05;Sokhna Diaw;sokhna;0.7;0.3;…Je ne sens plus le froid. Je ne sens plus rien depuis longtemps.
+SC_priere_05;Sokhna Diaw;sokhna_brisee;0.7;0.3;…Je ne sens plus le froid. Je ne sens plus rien depuis longtemps.
 SC_priere_06_h;Joueur;joueur_h;0.5;0.5;Ses mains… Elle disparaît, Thierno. Il faut faire vite.
 SC_priere_06_f;Joueur;joueur_f;0.5;0.5;Ses mains… Elle disparaît, Thierno. Il faut faire vite.
 SC_priere_N004;Narrateur;narrateur;0.5;0.5;Thierno se tourne vers toi. Dans ses yeux, il n'y a ni ordre ni prière : seulement la fatigue d'un vieil homme qui sait qu'il ne peut pas faire cela seul.
@@ -75,13 +75,13 @@ SC_priere_07;Thierno Kounta;thierno;0.5;0.5;Tiens la lampe. Et quoi qu'elle dise
 SC_priere_08_h;Joueur;joueur_h;0.5;0.5;Je tiens la lampe. Fais ce que tu dois faire.
 SC_priere_08_f;Joueur;joueur_f;0.5;0.5;Je tiens la lampe. Fais ce que tu dois faire.
 SC_priere_N005;Narrateur;narrateur;0.5;0.5;"Tu lèves la lampe. La flamme tremble dans ta main ; le visage de Sokhna passe de l'ombre à l'or, de l'or à l'ombre, et tu comprends que ce visage a été beau, autrefois."
-SC_priere_09;Sokhna Diaw;sokhna;0.5;0.5;Qu'est-ce que tu cherches, toi ? Un trône ? Une place à l'ombre de quelqu'un ?
+SC_priere_09;Sokhna Diaw;sokhna_menace;0.5;0.5;Qu'est-ce que tu cherches, toi ? Un trône ? Une place à l'ombre de quelqu'un ?
 SC_priere_10_h;Joueur;joueur_h;0.5;0.5;Je cherche la fin. Pour toi, pour Ndéye Fatou, pour le Cayor. Je n'ai pas d'autre raison.
 SC_priere_10_f;Joueur;joueur_f;0.5;0.5;Je cherche la fin. Pour toi, pour Ndéye Fatou, pour le Cayor. Je n'ai pas d'autre raison.
 SC_priere_N006;Narrateur;narrateur;0.5;0.5;Elle te regarde longtemps. Quelque chose bouge dans ses yeux, très loin, comme un poisson sous l'eau noire d'un puits.
 SC_priere_11;Thierno Kounta;thierno;0.5;0.5;Alors laisse-moi te rendre ce que tu as perdu : le froid, la faim, le sommeil. Le droit de pleurer.
 SC_priere_N007;Narrateur;narrateur;0.5;0.5;Il ouvre le Livre. Sa voix monte dans la roche, grave, patiente, et les murs la renvoient comme un chant. Le Rab comprend avant elle. Il hurle.
-SC_priere_12;Sokhna Diaw;sokhna;0.7;0.3;Non… pas lui… Il est tout ce qui me reste…
+SC_priere_12;Sokhna Diaw;sokhna_brisee;0.7;0.3;Non… pas lui… Il est tout ce qui me reste…
 SC_priere_13_h;Joueur;joueur_h;0.5;0.5;Ne l'écoute pas, Sokhna. Ce n'est pas toi qui parles, c'est lui.
 SC_priere_13_f;Joueur;joueur_f;0.5;0.5;Ne l'écoute pas, Sokhna. Ce n'est pas toi qui parles, c'est lui.
 SC_priere_14;Thierno Kounta;thierno;0.5;0.5;Il n'est pas ce qui te reste. Il est ce qui t'a pris le reste.
@@ -91,13 +91,13 @@ SC_priere_16_h;Joueur;joueur_h;0.5;0.5;Elle n'est à personne. Elle appartient �
 SC_priere_16_f;Joueur;joueur_f;0.5;0.5;Elle n'est à personne. Elle appartient à sa mère, à son champ.
 SC_priere_17;Thierno Kounta;thierno;0.5;0.5;Elle vous a appelés parce qu'on ne l'entendait pas. C'est fini.
 SC_priere_N009;Narrateur;narrateur;0.5;0.5;Le sol tremble. Des éclats de roche se détachent du plafond et s'écrasent autour de vous, mais Thierno ne cesse pas de réciter, et sa voix, pour la première fois, ne tremble pas.
-SC_priere_18;Sokhna Diaw;sokhna;0.7;0.3;Mère… Aïssatou… Je n'ai pas su garder ton champ…
+SC_priere_18;Sokhna Diaw;sokhna_brisee;0.7;0.3;Mère… Aïssatou… Je n'ai pas su garder ton champ…
 SC_priere_19_h;Joueur;joueur_h;0.5;0.5;Tiens bon. Regarde la lumière, regarde-moi.
 SC_priere_19_f;Joueur;joueur_f;0.5;0.5;Tiens bon. Regarde la lumière, regarde-moi.
 SC_priere_N010;Narrateur;narrateur;0.5;0.5;Quelque chose cède. Un cri sans bouche traverse la grotte de part en part, puis un silence plus lourd que le bruit.
 SC_priere_20;Thierno Kounta;thierno;0.5;0.5;Au nom d'Allah, que ce pacte soit brisé.
 SC_priere_N011;Narrateur;narrateur;0.5;0.5;Les symboles des Rab s'effacent des murs comme du sable sous l'eau. Sokhna Diaw tombe à genoux, vide, minuscule, une femme de cinquante ans qui n'a plus rien à venger.
-SC_priere_21;Sokhna Diaw;sokhna;0.7;0.3;…Dis-leur que ma mère s'appelait Aïssatou. Que c'était notre terre.
+SC_priere_21;Sokhna Diaw;sokhna_brisee;0.7;0.3;…Dis-leur que ma mère s'appelait Aïssatou. Que c'était notre terre.
 SC_priere_22;Thierno Kounta;thierno;0.5;0.5;Je le dirai devant le conseil. Je te le jure sur le Livre.
 SC_priere_23_h;Joueur;joueur_h;0.5;0.5;Je serai là, devant le conseil. Je dirai ce que j'ai vu.
 SC_priere_23_f;Joueur;joueur_f;0.5;0.5;Je serai là, devant le conseil. Je dirai ce que j'ai vu.
@@ -105,21 +105,21 @@ SC_priere_N012;Narrateur;narrateur;0.5;0.5;Elle pleure, enfin. Sans bruit d'abor
 SC_priere_N013;Narrateur;narrateur;0.5;0.5;Tu baisses la lampe. Dans la grotte redevenue pierre et silence, on n'entend plus que ce pleur, et c'est, pour la première fois depuis vingt ans, le bruit de quelqu'un qui revient.
 SC_reconciliation_negocie_N001;Narrateur;narrateur;0.5;0.5;"Ndéye Fatou franchit le seuil. Elle tient la lettre scellée du Damel contre sa poitrine ; ses doigts tremblent, mais sa voix ne tremble pas."
 SC_reconciliation_negocie_01;Ndéye Fatou;ndeye;0.5;0.5;Sokhna Diaw. Je suis la fille de l'homme que tu as tué. Je ne viens pas te demander ta vie. Je viens te donner ce qu'on t'a volé.
-SC_reconciliation_negocie_02;Sokhna Diaw;sokhna;0.5;0.5;Une fille de roi qui me parle de justice. Comme c'est commode.
+SC_reconciliation_negocie_02;Sokhna Diaw;sokhna_menace;0.5;0.5;Une fille de roi qui me parle de justice. Comme c'est commode.
 SC_reconciliation_negocie_03;Ndéye Fatou;ndeye;0.5;0.5;Lis. Pas à haute voix, si tu ne veux pas. Lis.
 SC_reconciliation_negocie_N002;Narrateur;narrateur;0.5;0.5;"Elle déroule la lettre. Le sceau du Damel est brisé. Sokhna ne la prend pas ; elle la regarde, longtemps, comme on regarde un objet dont on a trop rêvé."
 SC_reconciliation_negocie_04;Ndéye Fatou;ndeye;0.5;0.5;Il avait écrit. Un an avant sa mort. Il reconnaît ton clan, la terre prise, le nom d'Aïssatou. Il demande pardon. Il ne l'a jamais envoyée parce qu'il avait peur.
-SC_reconciliation_negocie_05;Sokhna Diaw;sokhna;0.7;0.3;…Peur. Lui qui n'avait jamais peur des autres.
+SC_reconciliation_negocie_05;Sokhna Diaw;sokhna_brisee;0.7;0.3;…Peur. Lui qui n'avait jamais peur des autres.
 SC_reconciliation_negocie_N003;Narrateur;narrateur;0.5;0.5;Tu déposes les trois gris-gris devant elle, l'un après l'autre. Ils retrouvent la lumière de la pierre. Le Rab, privé de la rancœur qui le nourrissait, se retire de la grotte comme une marée basse.
 SC_reconciliation_negocie_N004;Narrateur;narrateur;0.5;0.5;Sokhna Diaw baisse enfin les mains. Elle s'agenouille. La lettre tombe sur ses genoux, ouverte.
-SC_reconciliation_negocie_06;Sokhna Diaw;sokhna;0.5;0.5;On ne tue pas une promesse tenue. Je… je ne savais pas qu'il y en avait une.
+SC_reconciliation_negocie_06;Sokhna Diaw;sokhna_brisee;0.5;0.5;On ne tue pas une promesse tenue. Je… je ne savais pas qu'il y en avait une.
 SC_mariage_demande_N001;Narrateur;narrateur;0.5;0.5;Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard qu'elle t'a glissé dans la main, la ruelle où tu n'as pas hésité.
 SC_mariage_demande_01_h;Joueur;joueur_h;0.5;0.5;Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. Mais je ne veux pas être ailleurs que là où tu es. Veux-tu de moi ?
 SC_mariage_demande_01_f;Joueur;joueur_f;0.5;0.5;Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. Mais je ne veux pas être ailleurs que là où tu es. Veux-tu de moi ?
 SC_mariage_demande_N002;Narrateur;narrateur;0.5;0.5;Un silence. Elle regarde la lettre, le conseil, la grotte, toi. Puis elle sourit, cette fois sans fatigue.
 SC_mariage_demande_02;Ndéye Fatou;ndeye;0.5;0.5;Je ne veux pas régner seule. Je l'ai su dès la nuit de l'ataya. Je n'osais pas te le dire.
 SC_mariage_demande_N003;Narrateur;narrateur;0.5;0.5;Quelqu'un parmi les gardes rit, étouffé, et le rire se propage, soulagé, jusqu'au fond de la grotte. Même Sokhna Diaw, à genoux, esquisse un sourire, le premier depuis vingt ans.
-SC_mariage_demande_03;Sokhna Diaw;sokhna;0.5;0.5;Vous avez de la chance. Moi, j'ai perdu quelqu'un avant de le lui dire.
+SC_mariage_demande_03;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous avez de la chance. Moi, j'ai perdu quelqu'un avant de le lui dire.
 SC_garde_serment_N001;Narrateur;narrateur;0.5;0.5;Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard indigo qu'elle t'a glissé dans la main, la ruelle où tu n'as pas hésité.
 SC_garde_serment_01_h;Joueur;joueur_h;0.5;0.5;Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée.
 SC_garde_serment_01_f;Joueur;joueur_f;0.5;0.5;Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée.
@@ -128,7 +128,7 @@ SC_garde_serment_02;Ndéye Fatou;ndeye;0.5;0.5;Ma mère n'a pas eu de sœur. Mon
 SC_garde_serment_03;Ndéye Fatou;ndeye;0.5;0.5;Je te nomme générale de la garde de la Linguère. Si quelqu'un lève la main sur toi, c'est sur moi qu'il la lève.
 SC_garde_serment_N003;Narrateur;narrateur;0.5;0.5;Tu prends la lame, tu t'entailles la paume à ton tour, et vos mains se referment, serrées, sur le foulard indigo. Quelqu'un parmi les gardes frappe le sol de sa lance, puis un autre, puis tous : le bruit roule jusqu'au fond de la grotte.
 SC_garde_serment_04;Demba Watt;demba;0.5;0.5;Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi.
-SC_garde_serment_05;Sokhna Diaw;sokhna;0.5;0.5;Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne.
+SC_garde_serment_05;Sokhna Diaw;sokhna_brisee;0.5;0.5;Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne.
 SC_reconciliation_fin_N001;Narrateur;narrateur;0.5;0.5;Le conseil entre à son tour, les torches basses, et personne ne parle fort. Ndéye Fatou lit la lettre jusqu'au bout, d'une voix qu'elle contrôle à peine.
 SC_reconciliation_fin_01;Ndéye Fatou;ndeye;0.5;0.5;Voilà la parole du Damel. Voilà ce qu'il avait écrit, et ce que nous n'avons pas voulu lire.
 SC_reconciliation_fin_N002;Narrateur;narrateur;0.5;0.5;Sokhna Diaw est conduite devant le conseil, sans chaînes, sans cris. Aucune goutte de sang ne coule.
@@ -137,7 +137,7 @@ SC_reconciliation_fin_02_f;Joueur;joueur_f;0.5;0.5;Elle mérite d'être entendue
 SC_reconciliation_fin_03;Ndéye Fatou;ndeye;0.5;0.5;Elle le sera. Et nous aussi.
 SC_ecouter_N001;Narrateur;narrateur;0.5;0.5;Tu poses les trois gris-gris au sol. Les bougies s'éteignent, toutes ensemble, et la grotte n'est plus une grotte : c'est une bouche immense, ouverte sur la nuit.
 SC_ecouter_01;Voix des Rab;rab;0.7;0.3;Lat Soukabé avait rompu le pacte des ancêtres. Il avait promis à la terre ce qu'il avait ensuite donné à ses vergers. Nous avons réclamé notre dû. Sokhna Diaw n'était que notre main.
-SC_ecouter_02;Sokhna Diaw;sokhna;0.7;0.3;Ce n'est pas vrai… je n'étais pas une main… J'avais une mère…
+SC_ecouter_02;Sokhna Diaw;sokhna_brisee;0.7;0.3;Ce n'est pas vrai… je n'étais pas une main… J'avais une mère…
 SC_ecouter_03;Voix des Rab;rab;0.7;0.3;Tu avais une mère, enfant. Nous avons pleuré avec toi. Mais c'est nous qui avons rempli ta colère.
 SC_ecouter_N002;Narrateur;narrateur;0.5;0.5;Sokhna tombe à genoux. Elle ne crie plus. Elle écoute, comme on écoute enfin la vérité après une longue maladie.
 SC_ecouter_04;Voix des Rab;rab;0.7;0.3;. Tu as refusé trois camps. Tu n'as juré fidélité à personne. C'est pour cela que nous te parlons.
@@ -147,7 +147,7 @@ SC_ecouter_06_h;Joueur;joueur_h;0.5;0.5;J'accepte. Mais Sokhna est libérée de 
 SC_ecouter_06_f;Joueur;joueur_f;0.5;0.5;J'accepte. Mais Sokhna est libérée de vous.
 SC_ecouter_07;Voix des Rab;rab;0.7;0.3;Elle l'est déjà.
 SC_ecouter_N004;Narrateur;narrateur;0.5;0.5;Sokhna Diaw se tourne vers toi. Elle pleure, enfin, et ses larmes sont les premières à toucher la roche depuis un siècle.
-SC_ecouter_08;Sokhna Diaw;sokhna;0.5;0.5;Merci. Même si je ne sais pas si je dois te maudire.
+SC_ecouter_08;Sokhna Diaw;sokhna_brisee;0.5;0.5;Merci. Même si je ne sais pas si je dois te maudire.
 EP_ceddos_N001;Narrateur;narrateur;0.65;0.40;Le corps de Sokhna Diaw est porté hors de la grotte avant l'aube, sous un linceul de coton écru. Personne ne veut le toucher à mains nues, et personne ne veut le laisser seul. Les Ceddos le déposent sur un lit de branches, au pied d'un baobab, et reculent en silence.
 EP_ceddos_N002;Narrateur;narrateur;0.65;0.40;On n'élève pas de tombe. Demba Watt fait seulement tourner sa lance au-dessus de la dépouille, une fois, comme on referme une porte qu'on ne rouvrira pas.
 EP_ceddos_01;Demba Watt;demba;0.70;0.35;Qu'elle repose. Ce qu'elle a fait, elle l'a payé. Ce qu'on lui a fait, personne ne le paiera jamais.
@@ -310,3 +310,5 @@ EP_garde_N004;Narrateur;narrateur;0.5;0.5;"La paix est fragile ; elle tient à d
 EP_garde_03;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.
 EP_garde_N005;Narrateur;narrateur;0.5;0.5;Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé.
 EP_garde_N006;Narrateur;narrateur;0.5;0.5;Le Cayor respire. Il ne dort pas.
+ENT_ceddos_demba;Demba Watt;demba;0.5;0.5;Ngor. Je ne te laisserai pas seul avec elle.
+ENT_armes_sokhna;Sokhna Diaw;sokhna_menace;0.5;0.5;Alors meurs, soldat.
