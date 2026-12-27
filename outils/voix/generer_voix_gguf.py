@@ -77,8 +77,8 @@ def main():
         return t if os.path.exists(t) else None
 
     import re as _re, numpy as _np, soundfile as _sf
-    RYTHME = 0.82                          # débit de chaque morceau (1 = normal) : hauteur et timbre inchangés
-    PAUSES = {",": 0.55, ";": 0.8, ":": 0.9, ".": 1.0, "?": 1.0, "!": 0.9, "…": 0.8}
+    RYTHME = 0.96                          # débit de chaque morceau (1 = normal) : hauteur et timbre inchangés
+    PAUSES = {",": 0.30, ";": 0.40, ":": 0.50, ".": 0.65, "?": 0.65, "!": 0.55, "…": 0.50}
     def dire_par_etapes(texte, spk, sortie, graine):
         """Sokhna parle étape par étape : un morceau de phrase à la fois, débit lent, vrai silence entre les morceaux."""
         morceaux = _re.findall(r"[^,;:.?!…]+[,;:.?!…]*", texte)
@@ -89,7 +89,11 @@ def main():
                 continue
             with open("_seg.txt", "w", encoding="utf-8") as f:
                 f.write(m)
-            sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, "--lang", "French", "--seed", str(graine),
+            icl = []
+            if os.environ.get("SOKHNA_ICL"):      # variante : on garde aussi le jeu de la référence actuelle (timbre exact)
+                b = spk[:-4]
+                icl = ["--ref-rvq", b + ".rvq", "--ref-text", os.path.join(a.refs, PROSODIE["sokhna_menace"] + ".txt")]
+            sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, *icl, "--lang", "French", "--seed", str(graine),
                 "-o", "_seg.wav"], stdin=open("_seg.txt", encoding="utf-8"), stdout=subprocess.DEVNULL)
             sh(["ffmpeg", "-v", "error", "-y", "-i", "_seg.wav", "-af", f"atempo={RYTHME}", "_seg_l.wav"])
             w, sr = _sf.read("_seg_l.wav")
