@@ -351,11 +351,11 @@
             "reaction": "Chut… pas si fort, sur cette place. Les gens qui prononcent ce genre de choses ne dorment pas longtemps. Mais tu as eu le front de le demander. Approche."
           },
           {
-            "texte": "\"Je cherche des informations sur Sokhna Diaw.\"",
+            "texte": "\"Je cherche des informations sur celle qu'on ne nomme pas.\"",
             "effet": "relation+",
             "note": null,
             "condition": "indice:sokhna",
-            "reaction": "Tu sais déjà ce nom… Alors tu es plus loin que je ne le croyais. Approche."
+            "reaction": "Tu sais déjà de qui l'on ne parle pas… Alors tu es plus loin que je ne le croyais. Approche."
           },
           {
             "texte": "\"Ma gui dem.\"",

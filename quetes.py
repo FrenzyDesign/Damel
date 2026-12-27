@@ -1,7 +1,7 @@
 import json
 import time
 from colorama import Fore
-from ui import afficher_statut as afficher_lent, afficher_message, afficher_separateur
+from ui import afficher_statut as afficher_lent, afficher_message, afficher_separateur, pause_annonce
 from utils import chemin_ressource
 
 # Regroupement par acte — inclut les nouvelles quêtes secondaires
@@ -102,6 +102,7 @@ class GestionnaireQuetes:
                 afficher_message(f"    ✔ {o['texte']}", Fore.GREEN, mode="info")
             else:
                 afficher_message(f"    ○ {o['texte']}", Fore.WHITE, mode="info")
+        pause_annonce(3.0)                                   # le joueur doit remarquer la nouvelle quête
 
     # ── Synchronisation état du monde → objectifs ──────────────────────────
     def _tick(self, cle, index):
@@ -208,6 +209,7 @@ class GestionnaireQuetes:
             _son("objectif_complete")
         afficher_message("", Fore.WHITE)
         afficher_message(f"[ Objectif complété : {objectif['texte']} ]", Fore.GREEN)
+        pause_annonce(2.8)                                   # long temps pour le remarquer
         tous_completes = all(o["complete"] for o in quete["objectifs"])
         if tous_completes:
             self.terminer_quete(cle_quete, self._personnage)
@@ -219,6 +221,7 @@ class GestionnaireQuetes:
                     if etape_objectif(quete, i) == apres and not o.get("complete"):
                         afficher_message(f"[ Nouvel objectif : {o['texte']} ]", Fore.YELLOW)
                         _son("nouvel_objectif", 0.7, delai=0.55)
+                        pause_annonce(3.2)
 
     def terminer_quete(self, cle, personnage=None, inventaire=None):
         if cle not in self.quetes_actives:

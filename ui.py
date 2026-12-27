@@ -167,7 +167,7 @@ def _pause_apres(mode, texte, couleur):
     elif mode == "fiche":
         p = 0.03
     elif mode == "reponse":
-        p = min(0.7 + len(t) / 35.0, 2.6)
+        p = 0.6               # la réplique s'écrit à la machine : courte respiration ensuite
     elif mode == "liste":
         p = 0.45
     elif mode == "lecture":
@@ -185,7 +185,7 @@ def _presenter(texte, couleur, mode, cps=None):
     if FAST or VITESSE_TEXTE <= 0:
         _interface.ecrire(texte, tag=tag)
         return
-    if mode == "lecture" and hasattr(_interface, "ecrire_lent"):
+    if mode in ("lecture", "reponse") and hasattr(_interface, "ecrire_lent"):      # la réplique choisie par le joueur s'écrit aussi
         duree = min(len(texte) / (cps or CARACTERES_PAR_SECONDE), DUREE_MAX_LIGNE) * VITESSE_TEXTE
         try:                                   # une voix parle : le texte s'écrit à son rythme, pour qu'ils finissent ensemble
             import music as _m
@@ -198,6 +198,16 @@ def _presenter(texte, couleur, mode, cps=None):
     else:
         _interface.ecrire(texte, tag=tag)
     _attendre(_pause_apres(mode, texte, couleur))
+
+
+def pause_annonce(secondes=2.6):
+    """Longue pause pour qu'une annonce (objectif, quête) soit remarquée. Une touche la saute ; ignorée en FAST ou texte instantané."""
+    if FAST or VITESSE_TEXTE <= 0:
+        return
+    if _interface:
+        _attendre(secondes * max(VITESSE_TEXTE, 0.6))
+    else:
+        time.sleep(secondes)
 
 
 def definir_lieu(nom):

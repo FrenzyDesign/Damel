@@ -114,8 +114,8 @@ class Monde:
             musique_de_zone(cle_destination)
         except Exception:
             pass
+        self._maj_fenetre(personnage, inventaire)           # titre du lieu, commandes du bas et carte : tout de suite, avant le texte du lieu
         self.afficher_zone(cle_destination, narratif=True)
-        self._maj_fenetre(personnage, inventaire)
 
         # ── Ennemis fixes (première visite) ────────────────────────────────
         ennemis = destination.get("ennemis", [])
