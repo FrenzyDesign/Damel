@@ -743,17 +743,18 @@ def _afficher_fins_decouvertes(vues, personnage):
     afficher_separateur()
     _l(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN, 4.0)
     _l("", Fore.WHITE, 1.0)
-    moitie = (len(rang) + 1) // 2
-
     def cellule(kv):
         k, (num, titre, _) = kv
         return f"{'✔' if k in vues else '✘'} {num}. {titre if k in vues else '???'}"
 
-    for i in range(moitie):
+    # Deux fins par ligne (1-2, 3-4, 5-6, 7) ; chaque fin a sa propre pause de lecture : une fin découverte se savoure,
+    # une fin à venir se laisse deviner. La ligne reste affichée pendant la somme des deux pauses.
+    pause_fin = lambda kv: 3.8 if kv[0] in vues else 2.2
+    for i in range(0, len(rang), 2):
         gauche = cellule(rang[i])
-        droite = cellule(rang[i + moitie]) if i + moitie < len(rang) else ""
-        trouvee = rang[i][0] in vues or (i + moitie < len(rang) and rang[i + moitie][0] in vues)
-        _l(f"    {gauche:<38}{droite}", Fore.CYAN, 3.8 if trouvee else 2.2)   # une fin découverte se savoure, une fin à venir se laisse deviner
+        droite = cellule(rang[i + 1]) if i + 1 < len(rang) else ""
+        duree = pause_fin(rang[i]) + (pause_fin(rang[i + 1]) if i + 1 < len(rang) else 0)
+        _l(f"    {gauche:<38}{droite}", Fore.CYAN, duree)
     _l("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, 3.8 if "couronnement" in vues else 2.2)
     _l("", Fore.WHITE, 1.6)
     _l("    ✘ = pas encore découverte", Fore.WHITE, 3.5)
