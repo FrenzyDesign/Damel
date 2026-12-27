@@ -14,6 +14,10 @@ _spec = importlib.util.spec_from_file_location("gclone", os.path.join(os.path.di
 G = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(G)
 
 SR = 24000
+# Voix dont on garde le TIMBRE actuel (empreinte du locuteur seule, sans copier la prosodie de la référence) : l'intonation vient du texte et
+# des effets (rythme posé, ton éloquent). TIMBRE_DE : voix -> voix dont on emprunte le timbre.
+SANS_ICL = {"sokhna_menace", "sokhna_incant"}
+TIMBRE_DE = {"sokhna_incant": "sokhna_menace"}
 def sh(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
@@ -45,6 +49,15 @@ def main():
     noms = sorted({G.ALIAS.get(l["voix"], l["voix"]) for l in a_faire})
 
     neuves = {x.strip() for x in a.redessiner.split(",") if x.strip()}
+    import shutil
+    for n in noms:   # timbre emprunté à une autre voix (ex. incantation = timbre de Sokhna)
+        src = TIMBRE_DE.get(n)
+        if src:
+            if not os.path.exists(os.path.join(a.refs, src + ".wav")):
+                G.restaurer_ref(src, a.csv, a.refs)
+            for ext in (".wav", ".txt"):
+                if os.path.exists(os.path.join(a.refs, src + ext)):
+                    shutil.copyfile(os.path.join(a.refs, src + ext), os.path.join(a.refs, n + ext))
     for n in noms:   # références : réplique déjà publiée de cette voix (sauf les voix à redessiner)
         if n not in neuves and not os.path.exists(os.path.join(a.refs, n + ".wav")):
             G.restaurer_ref(n, a.csv, a.refs)
@@ -82,8 +95,12 @@ def main():
             f.write(G.prononcer(l["texte"]).replace("\n", " "))
         try:
             with open("_t.txt", encoding="utf-8") as fin:
-                sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", base + ".spk", "--ref-rvq", base + ".rvq",
-                    "--ref-text", tref, "--lang", "French", "--seed", str(a.seed), "-o", wav], stdin=fin, stdout=subprocess.DEVNULL)
+                if n in SANS_ICL:       # timbre seul : l'intonation n'est pas recopiée de la référence
+                    sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", base + ".spk",
+                        "--lang", "French", "--seed", str(a.seed), "-o", wav], stdin=fin, stdout=subprocess.DEVNULL)
+                else:
+                    sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", base + ".spk", "--ref-rvq", base + ".rvq",
+                        "--ref-text", tref, "--lang", "French", "--seed", str(a.seed), "-o", wav], stdin=fin, stdout=subprocess.DEVNULL)
             cmd = ["ffmpeg", "-v", "error", "-y", "-i", wav]
             if n in G.EFFETS:
                 cmd += ["-filter_complex", G.EFFETS[n].format(sr=SR)]
