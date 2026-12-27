@@ -224,6 +224,13 @@ class InterfaceJeu:
         self.root.title("DAMEL — Le jeu de texte RPG du Cayor")
         self.root.configure(bg=C["fond"])
         self.root.geometry("1280x740")
+        try:                                                     # toujours ouvert en plein écran (fenêtre maximisée)
+            self.root.state("zoomed")                            # Windows
+        except tk.TclError:
+            try:
+                self.root.attributes("-zoomed", True)            # Linux
+            except tk.TclError:
+                pass
         self.root.minsize(1240, 680)
 
         self.attente_saisie = threading.Event()      # conservé pour compatibilité

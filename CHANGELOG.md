@@ -106,3 +106,7 @@
 - Barre d'expérience : plus de « XP », seulement « 0/300 ».
 - Texte du centre : police 11 → 10.
 - Banc : le personnage est en Acte 3, le nom de Sokhna est connu partout (dialogues et combat) ; combat : le vrai nom s'affiche dès qu'on l'affronte.
+
+## Fenêtre maximisée, voix de la Fin 1 plus expressives
+- Le jeu s'ouvre toujours maximisé (`state("zoomed")`).
+- Voix Fin 1 : `generer_voix.py` donne un ton par phrase (« ! » plus intense, « ? » plus vive, « … » lente), des silences selon la ponctuation et `--temperature 0.95` ; `regler_tons_fin1.py` règle exaggeration/cfg par personnage (56 répliques). À régénérer sur Colab (notebook mis à jour, avec `--refaire`).

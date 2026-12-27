@@ -36,6 +36,40 @@ def decouper(texte, maxi=240):
     return morceaux
 
 
+PAUSES = {"…": 0.6, ".": 0.4, "!": 0.45, "?": 0.45, ";": 0.3, ":": 0.3}      # silence après la phrase (secondes)
+
+
+def phrases_expressives(texte, mini=18, maxi=240):
+    """Une phrase = un morceau (chacune a sa propre intonation). Les phrases très courtes sont collées à la suivante.
+    Retourne [(texte, ponctuation_finale)]."""
+    brut = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", texte.strip().strip('"')) if p.strip()]
+    sortie = []
+    for p in brut:
+        if sortie and (len(sortie[-1]) < mini or len(sortie[-1]) + len(p) < 40) and len(sortie[-1]) + len(p) < maxi:
+            sortie[-1] = sortie[-1] + " " + p
+        else:
+            sortie.append(p)
+    res = []
+    for p in sortie:
+        for m in decouper(p, maxi):
+            res.append((m, m[-1] if m and m[-1] in PAUSES else "."))
+    return res
+
+
+def ton_phrase(t, exa, cfg):
+    """Ajuste l'émotion selon la phrase : exclamation = plus intense, question = plus vivante, suspension = plus lente et hésitante."""
+    fin = t[-1] if t else "."
+    if fin == "!":
+        exa, cfg = exa + 0.20, cfg - 0.10
+    elif fin == "?":
+        exa, cfg = exa + 0.10, cfg - 0.05
+    elif fin == "…":
+        exa, cfg = exa + 0.05, cfg - 0.12
+    if "«" in t or "—" in t:
+        exa += 0.05
+    return max(0.25, min(1.0, exa)), max(0.12, min(0.8, cfg))
+
+
 def principal():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default="repliques.csv")
@@ -44,6 +78,7 @@ def principal():
     ap.add_argument("--filtre", default="", help="ne génère que les ids qui commencent par ce texte")
     ap.add_argument("--refaire", action="store_true")
     ap.add_argument("--garder-wav", action="store_true")
+    ap.add_argument("--temperature", type=float, default=0.95, help="variété de l'intonation (0,8 = voix plus plate ; 1,0 = plus vivante)")
     a = ap.parse_args()
 
     import torch, torchaudio as ta
@@ -69,11 +104,14 @@ def principal():
             print(f"  (voix absente : {ref}) → {l['id']} ignorée")
             continue
         morceaux = []
-        for t in decouper(prononcer(l["texte"])):
+        phrases = phrases_expressives(prononcer(l["texte"]))
+        base_exa, base_cfg = float(l["exaggeration"]), float(l["cfg_weight"])
+        for t, fin in phrases:
+            exa, cfg = ton_phrase(t, base_exa, base_cfg)       # chaque phrase a son propre ton (!, ?, …)
             w = modele.generate(t, language_id="fr", audio_prompt_path=ref,
-                                exaggeration=float(l["exaggeration"]), cfg_weight=float(l["cfg_weight"]))
+                                exaggeration=exa, cfg_weight=cfg, temperature=a.temperature)
             morceaux.append(w)
-            morceaux.append(torch.zeros(1, int(modele.sr * 0.3), device=w.device))   # souffle entre deux phrases
+            morceaux.append(torch.zeros(1, int(modele.sr * PAUSES.get(fin, 0.35)), device=w.device))   # silence selon la ponctuation
         audio = torch.cat(morceaux[:-1], dim=1).cpu()
         wav = os.path.join(a.sortie, l["id"] + ".wav")
         ta.save(wav, audio, modele.sr)
