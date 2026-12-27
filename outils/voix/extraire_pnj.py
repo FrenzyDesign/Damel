@@ -26,14 +26,20 @@ EN_DUR = {"commandant_ibrahima": [
 ]}
 
 
+# Répliques écrites en dur dans pnj.py (discours de Samba, duel de Demba, chefs de faction…), relevées par outils/voix/repliques_pnj_code.json
+CODE = json.load(open(os.path.join(os.path.dirname(__file__), "repliques_pnj_code.json"), encoding="utf-8"))
+
+
 def citations(chaine):
     return V.citation(chaine) if '"' in chaine else None
 
 
-def _versions(texte):
+def _versions(texte, nom_seul=False):
     """Une réplique qui nomme Sokhna existe en deux versions : nom connu (Acte 3) et « celle qu'on ne nomme pas » (avant)."""
     if "okhna" not in texte.lower():
         return [(None, texte)]
+    if nom_seul:                        # scène réservée à l'Acte 3 (nom déjà révélé) : une seule version
+        return [(True, texte)]
     import utils
     return [(True, texte), (False, utils.masquer_nom_force(texte))]
 
@@ -49,8 +55,8 @@ def principal():
         vus.add(ident)
         lignes.append([ident, perso, voix, "0.5", "0.5", texte])
 
-    def joueur(texte):
-        for connu, t in _versions(texte):
+    def joueur(texte, nom_seul=False):
+        for connu, t in _versions(texte, nom_seul):
             ident = V.identifiant("", texte, joueur=True, connu=connu)
             ajouter(ident + "_h", "Joueur", "joueur_h", t)
             ajouter(ident + "_f", "Joueur", "joueur_f", t)
@@ -59,24 +65,36 @@ def principal():
         nom, voix = VOIX_PNJ[cle]
         p = donnees[cle]
 
-        def pnj(texte):
-            for connu, t in _versions(texte):
+        def pnj(texte, nom_seul=False):
+            for connu, t in _versions(texte, nom_seul):
                 ajouter(V.identifiant(cle, texte, connu=connu), nom, voix, t)
+        def option(o):
+            c = citations(o.get("texte", ""))
+            if c and not o["texte"].lstrip().startswith("("):
+                joueur(c)
+            if o.get("info"):                      # « info » est dit quel que soit l'effet (info, quete…)
+                pnj(o["info"])
+            if o.get("reaction"):
+                pnj(o["reaction"])
+        for classe, t in p.get("dialogue_classe_hostile", {}).items():       # accueil des classes hostiles
+            c = citations(t)
+            if c:
+                pnj(c)
         for rel, d in p["dialogues"].items():
+            for o in d.get("options_exclusives", {}).values():                 # options propres à une classe / race / genre
+                option(o)
             for t in [d.get("texte")] + [a.get("texte") for a in d.get("textes_alt", [])]:
                 c = citations(t or "")
                 if c:
                     pnj(c)
             for o in d.get("options", []):
-                c = citations(o.get("texte", ""))
-                if c and not o["texte"].lstrip().startswith("("):
-                    joueur(c)
-                if o.get("effet") == "info" and o.get("info"):
-                    pnj(o["info"])
-                if o.get("reaction"):
-                    pnj(o["reaction"])
+                option(o)
         for qui, texte in EN_DUR.get(cle, []):
             (pnj if qui == "pnj" else joueur)(texte)
+        for qui, texte, nom_seul in CODE.get(cle, []):
+            (pnj if qui == "pnj" else joueur)(texte, nom_seul)
+    for qui, texte, nom_seul in CODE.get("*", []):                             # répliques du joueur écrites dans le code
+        joueur(texte, nom_seul)
     sortie = os.path.join(os.path.dirname(__file__), "repliques_pnj.csv")
     with open(sortie, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";", lineterminator="\r\n")

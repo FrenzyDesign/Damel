@@ -44,6 +44,8 @@ PN_J_a36845a9_h;Joueur;joueur_h;0.5;0.5;Baxna, je vais voir ce que je peux faire
 PN_J_a36845a9_f;Joueur;joueur_f;0.5;0.5;Baxna, je vais voir ce que je peux faire.
 PN_commandant_ibrahima_67243ab1;Commandant Ibrahima;ibrahima;0.5;0.5;Démal. Si tu l'arrêtes, à ton retour, je libérerai Ibou.
 PN_commandant_ibrahima_ba6ad563;Commandant Ibrahima;ibrahima;0.5;0.5;Birane est arrêté ? Bien. Un agitateur de moins. Tu as tenu parole : je lève l'ordre de détention d'Ibou. Il est libre.
+PN_samba_laobe_5122ab3d;Samba Laobé;samba;0.5;0.5;Tu chantes juste, frère de la parole. Mes anciens t'auraient écouté.
+PN_samba_laobe_36513ef6;Samba Laobé;samba;0.5;0.5;La teranga… Waaw. Ton cœur est large, fils du Cayor. Assieds-toi.
 PN_samba_laobe_29f1091d;Samba Laobé;samba;0.5;0.5;Enfant de Daouda le Ceddo déchu. Je me souviens de ton père. Waaw.
 PN_J_c398fc0f_h;Joueur;joueur_h;0.5;0.5;Qui a tué le Damel ?
 PN_J_c398fc0f_f;Joueur;joueur_f;0.5;0.5;Qui a tué le Damel ?
@@ -71,15 +73,60 @@ PN_J_fe910c76_f;Joueur;joueur_f;0.5;0.5;Où trouver les deux autres ?
 PN_samba_laobe_cb425dd7;Samba Laobé;samba;0.5;0.5;Le second est dans la forêt de Thiès, sous un vieux fromager. Le troisième au fond du fleuve, au bout des Hautes Terres.
 PN_J_8bde028e_h;Joueur;joueur_h;0.5;0.5;Le moment est venu, Samba. Je suis prêt à affronter Sokhna Diaw.
 PN_J_8bde028e_f;Joueur;joueur_f;0.5;0.5;Le moment est venu, Samba. Je suis prêt à affronter Sokhna Diaw.
+PN_J_e1ff6ba5_h;Joueur;joueur_h;0.5;0.5;Le moment est venu, Samba. Je suis prêt à affronter celle qu'on ne nomme pas.
+PN_J_e1ff6ba5_f;Joueur;joueur_f;0.5;0.5;Le moment est venu, Samba. Je suis prêt à affronter celle qu'on ne nomme pas.
 PN_samba_laobe_0f7e7650;Samba Laobé;samba;0.5;0.5;Yëgël sa baat. Je suis prêt. Allons finir ça.
 PN_J_0f4569a1_h;Joueur;joueur_h;0.5;0.5;Allons affronter Sokhna Diaw.
 PN_J_0f4569a1_f;Joueur;joueur_f;0.5;0.5;Allons affronter Sokhna Diaw.
+PN_J_aaaca6f1_h;Joueur;joueur_h;0.5;0.5;Allons affronter celle qu'on ne nomme pas.
+PN_J_aaaca6f1_f;Joueur;joueur_f;0.5;0.5;Allons affronter celle qu'on ne nomme pas.
+PN_samba_laobe_60c822e8;Samba Laobé;samba;0.5;0.5;"Alors allons-y. Un griot ne frappe pas : il raconte. J'ai déjà l'histoire en tête ; il me reste à la dire devant elle. Aux falaises de Dakar, soldat."
 PN_J_ec86312d_h;Joueur;joueur_h;0.5;0.5;Parle-moi de l'histoire du Cayor.
 PN_J_ec86312d_f;Joueur;joueur_f;0.5;0.5;Parle-moi de l'histoire du Cayor.
 PN_J_fc3ce2a7_h;Joueur;joueur_h;0.5;0.5;Parle-moi de Sokhna Diaw.
 PN_J_fc3ce2a7_f;Joueur;joueur_f;0.5;0.5;Parle-moi de Sokhna Diaw.
+PN_J_02e30df5_h;Joueur;joueur_h;0.5;0.5;Parle-moi de celle qu'on ne nomme pas.
+PN_J_02e30df5_f;Joueur;joueur_f;0.5;0.5;Parle-moi de celle qu'on ne nomme pas.
 PN_J_b99211d1_h;Joueur;joueur_h;0.5;0.5;Dis-moi tout sur les motivations de Sokhna Diaw.
 PN_J_b99211d1_f;Joueur;joueur_f;0.5;0.5;Dis-moi tout sur les motivations de Sokhna Diaw.
+PN_J_a3cfc019_h;Joueur;joueur_h;0.5;0.5;Dis-moi tout sur les motivations de celle qu'on ne nomme pas.
+PN_J_a3cfc019_f;Joueur;joueur_f;0.5;0.5;Dis-moi tout sur les motivations de celle qu'on ne nomme pas.
+PN_samba_laobe_b71fdbb9;Samba Laobé;samba;0.5;0.5;Tu veux connaître le Cayor ? C'est rare chez un soldat. Mais d'abord... rends-moi un service. Va chercher un bout de tissu chez Mame Diarra. 5 pièces d'or. C'est tout ce que je demande.
+PN_samba_laobe_af5b290c;Samba Laobé;samba;0.5;0.5;Merci. Assieds-toi.
+PN_samba_laobe_5ae71537;Samba Laobé;samba;0.5;0.5;Le Cayor...
+PN_samba_laobe_76216e8a;Samba Laobé;samba;0.5;0.5;Ce nom vient de loin. Plus loin que la mémoire des hommes ordinaires.
+PN_samba_laobe_8d0be0db;Samba Laobé;samba;0.5;0.5;Au XVe siècle, les Lébou et les Wolof partageaient ces terres. Il n'y avait pas de roi — seulement des familles, des clans, des puits.
+PN_samba_laobe_4f7aa26d;Samba Laobé;samba;0.5;0.5;Puis vint Détié Fou Ndiogou : le dernier des Lamane, et le premier à porter le titre de Damel. Un homme de guerre, pas de palabres.
+PN_samba_laobe_4d278ac9;Samba Laobé;samba;0.5;0.5;Le Cayor est né dans le sang. Et le sang n'oublie pas.
+PN_samba_laobe_1f82b94d;Samba Laobé;samba;0.5;0.5;Amary Ngoné Sobel Fall... voilà un nom qui mérite qu'on se lève.
+PN_samba_laobe_d7945c2e;Samba Laobé;samba;0.5;0.5;Le fils de Détié Fou Ndiogou. Le Djolof exigeait son tribut chaque année, comme on tient un cheval en bride. Il a refusé de plier.
+PN_samba_laobe_b6f79cd4;Samba Laobé;samba;0.5;0.5;À Danki, il y a plus de cent ans, il a vaincu le Buurba du Djolof et fait du Cayor un royaume libre. Il a régné quarante-quatre ans.
+PN_samba_laobe_2b0c0a41;Samba Laobé;samba;0.5;0.5;Un royaume né de la liberté ne s'achète pas.
+PN_samba_laobe_0b5d68ac;Samba Laobé;samba;0.5;0.5;Lat Soukabé, lui, était différent. Plus prudent. Plus politique.
+PN_samba_laobe_54908c4d;Samba Laobé;samba;0.5;0.5;Il a gouverné dans l'équilibre — les Ceddos d'un côté, les Marabouts de l'autre. Chacun content. Chacun à sa place.
+PN_samba_laobe_1a606f03;Samba Laobé;samba;0.5;0.5;Mais l'équilibre a un prix. Des terres confisquées pour financer les alliances. Des clans déplacés pour calmer des querelles. Des injustices oubliées parce qu'elles dérangeaient l'ordre établi.
+PN_samba_laobe_fd89d3ac;Samba Laobé;samba;0.5;0.5;Ces injustices... elles ne meurent pas. Elles attendent.
+PN_samba_laobe_dc70f8d2;Samba Laobé;samba;0.5;0.5;Tu n'as pas encore identifié le coupable. Continue ton enquête. Reviens me voir quand tu sauras.
+PN_samba_laobe_06ec2694;Samba Laobé;samba;0.5;0.5;Sokhna Diaw...
+PN_samba_laobe_fcad3afd;Samba Laobé;samba;0.5;0.5;Ce nom, je l'ai dans la tête depuis quinze ans.
+PN_samba_laobe_a0694689;Samba Laobé;samba;0.5;0.5;Son clan — les Diaw — était établi sur les bords du fleuve depuis trois générations. Pêcheurs, guérisseurs, gardiens des Rab du fleuve.
+PN_samba_laobe_3d85ad39;Samba Laobé;samba;0.5;0.5;Des gens de paix. Des gens du fleuve.
+PN_samba_laobe_b702deed;Samba Laobé;samba;0.5;0.5;Il y a quinze ans, le Damel a voulu construire une route de commerce vers le port. La route passait par les terres des Diaw.
+PN_samba_laobe_83bbdea9;Samba Laobé;samba;0.5;0.5;Personne ne leur a demandé leur avis. Un matin, les gardes sont venus. Et le lendemain, les Diaw n'avaient plus rien.
+PN_samba_laobe_509fa0a6;Samba Laobé;samba;0.5;0.5;Le père de Sokhna — Diouma Diaw — était un homme fier. Il a protesté. On l'a ignoré. Il a supplié. On l'a chassé.
+PN_samba_laobe_3b0725db;Samba Laobé;samba;0.5;0.5;Il est mort de chagrin l'année suivante.
+PN_samba_laobe_33312ea7;Samba Laobé;samba;0.5;0.5;Sokhna n'avait pas vingt ans. Elle n'a pas pleuré à l'enterrement. Elle regardait le fleuve.
+PN_samba_laobe_97b6503a;Samba Laobé;samba;0.5;0.5;Trois jours après, elle a disparu dans la forêt de Thiès. Personne ne l'a revue pendant dix ans.
+PN_samba_laobe_0daa7cb4;Samba Laobé;samba;0.5;0.5;Quand elle est revenue... elle n'était plus la même. Elle avait appris à parler aux Rab. À les lier. À les commander.
+PN_samba_laobe_1b7368df;Samba Laobé;samba;0.5;0.5;Ce qu'elle a fait à Lat Soukabé — ce n'est pas de la folie. C'est un calcul froid, préparé depuis des années.
+PN_samba_laobe_8d3b8b88;Samba Laobé;samba;0.5;0.5;Tu vas l'affronter. Alors écoute bien.
+PN_samba_laobe_645ce149;Samba Laobé;samba;0.5;0.5;Sokhna Diaw ne veut pas détruire le Cayor. Elle veut qu'il souffre comme elle a souffert.
+PN_samba_laobe_6a53901e;Samba Laobé;samba;0.5;0.5;Les Rab qu'elle commande — elle les a enchaînés contre leur nature. Un Rab n'est pas mauvais par essence. C'est un esprit ancestral. Elle les a corrompus avec sa douleur.
+PN_samba_laobe_f307d928;Samba Laobé;samba;0.5;0.5;Si tu arrives devant elle avec les armes, elle gagnera. Les Rab la protègeront jusqu'à la mort.
+PN_samba_laobe_9236bb69;Samba Laobé;samba;0.5;0.5;Mais si tu arrives avec les trois gris-gris — ses propres gris-gris — et que tu lui montres que tu comprends son histoire...
+PN_samba_laobe_8be5de54;Samba Laobé;samba;0.5;0.5;Tu pourras lui offrir un choix. La vengeance ou la justice. Ce n'est pas la même chose.
+PN_samba_laobe_9aaf2df9;Samba Laobé;samba;0.5;0.5;La vengeance prend. La justice répare. Elle a commencé avec la vengeance. Peut-être qu'elle a oublié qu'il y avait autre chose.
+PN_samba_laobe_b61c6bb9;Samba Laobé;samba;0.5;0.5;C'est pour ça que je t'ai raconté tout ça. Pas pour te faire peur. Pour que tu y ailles avec les yeux ouverts.
 PN_prisonnier_ibou_771f350d;Prisonnier Ibou;ibou;0.5;0.5;Je n'ai rien fait. Je ne dirai rien. Pas sans manger. J'ai faim depuis deux jours.
 PN_prisonnier_ibou_da81660b;Prisonnier Ibou;ibou;0.5;0.5;Xam nga... Tu m'as nourri : je te dois bien ça. Deux nuits avant le meurtre, j'ai vu une femme entrer dans les appartements du Damel, par la fenêtre ouest. Le Damel ne savait pas qu'elle était là.
 PN_J_aaf97360_h;Joueur;joueur_h;0.5;0.5;Tu en es certain ?
@@ -102,16 +149,24 @@ PN_J_e5cda656_f;Joueur;joueur_f;0.5;0.5;Cette femme, qui est-elle vraiment ?
 PN_prisonnier_ibou_734fbdef;Prisonnier Ibou;ibou;0.5;0.5;Je ne prononcerai toujours pas son nom : on ne le dit pas à la légère. Mais écoute-moi bien : elle n'est pas seulement une femme. Elle est liée aux Rab, ces esprits des fleuves et des forêts. Ils lui obéissent. Cette nuit-là, ce n'est pas qu'une main qui est entrée chez le Damel : c'est une volonté.
 PN_J_9ea60c4c_h;Joueur;joueur_h;0.5;0.5;Les Rab ? Comment les combattre ?
 PN_J_9ea60c4c_f;Joueur;joueur_f;0.5;0.5;Les Rab ? Comment les combattre ?
+PN_prisonnier_ibou_0ce073ea;Prisonnier Ibou;ibou;0.5;0.5;Le fer ordinaire traverse les Rab comme de la fumée : contre eux, tes armes ne servent à rien. Il te faut un Glaive sacré : du fer sacré des Hautes Terres, de l'eau puisée là où le fleuve est le plus profond — et Moussa le forgeron pour tout assembler. Prends la commande FORGER chez lui.
 PN_J_2a939780_h;Joueur;joueur_h;0.5;0.5;Peux-tu m'expliquer comment forger la Lame de l'Ancêtre ?
 PN_J_2a939780_f;Joueur;joueur_f;0.5;0.5;Peux-tu m'expliquer comment forger la Lame de l'Ancêtre ?
+PN_prisonnier_ibou_6d8df69a;Prisonnier Ibou;ibou;0.5;0.5;Le Glaive sacré n'est que la moitié du chemin : contre elle, aucune arme ordinaire ne suffit. Il faut le tremper dans les plumes d'un Rab vaincu — le Rab du fleuve en laisse. Rapporte glaive et plumes à Moussa : FORGER. La Lame de l'Ancêtre est la seule arme qui blesse vraiment cette femme.
 PN_J_ef668b0d_h;Joueur;joueur_h;0.5;0.5;L'heure est venue, Ibou. Combats à mes côtés contre Sokhna Diaw.
 PN_J_ef668b0d_f;Joueur;joueur_f;0.5;0.5;L'heure est venue, Ibou. Combats à mes côtés contre Sokhna Diaw.
+PN_J_507ffd73_h;Joueur;joueur_h;0.5;0.5;L'heure est venue, Ibou. Combats à mes côtés contre celle qu'on ne nomme pas.
+PN_J_507ffd73_f;Joueur;joueur_f;0.5;0.5;L'heure est venue, Ibou. Combats à mes côtés contre celle qu'on ne nomme pas.
 PN_prisonnier_ibou_959fa070;Prisonnier Ibou;ibou;0.5;0.5;Je me battrai à tes côtés contre Sokhna Diaw. Tu as ma parole.
+PN_prisonnier_ibou_ae8f3468;Prisonnier Ibou;ibou;0.5;0.5;Je me battrai à tes côtés contre celle qu'on ne nomme pas. Tu as ma parole.
 PN_J_2db2e3bb_h;Joueur;joueur_h;0.5;0.5;Nous marcherons ensemble.
 PN_J_2db2e3bb_f;Joueur;joueur_f;0.5;0.5;Nous marcherons ensemble.
 PN_prisonnier_ibou_231c14c0;Prisonnier Ibou;ibou;0.5;0.5;Je serai là au sanctuaire. Compte sur moi.
 PN_J_cb986443_h;Joueur;joueur_h;0.5;0.5;Je t'apporte de quoi manger.
 PN_J_cb986443_f;Joueur;joueur_f;0.5;0.5;Je t'apporte de quoi manger.
+PN_prisonnier_ibou_17e7b4b7;Prisonnier Ibou;ibou;0.5;0.5;Je n'ai rien à te dire sans manger d'abord.
+PN_J_26294d42_h;Joueur;joueur_h;0.5;0.5;Je comprends ce que c'est d'être ignorée.
+PN_J_26294d42_f;Joueur;joueur_f;0.5;0.5;Je comprends ce que c'est d'être ignorée.
 PN_ndeye_fatou_21b69ef6;Ndéye Fatou;ndeye;0.5;0.5;Encore un qui veut m'interroger. Je n'ai rien à dire.
 PN_J_d0dcdd8c_h;Joueur;joueur_h;0.5;0.5;Je cherche la vérité, pas un coupable.
 PN_J_d0dcdd8c_f;Joueur;joueur_f;0.5;0.5;Je cherche la vérité, pas un coupable.
@@ -119,6 +174,7 @@ PN_ndeye_fatou_8c10248b;Ndéye Fatou;ndeye;0.5;0.5;Tu es différent des autres. 
 PN_J_1693ccce_h;Joueur;joueur_h;0.5;0.5;Avez-vous vu quelque chose ?
 PN_J_1693ccce_f;Joueur;joueur_f;0.5;0.5;Avez-vous vu quelque chose ?
 PN_ndeye_fatou_ea3249f3;Ndéye Fatou;ndeye;0.5;0.5;J'ai vu Sokhna Diaw. Une fois. Elle parlait avec mon père trois jours avant sa mort.
+PN_ndeye_fatou_a3b90453;Ndéye Fatou;ndeye;0.5;0.5;J'ai vu celle qu'on ne nomme pas. Une fois. Elle parlait avec mon père trois jours avant sa mort.
 PN_J_f1db649a_h;Joueur;joueur_h;0.5;0.5;Que voulez-vous ?
 PN_J_f1db649a_f;Joueur;joueur_f;0.5;0.5;Que voulez-vous ?
 PN_ndeye_fatou_fdbdf71a;Ndéye Fatou;ndeye;0.5;0.5;Mon père m'avait reconnue. Il existe un document. Mais je ne sais pas où il l'a caché.
@@ -139,6 +195,16 @@ PN_ndeye_fatou_f7dd8d07;Ndéye Fatou;ndeye;0.5;0.5;Le document, les trois gris-g
 PN_ndeye_fatou_df857627;Ndéye Fatou;ndeye;0.5;0.5;Tu as la lettre. Il ne reste que les trois gris-gris : trouve-les, et je pourrai prendre ma place légitime.
 PN_J_ca612353_h;Joueur;joueur_h;0.5;0.5;C'est fait. Marchons.
 PN_J_ca612353_f;Joueur;joueur_f;0.5;0.5;C'est fait. Marchons.
+PN_ndeye_fatou_9cab18e2;Ndéye Fatou;ndeye;0.5;0.5;Alors allons-y. Je veux la regarder en face, avec la lettre de mon père dans les mains. Conduis-moi aux falaises de Dakar : je marcherai derrière toi.
+PN_ndeye_fatou_d209def0;Ndéye Fatou;ndeye;0.5;0.5;Une femme au palais sait ce que c'est que d'être ignorée. Pas besoin de preuve entre nous : tu es des nôtres.
+PN_ndeye_fatou_45c3134f;Ndéye Fatou;ndeye;0.5;0.5;Tu n'as pas encore fini de me prouver ta valeur.
+PN_ndeye_fatou_432993ff;Ndéye Fatou;ndeye;0.5;0.5;Les hommes m'ont trop souvent fait des promesses. Prouve ta valeur d'abord, et nous verrons.
+PN_ndeye_fatou_f4360c76;Ndéye Fatou;ndeye;0.5;0.5;Comme tu voudras. Ne viens pas pleurer à ma porte.
+PN_thierno_kounta_341a1472;Thierno Kounta;thierno;0.5;0.5;Un Ceddo dans ma mosquée. Tu représentes tout ce contre quoi je me bats. Je n'ai rien à te dire. Pars.
+PN_J_1aa1d925_h;Joueur;joueur_h;0.5;0.5;Je suis de l'ordre. Nous partageons la même foi.
+PN_J_1aa1d925_f;Joueur;joueur_f;0.5;0.5;Je suis de l'ordre. Nous partageons la même foi.
+PN_J_774b7008_h;Joueur;joueur_h;0.5;0.5;Je respecte toutes les voies vers le divin.
+PN_J_774b7008_f;Joueur;joueur_f;0.5;0.5;Je respecte toutes les voies vers le divin.
 PN_thierno_kounta_b1dbb2e7;Thierno Kounta;thierno;0.5;0.5;Un soldat qui cherche la vérité. C'est rare. Qu'Allah guide tes pas.
 PN_J_40e66e83_h;Joueur;joueur_h;0.5;0.5;Que savez-vous du meurtre ?
 PN_J_40e66e83_f;Joueur;joueur_f;0.5;0.5;Que savez-vous du meurtre ?
@@ -158,8 +224,15 @@ PN_thierno_kounta_ae241efb;Thierno Kounta;thierno;0.5;0.5;L'ordre prie pour toi.
 PN_thierno_kounta_b2fae6ea;Thierno Kounta;thierno;0.5;0.5;L'ordre prie pour toi. Réunis les trois gris-gris, puis reviens : nous irons ensemble.
 PN_J_701d339d_h;Joueur;joueur_h;0.5;0.5;Marchons ensemble.
 PN_J_701d339d_f;Joueur;joueur_f;0.5;0.5;Marchons ensemble.
+PN_thierno_kounta_1c78ebc8;Thierno Kounta;thierno;0.5;0.5;Alors allons-y, frère. Les prières nous précèdent et les anciens veillent. À Dakar, les falaises gardent une porte : nous la franchirons ensemble, au nom du Très-Haut.
 PN_J_796280f8_h;Joueur;joueur_h;0.5;0.5;Frère, puis-je recevoir une amulette de protection ?
 PN_J_796280f8_f;Joueur;joueur_f;0.5;0.5;Frère, puis-je recevoir une amulette de protection ?
+PN_thierno_kounta_f4360c76;Thierno Kounta;thierno;0.5;0.5;Comme tu voudras. Ne viens pas pleurer à ma porte.
+PN_demba_watt_a04ed2e9;Demba Watt;demba;0.5;0.5;Un homme de prière qui vient me parler ? Le Cayor n'a pas besoin de vos livres étrangers. Nous n'avons rien à nous dire. Va prier ailleurs.
+PN_J_bf2c922f_h;Joueur;joueur_h;0.5;0.5;Demba Watt, je te défie. Le Ngor, à mains nues : toi contre moi.
+PN_J_bf2c922f_f;Joueur;joueur_f;0.5;0.5;Demba Watt, je te défie. Le Ngor, à mains nues : toi contre moi.
+PN_J_dbec4559_h;Joueur;joueur_h;0.5;0.5;Le sang de l'Empire reconnaît le vôtre.
+PN_J_dbec4559_f;Joueur;joueur_f;0.5;0.5;Le sang de l'Empire reconnaît le vôtre.
 PN_demba_watt_053e7b9c;Demba Watt;demba;0.5;0.5;Fils de Ceddo. Bien. Au moins tu n'es pas un de ces marabouts.
 PN_J_27d9c695_h;Joueur;joueur_h;0.5;0.5;Où étiez-vous la nuit du meurtre ?
 PN_J_27d9c695_f;Joueur;joueur_f;0.5;0.5;Où étiez-vous la nuit du meurtre ?
@@ -172,6 +245,8 @@ PN_J_cfb55470_h;Joueur;joueur_h;0.5;0.5;Je ne rejoindrai pas les Ceddos.
 PN_J_cfb55470_f;Joueur;joueur_f;0.5;0.5;Je ne rejoindrai pas les Ceddos.
 PN_J_bf6074c1_h;Joueur;joueur_h;0.5;0.5;Que savez-vous de Sokhna Diaw ?
 PN_J_bf6074c1_f;Joueur;joueur_f;0.5;0.5;Que savez-vous de Sokhna Diaw ?
+PN_J_2eee9a8f_h;Joueur;joueur_h;0.5;0.5;Que savez-vous de celle qu'on ne nomme pas ?
+PN_J_2eee9a8f_f;Joueur;joueur_f;0.5;0.5;Que savez-vous de celle qu'on ne nomme pas ?
 PN_demba_watt_89629b8c;Demba Watt;demba;0.5;0.5;Ce nom... je ne veux pas en entendre parler. Cherche du côté du village Lébou.
 PN_J_ca86045f_h;Joueur;joueur_h;0.5;0.5;Les Ceddos ont ma loyauté, Demba. Je marcherai avec vous jusqu'au bout.
 PN_J_ca86045f_f;Joueur;joueur_f;0.5;0.5;Les Ceddos ont ma loyauté, Demba. Je marcherai avec vous jusqu'au bout.
@@ -179,17 +254,10 @@ PN_demba_watt_5549642f;Demba Watt;demba;0.5;0.5;Les Ceddos sont avec toi. Donne 
 PN_demba_watt_63c18d60;Demba Watt;demba;0.5;0.5;Les Ceddos sont avec toi. Réunis les trois gris-gris, donne l'ordre, et nous marcherons.
 PN_J_ac959708_h;Joueur;joueur_h;0.5;0.5;Marchons sur le sanctuaire.
 PN_J_ac959708_f;Joueur;joueur_f;0.5;0.5;Marchons sur le sanctuaire.
-PN_J_e1ff6ba5_h;Joueur;joueur_h;0.5;0.5;Le moment est venu, Samba. Je suis prêt à affronter celle qu'on ne nomme pas.
-PN_J_e1ff6ba5_f;Joueur;joueur_f;0.5;0.5;Le moment est venu, Samba. Je suis prêt à affronter celle qu'on ne nomme pas.
-PN_J_aaaca6f1_h;Joueur;joueur_h;0.5;0.5;Allons affronter celle qu'on ne nomme pas.
-PN_J_aaaca6f1_f;Joueur;joueur_f;0.5;0.5;Allons affronter celle qu'on ne nomme pas.
-PN_J_02e30df5_h;Joueur;joueur_h;0.5;0.5;Parle-moi de celle qu'on ne nomme pas.
-PN_J_02e30df5_f;Joueur;joueur_f;0.5;0.5;Parle-moi de celle qu'on ne nomme pas.
-PN_J_a3cfc019_h;Joueur;joueur_h;0.5;0.5;Dis-moi tout sur les motivations de celle qu'on ne nomme pas.
-PN_J_a3cfc019_f;Joueur;joueur_f;0.5;0.5;Dis-moi tout sur les motivations de celle qu'on ne nomme pas.
-PN_J_507ffd73_h;Joueur;joueur_h;0.5;0.5;L'heure est venue, Ibou. Combats à mes côtés contre celle qu'on ne nomme pas.
-PN_J_507ffd73_f;Joueur;joueur_f;0.5;0.5;L'heure est venue, Ibou. Combats à mes côtés contre celle qu'on ne nomme pas.
-PN_prisonnier_ibou_ae8f3468;Prisonnier Ibou;ibou;0.5;0.5;Je me battrai à tes côtés contre celle qu'on ne nomme pas. Tu as ma parole.
-PN_ndeye_fatou_a3b90453;Ndéye Fatou;ndeye;0.5;0.5;J'ai vu celle qu'on ne nomme pas. Une fois. Elle parlait avec mon père trois jours avant sa mort.
-PN_J_2eee9a8f_h;Joueur;joueur_h;0.5;0.5;Que savez-vous de celle qu'on ne nomme pas ?
-PN_J_2eee9a8f_f;Joueur;joueur_f;0.5;0.5;Que savez-vous de celle qu'on ne nomme pas ?
+PN_demba_watt_a2e9e95b;Demba Watt;demba;0.5;0.5;"Alors marchons. Les Ceddos t'attendent aux portes de Mbacké ; à l'aube, nous descendons vers les falaises de Dakar. Reste près de moi, soldat : cette fois, c'est elle qui aura peur."
+PN_demba_watt_64c0ebe0;Demba Watt;demba;0.5;0.5;Un Ceddo qui demande le Ngor ? Alors montre-moi ton cœur.
+PN_demba_watt_8c20ebed;Demba Watt;demba;0.5;0.5;Tu as du cœur, soldat.
+PN_demba_watt_093c21cb;Demba Watt;demba;0.5;0.5;Reviens quand tu auras plus de souffle. Le Ngor ne s'offre pas.
+PN_demba_watt_f4360c76;Demba Watt;demba;0.5;0.5;Comme tu voudras. Ne viens pas pleurer à ma porte.
+PN_J_0b991de6_h;Joueur;joueur_h;0.5;0.5;Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, et toi, tu es le seul à ne rien en savoir.
+PN_J_0b991de6_f;Joueur;joueur_f;0.5;0.5;Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, et toi, tu es le seul à ne rien en savoir.

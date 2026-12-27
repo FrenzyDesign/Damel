@@ -684,7 +684,7 @@
         ],
         "options_exclusives": {
           "Ceddo": {
-            "texte": "Ngor — Défi d'honneur : affronter Demba Watt au corps à corps.",
+            "texte": "\"Demba Watt, je te défie. Le Ngor, à mains nues : toi contre moi.\"",
             "effet": "duel_honneur",
             "exclusif_permanent": true,
             "note": null

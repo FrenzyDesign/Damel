@@ -1,0 +1,249 @@
+{
+ "samba_laobe": [
+  [
+   "pnj",
+   "Tu veux connaître le Cayor ? C'est rare chez un soldat. Mais d'abord... rends-moi un service. Va chercher un bout de tissu chez Mame Diarra. 5 pièces d'or. C'est tout ce que je demande.",
+   false
+  ],
+  [
+   "pnj",
+   "Merci. Assieds-toi.",
+   false
+  ],
+  [
+   "pnj",
+   "Le Cayor...",
+   false
+  ],
+  [
+   "pnj",
+   "Ce nom vient de loin. Plus loin que la mémoire des hommes ordinaires.",
+   false
+  ],
+  [
+   "pnj",
+   "Au XVe siècle, les Lébou et les Wolof partageaient ces terres. Il n'y avait pas de roi — seulement des familles, des clans, des puits.",
+   false
+  ],
+  [
+   "pnj",
+   "Puis vint Détié Fou Ndiogou : le dernier des Lamane, et le premier à porter le titre de Damel. Un homme de guerre, pas de palabres.",
+   false
+  ],
+  [
+   "pnj",
+   "Le Cayor est né dans le sang. Et le sang n'oublie pas.",
+   false
+  ],
+  [
+   "pnj",
+   "Amary Ngoné Sobel Fall... voilà un nom qui mérite qu'on se lève.",
+   false
+  ],
+  [
+   "pnj",
+   "Le fils de Détié Fou Ndiogou. Le Djolof exigeait son tribut chaque année, comme on tient un cheval en bride. Il a refusé de plier.",
+   false
+  ],
+  [
+   "pnj",
+   "À Danki, il y a plus de cent ans, il a vaincu le Buurba du Djolof et fait du Cayor un royaume libre. Il a régné quarante-quatre ans.",
+   false
+  ],
+  [
+   "pnj",
+   "Un royaume né de la liberté ne s'achète pas.",
+   false
+  ],
+  [
+   "pnj",
+   "Lat Soukabé, lui, était différent. Plus prudent. Plus politique.",
+   false
+  ],
+  [
+   "pnj",
+   "Il a gouverné dans l'équilibre — les Ceddos d'un côté, les Marabouts de l'autre. Chacun content. Chacun à sa place.",
+   false
+  ],
+  [
+   "pnj",
+   "Mais l'équilibre a un prix. Des terres confisquées pour financer les alliances. Des clans déplacés pour calmer des querelles. Des injustices oubliées parce qu'elles dérangeaient l'ordre établi.",
+   false
+  ],
+  [
+   "pnj",
+   "Ces injustices... elles ne meurent pas. Elles attendent.",
+   false
+  ],
+  [
+   "pnj",
+   "Tu n'as pas encore identifié le coupable. Continue ton enquête. Reviens me voir quand tu sauras.",
+   false
+  ],
+  [
+   "pnj",
+   "Sokhna Diaw...",
+   true
+  ],
+  [
+   "pnj",
+   "Ce nom, je l'ai dans la tête depuis quinze ans.",
+   true
+  ],
+  [
+   "pnj",
+   "Son clan — les Diaw — était établi sur les bords du fleuve depuis trois générations. Pêcheurs, guérisseurs, gardiens des Rab du fleuve.",
+   true
+  ],
+  [
+   "pnj",
+   "Des gens de paix. Des gens du fleuve.",
+   true
+  ],
+  [
+   "pnj",
+   "Il y a quinze ans, le Damel a voulu construire une route de commerce vers le port. La route passait par les terres des Diaw.",
+   true
+  ],
+  [
+   "pnj",
+   "Personne ne leur a demandé leur avis. Un matin, les gardes sont venus. Et le lendemain, les Diaw n'avaient plus rien.",
+   true
+  ],
+  [
+   "pnj",
+   "Le père de Sokhna — Diouma Diaw — était un homme fier. Il a protesté. On l'a ignoré. Il a supplié. On l'a chassé.",
+   true
+  ],
+  [
+   "pnj",
+   "Il est mort de chagrin l'année suivante.",
+   true
+  ],
+  [
+   "pnj",
+   "Sokhna n'avait pas vingt ans. Elle n'a pas pleuré à l'enterrement. Elle regardait le fleuve.",
+   true
+  ],
+  [
+   "pnj",
+   "Trois jours après, elle a disparu dans la forêt de Thiès. Personne ne l'a revue pendant dix ans.",
+   true
+  ],
+  [
+   "pnj",
+   "Quand elle est revenue... elle n'était plus la même. Elle avait appris à parler aux Rab. À les lier. À les commander.",
+   true
+  ],
+  [
+   "pnj",
+   "Ce qu'elle a fait à Lat Soukabé — ce n'est pas de la folie. C'est un calcul froid, préparé depuis des années.",
+   true
+  ],
+  [
+   "pnj",
+   "Tu vas l'affronter. Alors écoute bien.",
+   true
+  ],
+  [
+   "pnj",
+   "Sokhna Diaw ne veut pas détruire le Cayor. Elle veut qu'il souffre comme elle a souffert.",
+   true
+  ],
+  [
+   "pnj",
+   "Les Rab qu'elle commande — elle les a enchaînés contre leur nature. Un Rab n'est pas mauvais par essence. C'est un esprit ancestral. Elle les a corrompus avec sa douleur.",
+   true
+  ],
+  [
+   "pnj",
+   "Si tu arrives devant elle avec les armes, elle gagnera. Les Rab la protègeront jusqu'à la mort.",
+   true
+  ],
+  [
+   "pnj",
+   "Mais si tu arrives avec les trois gris-gris — ses propres gris-gris — et que tu lui montres que tu comprends son histoire...",
+   true
+  ],
+  [
+   "pnj",
+   "Tu pourras lui offrir un choix. La vengeance ou la justice. Ce n'est pas la même chose.",
+   true
+  ],
+  [
+   "pnj",
+   "La vengeance prend. La justice répare. Elle a commencé avec la vengeance. Peut-être qu'elle a oublié qu'il y avait autre chose.",
+   true
+  ],
+  [
+   "pnj",
+   "C'est pour ça que je t'ai raconté tout ça. Pas pour te faire peur. Pour que tu y ailles avec les yeux ouverts.",
+   true
+  ]
+ ],
+ "ndeye_fatou": [
+  [
+   "pnj",
+   "Une femme au palais sait ce que c'est que d'être ignorée. Pas besoin de preuve entre nous : tu es des nôtres.",
+   false
+  ],
+  [
+   "pnj",
+   "Tu n'as pas encore fini de me prouver ta valeur.",
+   false
+  ],
+  [
+   "pnj",
+   "Les hommes m'ont trop souvent fait des promesses. Prouve ta valeur d'abord, et nous verrons.",
+   false
+  ],
+  [
+   "pnj",
+   "Comme tu voudras. Ne viens pas pleurer à ma porte.",
+   false
+  ]
+ ],
+ "demba_watt": [
+  [
+   "pnj",
+   "Un Ceddo qui demande le Ngor ? Alors montre-moi ton cœur.",
+   false
+  ],
+  [
+   "pnj",
+   "Tu as du cœur, soldat.",
+   false
+  ],
+  [
+   "pnj",
+   "Reviens quand tu auras plus de souffle. Le Ngor ne s'offre pas.",
+   false
+  ],
+  [
+   "pnj",
+   "Comme tu voudras. Ne viens pas pleurer à ma porte.",
+   false
+  ]
+ ],
+ "prisonnier_ibou": [
+  [
+   "pnj",
+   "Je n'ai rien à te dire sans manger d'abord.",
+   false
+  ]
+ ],
+ "*": [
+  [
+   "joueur",
+   "Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, et toi, tu es le seul à ne rien en savoir.",
+   false
+  ]
+ ],
+ "thierno_kounta": [
+  [
+   "pnj",
+   "Comme tu voudras. Ne viens pas pleurer à ma porte.",
+   false
+  ]
+ ]
+}
