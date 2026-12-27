@@ -72,40 +72,54 @@ def main():
         if not os.path.exists(w24):
             sh(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(a.refs, n + ".wav"), "-ar", str(SR), "-ac", "1", w24])
             sh([codec, "--model", m_codec, "--talker", m_base, "-i", w24], stdout=subprocess.DEVNULL)
-    for n in pro:    # intonation : référence VoiceDesign « jeu de sorcière » (jamais utilisée pour le timbre)
-        wp = os.path.join(a.refs, n + "_pro.wav"); tp = os.path.join(a.refs, n + "_pro.txt")
-        suite, ref = G.EMOTIONS[n]
-        if not os.path.exists(wp):
-            print("Intonation à dessiner :", n, flush=True)
-            open(tp, "w", encoding="utf-8").write(ref); open("_ref.txt", "w", encoding="utf-8").write(ref)
-            with open("_ref.txt", encoding="utf-8") as fin:
-                sh([tts, "--model", m_design, "--codec", m_codec, "--lang", "French", "--seed", str(a.seed),
-                    "--instruct", G.DESCRIPTIONS[n.split("_")[0]] + suite, "-o", wp], stdin=fin)
-        w24 = os.path.join(a.refs, n + "_pro_24k.wav")
-        if not os.path.exists(w24):
-            sh(["ffmpeg", "-v", "error", "-y", "-i", wp, "-ar", str(SR), "-ac", "1", w24])
-            sh([codec, "--model", m_codec, "--talker", m_base, "-i", w24], stdout=subprocess.DEVNULL)
     def texte_ref(n):
         t = os.path.join(a.refs, n + ".txt")
         return t if os.path.exists(t) else None
 
+    import re as _re, numpy as _np, soundfile as _sf
+    RYTHME = 0.82                          # débit de chaque morceau (1 = normal) : hauteur et timbre inchangés
+    PAUSES = {",": 0.55, ";": 0.8, ":": 0.9, ".": 1.0, "?": 1.0, "!": 0.9, "…": 0.8}
+    def dire_par_etapes(texte, spk, sortie, graine):
+        """Sokhna parle étape par étape : un morceau de phrase à la fois, débit lent, vrai silence entre les morceaux."""
+        morceaux = _re.findall(r"[^,;:.?!…]+[,;:.?!…]*", texte)
+        audio, sr = [], SR
+        for i, m in enumerate(morceaux):
+            m = m.strip()
+            if not _re.search(r"\w", m):
+                continue
+            with open("_seg.txt", "w", encoding="utf-8") as f:
+                f.write(m)
+            sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, "--lang", "French", "--seed", str(graine),
+                "-o", "_seg.wav"], stdin=open("_seg.txt", encoding="utf-8"), stdout=subprocess.DEVNULL)
+            sh(["ffmpeg", "-v", "error", "-y", "-i", "_seg.wav", "-af", f"atempo={RYTHME}", "_seg_l.wav"])
+            w, sr = _sf.read("_seg_l.wav")
+            audio.append(w)
+            fin = m[-1] if m[-1] in PAUSES else ","
+            audio.append(_np.zeros(int(sr * PAUSES[fin])))
+        _sf.write(sortie, _np.concatenate(audio[:-1] if audio else [_np.zeros(1)]), sr)
     for k, l in enumerate(a_faire, 1):
         n = G.ALIAS.get(l["voix"], l["voix"])
         base = os.path.join(a.refs, n + "_24k")
         tref = texte_ref(n)
-        if n in PROSODIE:        # timbre de la voix actuelle, jeu de la référence « sorcière »
-            spk = os.path.join(a.refs, PROSODIE[n] + "_24k.spk")
-            rvq = os.path.join(a.refs, n + "_pro_24k.rvq"); tref = os.path.join(a.refs, n + "_pro.txt")
-        else:
-            spk, rvq = base + ".spk", base + ".rvq"
-            if tref is None:
-                tref = os.path.join(a.refs, n + ".txt"); open(tref, "w", encoding="utf-8").write(G.REF_TEXT)
+        if n in PROSODIE:        # timbre de la voix actuelle seul ; diction segmentée (voir dire_par_etapes)
+            wav = os.path.join(a.sortie, l["id"] + ".wav")
+            try:
+                dire_par_etapes(G.prononcer(l["texte"]).replace("\n", " "), os.path.join(a.refs, PROSODIE[n] + "_24k.spk"), wav, a.seed)
+                cmd = ["ffmpeg", "-v", "error", "-y", "-i", wav]
+                if n in G.EFFETS:
+                    cmd += ["-filter_complex", G.EFFETS[n].format(sr=SR)]
+                sh(cmd + ["-c:a", "libvorbis", "-q:a", "4", wav[:-4] + ".ogg"])
+                os.remove(wav)
+                print(f"[{k}/{len(a_faire)}] {l['id']} ({n})", flush=True)
+            except Exception as e:
+                print(f"[{k}/{len(a_faire)}] ECHEC {l['id']} : {e}", flush=True)
+            continue
+        spk, rvq = base + ".spk", base + ".rvq"
+        if tref is None:
+            tref = os.path.join(a.refs, n + ".txt"); open(tref, "w", encoding="utf-8").write(G.REF_TEXT)
         wav = os.path.join(a.sortie, l["id"] + ".wav")
         with open("_t.txt", "w", encoding="utf-8") as f:
-            txt = G.prononcer(l["texte"]).replace("\n", " ")
-            if n in PROSODIE:        # diction de sorcière : pauses marquées après chaque virgule, point et deux-points
-                txt = txt.replace(", ", ", … ").replace(" : ", " : … ").replace(". ", ". … ").replace("? ", "? … ").replace("! ", "! … ")
-            f.write(txt)
+            f.write(G.prononcer(l["texte"]).replace("\n", " "))
         try:
             with open("_t.txt", encoding="utf-8") as fin:
                 sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, "--ref-rvq", rvq,
