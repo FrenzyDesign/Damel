@@ -32,11 +32,12 @@ def main():
 
     toutes = []
     for f in a.csv:
-        with open(f, encoding="utf-8", newline="") as fh:
+        with open(f, encoding="utf-8-sig", newline="") as fh:
             toutes += list(csv.DictReader(fh, delimiter=";"))
     filtres = []
     for f in a.filtre:
-        filtres += [x.strip() for x in open(f[1:], encoding="utf-8") if x.strip()] if f.startswith("@") else [f]
+        filtres += [x.strip() for x in open(f[1:], encoding="utf-8-sig") if x.strip()] if f.startswith("@") else [f]
+    print(f"{len(toutes)} lignes CSV, filtres : {len(filtres)} (ex. {filtres[:2]})", flush=True)
     lignes = [l for l in toutes if l["voix"] and any(l["id"].startswith(f) for f in filtres or [""])]
     a_faire = [l for l in lignes if not os.path.exists(os.path.join(a.sortie, l["id"] + ".ogg"))]
     print(f"{len(lignes)} répliques demandées, {len(a_faire)} à générer", flush=True)
