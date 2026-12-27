@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--refs", default="essais"); ap.add_argument("--csv", nargs="+", default=["repliques.csv"])
     ap.add_argument("--filtre", nargs="*", default=[""]); ap.add_argument("--sortie", default="voix_sortie")
     ap.add_argument("--seed", type=int, default=11)
+    ap.add_argument("--redessiner", default="", help="voix à redessiner (VoiceDesign) au lieu de restaurer leur référence : ex. sokhna_menace,sokhna_incant")
     a = ap.parse_args()
     os.makedirs(a.refs, exist_ok=True); os.makedirs(a.sortie, exist_ok=True)
     tts, codec = os.path.join(a.bin, "qwen-tts"), os.path.join(a.bin, "qwen-codec")
@@ -43,8 +44,9 @@ def main():
     print(f"{len(lignes)} répliques demandées, {len(a_faire)} à générer", flush=True)
     noms = sorted({G.ALIAS.get(l["voix"], l["voix"]) for l in a_faire})
 
-    for n in noms:   # références : réplique déjà publiée de cette voix
-        if not os.path.exists(os.path.join(a.refs, n + ".wav")):
+    neuves = {x.strip() for x in a.redessiner.split(",") if x.strip()}
+    for n in noms:   # références : réplique déjà publiée de cette voix (sauf les voix à redessiner)
+        if n not in neuves and not os.path.exists(os.path.join(a.refs, n + ".wav")):
             G.restaurer_ref(n, a.csv, a.refs)
     for n in noms:   # voix sans référence : dessinée (VoiceDesign)
         w = os.path.join(a.refs, n + ".wav")

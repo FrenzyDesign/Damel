@@ -741,8 +741,8 @@ def _afficher_fins_decouvertes(vues, personnage):
     rang = _fins_du_personnage(personnage)
     nb = sum(1 for k, _ in rang if k in vues)
     afficher_separateur()
-    _l(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN, 2.4)
-    _l("", Fore.WHITE)
+    _l(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN, 4.0)
+    _l("", Fore.WHITE, 1.0)
     moitie = (len(rang) + 1) // 2
 
     def cellule(kv):
@@ -753,16 +753,16 @@ def _afficher_fins_decouvertes(vues, personnage):
         gauche = cellule(rang[i])
         droite = cellule(rang[i + moitie]) if i + moitie < len(rang) else ""
         trouvee = rang[i][0] in vues or (i + moitie < len(rang) and rang[i + moitie][0] in vues)
-        _l(f"    {gauche:<38}{droite}", Fore.CYAN, 1.8 if trouvee else 1.0)   # une fin découverte se savoure
-    _l("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, 1.8 if "couronnement" in vues else 1.0)
+        _l(f"    {gauche:<38}{droite}", Fore.CYAN, 3.8 if trouvee else 2.2)   # une fin découverte se savoure, une fin à venir se laisse deviner
+    _l("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, 3.8 if "couronnement" in vues else 2.2)
+    _l("", Fore.WHITE, 1.6)
+    _l("    ✘ = pas encore découverte", Fore.WHITE, 3.5)
     _l("", Fore.WHITE)
-    _l("    ✘ = pas encore découverte", Fore.WHITE, 2.2)
-    _l("", Fore.WHITE)
-    _l("  ✦ À savoir : les fins 1 à 6 sont les mêmes pour tous les joueurs.", Fore.YELLOW, 2.2)
+    _l("  ✦ À savoir : les fins 1 à 6 sont les mêmes pour tous les joueurs.", Fore.YELLOW, 3.6)
     _l("    La fin 7 dépend de ton personnage : un homme et une femme", Fore.YELLOW, 1.6)
-    _l("    n'ont pas la même. Elle ne se débloque que sous certaines conditions.", Fore.YELLOW, 3.0)
+    _l("    n'ont pas la même. Elle ne se débloque que sous certaines conditions.", Fore.YELLOW, 4.5)
     afficher_separateur()
-    _l("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW, 2.0)
+    _l("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW, 3.2)
     _l("", Fore.WHITE)
     _l("    recommencer   Une nouvelle aventure. Tes fins découvertes sont conservées.", Fore.GREEN, 1.4)
     _l("    charger       Reprendre une partie sauvegardée.", Fore.GREEN, 1.4)

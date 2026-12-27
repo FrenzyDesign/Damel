@@ -38,21 +38,34 @@ EFFETS = {
     "rab": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.79,aresample={sr},atempo=1.266,volume=0.75[pd];"
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
 }
+# Incantation de Sokhna : voix DOUBLE et hypnotique (la voix, une seconde plus grave et légèrement en retard, un fantôme aigu murmuré, écho)
+EFFETS["sokhna_incant"] = ("[0:a]asplit=3[d][p][w];"
+                           "[p]asetrate={sr}*0.84,aresample={sr},atempo=1.1905,volume=0.75,adelay=38|38[pd];"
+                           "[w]asetrate={sr}*1.19,aresample={sr},atempo=0.84,volume=0.22,adelay=95|95[wd];"
+                           "[d][pd][wd]amix=inputs=3:normalize=0,aecho=0.8:0.82:70|150|260:0.4|0.3|0.2,lowpass=f=6500,volume=1.35")
 ALIAS = {"figurant_h": "garde"}
 
 # Voix à ÉMOTION : « <perso>_<ton> » = la même voix dessinée, mais jouée avec ce ton (le clonage recopie le ton de la référence :
 # une référence plate donne des répliques plates). (suite de la description, texte lu pour la référence)
 EMOTIONS = {
-    "sokhna_menace": (" Now she speaks with cold, seething menace: low, slow and dangerous, every word loaded with contempt and old hatred, "
-                      "a sorceress toying with her prey, voice rasping and intense, strong dramatic emphasis.",
-                      "Tu oses entrer chez moi, petit ? Je t'ai senti venir. Je sens déjà ta peur, et elle a un goût de fer."),
+    "sokhna_menace": (" Now she speaks like a grand, imperious sorceress-queen holding court: theatrical, magnificent and cruel, "
+                      "a deep, rich, resonant voice with a velvet rasp and wide sweeping intonation, savouring and rolling each word, "
+                      "long dramatic pauses, mocking irony and haughty contempt, swelling to a commanding crescendo on the key words "
+                      "then dropping to a silky, menacing hiss, a sneering laugh hiding in the voice, larger than life, "
+                      "every sentence performed like a speech on a stage.",
+                      "Tu oses entrer chez moi, petit ? Ah… je t'ai senti venir. Ta peur a un goût de fer, et j'aime ce goût. "
+                      "Approche : que je voie de près celui qui croit pouvoir défier la maîtresse des ombres."),
     "sokhna_eloquente": (" Now she speaks like a grand, theatrical sorceress-queen holding court: imperious, magnificent and commanding, "
                          "a rich, deep, resonant voice with wide sweeping intonation, savouring and rolling each word with relish, "
                          "long deliberate pauses, cruel mocking irony, haughty contempt, swelling on the key words and dropping to a silky, "
                          "menacing whisper for the threats, vivid, expressive and larger than life, every sentence performed like a speech.",
                          "Tu oses entrer chez moi, petit ? Ah… je t'ai senti venir. Ta peur a un goût de fer, et j'aime ce goût."),
+    "sokhna_incant": (" Now she recites an incantation like a hypnotic chant: slow, hushed, deep and velvety, a rhythmic sing-song recitation, "
+                      "almost murmured, every syllable drawn out and measured like a ritual spell, trance-like and mesmerizing, "
+                      "cold and calm, with an eerie enchanting cadence rising and falling like a lullaby of the dead.",
+                      "Ombre sans visage, toi qui dors dans la pierre, éveille-toi… écoute ma voix… et obéis-moi."),
     "sokhna_rage": (" Now she is screaming with fury: ferocious, explosive anger, voice cracking and rising, shouting the words, "
-                    "wild and terrifying, a sorceress calling down a curse with all her force.",
+                    "wild and terrifying, theatrical and majestic in her fury, a sorceress calling down a curse with all her force.",
                     "Vous voulez ma colère ? Alors goûtez-la ! Je vous ferai tous payer, jusqu'au dernier !"),
     "sokhna_brisee": (" Now she is broken and dying: trembling, breathless and tearful, voice cracking, almost whispering, "
                       "long sighs, overwhelmed by grief and exhaustion, raw and vulnerable emotion.",

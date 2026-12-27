@@ -212,12 +212,14 @@ class Personnage:
         # Plusieurs niveaux d'un coup possibles (récompenses de quête) ; plafond niveau 9
         while self.niveau in self.XP_PAR_NIVEAU and self.xp >= self.XP_PAR_NIVEAU[self.niveau]:
             self.monter_de_niveau()
+        self._rafraichir_hud()
 
     def monter_de_niveau(self):
         self.niveau += 1
         gain = self.DES_DE_VIE.get(self.classe, 8) // 2 + self.calculer_modificateur("CON")
         self.pv_max += gain
         self.pv += gain
+        self._rafraichir_hud()          # niveau, PV max et barre d'XP mis à jour tout de suite
         try:
             from music import jouer_son
             jouer_son("up")
