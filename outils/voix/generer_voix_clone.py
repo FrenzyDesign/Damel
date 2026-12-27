@@ -48,18 +48,13 @@ ALIAS = {"figurant_h": "garde"}
 # Voix à ÉMOTION : « <perso>_<ton> » = la même voix dessinée, mais jouée avec ce ton (le clonage recopie le ton de la référence :
 # une référence plate donne des répliques plates). (suite de la description, texte lu pour la référence)
 EMOTIONS = {
-    "sokhna_menace": (" Now she speaks like a grand, imperious sorceress-queen holding court: theatrical, magnificent and cruel, "
-                      "a deep, rich, resonant voice with a velvet rasp and wide sweeping intonation, savouring and rolling each word, "
-                      "long dramatic pauses, mocking irony and haughty contempt, swelling to a commanding crescendo on the key words "
-                      "then dropping to a silky, menacing hiss, a sneering laugh hiding in the voice, larger than life, "
-                      "every sentence performed like a speech on a stage.",
-                      "Tu oses entrer chez moi, petit ? Ah… je t'ai senti venir. Ta peur a un goût de fer, et j'aime ce goût. "
-                      "Approche : que je voie de près celui qui croit pouvoir défier la maîtresse des ombres."),
-    "sokhna_eloquente": (" Now she speaks like a grand, theatrical sorceress-queen holding court: imperious, magnificent and commanding, "
-                         "a rich, deep, resonant voice with wide sweeping intonation, savouring and rolling each word with relish, "
-                         "long deliberate pauses, cruel mocking irony, haughty contempt, swelling on the key words and dropping to a silky, "
-                         "menacing whisper for the threats, vivid, expressive and larger than life, every sentence performed like a speech.",
-                         "Tu oses entrer chez moi, petit ? Ah… je t'ai senti venir. Ta peur a un goût de fer, et j'aime ce goût."),
+    "sokhna_menace": (" Now she speaks as the arrogant, pretentious, grandiloquent villain of the tale: utterly sure of herself, "
+                      "superior and disdainful, a rich deep commanding voice, never weak, never breathless, never trembling, "
+                      "slow and pompous, articulating every word with relish like an actress declaiming on a stage, "
+                      "pausing for effect, mocking sarcasm and cold amusement, looking down on the listener, "
+                      "voice rising proudly on the grand words and sliding into a smooth, cruel, velvety purr.",
+                      "Quel honneur… Quelqu'un ose enfin franchir mon seuil. Approche, que je te regarde : "
+                      "on ne vient pas ici sans que les ombres l'aient permis, et elles, ce soir, ont très faim."),
     "sokhna_incant": (" Now she recites an incantation like a hypnotic chant: slow, hushed, deep and velvety, a rhythmic sing-song recitation, "
                       "almost murmured, every syllable drawn out and measured like a ritual spell, trance-like and mesmerizing, "
                       "cold and calm, with an eerie enchanting cadence rising and falling like a lullaby of the dead.",

@@ -95,7 +95,9 @@ SCENES["armes_seul"] = [            # après le combat, sans camp
           "Il n'y a que ton souffle, et le sien qui s'éteint."),
     ("s", "ecroulement_corps", 0.5),
     ("d", "Sokhna Diaw", "Tu ne dis rien… C'est bien. Ceux qui parlent après avoir tué mentent toujours."),
+    ("d", "{nom}", "Je ne sais pas quoi dire. Je ne suis pas venu{e} te haïr. Je suis venu{e} finir ce que d'autres ont laissé commencer."),
     ("d", "Sokhna Diaw", "Écoute : ma mère s'appelait Aïssatou. Le Damel avait un verger, et elle avait un champ. Voilà toute l'histoire."),
+    ("d", "{nom}", "Aïssatou… Je m'en souviendrai. Même si je suis le seul{e} à le faire."),
     ("n", "Elle sourit, et c'est presque doux. Ses cauris glissent de ses cheveux, un à un, sur la roche."),
     ("d", "Sokhna Diaw", "Tu es seul{e}. Je le vois à la façon dont tu me regardes. Tu verras : on ne tue pas pour rien. "
                          "Quelqu'un finit toujours par demander ce que cela a coûté."),
@@ -103,6 +105,8 @@ SCENES["armes_seul"] = [            # après le combat, sans camp
     ("s", "fin_rab", 0.8),
     ("n", "Le Rab se dissout dans la roche avec un cri que seuls les morts entendent. La grotte devient pierre et silence."),
     ("n", "Tu restes un long moment à genoux, la lame sur les cuisses. Personne ne t'attend à la sortie."),
+    ("d", "{nom}", "Voilà. C'est fini. Et il n'y a personne à qui le dire."),
+    ("d", "{nom}", "Je rapporterai la lettre. Je dirai ce que j'ai vu. Même si personne ne m'écoute."),
 ]
 
 SCENES["parole"] = [                # Samba raconte
@@ -282,6 +286,7 @@ SCENES["reconciliation_fin"] = [     # Sans-nom sans mariage
 ]
 
 SCENES["ecouter"] = [                # Pacte
+    ("a", "ambiance_grotte", 0.28),
     ("n", "Tu poses les trois gris-gris au sol. Les bougies s'éteignent, toutes ensemble, et la grotte n'est plus une grotte : "
           "c'est une bouche immense, ouverte sur la nuit."),
     ("d", "Voix des Rab", "Lat Soukabé avait rompu le pacte des ancêtres. Il avait promis à la terre ce qu'il avait ensuite donné à ses vergers. "
@@ -289,14 +294,22 @@ SCENES["ecouter"] = [                # Pacte
     ("d", "Sokhna Diaw", "Ce n'est pas vrai… je n'étais pas une main… J'avais une mère…"),
     ("d", "Voix des Rab", "Tu avais une mère, enfant. Nous avons pleuré avec toi. Mais c'est nous qui avons rempli ta colère."),
     ("n", "Sokhna tombe à genoux. Elle ne crie plus. Elle écoute, comme on écoute enfin la vérité après une longue maladie."),
+    ("d", "{nom}", "Vous parlez de pacte comme d'une dette. Qui vous a donné le droit de réclamer un roi contre une terre ?"),
+    ("d", "Voix des Rab", "La terre elle-même. Chaque pas que tu fais l'écrase un peu ; chaque récolte la vide. Nous sommes ce qui reste quand on oublie de remercier."),
+    ("d", "{nom}", "Alors dites-moi ce que vous voulez, sans détour. Je n'ai ni camp, ni roi derrière moi : personne ne m'écoute, sauf vous."),
     ("d", "Voix des Rab", "{nom}. Tu as refusé trois camps. Tu n'as juré fidélité à personne. C'est pour cela que nous te parlons."),
     ("d", "Voix des Rab", "Rétablis le pacte. Donne-nous une Damel que nous reconnaissons : la fille du roi mort, qui porte son sang et son remords. "
                           "En échange, la terre se tait. Le Cayor mange. Plus aucun roi ne mourra sans raison."),
     ("n", "Tu hésites. Dans ta poitrine, quelque chose d'ancien répond avant ta bouche."),
+    ("d", "{nom}", "Si je dis non, Sokhna continuera. Elle tuera encore, ou on la tuera. Si je dis oui, je ne serai plus jamais seul{e} dans ma tête."),
+    ("d", "Voix des Rab", "Aucun des deux choix n'est sans prix. Mais l'un d'eux finit dans le sang, et l'autre dans le silence."),
+    ("d", "{nom}", "Le silence, alors. Je le préfère au sang, même quand il pèse plus lourd."),
     ("d", "{nom}", "J'accepte. Mais Sokhna est libérée de vous."),
     ("d", "Voix des Rab", "Elle l'est déjà."),
     ("n", "Sokhna Diaw se tourne vers toi. Elle pleure, enfin, et ses larmes sont les premières à toucher la roche depuis un siècle."),
     ("d", "Sokhna Diaw", "Merci. Même si je ne sais pas si je dois te maudire."),
+    ("d", "{nom}", "Maudis-moi si tu veux. Tu es libre, c'est tout ce que j'ai pu t'offrir."),
+    ("x",),
 ]
 
 # ══════════════════════════════════════════════════════════════════════════════════════════════════
@@ -561,36 +574,125 @@ EPILOGUES["sans_nom"] = [             # environ 40 lignes
 ]
 
 EPILOGUES["pacte"] = [
+    ("l", "SANCTUAIRE DE SOKHNA DIAW"),
+    ("a", "ambiance_grotte", 0.25),
     ("n", "Ndéye Fatou est couronnée à l'aube, dans la grotte même, devant vingt témoins qui n'oseront jamais raconter ce qu'ils y ont vu. "
           "Les murs murmurent son nom ; les bougies, d'elles-mêmes, se rallument."),
     ("d", "Ndéye Fatou", "Je ne comprends pas ce qu'ils attendent de moi. Ils ne me parlent pas, et pourtant je les entends."),
     ("d", "{nom}", "Ils attendent que tu régnes comme si chaque décision pesait sur la terre elle-même. Parce que c'est vrai."),
-    ("n", "Sokhna Diaw, libérée de leur emprise, quitte la grotte à pied, sans escorte. On la voit une dernière fois sur la route de Thiès, "
-          "marchant vers l'est. Elle ne se retourne pas. Dans sa main, un seul cauri."),
+    ("n", "Autour de vous, les témoins se tiennent à distance. Personne ne te regarde en face : ils ont compris que tu n'es pas tout à fait des leurs, "
+          "et que tu n'es plus tout à fait seul{e} non plus."),
+    ("d", "Ndéye Fatou", "Tu ne dis rien aux autres. Même à moi, tu n'as raconté que la moitié. Pourquoi ?"),
+    ("d", "{nom}", "Parce que la moitié suffit pour régner. L'autre moitié n'est bonne qu'à être portée."),
+    ("d", "Ndéye Fatou", "Je ne sais pas si je dois te remercier ou te craindre."),
+    ("d", "{nom}", "Fais les deux. C'est ce qu'on devrait faire de tout ce qui nous sauve."),
+    ("n", "Elle hoche la tête, lentement, et pose la main sur la pierre où les gris-gris reposent. La pierre est tiède, comme une peau."),
+    ("x",),
+    ("b",),
+    ("l", "ROUTE DE THIÈS"),
+    ("n", "Sokhna Diaw, libérée de leur emprise, quitte la grotte à pied, sans escorte. Tu la rattrapes au premier tournant de la route de Thiès. "
+          "Elle marche vers l'est, un seul cauri dans la main."),
+    ("d", "{nom}", "Sokhna. Où vas-tu ?"),
+    ("d", "Sokhna Diaw", "Là où la terre ne me connaît pas. Je n'ai plus de voix qui me dicte. C'est… très silencieux, tu sais."),
+    ("d", "{nom}", "Tu n'as pas à partir. Ndéye ne te demandera pas de comptes."),
+    ("d", "Sokhna Diaw", "Le conseil, lui, m'en demandera. Je préfère m'en aller avant que Ndéye n'ait à choisir entre moi et le pays."),
+    ("d", "{nom}", "Que feras-tu de ta liberté ?"),
+    ("d", "Sokhna Diaw", "Je chercherai le champ de ma mère. Ce qu'il en reste. Je dirai son nom une fois, tout bas, et je verrai si la terre répond sans eux."),
+    ("d", "{nom}", "Si elle répond, je l'entendrai. C'est ce qu'on m'a laissé."),
+    ("d", "Sokhna Diaw", "Alors tu entendras trop de choses, Gardien. Je te plains. Et je te remercie, même si je ne sais toujours pas comment l'écrire dans mon cœur."),
+    ("n", "Elle ne se retourne pas. On la voit encore longtemps sur la route, de plus en plus petite, puis le soleil l'efface."),
+    ("b",),
+    ("l", "LE CAYOR"),
     ("n", "Les récoltes sont abondantes cette année-là, et la suivante. Les puits ne tarissent pas. Les fièvres reculent. "
           "Nul ne sait pourquoi le Cayor prospère, et Ndéye Fatou garde le secret comme on garde une dette."),
-    ("n", "Tu es nommé{e} {Gardien} du pacte. Tu ne quitteras plus jamais le Cayor : à chaque fois que tu franchis la frontière, "
-          "une soif étrange te prend la gorge, et tu rentres. Les Rab sont ton serment — et tu es le leur."),
+    ("d", "{nom}", "Les puits sont pleins. Les enfants courent. Et je sais ce que cela coûte, moi qui suis seul{e} à le savoir."),
+    ("n", "La nuit, tu entends le Cayor respirer sous tes pieds. Ce n'est pas une voix, pas encore : un battement lent, comme celui d'un grand animal endormi."),
+    ("d", "Voix des Rab", "Tu écoutes. Nous aimons cela."),
+    ("d", "{nom}", "Je n'ai pas le choix. Vous avez laissé la fenêtre ouverte."),
+    ("d", "Voix des Rab", "Nous ne ferons jamais rien de ce que tu ne nous auras pas permis. C'est cela, un pacte."),
+    ("d", "{nom}", "Alors permettez ceci : que personne ne meure de soif tant que je vivrai."),
+    ("d", "Voix des Rab", "C'est déjà écrit."),
+    ("b",),
+    ("l", "PALAIS ROYAL DE MBACKÉ"),
+    ("n", "Thierno Kounta se présente à la porte du palais, un livre sous le bras, sans escorte. Il ne vient pas demander une audience : "
+          "il vient te regarder."),
+    ("d", "Thierno Kounta", "On dit que le Cayor prospère sans raison. Je ne connais qu'une chose qui prospère sans raison : ce qui a été payé en secret."),
+    ("d", "{nom}", "Alors ne me demande pas le prix, Thierno. Prie plutôt pour celui qui le paie."),
+    ("d", "Thierno Kounta", "Je prierai pour toi. Cela, personne ne peut me l'interdire, pas même eux."),
+    ("n", "Demba Watt, adossé à un pilier, a tout entendu. Il ne sourit pas."),
+    ("d", "Demba Watt", "Un pays qui ne manque de rien, sans une lance levée : ça sent le marché conclu avec plus fort que moi."),
+    ("d", "{nom}", "Tu as le nez fin, Demba."),
+    ("d", "Demba Watt", "Je me suis trompé sur toi une fois. Pas deux. Garde ton secret : il me suffit de savoir que tu le gardes."),
+    ("n", "Samba Laobé compose un chant sur les puits qui ne tarissent pas. Il te le chante un soir, sans demander d'où vient l'eau. "
+          "Il a toujours su quelles questions ne se posent pas.", "samba"),
+    ("n", "Ibou, libéré, passe par Mbacké. Il te regarde longtemps, comme on regarde un homme qui a changé de rive, puis il touche son front de deux doigts et repart.", "ibou"),
+    ("b",),
+    ("l", "FRONTIÈRE DU CAYOR"),
+    ("n", "Tu es nommé{e} {Gardien} du pacte. Un jour, tu essaies de franchir la frontière, pour voir. Une soif étrange te prend la gorge, "
+          "sèche, immédiate, comme si la terre elle-même te retenait par la manche."),
+    ("d", "{nom}", "Jusqu'ici. Pas un pas de plus. Je comprends."),
+    ("n", "Tu reviens sur tes pas, boitant presque. À mesure que tu rentres, la soif s'éteint, et l'air du Cayor te semble plus doux que jamais."),
+    ("d", "{nom}", "Ce n'est pas une chaîne. Ce n'est pas non plus une maison. C'est ce qui reste quand on a dit oui à quelque chose de plus vieux que soi."),
     ("d", "Voix des Rab", "Nous ne t'avons pas pris. Nous t'avons reconnu."),
+    ("n", "Tu rentres à Mbacké à la nuit tombée. Au bout de la rue, une lampe t'attend, allumée par quelqu'un que tu ne verras pas."),
     ("p", "Le Cayor prospère. Quelque part, une terre se tait, et personne ne demande pourquoi."),
 ]
 
 EPILOGUES["seul"] = [
+    ("l", "SALLE DU CONSEIL DE MBACKÉ"),
     ("n", "Le conseil se réunit dans la nuit, à la hâte, comme on réunit des hommes autour d'un cadavre. Personne ne veut décider, "
           "et quelqu'un doit le faire. Les regards se tournent vers toi."),
     ("d", "Conseil de Mbacké", "C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. "
                                "Tu es {le_seul} à qui personne ne peut rien reprocher."),
+    ("d", "{nom}", "Je n'ai demandé ni couronne, ni siège. Je voulais seulement que la vérité sorte de cette grotte."),
+    ("d", "Conseil de Mbacké", "La vérité ne gouverne pas. Quelqu'un doit porter la lettre. Quelqu'un doit répondre de tout ce qui suivra."),
+    ("d", "{nom}", "Alors je répondrai. Mais ne me demandez pas d'être aimé{e} : je n'ai personne pour me le promettre."),
     ("n", "Tu gardes la lettre scellée du Damel ; sans preuve, Ndéye Fatou ne peut rien contre toi. Tu es acclamé{e} Damel."),
+    ("s", "foule_acclame", 0.5),
+    ("n", "Les acclamations sont rapides, un peu trop. Chacun regarde son voisin, comme pour savoir si l'on peut cesser d'applaudir."),
+    ("d", "{nom}", "Ils crient mon nom comme on crie à un puits pour vérifier qu'il est profond."),
+    ("b",),
+    ("l", "APPARTEMENTS DU DAMEL"),
     ("n", "La nuit même, tu dors mal. Tu changes de chambre trois fois avant l'aube. Un Damel seul n'a ni armée, ni clergé, ni réseau, "
           "et chaque ombre, dans les couloirs, ressemble à une main qui cherche ta gorge."),
+    ("d", "{nom}", "Qui goûtera ma nourriture ? Qui gardera ma porte ? Personne ne m'a prêté serment : personne ne mourra pour moi."),
+    ("d", "Garde", "Je garde la porte, Damel. On me paie pour cela."),
+    ("d", "{nom}", "Alors garde-la bien. Et si tu entends quelqu'un marcher dans le couloir, ne demande pas son nom : appelle-moi."),
+    ("d", "Garde", "Bien, Damel. … Vous ne dormez donc jamais ?"),
+    ("d", "{nom}", "Si. Mal. C'est déjà beaucoup."),
     ("d", "Ndéye Fatou", "Tu as gardé la lettre. Je sais ce qu'elle dit, {nom}. Je sais ce qu'il aurait voulu. Tu m'as volé mon père une seconde fois.", "combat"),
     ("d", "Ndéye Fatou", "Tu aurais pu me parler. Tu as préféré la lame. Je ne l'oublierai pas.", "combat"),
+    ("d", "{nom}", "Je n'ai pas eu le temps, Ndéye. Elle allait tuer encore.", "combat"),
+    ("d", "Ndéye Fatou", "Il y a toujours le temps de demander. C'est pour cela qu'on a des bouches.", "combat"),
     ("n", "Ndéye Fatou, tenue à l'écart, devient ton ennemie. Elle ne lève pas d'armée : elle écrit, elle parle, elle attend. Mbacké l'écoute.", "sans_combat"),
+    ("d", "{nom}", "Elle n'a pas tort de me haïr. Je n'ai pas tort de me taire. Voilà tout le malheur du Cayor : personne n'a tort.", "sans_combat"),
+    ("b",),
+    ("l", "MBACKÉ"),
     ("n", "Samba Laobé a quitté la ville à l'aube. Sa maison est fermée, son tambour parti avec lui. Aucun griot ne chante plus ton nom : "
           "on ne chante pas quelqu'un que personne ne suit.", "samba"),
+    ("d", "{nom}", "Samba, tu avais raison de te taire. Il n'y a plus rien à chanter ici.", "samba"),
+    ("n", "Tu traverses la place, escorté{e} de deux gardes qui ne te parlent pas. Les marchands baissent la voix à ton passage ; "
+          "les mères tirent leurs enfants contre elles."),
+    ("d", "{nom}", "Je voulais que le Cayor soit juste. Il est seulement silencieux."),
+    ("n", "Les Ceddos te saluent d'un geste sec. Les Marabouts te saluent de loin. Personne ne te refuse rien ; personne ne te donne rien non plus."),
+    ("d", "Demba Watt", "Un Damel sans lance, sans prière, sans parole. Je ne te trahirai pas. Je regarderai, c'est tout."),
+    ("d", "{nom}", "C'est déjà plus que ce que j'espérais, Demba."),
+    ("b",),
+    ("l", "APPARTEMENTS DU DAMEL"),
     ("n", "Le Rab que tu as réduit au silence n'a pas pardonné. Chaque nuit, tu l'entends gratter sous le sol de ta chambre, "
           "faible, patient. Tu dors avec ton arme à portée de la main."),
+    ("a", "vent_grotte", 0.2),
+    ("d", "{nom}", "Je sais que tu es là. Tu n'as plus de bouche, plus de main, plus de maître. Que veux-tu encore ?"),
+    ("n", "Le grattement s'arrête. Pendant un long moment, tu n'entends que ton propre souffle. Puis, très bas, quelque chose reprend, plus loin, "
+          "sous une autre pierre."),
+    ("d", "{nom}", "Alors continue. Gratte jusqu'à l'aube. Je serai debout avant toi."),
+    ("x",),
+    ("n", "Tu ouvres la lettre du Damel une dernière fois. Le papier est doux, usé aux plis. Tu en connais maintenant chaque mot par cœur, "
+          "et il n'y a personne à qui les dire."),
+    ("d", "{nom}", "“ Qu'on ne verse pas de sang pour racheter le mien. ” Et moi, j'en ai versé. Pour cette phrase-là.", "combat"),
+    ("d", "{nom}", "“ Qu'on ne verse pas de sang pour racheter le mien. ” Je n'en ai pas versé, et pourtant personne ne me croira.", "sans_combat"),
     ("d", "{nom}", "J'ai gagné. J'ai gagné, et il n'y a personne à qui le dire."),
+    ("n", "Tu replies la lettre avec soin. Dehors, un tambour de griot cesse de jouer, quelque part, sans raison."),
     ("p", "Tu as gardé la vérité, et il n'y avait personne à qui la dire."),
 ]
 
@@ -652,8 +754,6 @@ _SALLE = "SALLE DU CONSEIL DE MBACKÉ"
 _LIEUX_EPILOGUES = {
     "marabouts": {1: "PLACE DE MBACKÉ", 12: _SALLE, 18: "PLACE DE MBACKÉ", 27: "MBACKÉ", 31: "PLACE DU MARCHÉ",
                   33: "REMPARTS DE MBACKÉ", 36: _SALLE, 39: "ROUTE DE MBACKÉ", 42: "BORD DU FLEUVE", 45: _SALLE},
-    "pacte": {3: "ROUTE DE THIÈS", 4: "LE CAYOR"},
-    "seul": {0: _SALLE, 3: "APPARTEMENTS DU DAMEL", 7: "MBACKÉ"},
     "mains_vides": {0: "APPARTEMENTS DU DAMEL", 1: _SALLE, 7: "ROUTE DE MBACKÉ"},
     "mariage": {0: _SALLE, 4: "TERRASSE DU PALAIS", 6: "CIMETIÈRE DE MBACKÉ"},
     "garde": {0: _SALLE, 5: "TERRASSE DU PALAIS", 7: "CIMETIÈRE DE MBACKÉ"},
