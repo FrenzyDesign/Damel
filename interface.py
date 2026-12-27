@@ -698,10 +698,16 @@ class InterfaceJeu:
             m = self._RE_OPTION.match(l)
             if not m:
                 break
-            opts.append((m.group(1), f"{m.group(1)}.  {m.group(2)}"))
+            opts.append((m.group(1), m.group(2)))
         opts.reverse()
+        retour = None
+        if opts and opts[-1][0] == "0":                          # « 0. Retour » : bouton à part, en fin de rangée
+            retour = opts.pop()
         if opts and opts[0][0] == "1" and all(int(o[0]) == i + 1 for i, o in enumerate(opts)):
-            return "pile", opts
+            res = [(n, f"{n}.  {t}") for n, t in opts]
+            if retour:
+                res.append(("0", "Retour"))
+            return "pile", res
         return None, []
 
     def _empiler_bas(self, choix_visible):
@@ -744,7 +750,7 @@ class InterfaceJeu:
             self._dock_masque = True
             self._empiler_bas(True)
             for val, lib in opts:
-                if mode == "pile":
+                if mode == "pile" and val != "0":
                     lib = f"Option {val}"
                 b = tk.Label(self._choix_cadre, text=lib, bg="#14291D", fg="#E8DCB5", font=(POLICE, 10),
                              padx=14, pady=6, cursor="hand2",
@@ -1998,6 +2004,14 @@ class InterfaceJeu:
     def lancer(self, fonction_jeu):
         # Démarre le thread de jeu 400ms après Tkinter — laisse le temps
         # à la boucle principale d'être prête avant tout appel à root.after()
+        def _depart():
+            try:
+                self._appliquer_theme(12.0)          # mêmes couleurs que pendant la partie, dès l'écran de départ
+                self._maj_objets([])
+                self._maj_chips([])
+            except Exception:
+                pass
+        self.root.after(30, _depart)
         self.root.after(400, lambda: threading.Thread(
             target=fonction_jeu, daemon=True).start())
         self.root.mainloop()
