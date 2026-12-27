@@ -398,16 +398,17 @@ class InterfaceJeu:
         r = self._orn(pg_g, r)
         r = self._titre_section(pg_g, "TES BESOINS", r)
         r = self._orn(pg_g, r)
-        self._besoins = tk.Canvas(pg_g, height=96, bg=C["fond_barre"], bd=0, highlightthickness=0)
-        self._besoins.grid(row=r, column=0, sticky="ew", padx=16, pady=(0, 0)); r += 1
+        self._besoins = tk.Canvas(pg_g, height=88, bg=C["fond_barre"], bd=0, highlightthickness=0)
+        self._besoins.grid(row=r, column=0, sticky="ew", padx=16, pady=(12, 0)); r += 1
         self._besoins.bind("<Configure>", lambda e: self._dessiner_besoins())
         self._besoins_val = (0, 0, 0)
         r = self._orn(pg_g, r)
         r = self._titre_section(pg_g, "SAC", r)
-        self._txt_sac = self._petit_texte(pg_g, r, 3); pg_g.grid_rowconfigure(r, weight=2); r += 1
+        self._txt_sac = self._petit_texte(pg_g, r, 3, cap=7); r += 1
         r = self._orn(pg_g, r)
         r = self._titre_section(pg_g, "RELATIONS", r)
-        self._txt_rel = self._petit_texte(pg_g, r, 3); pg_g.grid_rowconfigure(r, weight=3); r += 1
+        self._txt_rel = self._petit_texte(pg_g, r, 2, cap=6); r += 1
+        pg_g.grid_rowconfigure(r, weight=1)               # le reste de la page est vide, en bas, comme la maquette
 
         # ── Page de droite : carte · quêtes
         r = 0
@@ -513,11 +514,12 @@ class InterfaceJeu:
                  font=(POLICE, 9, "bold")).grid(row=ligne, column=0, sticky="ew", padx=16, pady=(haut, 0))
         return ligne + 1
 
-    def _petit_texte(self, parent, ligne, hauteur):
+    def _petit_texte(self, parent, ligne, hauteur, cap=None):
         t = tk.Text(parent, bg=C["fond_barre"], fg=self.TEXTE, font=(POLICE, 9), height=hauteur,
                     wrap=tk.WORD, bd=0, highlightthickness=0, relief="flat", cursor="arrow",
                     padx=0, pady=0, spacing1=3, state="disabled", selectbackground="#1A3A1A")
-        t.grid(row=ligne, column=0, sticky="nsew", padx=16, pady=(10, 0))
+        t.grid(row=ligne, column=0, sticky="nsew", padx=16, pady=(12, 0))
+        t._cap = cap                                     # hauteur ajustée au contenu (cap = lignes maximum)
         for tag, fg in (("blanc", self.TEXTE), ("dim", self.DIM), ("vert", "#2ECC71"), ("ambre", "#D4AC0D"),
                         ("gris", self.DIM), ("fait", "#6B7A70"), ("titre", self.TEXTE)):
             t.tag_configure(tag, foreground=fg, font=(POLICE, 9))
@@ -534,6 +536,22 @@ class InterfaceJeu:
         for texte, tag in segments:
             widget.insert("end", texte, tag)
         widget.configure(state="disabled")
+        self._ajuster_hauteur(widget)
+
+    def _ajuster_hauteur(self, t):
+        """Le panneau prend la hauteur de son contenu (espacements de 12 px de la maquette, pas d'étirement)."""
+        cap = getattr(t, "_cap", None)
+        if not cap:
+            return
+        try:
+            t.update_idletasks()
+            n = t.count("1.0", "end-1c", "displaylines")
+            n = int(n[0]) + 1 if n else 1
+            hl = max(10, self._F(POLICE, 9).metrics("linespace"))
+            n += int(n * 3 / hl) + 1                    # l'interligne de 3 px compte aussi
+            t.configure(height=max(1, min(cap, n)))
+        except Exception:
+            pass
 
     def _remplir_sac(self, objets):
         """Sac : une petite icône dessinée devant chaque objet, puis la charge."""
@@ -560,6 +578,7 @@ class InterfaceJeu:
             t.insert("end", "Le sac est vide.\n", "dim")
         t.insert("end", f"Charge {self._charge_val[0]} / {self._charge_val[1]}", "dim")
         t.configure(state="disabled")
+        self._ajuster_hauteur(t)
 
     def _regler_chip(self, chip, icone, col, texte):
         chip.regler([("ic", icone, col), ("gap", 6), ("t", texte, "#E8DCB5", self._F(POLICE, 10))],

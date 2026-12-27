@@ -97,3 +97,7 @@
 - Musique : en parlant à un personnage, on entend la musique du lieu où il se trouve ; le thème « histoire » de Samba est remplacé par la musique de son lieu.
 - Cohérence (session Fin 1) : plongée au fleuve — le Rab attaque AVANT la remise du gris-gris (plus de gris-gris + XP offerts puis perdus à la défaite) ; le Glaive sacré reste proposé dans le menu d'objets en combat (il disparaissait après un changement d'arme) ; Maodo Ka ne proteste plus après le coup mortel ; Ibrahima ne répète plus la même réplique ; Ibou, libéré, n'est plus « Prisonnier » ; vouvoiement → tutoiement dans les messages (combat, inventaire, factions, déplacements) ; « des Ceddos de Watt » ; l'offre d'ingrédients de Mame Diarra disparaît une fois achetés ; objectif « Obtenir le témoignage d'Ibou » ; banc de test : plus d'avertissement « répliques non proposées » quand tu les as choisies, « elle t'attend » pour Ndéye.
 - Voix : phonétique wolof des techniques (règles : ë = « eu », x = « kh », c = « tch », j = « dj », ñ = « gn »), cris avec sous-titre (« Dogal ! La sentence ! »).
+
+## Interface : espacements de la colonne gauche, titre de combat
+- Colonne gauche : espacements réguliers de 12 px comme la maquette (plus de grands vides) ; le sac et les relations prennent la hauteur de leur contenu (le sac défile à la molette au-delà de 7 lignes).
+- Titre de combat : le nom de Sokhna reste « Celle qu'on ne nomme pas » jusqu'à l'Acte 3 (même règle que dans le texte).

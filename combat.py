@@ -2160,7 +2160,8 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
         _itf = get_interface()
         if _itf is not None and hasattr(_itf, "mode_combat"):
             try:
-                _nom = charger_monstre(cle_monstre).get("nom", "")
+                from utils import masquer_nom
+                _nom = masquer_nom(charger_monstre(cle_monstre).get("nom", ""))      # le nom de Sokhna reste caché jusqu'à l'Acte 3
             except Exception:
                 _nom = ""
             _itf.mode_combat(_nom or "adversaire")      # le titre du lieu devient « COMBAT — … »
