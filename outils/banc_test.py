@@ -322,7 +322,9 @@ def nouvel_etat(sc, zone=None, extra=None):
     with contextlib.redirect_stdout(io.StringIO()):
         ctx = initialiser_jeu(p)
     monde, inv, j, gq, gpnj = ctx
-    if "acte" not in (extra or {}):
+    if "acte" in (extra or {}):
+        p.acte = int(extra["acte"])                 # départ libre : acte 1, comme une vraie partie
+    else:
         p.acte = max(getattr(p, "acte", 1), 3)      # banc : acte 3 → le nom de Sokhna est connu (plus de « celle qu'on ne nomme pas »)
     import utils
     utils.synchroniser_nom_sokhna(p)
@@ -873,7 +875,7 @@ def menu_depart_libre(mem):
     if not assistant([etape_classe, e_zone, etape_jour_nuit, e_besoins], sc):
         return
     extra = next(d for k, _, d in ETATS_BESOINS if k == sc["besoins"])
-    p, ctx = nouvel_etat(sc, zone=sc["zone"], extra=extra)
+    p, ctx = nouvel_etat(sc, zone=sc["zone"], extra=dict(extra, acte=1))
     from jeu import boucle_jeu
     print("\n(Tape QUITTER pour revenir au menu ; réponds N à « sauvegarder ».)")
     dans_le_fil_du_jeu(lambda: boucle_jeu(p, *ctx))
