@@ -39,7 +39,14 @@ def synchroniser_nom_sokhna(personnage):
 
 def masquer_nom(texte):
     """Tant que le nom n'est pas révélé, toute mention de Sokhna Diaw devient une allusion."""
-    if NOM_SOKHNA_CONNU or not texte or "okhna" not in texte.lower():
+    if NOM_SOKHNA_CONNU:
+        return texte
+    return masquer_nom_force(texte)
+
+
+def masquer_nom_force(texte):
+    """Remplace Sokhna (Diaw) par « celle qu'on ne nomme pas », que le nom soit connu ou non (voix Acte 1-2)."""
+    if not texte or "okhna" not in texte.lower():
         return texte
     import re
 

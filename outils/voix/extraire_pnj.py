@@ -30,6 +30,14 @@ def citations(chaine):
     return V.citation(chaine) if '"' in chaine else None
 
 
+def _versions(texte):
+    """Une réplique qui nomme Sokhna existe en deux versions : nom connu (Acte 3) et « celle qu'on ne nomme pas » (avant)."""
+    if "okhna" not in texte.lower():
+        return [(None, texte)]
+    import utils
+    return [(True, texte), (False, utils.masquer_nom_force(texte))]
+
+
 def principal():
     cles = sys.argv[1:] or ["commandant_ibrahima"]
     donnees = json.load(open(os.path.join(RACINE, "data", "pnj.json"), encoding="utf-8"))
@@ -42,16 +50,18 @@ def principal():
         lignes.append([ident, perso, voix, "0.5", "0.5", texte])
 
     def joueur(texte):
-        ident = V.identifiant("", texte, joueur=True)
-        ajouter(ident + "_h", "Joueur", "joueur_h", texte)
-        ajouter(ident + "_f", "Joueur", "joueur_f", texte)
+        for connu, t in _versions(texte):
+            ident = V.identifiant("", texte, joueur=True, connu=connu)
+            ajouter(ident + "_h", "Joueur", "joueur_h", t)
+            ajouter(ident + "_f", "Joueur", "joueur_f", t)
 
     for cle in cles:
         nom, voix = VOIX_PNJ[cle]
         p = donnees[cle]
 
         def pnj(texte):
-            ajouter(V.identifiant(cle, texte), nom, voix, texte)
+            for connu, t in _versions(texte):
+                ajouter(V.identifiant(cle, texte, connu=connu), nom, voix, t)
         for rel, d in p["dialogues"].items():
             for t in [d.get("texte")] + [a.get("texte") for a in d.get("textes_alt", [])]:
                 c = citations(t or "")
