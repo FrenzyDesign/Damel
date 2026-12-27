@@ -38,26 +38,18 @@ EFFETS = {
     "rab": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.79,aresample={sr},atempo=1.266,volume=0.75[pd];"
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
 }
-# Voix de base de Sokhna (menace) : rythme posé et un peu de résonance de grotte, timbre inchangé
-EFFETS["sokhna_menace"] = ("[0:a]asetrate={sr}*0.84,aresample={sr},atempo=0.893,asplit=2[a][b];"
-                           "[b]asetrate={sr}*0.63,aresample={sr},atempo=1.19,volume=0.45,adelay=18|18[sub];"
-                           "[a][sub]amix=inputs=2:normalize=0,equalizer=f=140:t=q:w=1:g=5,equalizer=f=3500:t=q:w=1:g=-4,lowpass=f=6000,"
-                           "acompressor=threshold=-22dB:ratio=4:attack=5:release=150:makeup=4,aecho=0.8:0.55:60|130:0.25|0.15,alimiter=limit=0.95")
 # Incantation de Sokhna : voix DOUBLE et hypnotique (la voix, une seconde plus grave et légèrement en retard, un fantôme aigu murmuré, écho)
-EFFETS["sokhna_incant"] = ("[0:a]asetrate={sr}*0.88,aresample={sr},atempo=0.886,asplit=3[d][p][w];"
-                           "[p]asetrate={sr}*0.84,aresample={sr},atempo=1.1905,volume=0.75,adelay=38|38[pd];"
-                           "[w]asetrate={sr}*1.19,aresample={sr},atempo=0.84,volume=0.22,adelay=95|95[wd];"
-                           "[d][pd][wd]amix=inputs=3:normalize=0,aecho=0.8:0.82:70|150|260:0.4|0.3|0.2,lowpass=f=6500,volume=1.35")
+EFFETS["sokhna_incant"] = ("[0:a]asplit=2[d][p];[p]adelay=55|55,volume=0.35[pd];"
+                           "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.6:80|170:0.25|0.15,volume=1.2")
 ALIAS = {"figurant_h": "garde"}
 
 # Voix à ÉMOTION : « <perso>_<ton> » = la même voix dessinée, mais jouée avec ce ton (le clonage recopie le ton de la référence :
 # une référence plate donne des répliques plates). (suite de la description, texte lu pour la référence)
 EMOTIONS = {
-    "sokhna_menace": (" Now she speaks as the arrogant, pretentious, grandiloquent villain of the tale: utterly sure of herself, "
-                      "superior and disdainful, a rich deep commanding voice, never weak, never breathless, never trembling, "
-                      "slow and pompous, articulating every word with relish like an actress declaiming on a stage, "
-                      "pausing for effect, mocking sarcasm and cold amusement, looking down on the listener, "
-                      "voice rising proudly on the grand words and sliding into a smooth, cruel, velvety purr.",
+    "sokhna_menace": (" Now she speaks like a queen-sorceress who rules by fear: a deep, smooth, velvety voice, royal and razor-sharp diction, "
+                      "each syllable detached and delivered with deliberate, calculated slowness, long cold pauses, haughty contempt for the listener, "
+                      "never shouting and never rushed, icy authority, sudden dry controlled bursts of anger, "
+                      "and a faint bitterness held back underneath the cruelty.",
                       "Quel honneur… Quelqu'un ose enfin franchir mon seuil. Approche, que je te regarde : "
                       "on ne vient pas ici sans que les ombres l'aient permis, et elles, ce soir, ont très faim."),
     "sokhna_incant": (" Now she recites an incantation like a hypnotic chant: slow, hushed, deep and velvety, a rhythmic sing-song recitation, "

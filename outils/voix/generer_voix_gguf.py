@@ -14,10 +14,9 @@ _spec = importlib.util.spec_from_file_location("gclone", os.path.join(os.path.di
 G = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(G)
 
 SR = 24000
-# Voix dont on garde le TIMBRE actuel (empreinte du locuteur seule, sans copier la prosodie de la référence) : l'intonation vient du texte et
-# des effets (rythme posé, ton éloquent). TIMBRE_DE : voix -> voix dont on emprunte le timbre.
-SANS_ICL = {"sokhna_menace", "sokhna_incant"}
-TIMBRE_DE = {"sokhna_incant": "sokhna_menace"}
+# Voix à TIMBRE conservé mais INTONATION nouvelle : l'empreinte du locuteur (.spk) vient de la voix actuelle ; le « jeu » (rythme, diction)
+# vient d'une référence VoiceDesign décrite par EMOTIONS[voix] (codes .rvq + texte). PROSODIE : voix -> voix dont on garde le timbre.
+PROSODIE = {"sokhna_menace": "sokhna_menace", "sokhna_incant": "sokhna_menace"}
 def sh(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
@@ -47,17 +46,10 @@ def main():
     a_faire = [l for l in lignes if not os.path.exists(os.path.join(a.sortie, l["id"] + ".ogg"))]
     print(f"{len(lignes)} répliques demandées, {len(a_faire)} à générer", flush=True)
     noms = sorted({G.ALIAS.get(l["voix"], l["voix"]) for l in a_faire})
+    pro = [n for n in noms if n in PROSODIE]
+    noms = sorted({n for n in noms if n not in PROSODIE} | {PROSODIE[n] for n in pro})   # timbres à restaurer / encoder
 
     neuves = {x.strip() for x in a.redessiner.split(",") if x.strip()}
-    import shutil
-    for n in noms:   # timbre emprunté à une autre voix (ex. incantation = timbre de Sokhna)
-        src = TIMBRE_DE.get(n)
-        if src:
-            if not os.path.exists(os.path.join(a.refs, src + ".wav")):
-                G.restaurer_ref(src, a.csv, a.refs)
-            for ext in (".wav", ".txt"):
-                if os.path.exists(os.path.join(a.refs, src + ext)):
-                    shutil.copyfile(os.path.join(a.refs, src + ext), os.path.join(a.refs, n + ext))
     for n in noms:   # références : réplique déjà publiée de cette voix (sauf les voix à redessiner)
         if n not in neuves and not os.path.exists(os.path.join(a.refs, n + ".wav")):
             G.restaurer_ref(n, a.csv, a.refs)
@@ -80,6 +72,19 @@ def main():
         if not os.path.exists(w24):
             sh(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(a.refs, n + ".wav"), "-ar", str(SR), "-ac", "1", w24])
             sh([codec, "--model", m_codec, "--talker", m_base, "-i", w24], stdout=subprocess.DEVNULL)
+    for n in pro:    # intonation : référence VoiceDesign « jeu de sorcière » (jamais utilisée pour le timbre)
+        wp = os.path.join(a.refs, n + "_pro.wav"); tp = os.path.join(a.refs, n + "_pro.txt")
+        suite, ref = G.EMOTIONS[n]
+        if not os.path.exists(wp):
+            print("Intonation à dessiner :", n, flush=True)
+            open(tp, "w", encoding="utf-8").write(ref); open("_ref.txt", "w", encoding="utf-8").write(ref)
+            with open("_ref.txt", encoding="utf-8") as fin:
+                sh([tts, "--model", m_design, "--codec", m_codec, "--lang", "French", "--seed", str(a.seed),
+                    "--instruct", G.DESCRIPTIONS[n.split("_")[0]] + suite, "-o", wp], stdin=fin)
+        w24 = os.path.join(a.refs, n + "_pro_24k.wav")
+        if not os.path.exists(w24):
+            sh(["ffmpeg", "-v", "error", "-y", "-i", wp, "-ar", str(SR), "-ac", "1", w24])
+            sh([codec, "--model", m_codec, "--talker", m_base, "-i", w24], stdout=subprocess.DEVNULL)
     def texte_ref(n):
         t = os.path.join(a.refs, n + ".txt")
         return t if os.path.exists(t) else None
@@ -88,22 +93,23 @@ def main():
         n = G.ALIAS.get(l["voix"], l["voix"])
         base = os.path.join(a.refs, n + "_24k")
         tref = texte_ref(n)
-        if tref is None:
-            tref = os.path.join(a.refs, n + ".txt"); open(tref, "w", encoding="utf-8").write(G.REF_TEXT)
+        if n in PROSODIE:        # timbre de la voix actuelle, jeu de la référence « sorcière »
+            spk = os.path.join(a.refs, PROSODIE[n] + "_24k.spk")
+            rvq = os.path.join(a.refs, n + "_pro_24k.rvq"); tref = os.path.join(a.refs, n + "_pro.txt")
+        else:
+            spk, rvq = base + ".spk", base + ".rvq"
+            if tref is None:
+                tref = os.path.join(a.refs, n + ".txt"); open(tref, "w", encoding="utf-8").write(G.REF_TEXT)
         wav = os.path.join(a.sortie, l["id"] + ".wav")
         with open("_t.txt", "w", encoding="utf-8") as f:
             txt = G.prononcer(l["texte"]).replace("\n", " ")
-            if n in SANS_ICL:        # diction de sorcière : pauses marquées après chaque virgule, point et deux-points
+            if n in PROSODIE:        # diction de sorcière : pauses marquées après chaque virgule, point et deux-points
                 txt = txt.replace(", ", ", … ").replace(" : ", " : … ").replace(". ", ". … ").replace("? ", "? … ").replace("! ", "! … ")
             f.write(txt)
         try:
             with open("_t.txt", encoding="utf-8") as fin:
-                if n in SANS_ICL:       # timbre seul : l'intonation n'est pas recopiée de la référence
-                    sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", base + ".spk",
-                        "--lang", "French", "--seed", str(a.seed), "-o", wav], stdin=fin, stdout=subprocess.DEVNULL)
-                else:
-                    sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", base + ".spk", "--ref-rvq", base + ".rvq",
-                        "--ref-text", tref, "--lang", "French", "--seed", str(a.seed), "-o", wav], stdin=fin, stdout=subprocess.DEVNULL)
+                sh([tts, "--model", m_base, "--codec", m_codec, "--ref-spk", spk, "--ref-rvq", rvq,
+                    "--ref-text", tref, "--lang", "French", "--seed", str(a.seed), "-o", wav], stdin=fin, stdout=subprocess.DEVNULL)
             cmd = ["ffmpeg", "-v", "error", "-y", "-i", wav]
             if n in G.EFFETS:
                 cmd += ["-filter_complex", G.EFFETS[n].format(sr=SR)]
