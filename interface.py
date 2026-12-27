@@ -615,8 +615,10 @@ class InterfaceJeu:
         OR, DIM = self.OR, self.DIM
         fond = self.FOND
         # Choix cliquables (dialogues, combat, « Continuer », Oui / Non) : visibles seulement quand le jeu les propose
+        self._bas = bas
         self._choix_cadre = tk.Frame(bas, bg=fond)
         self._choix_vus = None
+        self._dock_masque = False
         # « Parler à » + objets de la zone
         ligne = tk.Frame(bas, bg=fond)
         ligne.pack(fill=tk.X, pady=(0, 6))
@@ -632,6 +634,7 @@ class InterfaceJeu:
                       highlightbackground=self._m("#14100A", OR, .27))
         dk.pack(fill=tk.X)
         dk.pack_propagate(False)
+        self._dock_cadre = dk
         tk.Label(dk, text="ALLER", bg="#14100A", fg=DIM, font=(POLICE, 9)).pack(side=tk.LEFT, padx=(12, 10))
         self._touches_dir = {}
         for lettre, direction in (("N", "nord"), ("O", "ouest"), ("E", "est"), ("S", "sud")):
@@ -697,32 +700,52 @@ class InterfaceJeu:
             return "pile", opts
         return None, []
 
+    def _empiler_bas(self, choix_visible):
+        """Ordre du bas : choix, « parler à », dock. Pendant un dialogue ou un combat, seuls les choix restent (hauteur gagnée)."""
+        for w in (self._choix_cadre, self._ligne_parler, self._dock_cadre):
+            w.pack_forget()
+        if choix_visible:
+            self._choix_cadre.pack(fill=tk.X, pady=(0, 2 if self._dock_masque else 6))
+        if not self._dock_masque:
+            self._ligne_parler.pack(fill=tk.X, pady=(0, 6))
+            self._dock_cadre.pack(fill=tk.X)
+
     def _maj_choix(self):
         if self._ferme:
             return
         try:
-            choix = (None, [])
-            if self._attend and not self.explo:
-                choix = self._detecter_choix()
+            if self._attend and self.explo:                      # prompt d'exploration : le dock complet revient
+                self._choix_vus = None
+                for w in self._choix_cadre.winfo_children():
+                    w.destroy()
+                if self._dock_masque:
+                    self._dock_masque = False
+                self._empiler_bas(False)
+                return
+            if not self._attend:                                  # le jeu écrit : on garde l'état, boutons éteints
+                for w in self._choix_cadre.winfo_children():
+                    w.configure(fg=self.DIM, cursor="arrow")
+                return
+            choix = self._detecter_choix()
             if choix == self._choix_vus:
+                for w in self._choix_cadre.winfo_children():
+                    w.configure(fg="#E8DCB5", cursor="hand2")
                 return
             self._choix_vus = choix
             for w in self._choix_cadre.winfo_children():
                 w.destroy()
             mode, opts = choix
             if not opts:
-                self._choix_cadre.pack_forget()
                 return
-            self._choix_cadre.pack(fill=tk.X, pady=(0, 6), before=self._ligne_parler)
+            self._dock_masque = True
+            self._empiler_bas(True)
             for val, lib in opts:
-                b = tk.Label(self._choix_cadre, text=lib, bg="#14291D", fg="#E8DCB5", font=(POLICE, 10),
-                             anchor="w", justify="left", padx=12, pady=4, cursor="hand2",
-                             highlightthickness=1, highlightbackground=self._m("#14291D", self.OR, .33),
-                             wraplength=max(400, self.root.winfo_width() - 120))
                 if mode == "pile":
-                    b.pack(fill=tk.X, pady=(0, 3))
-                else:
-                    b.pack(side=tk.LEFT, padx=(0, 7))
+                    lib = f"Option {val}"
+                b = tk.Label(self._choix_cadre, text=lib, bg="#14291D", fg="#E8DCB5", font=(POLICE, 10),
+                             padx=14, pady=6, cursor="hand2",
+                             highlightthickness=1, highlightbackground=self._m("#14291D", self.OR, .33))
+                b.pack(side=tk.LEFT, padx=(0, 8))
                 b.bind("<Enter>", lambda e, w=b: w.configure(bg="#1E3A2A", highlightbackground=self.OR))
                 b.bind("<Leave>", lambda e, w=b: w.configure(bg="#14291D", highlightbackground=self._m("#14291D", self.OR, .33)))
                 b.bind("<Button-1>", lambda e, v=val: self._clic_choix(v))
