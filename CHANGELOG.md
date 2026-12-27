@@ -101,3 +101,8 @@
 ## Interface : espacements de la colonne gauche, titre de combat
 - Colonne gauche : espacements réguliers de 12 px comme la maquette (plus de grands vides) ; le sac et les relations prennent la hauteur de leur contenu (le sac défile à la molette au-delà de 7 lignes).
 - Titre de combat : le nom de Sokhna reste « Celle qu'on ne nomme pas » jusqu'à l'Acte 3 (même règle que dans le texte).
+
+## Réglages
+- Barre d'expérience : plus de « XP », seulement « 0/300 ».
+- Texte du centre : police 11 → 10.
+- Banc : le personnage est en Acte 3, le nom de Sokhna est connu partout (dialogues et combat) ; combat : le vrai nom s'affiche dès qu'on l'affronte.

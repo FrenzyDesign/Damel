@@ -438,7 +438,7 @@ class InterfaceJeu:
         cadre_texte.pack(fill=tk.BOTH, expand=True)
         self.zone = tk.Text(
             cadre_texte, bg=C["fond_barre"], fg=C["or"],
-            font=(POLICE, 11), state="disabled", wrap=tk.WORD,
+            font=(POLICE, 10), state="disabled", wrap=tk.WORD,
             bd=0, padx=26, pady=2, cursor="arrow",
             highlightthickness=0, relief="flat",
             selectbackground="#1A3A1A", spacing1=1, spacing3=1,
@@ -452,8 +452,8 @@ class InterfaceJeu:
         self.zone.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         for tag, fg in [("or", C["or"]), ("vert", C["vert"]), ("rouge", C["rouge"]), ("blanc", C["blanc"]),
                         ("violet", "#B58CF0"), ("dim", C["or_dim"]), ("prompt", C["prompt"]), ("cadre", C["vert"])]:
-            self.zone.tag_configure(tag, foreground=fg, font=(POLICE, 11))
-        self.zone.tag_configure("sous_titre", foreground=C["or_dim"], font=(POLICE, 10))
+            self.zone.tag_configure(tag, foreground=fg, font=(POLICE, 10))
+        self.zone.tag_configure("sous_titre", foreground=C["or_dim"], font=(POLICE, 9))
         self.zone.bind("<Button-1>", lambda e: self.root.after(1, self.saisie.focus_set))
         self.saisie.focus_set()
         self._maj_dock()
@@ -852,7 +852,7 @@ class InterfaceJeu:
                 t = f"hex_{couleur[1:]}"
                 def _conf():
                     if t not in self.zone.tag_names():
-                        self.zone.tag_configure(t, foreground=couleur, font=(POLICE, 11))
+                        self.zone.tag_configure(t, foreground=couleur, font=(POLICE, 10))
                 self.root.after(0, _conf)
         self._ecrire_sync(texte, t)
         # PAS de time.sleep() ici — _ecrire_sync bloque déjà
@@ -1527,11 +1527,11 @@ class InterfaceJeu:
             bas = seuils.get(personnage.niveau - 1, 0)
             if haut:
                 frac = max(0.0, min(1.0, (personnage.xp - bas) / max(1, haut - bas)))
-                xp_val = (frac, f"XP {personnage.xp}/{haut}")
+                xp_val = (frac, f"{personnage.xp}/{haut}")
             else:
-                xp_val = (1.0, f"XP {personnage.xp} (niveau max)")
+                xp_val = (1.0, f"{personnage.xp} (max)")
         except Exception:
-            xp_val = (0.0, "XP")
+            xp_val = (0.0, "0")
 
         self._besoins_val = (getattr(personnage, "fatigue", 0), getattr(personnage, "faim", 0), getattr(personnage, "soif", 0))
         d = self._instantane(personnage, inventaire, monde)

@@ -322,6 +322,10 @@ def nouvel_etat(sc, zone=None, extra=None):
     with contextlib.redirect_stdout(io.StringIO()):
         ctx = initialiser_jeu(p)
     monde, inv, j, gq, gpnj = ctx
+    if "acte" not in (extra or {}):
+        p.acte = max(getattr(p, "acte", 1), 3)      # banc : acte 3 → le nom de Sokhna est connu (plus de « celle qu'on ne nomme pas »)
+    import utils
+    utils.synchroniser_nom_sokhna(p)
     z = zone or ("foret_thies" if sc.get("moment") else "palais_royal")
     if z in monde.zones:
         p.zone_actuelle = z
