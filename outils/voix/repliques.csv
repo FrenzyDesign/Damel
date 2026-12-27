@@ -130,11 +130,18 @@ SC_garde_serment_N003;Narrateur;narrateur;0.5;0.5;Tu prends la lame, tu t'entail
 SC_garde_serment_04;Demba Watt;demba;0.5;0.5;Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi.
 SC_garde_serment_05;Sokhna Diaw;sokhna_brisee;0.5;0.5;Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne.
 SC_reconciliation_fin_N001;Narrateur;narrateur;0.5;0.5;Le conseil entre à son tour, les torches basses, et personne ne parle fort. Ndéye Fatou lit la lettre jusqu'au bout, d'une voix qu'elle contrôle à peine.
-SC_reconciliation_fin_01;Ndéye Fatou;ndeye;0.5;0.5;Voilà la parole du Damel. Voilà ce qu'il avait écrit, et ce que nous n'avons pas voulu lire.
-SC_reconciliation_fin_N002;Narrateur;narrateur;0.5;0.5;Sokhna Diaw est conduite devant le conseil, sans chaînes, sans cris. Aucune goutte de sang ne coule.
-SC_reconciliation_fin_02_h;Joueur;joueur_h;0.5;0.5;Elle mérite d'être entendue.
-SC_reconciliation_fin_02_f;Joueur;joueur_f;0.5;0.5;Elle mérite d'être entendue.
-SC_reconciliation_fin_03;Ndéye Fatou;ndeye;0.5;0.5;Elle le sera. Et nous aussi.
+SC_reconciliation_fin_N002;Narrateur;narrateur;0.5;0.5;Sa voix faiblit, puis se tait. Et dans la grotte, c'est une autre voix qui continue, grave, lasse, venue de très loin : celle du roi mort, comme si le papier lui-même se mettait à parler.
+SC_reconciliation_fin_01;Voix du Damel;damel_mort;0.5;0.5;Ma fille Ndéye. Si tu lis ces mots, je ne suis plus là pour te les dire, et la peur qui m'a fait taire toute ma vie ne me retient plus.
+SC_reconciliation_fin_02;Voix du Damel;damel_mort;0.5;0.5;Je te reconnais devant le Cayor. Tu es ma fille, de mon sang et de mon nom, et ce qui fut à moi te revient. Je n'ai pas osé l'écrire plus tôt.
+SC_reconciliation_fin_03;Voix du Damel;damel_mort;0.5;0.5;J'ai pris à une veuve du clan Diaw son champ, au bord du fleuve, pour agrandir mon verger. Elle s'appelait Aïssatou. Elle est morte de cette perte, et sa fille a grandi dans la haine que j'ai semée.
+SC_reconciliation_fin_04;Voix du Damel;damel_mort;0.5;0.5;Que cette fille sache que je regrette. Qu'on lui rende la terre. Qu'on grave le nom d'Aïssatou sur la pierre du puits. Et qu'on ne verse pas de sang pour racheter le mien.
+SC_reconciliation_fin_05;Voix du Damel;damel_mort;0.5;0.5;Gouverne par la loi, ma fille, et non par la peur. Pardonne-moi. Lat Soukabé, Damel du Cayor.
+SC_reconciliation_fin_N003;Narrateur;narrateur;0.5;0.5;La dernière phrase reste suspendue sous la voûte, puis s'éteint. Pendant un long moment, personne n'ose rompre le silence.
+SC_reconciliation_fin_06;Ndéye Fatou;ndeye;0.5;0.5;Voilà la parole du Damel. Voilà ce qu'il avait écrit, et ce que nous n'avons pas voulu lire.
+SC_reconciliation_fin_N004;Narrateur;narrateur;0.5;0.5;Sokhna Diaw est conduite devant le conseil, sans chaînes, sans cris. Aucune goutte de sang ne coule.
+SC_reconciliation_fin_07_h;Joueur;joueur_h;0.5;0.5;Elle mérite d'être entendue.
+SC_reconciliation_fin_07_f;Joueur;joueur_f;0.5;0.5;Elle mérite d'être entendue.
+SC_reconciliation_fin_08;Ndéye Fatou;ndeye;0.5;0.5;Elle le sera. Et nous aussi.
 SC_ecouter_N001;Narrateur;narrateur;0.5;0.5;Tu poses les trois gris-gris au sol. Les bougies s'éteignent, toutes ensemble, et la grotte n'est plus une grotte : c'est une bouche immense, ouverte sur la nuit.
 SC_ecouter_01;Voix des Rab;rab;0.7;0.3;Lat Soukabé avait rompu le pacte des ancêtres. Il avait promis à la terre ce qu'il avait ensuite donné à ses vergers. Nous avons réclamé notre dû. Sokhna Diaw n'était que notre main.
 SC_ecouter_02;Sokhna Diaw;sokhna_brisee;0.7;0.3;Ce n'est pas vrai… je n'étais pas une main… J'avais une mère…
@@ -151,34 +158,53 @@ SC_ecouter_08;Sokhna Diaw;sokhna_brisee;0.5;0.5;Merci. Même si je ne sais pas s
 EP_ceddos_N001;Narrateur;narrateur;0.65;0.40;Le corps de Sokhna Diaw est porté hors de la grotte avant l'aube, sous un linceul de coton écru. Personne ne veut le toucher à mains nues, et personne ne veut le laisser seul. Les Ceddos le déposent sur un lit de branches, au pied d'un baobab, et reculent en silence.
 EP_ceddos_N002;Narrateur;narrateur;0.65;0.40;On n'élève pas de tombe. Demba Watt fait seulement tourner sa lance au-dessus de la dépouille, une fois, comme on referme une porte qu'on ne rouvrira pas.
 EP_ceddos_01;Demba Watt;demba;0.70;0.35;Qu'elle repose. Ce qu'elle a fait, elle l'a payé. Ce qu'on lui a fait, personne ne le paiera jamais.
+EP_ceddos_02_h;Joueur;joueur_h;0.65;0.40;Tu as promis de dire le nom d'Aïssatou aux griots. Tiens parole, Demba.
+EP_ceddos_02_f;Joueur;joueur_f;0.65;0.40;Tu as promis de dire le nom d'Aïssatou aux griots. Tiens parole, Demba.
+EP_ceddos_03;Demba Watt;demba;0.70;0.35;Je tiendrai. Les griots le chanteront, mais ils le chanteront bas. Un nom n'est pas une grâce.
 EP_ceddos_N003;Narrateur;narrateur;0.65;0.40;Trois jours plus tard, les Ceddos se rassemblent sur la place de Mbacké. Ils sont des milliers. Ils ont laissé leurs lances au sol, pour que chacun voie que personne ne vient en ennemi. Demba Watt se tient au centre, les mains vides.
 EP_ceddos_N004;Narrateur;narrateur;0.65;0.40;Les anciens des villages défilent un à un, posent la main sur la terre, puis sur sa poitrine. C'est ainsi que les Ceddos reconnaissent un chef : ils ne le couronnent pas, ils lui prêtent leur poids.
 EP_ceddos_N005;Narrateur;narrateur;0.65;0.40;Tu t'agenouilles devant eux, et tu jures le serment ceddo : Ngor, jusqu'à la mort. Puis tu déposes la Lame de l'Ancêtre aux pieds de Demba Watt.
-EP_ceddos_02;Demba Watt;demba;0.70;0.35;Tu as juré de servir, pas de régner. C'est pour cela que je peux te confier ma vie.
+EP_ceddos_04;Demba Watt;demba;0.70;0.35;Tu as juré de servir, pas de régner. C'est pour cela que je peux te confier ma vie.
+EP_ceddos_05_h;Joueur;joueur_h;0.65;0.40;Je ne veux pas régner, Demba. Je veux seulement que ce serment vaille quelque chose.
+EP_ceddos_05_f;Joueur;joueur_f;0.65;0.40;Je ne veux pas régner, Demba. Je veux seulement que ce serment vaille quelque chose.
 EP_ceddos_N006;Narrateur;narrateur;0.65;0.40;Il lève le poing. Les Ceddos l'acclament : ce n'est pas une lignée qu'ils couronnent, c'est l'épée. Demba Watt est Damel.
-EP_ceddos_03_h;Demba Watt;demba;0.70;0.35;Je n'ai pas de palais dans le cœur, soldat. Je prends celui de Mbacké parce qu'il faut bien que quelqu'un dorme sous ce toit, et qu'il se souvienne de qui l'a construit.
-EP_ceddos_03_f;Demba Watt;demba;0.70;0.35;Je n'ai pas de palais dans le cœur, guerrière. Je prends celui de Mbacké parce qu'il faut bien que quelqu'un dorme sous ce toit, et qu'il se souvienne de qui l'a construit.
+EP_ceddos_06_h;Demba Watt;demba;0.70;0.35;Je n'ai pas de palais dans le cœur, soldat. Je prends celui de Mbacké parce qu'il faut bien que quelqu'un dorme sous ce toit, et qu'il se souvienne de qui l'a construit.
+EP_ceddos_06_f;Demba Watt;demba;0.70;0.35;Je n'ai pas de palais dans le cœur, guerrière. Je prends celui de Mbacké parce qu'il faut bien que quelqu'un dorme sous ce toit, et qu'il se souvienne de qui l'a construit.
+EP_ceddos_07_h;Joueur;joueur_h;0.65;0.40;Alors dors-y sans oublier d'où tu viens. C'est tout ce que je te demande.
+EP_ceddos_07_f;Joueur;joueur_f;0.65;0.40;Alors dors-y sans oublier d'où tu viens. C'est tout ce que je te demande.
 EP_ceddos_N007;Narrateur;narrateur;0.65;0.40;"Ndéye Fatou traverse la foule, la lettre du Damel à la main. Elle la lève devant le conseil ; sa voix tremble, mais elle lit jusqu'au bout la volonté du roi mort, noir sur blanc."
-EP_ceddos_04;Ndéye Fatou;ndeye;0.75;0.35;Mon père m'a reconnue. Le trône me revient, par son écriture et par son sang.
-EP_ceddos_05;Demba Watt;demba;0.70;0.35;Ton père écrivait bien, Linguère. Mais l'encre ne garde pas une frontière. Dis-moi : qui, sur cette place, lèvera la lance pour ce papier ?
+EP_ceddos_08;Ndéye Fatou;ndeye;0.75;0.35;Mon père m'a reconnue. Le trône me revient, par son écriture et par son sang.
+EP_ceddos_09;Demba Watt;demba;0.70;0.35;Ton père écrivait bien, Linguère. Mais l'encre ne garde pas une frontière. Dis-moi : qui, sur cette place, lèvera la lance pour ce papier ?
 EP_ceddos_N008;Narrateur;narrateur;0.65;0.40;"Personne ne répond. Le conseil baisse les yeux ; les Ceddos se resserrent d'un pas derrière leur chef. Une lettre ne pèse rien contre des milliers de lances."
 EP_ceddos_N009;Narrateur;narrateur;0.65;0.40;Ndéye replie le parchemin lentement, sans le déchirer. Quand tu passes devant elle, elle ne te salue pas.
-EP_ceddos_06;Ndéye Fatou;ndeye;0.75;0.35;J'aurais pu lui parler. Je le voulais. Elle m'aurait écoutée, à la fin. Tu as tué là où je voulais parler.
-EP_ceddos_07;Ndéye Fatou;ndeye;0.75;0.35;Tu ne m'as pas demandé mon avis. Personne ne me le demande plus, maintenant.
-EP_ceddos_08_h;Joueur;joueur_h;0.65;0.40;Elle aurait tué encore, Ndéye. Je n'avais pas le temps de te demander.
-EP_ceddos_08_f;Joueur;joueur_f;0.65;0.40;Elle aurait tué encore, Ndéye. Je n'avais pas le temps de te demander.
-EP_ceddos_09;Ndéye Fatou;ndeye;0.75;0.35;Il y a toujours le temps de demander. C'est pour cela qu'on a des bouches.
+EP_ceddos_10_h;Joueur;joueur_h;0.65;0.40;Ndéye, attends. Cette lettre est vraie. Je ne dirai jamais le contraire.
+EP_ceddos_10_f;Joueur;joueur_f;0.65;0.40;Ndéye, attends. Cette lettre est vraie. Je ne dirai jamais le contraire.
+EP_ceddos_11;Ndéye Fatou;ndeye;0.75;0.35;Alors dis-le à ceux qui ont des lances.
+EP_ceddos_12;Ndéye Fatou;ndeye;0.75;0.35;J'aurais pu lui parler. Je le voulais. Elle m'aurait écoutée, à la fin. Tu as tué là où je voulais parler.
+EP_ceddos_13;Ndéye Fatou;ndeye;0.75;0.35;Tu ne m'as pas demandé mon avis. Personne ne me le demande plus, maintenant.
+EP_ceddos_14_h;Joueur;joueur_h;0.65;0.40;Elle aurait tué encore, Ndéye. Je n'avais pas le temps de te demander.
+EP_ceddos_14_f;Joueur;joueur_f;0.65;0.40;Elle aurait tué encore, Ndéye. Je n'avais pas le temps de te demander.
+EP_ceddos_15;Ndéye Fatou;ndeye;0.75;0.35;Il y a toujours le temps de demander. C'est pour cela qu'on a des bouches.
+EP_ceddos_16_h;Joueur;joueur_h;0.65;0.40;Je ne peux pas défaire ce qui est fait. Mais tant que je porterai cette lance, personne ne te touchera.
+EP_ceddos_16_f;Joueur;joueur_f;0.65;0.40;Je ne peux pas défaire ce qui est fait. Mais tant que je porterai cette lance, personne ne te touchera.
+EP_ceddos_17;Ndéye Fatou;ndeye;0.75;0.35;Une protection offerte par ceux qui m'ont tout pris. Je l'accepterai… faute de mieux.
 EP_ceddos_N010;Narrateur;narrateur;0.65;0.40;Elle est écartée du palais avant la fin de la semaine. On lui laisse une maison au bord du marché, un garde à la porte, et le droit de ne plus jamais être appelée Linguère.
 EP_ceddos_N011;Narrateur;narrateur;0.65;0.40;Les Marabouts, accusés d'avoir pactisé avec les Rab, sont chassés de Mbacké. Les mosquées se vident, les marchés se remplissent d'hommes en armes.
-EP_ceddos_10;Thierno Kounta;thierno;0.60;0.40;Tu as choisi la lance. Sache que la lance se retourne toujours contre celui qui la tend. Nous attendrons.
+EP_ceddos_18;Thierno Kounta;thierno;0.60;0.40;Tu as choisi la lance. Sache que la lance se retourne toujours contre celui qui la tend. Nous attendrons.
+EP_ceddos_19_h;Joueur;joueur_h;0.65;0.40;J'ai choisi de finir ce qui devait finir, Thierno. Je n'ai pas choisi de vous haïr.
+EP_ceddos_19_f;Joueur;joueur_f;0.65;0.40;J'ai choisi de finir ce qui devait finir, Thierno. Je n'ai pas choisi de vous haïr.
+EP_ceddos_20;Thierno Kounta;thierno;0.60;0.40;Garde cela longtemps : c'est rare. Que Dieu te garde de devenir ce que tu as combattu.
 EP_ceddos_N012;Narrateur;narrateur;0.65;0.40;Il quitte la ville à pied, un sac de cuir sur l'épaule, suivi de ses disciples. Il ne se retourne pas. Les vieilles femmes, au bord de la route, se couvrent la tête sur son passage.
 EP_ceddos_N013;Narrateur;narrateur;0.65;0.40;"On te nomme capitaine du Damel. On te remet un boubou rouge sombre, la couleur des Ceddos, et une lance à la hampe gravée de ton nom. Les griots chantent ton nom ; les enfants rejouent la bataille de la grotte avec des bâtons."
 EP_ceddos_N014;Narrateur;narrateur;0.65;0.40;Chaque soir, on t'invite à la table des chefs, et chaque soir tu cherches, parmi les convives, un visage qui n'y est pas.
-EP_ceddos_11_h;Demba Watt;demba;0.70;0.35;Le Cayor est fort. Il est craint. C'est le prix de la paix, soldat : on ne la fabrique pas avec des mots.
-EP_ceddos_11_f;Demba Watt;demba;0.70;0.35;Le Cayor est fort. Il est craint. C'est le prix de la paix, guerrière : on ne la fabrique pas avec des mots.
-EP_ceddos_12_h;Joueur;joueur_h;0.65;0.40;Et si la paix qu'on fabrique ainsi ne dure que ce que dure la peur ?
-EP_ceddos_12_f;Joueur;joueur_f;0.65;0.40;Et si la paix qu'on fabrique ainsi ne dure que ce que dure la peur ?
-EP_ceddos_13;Demba Watt;demba;0.70;0.35;Alors nous aurons la peur pour sentinelle. J'ai vu pire sentinelle.
+EP_ceddos_21_h;Demba Watt;demba;0.70;0.35;Le Cayor est fort. Il est craint. C'est le prix de la paix, soldat : on ne la fabrique pas avec des mots.
+EP_ceddos_21_f;Demba Watt;demba;0.70;0.35;Le Cayor est fort. Il est craint. C'est le prix de la paix, guerrière : on ne la fabrique pas avec des mots.
+EP_ceddos_22_h;Joueur;joueur_h;0.65;0.40;Et si la paix qu'on fabrique ainsi ne dure que ce que dure la peur ?
+EP_ceddos_22_f;Joueur;joueur_f;0.65;0.40;Et si la paix qu'on fabrique ainsi ne dure que ce que dure la peur ?
+EP_ceddos_23;Demba Watt;demba;0.70;0.35;Alors nous aurons la peur pour sentinelle. J'ai vu pire sentinelle.
+EP_ceddos_24_h;Joueur;joueur_h;0.65;0.40;Dis-moi une chose, Demba. Le jour où ton peuple te demandera de poser la lance, la poseras-tu ?
+EP_ceddos_24_f;Joueur;joueur_f;0.65;0.40;Dis-moi une chose, Demba. Le jour où ton peuple te demandera de poser la lance, la poseras-tu ?
+EP_ceddos_25;Demba Watt;demba;0.70;0.35;Le jour où il me le demandera sans trembler. Je n'ai pas encore vu ce jour.
 EP_ceddos_N015;Narrateur;narrateur;0.65;0.40;"Ibou, libéré, passe un jour par Mbacké. Il ne dit rien, ne te salue pas ; il regarde la lance à ta ceinture, hoche la tête, et repart vers le sud."
 EP_ceddos_N016;Narrateur;narrateur;0.65;0.40;Aux frontières, les cavaliers ceddos remplacent les gardes du Damel. On ne les voit presque jamais sourire, mais les caravanes passent sans être pillées, et les marchands, par prudence, ont appris à les saluer.
 EP_ceddos_N017;Narrateur;narrateur;0.65;0.40;Les premiers mois, les tambours résonnent chaque nuit. Les griots racontent la mort du Damel, la ruse de Sokhna, la grotte, la Lame. Chaque griot ajoute un détail, et bientôt personne ne sait plus quelle version est la vraie.
@@ -186,11 +212,16 @@ EP_ceddos_N018;Narrateur;narrateur;0.65;0.40;Dans les villages marabouts, on pri
 EP_ceddos_N019;Narrateur;narrateur;0.65;0.40;Sur la place, un vieux griot accorde sa kora à voix basse. Il chante un air que tu ne connais pas, et quand tu t'approches, il s'arrête, sourit sans te regarder, et change de chanson.
 EP_ceddos_N020_h;Narrateur;narrateur;0.65;0.40;Tu marches seul sur les remparts. De là, tu vois au loin les feux des villages marabouts, qui ne s'éteignent plus. Un garde suit ton regard.
 EP_ceddos_N020_f;Narrateur;narrateur;0.65;0.40;Tu marches seule sur les remparts. De là, tu vois au loin les feux des villages marabouts, qui ne s'éteignent plus. Un garde suit ton regard.
-EP_ceddos_14;Garde;figurant_h;0.55;0.45;Ils attendent. Ils attendent toujours.
-EP_ceddos_15_h;Joueur;joueur_h;0.65;0.40;Qu'ils attendent. Le jour viendra où il faudra leur répondre.
-EP_ceddos_15_f;Joueur;joueur_f;0.65;0.40;Qu'ils attendent. Le jour viendra où il faudra leur répondre.
+EP_ceddos_26;Garde;figurant_h;0.55;0.45;Ils attendent. Ils attendent toujours.
+EP_ceddos_27_h;Joueur;joueur_h;0.65;0.40;Qu'ils attendent. Le jour viendra où il faudra leur répondre.
+EP_ceddos_27_f;Joueur;joueur_f;0.65;0.40;Qu'ils attendent. Le jour viendra où il faudra leur répondre.
+EP_ceddos_28;Garde;figurant_h;0.55;0.45;Capitaine, vous avez l'air de quelqu'un qui compte ses morts.
+EP_ceddos_29_h;Joueur;joueur_h;0.65;0.40;Je les compte. C'est la seule façon de ne pas les oublier.
+EP_ceddos_29_f;Joueur;joueur_f;0.65;0.40;Je les compte. C'est la seule façon de ne pas les oublier.
 EP_ceddos_N021;Narrateur;narrateur;0.65;0.40;"Les années passent. Demba Watt gouverne comme il se bat : de face, sans détour, sans pardonner. Les révoltes sont brisées avant d'éclore ; les complots, étouffés avant d'être murmurés."
 EP_ceddos_N022;Narrateur;narrateur;0.65;0.40;Tu deviens un nom que l'on prononce avec respect, et parfois avec crainte. On dit que tu as tué la femme qui avait tué le roi. On ne dit pas ce qu'elle avait perdu avant.
+EP_ceddos_30_h;Joueur;joueur_h;0.65;0.40;Aïssatou. Quelqu'un sait encore son nom. Cela suffira peut-être.
+EP_ceddos_30_f;Joueur;joueur_f;0.65;0.40;Aïssatou. Quelqu'un sait encore son nom. Cela suffira peut-être.
 EP_ceddos_N023;Narrateur;narrateur;0.65;0.40;Dans les mosquées, on murmure déjà la guerre qui viendra. Dans la nuit, quelque part, un tambour de griot cesse de jouer.
 EP_ceddos_N024;Narrateur;narrateur;0.65;0.40;Tu as choisi la lance. Le Cayor est debout, mais il ne sait plus se tenir autrement qu'armé.
 EP_marabouts_N001;Narrateur;narrateur;0.5;0.5;Le jugement a lieu trois jours plus tard, sur la grande place de Mbacké. Un ciel blanc, sans vent. Toute la ville est venue, et personne ne parle.
@@ -249,16 +280,47 @@ EP_marabouts_N031;Narrateur;narrateur;0.5;0.5;Le Cayor est en paix. La paix est 
 EP_marabouts_N032;Narrateur;narrateur;0.5;0.5;La nuit, quand la ville dort, tu entends parfois, très loin, un tambour qui essaie de se souvenir d'un rythme.
 EP_marabouts_N033;Narrateur;narrateur;0.5;0.5;Tu as brisé le pacte. Il fallait peut-être le briser. Mais plus personne, au Cayor, n'aura le droit de rêver autrement.
 EP_sans_nom_N001;Narrateur;narrateur;0.5;0.5;Ndéye Fatou est proclamée Linguère devant le conseil réuni. Le trône reste vide : elle gouverne en régente, au nom d'un roi mort dont elle porte désormais, noir sur blanc, le repentir.
-EP_sans_nom_N002;Narrateur;narrateur;0.5;0.5;Sokhna Diaw est condamnée sans qu'une goutte de sang ne coule : la terre de sa mère lui est rendue, le nom d'Aïssatou gravé sur la pierre du puits de Mbacké. Elle y vit seule, entourée de vieilles femmes qui lui apportent du lait caillé et ne lui parlent pas.
-EP_sans_nom_01;Ndéye Fatou;ndeye;0.5;0.5;Tu es mon bras droit. Mais je te demande une chose : ne me demande jamais de choisir entre la loi et mon père.
-EP_sans_nom_02;Ndéye Fatou;ndeye;0.5;0.5;Tu as posé ton épée, quand tu pouvais la tirer. Je n'oublierai pas ce que cela signifie.
-EP_sans_nom_N003;Narrateur;narrateur;0.5;0.5;Les Ceddos grondent. Les Marabouts réclament leur part. Ni armée, ni clergé derrière vous : votre pouvoir ne tient qu'à la vérité, et la vérité est lente.
-EP_sans_nom_03;Demba Watt;demba;0.5;0.5;Une Linguère sans épée, une loi sans poing… Je vous laisse un an. Ensuite, nous reparlerons du Cayor.
-EP_sans_nom_N004;Narrateur;narrateur;0.5;0.5;Un soir de pluie, vous vous retrouvez sur la terrasse du palais, Ndéye et toi, devant une théière d'ataya refroidie.
-EP_sans_nom_04;Ndéye Fatou;ndeye;0.5;0.5;Tu crois qu'il m'aurait aimée, mon père, s'il avait osé envoyer la lettre ?
-EP_sans_nom_05_h;Joueur;joueur_h;0.5;0.5;Je crois qu'il a aimé ce qu'il n'a pas su dire. C'est peut-être la même chose.
-EP_sans_nom_05_f;Joueur;joueur_f;0.5;0.5;Je crois qu'il a aimé ce qu'il n'a pas su dire. C'est peut-être la même chose.
-EP_sans_nom_N005;Narrateur;narrateur;0.5;0.5;Le Cayor respire. Il ne dort pas.
+EP_sans_nom_N002;Narrateur;narrateur;0.5;0.5;Les anciens défilent devant elle, un à un, et posent la main sur la lettre avant de la poser sur son front. Ce n'est pas un couronnement : c'est un serment de bonne foi, que chacun sait fragile.
+EP_sans_nom_01;Ndéye Fatou;ndeye;0.5;0.5;Je ne veux pas du trône. Je veux d'un pays où l'on puisse lire une lettre sans craindre de la lire.
+EP_sans_nom_02_h;Joueur;joueur_h;0.5;0.5;Alors commence par ceci : que personne ne soit jugé sans avoir été entendu. Pas même elle.
+EP_sans_nom_02_f;Joueur;joueur_f;0.5;0.5;Alors commence par ceci : que personne ne soit jugé sans avoir été entendu. Pas même elle.
+EP_sans_nom_03;Ndéye Fatou;ndeye;0.5;0.5;Tu es mon bras droit. Mais je te demande une chose : ne me demande jamais de choisir entre la loi et mon père.
+EP_sans_nom_04;Ndéye Fatou;ndeye;0.5;0.5;Tu as posé ton épée, quand tu pouvais la tirer. Je n'oublierai pas ce que cela signifie.
+EP_sans_nom_05_h;Joueur;joueur_h;0.5;0.5;Je serai ton bras droit tant que tu resteras fidèle à cette lettre. Le jour où tu l'oublieras, je serai le premier à te le dire.
+EP_sans_nom_05_f;Joueur;joueur_f;0.5;0.5;Je serai ton bras droit tant que tu resteras fidèle à cette lettre. Le jour où tu l'oublieras, je serai le premier à te le dire.
+EP_sans_nom_06;Ndéye Fatou;ndeye;0.5;0.5;C'est exactement ce que j'attends de toi.
+EP_sans_nom_N003;Narrateur;narrateur;0.5;0.5;Sokhna Diaw est condamnée sans qu'une goutte de sang ne coule : la terre de sa mère lui est rendue, le nom d'Aïssatou gravé sur la pierre du puits de Mbacké. Elle y vit seule, entourée de vieilles femmes qui lui apportent du lait caillé et ne lui parlent pas.
+EP_sans_nom_N004;Narrateur;narrateur;0.5;0.5;Le jour où la pierre est posée, tu accompagnes Ndéye jusqu'au puits. Le nom est gravé en creux, et la poussière rouge le remplit déjà.
+EP_sans_nom_N005;Narrateur;narrateur;0.5;0.5;Sokhna est là, pieds nus, un bol de lait caillé entre les mains. Elle ne le boit pas : elle le pose au pied de la pierre, comme on dépose une offrande.
+EP_sans_nom_07;Sokhna Diaw;sokhna_brisee;0.5;0.5;Elle avait un nom. Maintenant, tout le monde peut le lire.
+EP_sans_nom_08;Ndéye Fatou;ndeye;0.5;0.5;Je ne te demande pas de me pardonner. Je te demande de rester vivante, et de regarder ce pays changer.
+EP_sans_nom_09_h;Joueur;joueur_h;0.5;0.5;Une pierre ne rend pas une mère. Mais elle empêche qu'on l'oublie.
+EP_sans_nom_09_f;Joueur;joueur_f;0.5;0.5;Une pierre ne rend pas une mère. Mais elle empêche qu'on l'oublie.
+EP_sans_nom_N006;Narrateur;narrateur;0.5;0.5;Sokhna ne répond pas. Elle essuie le sable sur le nom, du pouce, avec le soin qu'on réserve aux enfants endormis.
+EP_sans_nom_N007;Narrateur;narrateur;0.5;0.5;Les Ceddos grondent. Les Marabouts réclament leur part. Ni armée, ni clergé derrière vous : votre pouvoir ne tient qu'à la vérité, et la vérité est lente.
+EP_sans_nom_10;Demba Watt;demba;0.5;0.5;Une Linguère sans épée, une loi sans poing… Je vous laisse un an. Ensuite, nous reparlerons du Cayor.
+EP_sans_nom_11_h;Joueur;joueur_h;0.5;0.5;Laisse-lui cette année, Demba. Si le Cayor tient sans qu'on lève une seule lance, tu auras gagné toi aussi.
+EP_sans_nom_11_f;Joueur;joueur_f;0.5;0.5;Laisse-lui cette année, Demba. Si le Cayor tient sans qu'on lève une seule lance, tu auras gagné toi aussi.
+EP_sans_nom_12_h;Demba Watt;demba;0.5;0.5;Je ne gagne que ce que je prends, soldat. Mais je sais compter. Un an.
+EP_sans_nom_12_f;Demba Watt;demba;0.5;0.5;Je ne gagne que ce que je prends, guerrière. Mais je sais compter. Un an.
+EP_sans_nom_N008;Narrateur;narrateur;0.5;0.5;Thierno Kounta vient à son tour, un livre sous le bras et une requête : que les écoles coraniques rouvrent, et que les tambours restent à leur place.
+EP_sans_nom_13;Thierno Kounta;thierno;0.5;0.5;Un pays se lit comme un livre, Linguère. On ne déchire pas les pages qui dérangent.
+EP_sans_nom_14;Ndéye Fatou;ndeye;0.5;0.5;Alors nous les relirons ensemble, Thierno. Les tambours le jour, les prières à l'heure. Personne n'aura tout, et personne ne sera chassé.
+EP_sans_nom_N009;Narrateur;narrateur;0.5;0.5;Les premiers mois sont lents. Sous le grand arbre de la place, Ndéye tient audience en public : plaintes de veuves, disputes de champs, vieilles dettes que personne n'osait plus réclamer. Le conseil s'impatiente. Elle écoute quand même, jusqu'au dernier.
+EP_sans_nom_15_h;Joueur;joueur_h;0.5;0.5;Tu les écoutes tous. Tu n'as pas peur qu'ils en profitent ?
+EP_sans_nom_15_f;Joueur;joueur_f;0.5;0.5;Tu les écoutes tous. Tu n'as pas peur qu'ils en profitent ?
+EP_sans_nom_16;Ndéye Fatou;ndeye;0.5;0.5;Mon père n'écoutait personne, et il est mort entouré de gens qui se taisaient. Je préfère le bruit.
+EP_sans_nom_N010;Narrateur;narrateur;0.5;0.5;"Ibou, libéré, passe un jour par Mbacké. Il ne dit rien, ne te salue pas ; il te regarde, hoche la tête, et repart vers le sud."
+EP_sans_nom_N011;Narrateur;narrateur;0.5;0.5;Peu à peu, les routes se rouvrent. Les Ceddos et les marabouts se croisent aux marchés sans baisser les yeux. Rien n'est réglé, mais plus personne ne règle rien par le fer.
+EP_sans_nom_N012;Narrateur;narrateur;0.5;0.5;Un soir de pluie, vous vous retrouvez sur la terrasse du palais, Ndéye et toi, devant une théière d'ataya refroidie.
+EP_sans_nom_17;Ndéye Fatou;ndeye;0.5;0.5;Tu crois qu'il m'aurait aimée, mon père, s'il avait osé envoyer la lettre ?
+EP_sans_nom_18_h;Joueur;joueur_h;0.5;0.5;Je crois qu'il a aimé ce qu'il n'a pas su dire. C'est peut-être la même chose.
+EP_sans_nom_18_f;Joueur;joueur_f;0.5;0.5;Je crois qu'il a aimé ce qu'il n'a pas su dire. C'est peut-être la même chose.
+EP_sans_nom_19;Ndéye Fatou;ndeye;0.5;0.5;Et toi ? Tu resteras, quand le Cayor n'aura plus besoin d'un soldat ?
+EP_sans_nom_20_h;Joueur;joueur_h;0.5;0.5;Je resterai tant qu'il y aura quelqu'un à entendre. Les soldats servent aussi à ça.
+EP_sans_nom_20_f;Joueur;joueur_f;0.5;0.5;Je resterai tant qu'il y aura quelqu'un à entendre. Les soldats servent aussi à ça.
+EP_sans_nom_N013;Narrateur;narrateur;0.5;0.5;Elle sourit à moitié, pour la première fois depuis la mort de son père. La pluie tombe sur la terrasse, et la théière refroidie reste sur la table, intacte, comme un témoin.
+EP_sans_nom_N014;Narrateur;narrateur;0.5;0.5;Le Cayor respire. Il ne dort pas.
 EP_pacte_N001;Narrateur;narrateur;0.5;0.5;"Ndéye Fatou est couronnée à l'aube, dans la grotte même, devant vingt témoins qui n'oseront jamais raconter ce qu'ils y ont vu. Les murs murmurent son nom ; les bougies, d'elles-mêmes, se rallument."
 EP_pacte_01;Ndéye Fatou;ndeye;0.5;0.5;Je ne comprends pas ce qu'ils attendent de moi. Ils ne me parlent pas, et pourtant je les entends.
 EP_pacte_02_h;Joueur;joueur_h;0.5;0.5;Ils attendent que tu régnes comme si chaque décision pesait sur la terre elle-même. Parce que c'est vrai.

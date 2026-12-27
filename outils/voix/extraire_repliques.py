@@ -24,6 +24,7 @@ VOIX = {
     "Demba Watt": "demba",          # homme grave, puissant
     "Samba Laobé": "samba",         # homme, voix de griot
     "Ibou": "ibou",                 # homme
+    "Voix du Damel": "damel_mort",  # la lettre lue : le roi mort parle (écho, voix lointaine)
     "Voix des Rab": "rab",          # voix caverneuse (ralentie / grave)
     "Garde": "figurant_h",
     "Conseil de Mbacké": "figurant_h",

@@ -27,10 +27,13 @@ DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référen
     "cultiste": "Male voice. An African man of uncertain age, low whispering voice, hypnotic and eerie, slow, devotional and sinister, a cultist murmuring in the dark. Speaks French with a West African accent.",
     "sokhna": "Female voice. A mature African woman around 50 years old, hoarse and weary but proud, low rasping voice, bitter and commanding, a sorceress consumed by old resentment. Speaks French with a West African accent.",
     "loup_garou": "Male voice. A monstrous beast-man, guttural and rasping, a werewolf half-transformed, snarling and breathless. Speaks French with a West African accent.",
+    "damel_mort": "Male voice. An elderly African king around 65 years old, deep, weary, gravelly voice, slow and solemn, full of regret and tenderness, "
+                  "speaking calmly as if from beyond the grave, a dying man's letter read aloud. Speaks French with a West African accent.",
     "rab":   "Female voice. An African woman of ageless, mysterious presence, low and breathy voice, calm and slow, ethereal and unearthly, speaking as if from far away, spirit of the ancestors. Speaks French with a West African accent.",
 }
 # Effets appliqués APRÈS génération (ffmpeg) : la voix des esprits = voix de femme plus grave, doublée, avec écho et ton sourd.
 EFFETS = {
+    "damel_mort": "[0:a]lowpass=f=4800,aecho=0.85:0.7:140|310:0.4|0.25,volume=1.1",     # voix du roi mort : lointaine, avec un écho de caveau
     "mbayang": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.9,aresample={sr},atempo=1.111,volume=0.5[pd];[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.85:90|180:0.35|0.25,lowpass=f=5000,volume=1.2",
     "rab": "[0:a]asplit=2[d][p];[p]asetrate={sr}*0.79,aresample={sr},atempo=1.266,volume=0.75[pd];"
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
