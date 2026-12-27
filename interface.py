@@ -2,6 +2,7 @@
 interface.py — Interface graphique DAMEL, style Silverbrook
 """
 
+import re
 import tkinter as tk
 import math
 import random
@@ -613,9 +614,13 @@ class InterfaceJeu:
         F = self._F
         OR, DIM = self.OR, self.DIM
         fond = self.FOND
+        # Choix cliquables (dialogues, combat, « Continuer », Oui / Non) : visibles seulement quand le jeu les propose
+        self._choix_cadre = tk.Frame(bas, bg=fond)
+        self._choix_vus = None
         # « Parler à » + objets de la zone
         ligne = tk.Frame(bas, bg=fond)
         ligne.pack(fill=tk.X, pady=(0, 6))
+        self._ligne_parler = ligne
         tk.Label(ligne, text="PARLER À", bg=fond, fg=DIM, font=(POLICE, 9)).pack(side=tk.LEFT, padx=(0, 8))
         self._chips = tk.Frame(ligne, bg=fond)
         self._chips.pack(side=tk.LEFT)
@@ -656,12 +661,90 @@ class InterfaceJeu:
         bouton(tk.RIGHT, "⏻", "Quitter", "Q", "quitter")
         bouton(tk.RIGHT, "?", "Aide", "A", "aide")
 
+    # ── Choix cliquables : le dock du bas suit ce que le jeu attend ─────────
+
+    _RE_OPTION = re.compile(r"^\s+(\d+)\.\s+(.+?)\s*$")
+    _RE_OPTIONS_LIGNE = re.compile(r"(\d+)\.\s+(.+?)(?=\s{2,}\d+\.\s|\s*$)")
+
+    def _detecter_choix(self):
+        """Lit la fin du texte affiché : renvoie (mode, [(valeur à envoyer, libellé)]) ou (None, [])."""
+        lignes = []
+        for bloc in self._transcript[-40:]:
+            for l in str(bloc).split("\n"):
+                if "\x1e" in l or "\x1f" in l:
+                    l = "".join(m.split("\x1f", 1)[-1] for m in l.split("\x1e"))
+                lignes.append(l.rstrip())
+        while lignes and not lignes[-1].strip():
+            lignes.pop()
+        if not lignes:
+            return None, []
+        dern = lignes[-1]
+        if "[ Entrée pour continuer ]" in dern:
+            return "ligne", [("", "Continuer")]
+        if "(O/N)" in dern or "(o/n)" in dern:
+            return "ligne", [("o", "Oui"), ("n", "Non")]
+        trouves = self._RE_OPTIONS_LIGNE.findall(dern) if re.match(r"^\s*1\.\s", dern) else []
+        if len(trouves) >= 2:                                   # combat : toutes les actions sur une ligne
+            return "ligne", [(n, f"{n}  {t.strip()}") for n, t in trouves]
+        opts = []
+        for l in reversed(lignes[-12:]):
+            m = self._RE_OPTION.match(l)
+            if not m:
+                break
+            opts.append((m.group(1), f"{m.group(1)}.  {m.group(2)}"))
+        opts.reverse()
+        if opts and opts[0][0] == "1" and all(int(o[0]) == i + 1 for i, o in enumerate(opts)):
+            return "pile", opts
+        return None, []
+
+    def _maj_choix(self):
+        if self._ferme:
+            return
+        try:
+            choix = (None, [])
+            if self._attend and not self.explo:
+                choix = self._detecter_choix()
+            if choix == self._choix_vus:
+                return
+            self._choix_vus = choix
+            for w in self._choix_cadre.winfo_children():
+                w.destroy()
+            mode, opts = choix
+            if not opts:
+                self._choix_cadre.pack_forget()
+                return
+            self._choix_cadre.pack(fill=tk.X, pady=(0, 6), before=self._ligne_parler)
+            for val, lib in opts:
+                b = tk.Label(self._choix_cadre, text=lib, bg="#14291D", fg="#E8DCB5", font=(POLICE, 10),
+                             anchor="w", justify="left", padx=12, pady=4, cursor="hand2",
+                             highlightthickness=1, highlightbackground=self._m("#14291D", self.OR, .33),
+                             wraplength=max(400, self.root.winfo_width() - 120))
+                if mode == "pile":
+                    b.pack(fill=tk.X, pady=(0, 3))
+                else:
+                    b.pack(side=tk.LEFT, padx=(0, 7))
+                b.bind("<Enter>", lambda e, w=b: w.configure(bg="#1E3A2A", highlightbackground=self.OR))
+                b.bind("<Leave>", lambda e, w=b: w.configure(bg="#14291D", highlightbackground=self._m("#14291D", self.OR, .33)))
+                b.bind("<Button-1>", lambda e, v=val: self._clic_choix(v))
+        except Exception:
+            pass
+
+    def _clic_choix(self, valeur):
+        """Un clic équivaut à taper le numéro (ou Entrée) : seulement quand le jeu attend une réponse."""
+        if not self._attend:
+            return
+        self.saisie.delete(0, tk.END)
+        self.saisie.insert(0, valeur)
+        self._soumettre()
+        self.saisie.focus_set()
+
     def _actif(self):
         return bool(self.explo and self._attend)
 
     def _maj_dock(self):
         if self._ferme:
             return
+        self._maj_choix()
         try:
             actif = self._actif()
             for b in self._boutons:

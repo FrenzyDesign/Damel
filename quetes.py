@@ -234,8 +234,8 @@ class GestionnaireQuetes:
             xp = quete.get("recompense_xp", 0)
             or_r = quete.get("recompense_or", 0)
             if xp > 0:
-                personnage.gagner_xp(xp)
                 afficher_message(f"  +{xp} XP", Fore.YELLOW)
+                personnage.gagner_xp(xp)
             if or_r > 0:
                 personnage.or_pieces += or_r
                 try:

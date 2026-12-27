@@ -617,7 +617,11 @@ class PNJ:
                 continue
 
             afficher_message("", Fore.WHITE)
-            afficher_lent(f"  {personnage.nom} : {option_choisie['texte']}", Fore.GREEN, delai=0.02)
+            _t = option_choisie['texte']
+            if _t.lstrip().startswith("(") or _t.split(" — ")[0].isalpha():     # geste ou action : pas de « Nom : » devant
+                afficher_lent(f"  {_t}", Fore.GREEN, delai=0.02)
+            else:
+                afficher_lent(f"  {personnage.nom} : {_t}", Fore.GREEN, delai=0.02)
             afficher_message("", Fore.WHITE)
 
             # Déterminer si c'est une option Quête
@@ -646,7 +650,6 @@ class PNJ:
             afficher_message("", Fore.WHITE)          # une ligne d'air avant le menu suivant
 
         self._nb_discussions = getattr(self, "_nb_discussions", 0) + 1
-        afficher_separateur()
 
 
 # ══════════════════════════════════════════════════════════════════
