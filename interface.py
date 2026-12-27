@@ -143,6 +143,7 @@ class InterfaceJeu:
         # Panneau « Tes besoins » (fatigue, faim, soif, charge), en bas à droite
         self._charge = None
         self._charge_val = (0, 10)
+        self._panneau = panneau
         self._besoins = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, height=124)
         self._besoins.pack(side=tk.BOTTOM, fill=tk.X)
         self._besoins.bind("<Configure>", lambda e: self._dessiner_besoins())
@@ -151,6 +152,7 @@ class InterfaceJeu:
         self._mini.pack(fill=tk.BOTH, expand=True)
         self._mini.bind("<Configure>", lambda e: self._dessiner_mini())
         self.root.after(200, self._boucle_carte)
+        self.root.bind("<Configure>", self._ajuster_panneau, add="+")
         self._mini.bind("<Button-1>", lambda e: self._ouvrir_grande_carte())
         self._donnees_mini = None
 
@@ -483,6 +485,21 @@ class InterfaceJeu:
             return palette(self._heure)
         return self._pal
 
+    def _ajuster_panneau(self, event=None):
+        """Colonne de droite : ~28 % de la largeur ; carte en haut (60 %), besoins en bas (40 %), les deux à l'échelle."""
+        if event is not None and event.widget is not self.root:
+            return
+        try:
+            L = self.root.winfo_width(); H = self.root.winfo_height()
+            larg = int(max(270, min(640, L * 0.28)))
+            haut = max(124, int((H - 190) * 0.40))
+            if abs(larg - int(self._panneau.cget("width"))) > 2:
+                self._panneau.configure(width=larg)
+            if abs(haut - int(self._besoins.cget("height"))) > 2:
+                self._besoins.configure(height=haut)
+        except Exception:
+            pass
+
     def _boucle_carte(self):
         """Une seule boucle : anneau qui pulse, glissement du curseur, étoiles. Rythme lent au repos."""
         if self._ferme:
@@ -517,10 +534,11 @@ class InterfaceJeu:
             cv.configure(bg=pal["map"])
             cv.delete("all")
             L = max(cv.winfo_width(), 100); H = max(cv.winfo_height(), 100)
-            ech = L / self.LARGEUR_VUE
+            ech = max(0.5, min(L / self.LARGEUR_VUE, H / 200.0))     # la carte remplit sa zone, sans déborder
+            fk = lambda base: max(base, int(round(base * ech * 1.0)))
             if not d:
                 cv.create_text(L / 2, H / 2, text="(la carte apparaît\nau début de la partie)",
-                               fill=pal["dim"], font=(POLICE, 9), justify="center")
+                               fill=pal["dim"], font=(POLICE, fk(9)), justify="center")
                 return
             noeuds = {n["cle"]: n for n in d["noeuds"]}
             actuelle = next((n for n in d["noeuds"] if n["etat"] == "actuelle"), None)
@@ -553,7 +571,7 @@ class InterfaceJeu:
                         rr = r * ech
                         cv.create_oval(x - rr, y - rr, x + rr, y + rr, fill=col, outline="")
                 lx, ly = L * 0.88, H * 0.12
-                cv.create_oval(lx - 4, ly - 4, lx + 4, ly + 4, fill=melange(pal["map"], "#aab4cc", nf), outline="")
+                cv.create_oval(lx - 4 * ech, ly - 4 * ech, lx + 4 * ech, ly + 4 * ech, fill=melange(pal["map"], "#aab4cc", nf), outline="")
             # zones montrées : la zone actuelle, ses voisines, et celle d'où l'on vient pendant le glissement
             liens = d["liens"]
             def voisines(k):
@@ -572,42 +590,39 @@ class InterfaceJeu:
                         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
                         vert = abs(x1 - x2) < 1
                         txt = f"{duree_trajet(a, b)} min"
-                        cv.create_text(mx + (6 if vert else 0), my + (3 if vert else -8), text=txt,
-                                       anchor="w" if vert else "center", fill=pal["acc"], font=(POLICE, 7))
+                        cv.create_text(mx + (6 if vert else 0) * ech, my + (3 if vert else -8) * ech, text=txt,
+                                       anchor="w" if vert else "center", fill=pal["acc"], font=(POLICE, fk(7)))
             # trace rouge derrière le curseur pendant le glissement
             if self._anim and prev:
                 x1, y1 = ecran(*prev); x2, y2 = ecran(cx, cy)
-                cv.create_line(x1, y1, x2, y2, fill="#d03030", width=2)
+                cv.create_line(x1, y1, x2, y2, fill="#d03030", width=max(2, int(2 * ech)))
             # zones
             for k in montre:
                 n = noeuds[k]
                 x, y = ecran(*monde(n))
                 if n["etat"] == "inconnue":
-                    cv.create_text(x, y, text="?", fill=pal["dim"], font=(POLICE, 13, "bold"))
+                    cv.create_text(x, y, text="?", fill=pal["dim"], font=(POLICE, fk(13), "bold"))
                     continue
                 t0 = self._decouverte.get(k)
                 alpha = 1.0 if t0 is None else max(0.0, min(1.0, (now - t0) / 0.6))
                 col = melange(pal["map"], pal["acc"], alpha)
-                cv.create_text(x, y - 1, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", 15))
-                cv.create_text(x, y + 17, text=n.get("court", n["nom"]), fill=col, font=(POLICE, 7))
+                cv.create_text(x, y - 1, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", fk(15)))
+                cv.create_text(x, y + 17 * ech, text=n.get("court", n["nom"]), fill=col, font=(POLICE, fk(7)))
             # curseur : anneau rouge qui pulse, centré sur l'icône + flèches de sortie
             px, py = ecran(cx, cy)
-            r = 15 + 2.5 * (0.5 + 0.5 * math.sin(now * 3.5))
-            cv.create_oval(px - r, py - r, px + r, py + r, outline="#d03030", width=2)
+            r = (15 + 2.5 * (0.5 + 0.5 * math.sin(now * 3.5))) * ech
+            cv.create_oval(px - r, py - r, px + r, py + r, outline="#d03030", width=max(2, int(2 * ech)))
             if not self._anim:
                 for k in voisines(actuelle["cle"]):
                     dx, dy = noeuds[k]["x"] - actuelle["x"], noeuds[k]["y"] - actuelle["y"]
-                    ax, ay = px + dx * 24, py + dy * 24
+                    ax, ay = px + dx * 24 * ech, py + dy * 24 * ech
+                    a4, a6 = 4 * ech, 6 * ech
                     if dx:
-                        pts = [ax, ay - 4, ax, ay + 4, ax + 6 * dx, ay]
+                        pts = [ax, ay - a4, ax, ay + a4, ax + a6 * dx, ay]
                     else:
-                        pts = [ax - 4, ay, ax + 4, ay, ax, ay + 6 * dy]
+                        pts = [ax - a4, ay, ax + a4, ay, ax, ay + a6 * dy]
                     cv.create_polygon(*pts, fill="#d03030", outline="")
-            # horloge : petite, grise, discrète
-            if self._horloge_txt:
-                cv.create_text(L - 5, 9, anchor="e", text=self._horloge_txt, fill=melange(pal["map"], "#8a8a8a", 0.7),
-                               font=(POLICE, 7))
-            cv.create_text(L / 2, H - 8, text="clic ou M : carte complète", fill=pal["dim"], font=(POLICE, 7))
+            cv.create_text(L / 2, H - 8, text="clic ou M : carte complète", fill=pal["dim"], font=(POLICE, fk(7)))
         except Exception:
             pass
 
@@ -639,20 +654,25 @@ class InterfaceJeu:
             pal = self._couleurs()
             cv.configure(bg=pal["panel"])
             cv.delete("all")
-            L = max(cv.winfo_width(), 120)
-            cv.create_text(10, 11, anchor="w", text="TES BESOINS", fill=pal["acc"], font=(POLICE, 8, "bold"))
+            L = max(cv.winfo_width(), 120); H = max(cv.winfo_height(), 100)
+            k = max(1.0, min(L / 270.0, H / 124.0))            # tout grandit avec la zone
+            fp = lambda base: max(base, int(round(base * k)))
+            cv.create_text(10 * k, 12 * k, anchor="w", text="TES BESOINS", fill=pal["acc"], font=(POLICE, fp(8), "bold"))
             poids, maxi = self._charge_val
             maxi = max(1, int(maxi))
             lignes = [(n, v, f"{int(v)}/100", v) for n, v in zip(("Fatigue", "Faim", "Soif"), self._besoins_val)]
             lignes.append(("Charge", poids / maxi * 100, f"{poids}/{maxi}", poids / maxi * 100))
+            haut_titre = 26 * k
+            pas = (H - haut_titre - 6) / len(lignes)
+            ep = max(5, min(pas * 0.28, 11 * k))
             for i, (nom, v, txt, niveau) in enumerate(lignes):
-                y = 32 + i * 21
+                y = haut_titre + pas * (i + 0.5)
                 col = "#C0392B" if niveau >= 75 else ("#D4AC0D" if niveau >= 50 else "#2E9E4F")
-                cv.create_text(10, y, anchor="w", text=nom, fill=pal["fg"], font=(POLICE, 8))
-                x0, x1 = 66, L - 50
-                cv.create_rectangle(x0, y - 5, x1, y + 5, outline="#2a2a2a", fill="#000000")
-                cv.create_rectangle(x0, y - 5, x0 + (x1 - x0) * min(100, v) / 100.0, y + 5, outline=col, fill=col)
-                cv.create_text(L - 8, y, anchor="e", text=txt, fill=pal["dim"], font=(POLICE, 8))
+                cv.create_text(10 * k, y, anchor="w", text=nom, fill=pal["fg"], font=(POLICE, fp(8)))
+                x0, x1 = 66 * k, L - 50 * k
+                cv.create_rectangle(x0, y - ep, x1, y + ep, outline="#2a2a2a", fill="#000000")
+                cv.create_rectangle(x0, y - ep, x0 + (x1 - x0) * min(100, v) / 100.0, y + ep, outline=col, fill=col)
+                cv.create_text(L - 8 * k, y, anchor="e", text=txt, fill=pal["dim"], font=(POLICE, fp(8)))
         except Exception:
             pass
 

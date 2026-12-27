@@ -19,6 +19,7 @@ JOURS_TOTAL = 7
 MOMENTS = [                       # (heure de début, nom)
     (5, "Fajar"), (7, "Matin"), (12, "Midi"), (15, "Après-midi"), (18, "Timis"), (20, "Nuit"),
 ]
+ICONES_MOMENT = {"Fajar": "🌅", "Matin": "☀️", "Midi": "🌞", "Après-midi": "🌤️", "Timis": "🌄", "Nuit": "🌙"}
 
 # ── Durées (minutes) ──────────────────────────────────────────────────────────
 COUT_ACTION = {
@@ -141,7 +142,8 @@ def texte_bandeau(personnage):
     alertes = [n for b, n in (("fatigue", "fatigue"), ("faim", "faim"), ("soif", "soif"))
                if getattr(personnage, b, 0) >= 75]
     fin = ("  ·  ⚠ " + ", ".join(alertes) + " critique") if alertes else ""
-    return f"⏳  {quand}{fin}"
+    icone = ICONES_MOMENT.get(moment_de(personnage), "")
+    return f"⏳  {quand}  ·  Jour {min(j, JOURS_TOTAL)}/{JOURS_TOTAL}  ·  {icone} {texte_heure(personnage)}{fin}"
 
 
 # ── Durée d'un trajet, horaires ───────────────────────────────────────────────

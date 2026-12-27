@@ -1,4 +1,10 @@
 # Lot « Dialogues Ibou / Samba / Demba »
+
+## Interface : bandeau, carte, besoins
+- Bandeau : `⏳ Couronnement dans 5 jours · Jour 3/7 · 🌙 22h30`, avec une icône par moment (🌅 Fajar, ☀️ Matin, 🌞 Midi, 🌤️ Après-midi, 🌄 Timis, 🌙 Nuit).
+- Colonne de droite plus large (~28 %) : la carte (haut) et les besoins (bas) s'adaptent à leur zone (polices, anneau, flèches, barres).
+- La carte glisse dès que tu tapes une direction + Entrée, pendant le bruit de pas (plus après l'affichage de la zone).
+
 - **Ibou (avant sa libération)** : chaîne étape par étape : « Tu en es certain ? » → « Pourquoi Ibrahima t'a-t-il emprisonné ? » → « Protéger qui ? Avoir peur de quoi ? » → « Mais qui est-elle ? » (« Libère-moi, et je te dirai tout ») → « Je vais essayer de te faire libérer ». Il ne nomme plus personne.
 - **Ibou (après sa libération)** : il explique que la femme est liée aux Rab ; puis « Les Rab ? Comment les combattre ? » lance la quête du Glaive sacré (plus de « Comment tuer un Rab » avant d'avoir croisé un Rab). Tëgg Moussa ne propose le Glaive qu'une fois cette quête lancée.
 - **Témoignage d'Ibou** : l'objectif ne se coche plus à la remise du repas, mais quand Ibou parle.

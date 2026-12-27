@@ -85,6 +85,18 @@ class Monde:
             jouer_son("pas")
         except Exception:
             pass
+        try:                                   # la carte glisse tout de suite, pendant le bruit de pas
+            from ui import get_interface
+            itf = get_interface()
+            if itf is not None and hasattr(itf, "rafraichir_carte"):
+                avant = personnage.zone_actuelle
+                personnage.zone_actuelle = cle_destination
+                try:
+                    itf.rafraichir_carte(self, personnage)
+                finally:
+                    personnage.zone_actuelle = avant
+        except Exception:
+            pass
         try:
             import temps
             temps.avancer_minutes(personnage, temps.duree_trajet(personnage.zone_actuelle, cle_destination),
