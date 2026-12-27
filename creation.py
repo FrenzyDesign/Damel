@@ -16,7 +16,7 @@ CAPACITE = {
 def choisir_nom():
     afficher_lent("Entrez le nom de votre personnage : ", Fore.YELLOW, delai=0.04, mode="lecture")
     afficher_lent("(Tapez votre nom puis Entrée. Entrée seul = 'Bamba Diop')", Fore.WHITE, delai=0.04)
-    nom = demander_commande(">", garder_casse=True)  # ← garder la casse
+    nom = demander_commande(">", garder_casse=True, choix=[("", "Bamba Diop (par défaut)")])  # ← garder la casse
     if nom.strip() == "":
         return "Bamba Diop"
     return nom.strip()
@@ -29,7 +29,7 @@ def choisir_genre():
     afficher_message("2. Femme", Fore.GREEN, mode="instant")
     pause(0.3)
     while True:
-        genre = demander_commande().lower()
+        genre = demander_commande(choix=[("1", "Homme"), ("2", "Femme")]).lower()
         match genre:
             case "1" | "homme":
                 return "Homme"
@@ -71,7 +71,7 @@ def choisir_race():
         pause(0.15)
     noms = [r[0] for r in RACES_TABLEAU]
     while True:
-        race = demander_commande().lower()
+        race = demander_commande(choix=[(str(i), n) for i, n in enumerate(noms, 1)]).lower()
         if race.isdigit() and 1 <= int(race) <= len(noms):
             return noms[int(race) - 1]
         for n in noms:
@@ -90,7 +90,7 @@ def choisir_classe():
         pause(0.15)
     noms = [c[0] for c in CLASSES_TABLEAU]
     while True:
-        classe = demander_commande().lower()
+        classe = demander_commande(choix=[(str(i), n) for i, n in enumerate(noms, 1)]).lower()
         if classe.isdigit() and 1 <= int(classe) <= len(noms):
             return noms[int(classe) - 1]
         alias = {"borom": "Borom Xam-Xam", "gainde": "Gaïndé", "tegg": "Tëgg"}
@@ -106,7 +106,7 @@ def choisir_difficulte():
     afficher_lent("Choisissez la difficulté : ", Fore.YELLOW, mode="lecture")
     pause(0.7)
     afficher_message("1. Initié   — Mort = évanoui (retour au lieu sûr). Fuite toujours garantie.", Fore.GREEN)
-    afficher_message("           Tutoriel disponible au démarrage.", Fore.WHITE)
+    afficher_message("           Le plus accessible pour découvrir le jeu.", Fore.WHITE)
     pause(0.7)
     afficher_message("2. Guerrier — Mort = retour à la sauvegarde. Fuite : 65% de réussite.", Fore.GREEN)
     afficher_message("           Parfois un second ennemi apparaît après une victoire.", Fore.WHITE)
@@ -117,7 +117,7 @@ def choisir_difficulte():
     afficher_message("⚠  Quel que soit le mode : fuite IMPOSSIBLE contre le boss final.", Fore.RED)
     pause(0.7)
     while True:
-        choix = demander_commande().lower()
+        choix = demander_commande(choix=[("1", "Initié"), ("2", "Guerrier"), ("3", "Damel")]).lower()
         match choix:
             case "1" | "initié" | "initie":
                 return "Initié"
@@ -188,7 +188,7 @@ def afficher_intro_creation():
     afficher_lent("  Tu pourras tout modifier avant de confirmer.", Fore.WHITE, delai=0.03)
     afficher_message("", Fore.WHITE)
     afficher_lent("  ─── Tape OK pour commencer ───", Fore.YELLOW, delai=0.02)
-    while demander_commande().lower() not in ("ok", "o", "oui", ""):
+    while demander_commande(choix=[("ok", "OK, commencer")]).lower() not in ("ok", "o", "oui", ""):
         afficher_message("  Tape OK pour continuer.", Fore.RED)
     afficher_separateur()
 
@@ -201,7 +201,7 @@ def creer_personnage():
     difficulte = choisir_difficulte()
     while True:
         afficher_recapitulatif(nom, genre, race, classe, difficulte)
-        choix = demander_commande().lower()
+        choix = demander_commande(choix=[("o", "Oui, c'est bon"), ("n", "Non, modifier")]).lower()
         match choix:
             case "o":
                 return Personnage(nom, genre, race, classe, difficulte)
@@ -213,7 +213,7 @@ def creer_personnage():
                 afficher_lent("  4. La classe ?", Fore.GREEN, delai=0.025)
                 afficher_lent("  5. La difficulté ?", Fore.GREEN, delai=0.025)
                 while True:
-                    modif = demander_commande().lower()
+                    modif = demander_commande(choix=[("1", "Nom"), ("2", "Genre"), ("3", "Race"), ("4", "Classe"), ("5", "Difficulté")]).lower()
                     match modif:
                         case "1" | "nom":
                             nom = choisir_nom()
@@ -251,7 +251,8 @@ def afficher_prologue(personnage):
             return
         reste = t - (time.time() - t0)
         if reste > 0:
-            time.sleep(reste)
+            import ui
+            ui._attendre(reste)             # une touche saute l'attente
 
     def _duree(texte):
         return len(texte) / CARACTERES_PAR_SECONDE * VITESSE_TEXTE
@@ -299,7 +300,7 @@ def afficher_prologue(personnage):
     # ── FIX EXE : input() bloque silencieusement en mode GUI sans console.
     afficher_lent("[ Appuyez sur Entrée pour commencer ]", Fore.GREEN, delai=0.04)
     afficher_message("", Fore.WHITE)
-    demander_commande()
+    demander_commande(choix=[("", "Commencer l'aventure")])
     afficher_separateur()
 
 

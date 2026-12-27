@@ -19,11 +19,24 @@ def titre_etape(texte):
     afficher_separateur()
     afficher_message("", Fore.WHITE)
 
+def _cmd_explo():
+    """Comme dans la vraie partie : pendant le tuto, les boutons du bas (N/O/E/S, Regarder, Inventaire…) sont actifs."""
+    from ui import get_interface
+    itf = get_interface()
+    if itf is not None:
+        itf.explo = True
+    try:
+        return demander_commande()
+    finally:
+        if itf is not None:
+            itf.explo = False
+
+
 def pause_ok():
     afficher_message("", Fore.WHITE)
     afficher_lent("  ─── Tape OK pour continuer ───", Fore.YELLOW, delai=0.02)
     while True:
-        if demander_commande().lower() in ("ok", "o", "oui", ""):
+        if demander_commande(choix=[("ok", "OK, continuer")]).lower() in ("ok", "o", "oui", ""):
             break
         afficher_message("  Tape OK pour continuer.", Fore.RED)
 
@@ -38,12 +51,13 @@ def etape_deplacement(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_lent("    E  → Est        O  → Ouest", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
     afficher_lent("  Les sorties disponibles sont affichées après 'Sorties :'.", Fore.WHITE, delai=0.03)
+    afficher_lent("  Tu peux aussi cliquer les boutons N / O / E / S du bas : ils s'allument quand une sortie existe.", Fore.WHITE, delai=0.03)
     afficher_message("", Fore.WHITE)
     afficher_lent("  Astuce : CARTE (ou M) ouvre la carte du Cayor, mise à jour à chaque déplacement.", Fore.WHITE, delai=0.03)
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Va vers le SUD. Tape S ou SUD.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd in ("s", "sud"):
             monde.se_deplacer(personnage, "sud", inventaire)
             break
@@ -57,14 +71,14 @@ def etape_deplacement(personnage, monde, inventaire, journal, gq, gpnj):
 def etape_examiner_prendre(personnage, monde, inventaire, journal, gq, gpnj):
     jouer_musique("tutoriel")
     titre_etape("ÉTAPE 2 — EXAMINER ET PRENDRE UN OBJET")
-    afficher_lent("  Tape : EXAMINER [nom ou partie du nom]", Fore.WHITE, delai=0.03)
+    afficher_lent("  Tape : EXAMINER [nom ou partie du nom]  — ou clique un objet dans la liste « Objets » en bas.", Fore.WHITE, delai=0.03)
     afficher_lent("  Exemple : 'examiner panneau'", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
     afficher_lent("  Les indices trouvés sont ajoutés automatiquement à ton JOURNAL.", Fore.WHITE, delai=0.03)
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape : examiner panneau", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd.startswith("examiner ") and len(cmd.strip()) > len("examiner "):
             traiter_commande(cmd, personnage, monde, inventaire, journal, gq, gpnj)
             break
@@ -83,14 +97,14 @@ def etape_examiner_prendre(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape : prendre caillou", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd.startswith("prendre "):
             traiter_commande(cmd, personnage, monde, inventaire, journal, gq, gpnj)
             if inventaire.possede("caillou_marche"):
                 break
         afficher_message("  ✗ Tape : prendre caillou", Fore.RED)
     afficher_message("", Fore.WHITE)
-    afficher_lent("  ✓ Objet ramassé : il est dans ton inventaire. Chaque objet pèse (limite : 10). Les objets de quête ne pèsent rien.", Fore.GREEN, delai=0.03)
+    afficher_lent("  ✓ Objet ramassé : il est dans ton inventaire. Chaque objet pèse : ta CHARGE (panneau de gauche, ex. 0/9) a une limite qui dépend de ta race. Les objets de quête ne pèsent rien.", Fore.GREEN, delai=0.03)
     pause_ok()
 
 
@@ -100,13 +114,13 @@ def etape_parler(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_lent("  Tape : PARLER [nom ou partie du nom]", Fore.WHITE, delai=0.03)
     afficher_lent("  Exemple : 'parler samba'", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
-    afficher_lent("  Les dialogues proposent des choix numérotés.", Fore.WHITE, delai=0.03)
+    afficher_lent("  Les dialogues proposent des choix numérotés : tape le numéro, ou clique le bouton.", Fore.WHITE, delai=0.03)
     afficher_lent("  Améliorer la relation débloque de nouvelles répliques.", Fore.WHITE, delai=0.02)
     afficher_lent("  Relation : Méfiant → Neutre → Confiant → Allié", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Parle à Samba Laobé. Tape : parler samba", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd.startswith("parler ") and len(cmd.strip()) > len("parler "):
             traiter_commande(cmd, personnage, monde, inventaire, journal, gq, gpnj)
             break
@@ -120,7 +134,7 @@ def etape_parler(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_lent("  La commande REGARDER (ou R) réaffiche la zone actuelle.", Fore.WHITE, delai=0.03)
     afficher_lent("  ➤ Tape REGARDER ou R.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd in ("regarder", "r"):
             monde.afficher_zone(personnage.zone_actuelle)
             break
@@ -149,7 +163,7 @@ def etape_inventaire(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape INVENTAIRE ou I.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd in ("inventaire", "i"):
             inventaire.afficher(personnage.nom, personnage.or_pieces)
             break
@@ -163,7 +177,7 @@ def etape_inventaire(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
     afficher_lent(f"  ➤ Tape : equiper {mot}", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd.startswith("equiper "):
             traiter_commande(cmd, personnage, monde, inventaire, journal, gq, gpnj)
             if inventaire.arme_equipee:
@@ -181,7 +195,7 @@ def etape_inventaire(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape : laisser caillou (puis confirme avec O)", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd.startswith("laisser "):
             traiter_commande(cmd, personnage, monde, inventaire, journal, gq, gpnj)
             if not inventaire.possede("caillou_marche"):
@@ -202,7 +216,7 @@ def etape_journal(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape JOURNAL ou J.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd in ("journal", "j"):
             journal.afficher_journal()
             break
@@ -211,7 +225,7 @@ def etape_journal(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape LEXIQUE ou L.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = _cmd_explo()
         if cmd in ("lexique", "l"):
             journal.afficher_lexique()
             break
@@ -269,7 +283,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape 1 ou ATTAQUER.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = demander_commande(choix=[("1", "1  Attaquer")])
         if cmd in ("1", "attaquer"):
             break
         afficher_message("  ✗ Tape 1 ou ATTAQUER.", Fore.RED)
@@ -300,7 +314,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     afficher_message("", Fore.WHITE)
     afficher_lent(f"  ➤ Tape 2 ou {capacite.upper()}.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = demander_commande(choix=[("2", capacite.upper())])
         if cmd in ("2", capacite.lower()):
             break
         afficher_message(f"  ✗ Tape 2 ou {capacite.upper()}.", Fore.RED)
@@ -326,7 +340,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     afficher_message("", Fore.WHITE)
     afficher_lent(f"  ➤ Tape 3 ou {capacite2.upper()}.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = demander_commande(choix=[("3", capacite2.upper())])
         if cmd in ("3", capacite2.lower()):
             break
         afficher_message(f"  ✗ Tape 3 ou {capacite2.upper()}.", Fore.RED)
@@ -353,11 +367,11 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape 4 ou UTILISER.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = demander_commande(choix=[("4", "4  Utiliser un objet")])
         if cmd in ("4", "utiliser"):
             afficher_lent("  Quel objet ? (nom ou partie du nom)", Fore.YELLOW, delai=0.025)
             inventaire.afficher(personnage.nom, personnage.or_pieces)
-            saisie = demander_commande("Objet > ").lower()
+            saisie = demander_commande("Objet > ", choix=[("potion", "Potion de soin")]).lower()
             # Chercher par nom
             objet_trouve = None
             for cle, objet in inventaire.catalogue.items():
@@ -392,7 +406,7 @@ def etape_combat(personnage, inventaire, difficulte="Guerrier"):
     afficher_message("", Fore.WHITE)
     afficher_lent("  ➤ Tape 5 ou FUIR.", Fore.YELLOW, delai=0.04)
     while True:
-        cmd = demander_commande()
+        cmd = demander_commande(choix=[("5", "5  Fuir")])
         if cmd in ("5", "fuir"):
             arreter_musique()
             try:
@@ -461,8 +475,8 @@ def etape_besoins(personnage, monde, inventaire, journal, gq, gpnj):
     L("  Le bandeau en haut compte les jours avant le couronnement ; l'heure est en petit sur la carte.")
     L("  La nuit tombe : l'écran s'assombrit, et dehors le voyage use davantage.", Fore.GREEN)
     afficher_message("", Fore.WHITE)
-    L("  Trois besoins montent avec le temps (panneau TES BESOINS, en bas à droite) :", Fore.YELLOW)
-    L("    • Fatigue → DORMIR (lit à l'auberge, ou chez toi)", Fore.GREEN)
+    L("  Trois besoins montent avec le temps (panneau TES BESOINS, à gauche de l'écran) :", Fore.YELLOW)
+    L("    • Fatigue → REPOS (lit à l'auberge ; dehors, c'est risqué)", Fore.GREEN)
     L("    • Faim    → MANGER", Fore.GREEN)
     L("    • Soif    → BOIRE", Fore.GREEN)
     L("  Barre verte sous 50, jaune sous 75, rouge au-delà : tu perds alors des forces.")
@@ -473,6 +487,40 @@ def etape_besoins(personnage, monde, inventaire, journal, gq, gpnj):
     L("    • Marché, Mame Diarra : Pain, Soow, Lakh, Bissap, Bouye, Gerte, eau", Fore.GREEN)
     L("    • Village lébou, Ndèye : Kéthiakh (poisson fumé), Gerte, Bouye — bon pour la route", Fore.GREEN)
     L("  Ta CHARGE compte aussi : trop porter te ralentit. Pense à emporter des vivres avant de partir.")
+    pause_ok()
+
+
+# ── Étape 8 — L'écran, les boutons et les autres commandes ────────────────
+def etape_ecran(personnage, monde, inventaire, journal, gq, gpnj):
+    titre_etape("ÉTAPE 8 — L'ÉCRAN, LES BOUTONS ET LES AUTRES COMMANDES")
+    L = lambda t, c=Fore.WHITE: afficher_lent(t, c, delai=0.02, mode="lecture")
+    L("  À GAUCHE : ton profil (PV, XP), tes besoins, ton sac et tes relations avec les PNJ.", Fore.GREEN)
+    L("  À DROITE : la mini-carte (clique-la pour l'agrandir) et tes quêtes en cours.", Fore.GREEN)
+    L("  AU CENTRE : le récit. En bas : la ligne de commande et les boutons.")
+    afficher_message("", Fore.WHITE)
+    L("  Les boutons du bas font la même chose que le clavier :", Fore.YELLOW)
+    L("    • N / O / E / S, Regarder (R), Parler (P), Inventaire (I), Journal (J), Carte (M), Aide, Quitter", Fore.GREEN)
+    L("    • Dans un dialogue, un combat ou un choix (O/N, 1/2/3…), les choix deviennent des boutons à cliquer.", Fore.GREEN)
+    L("    • Ils sont grisés quand le jeu écrit : attends la fin du texte.")
+    afficher_message("", Fore.WHITE)
+    L("  Pour aller plus vite : appuie sur n'importe quelle touche pendant qu'un texte s'écrit,", Fore.YELLOW)
+    L("  il s'affiche en entier tout de suite. Une touche saute aussi les pauses de l'introduction.", Fore.YELLOW)
+    afficher_message("", Fore.WHITE)
+    L("  Le temps presse : tu as SEPT JOURS avant le couronnement (compte à rebours en haut).", Fore.RED)
+    L("  Chaque déplacement et chaque action coûte du temps. Enquête, mais ne traîne pas.")
+    afficher_message("", Fore.WHITE)
+    L("  Autres commandes utiles :", Fore.YELLOW)
+    L("    STATS (ta fiche)  •  FACTIONS (Ceddos, Marabouts, Rab… et ce qu'ils pensent de toi)", Fore.GREEN)
+    L("    REPOS (dormir : à l'auberge, ou camper dehors, risqué)  •  FORGER (si tu es Tëgg)", Fore.GREEN)
+    L("    SAUVEGARDER (à faire souvent !)  •  MENU (retour à l'écran de départ)  •  AIDE (la liste complète)", Fore.GREEN)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  ➤ Essaie : tape STATS.", Fore.YELLOW, delai=0.04)
+    while True:
+        cmd = _cmd_explo()
+        if cmd == "stats":
+            traiter_commande(cmd, personnage, monde, inventaire, journal, gq, gpnj)
+            break
+        afficher_message("  ✗ Tape : stats", Fore.RED)
     pause_ok()
 
 
@@ -495,6 +543,7 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
         "5": lambda: etape_journal(personnage, monde, inventaire, journal, gq, gpnj),
         "6": lambda: etape_combat(personnage, inventaire, diff),
         "7": lambda: etape_besoins(personnage, monde, inventaire, journal, gq, gpnj),
+        "8": lambda: etape_ecran(personnage, monde, inventaire, journal, gq, gpnj),
     }
 
     afficher_message("", Fore.WHITE)
@@ -519,14 +568,15 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_lent("    4. Inventaire — Équiper / Utiliser / Laisser par nom", Fore.GREEN, delai=0.02)
     afficher_lent("    5. Journal (J) et Lexique (L)", Fore.GREEN, delai=0.02)
     afficher_lent("    6. Combat — 1 Attaquer, 2/3 capacités, 4 objet/équiper, 5 Fuir", Fore.GREEN, delai=0.02)
-    afficher_lent("    7. Le temps, la nuit, et tes besoins (DORMIR / MANGER / BOIRE)", Fore.GREEN, delai=0.02)
+    afficher_lent("    7. Le temps, la nuit, et tes besoins (REPOS / MANGER / BOIRE)", Fore.GREEN, delai=0.02)
+    afficher_lent("    8. L'écran, les boutons, les 7 jours et les autres commandes", Fore.GREEN, delai=0.02)
     afficher_message("", Fore.WHITE)
     afficher_lent("  Tes PV sont restaurés. Tu es prêt pour le Cayor.", Fore.YELLOW, delai=0.04)
 
     while True:
         afficher_message("", Fore.WHITE)
         afficher_lent("  As-tu tout compris ? (O/N)", Fore.YELLOW, delai=0.04)
-        rep = demander_commande()
+        rep = demander_commande(choix=[("o", "Oui, tout compris"), ("n", "Non, refaire une étape")])
         if rep in ("o", "oui"):
             afficher_lent("  Bonne chance, soldat.", Fore.YELLOW, delai=0.04)
             personnage.zone_actuelle = "palais_royal"
@@ -534,14 +584,16 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
             pause_ok()
             break
         elif rep in ("n", "non"):
-            afficher_lent("  Quelle étape veux-tu refaire ? (1 à 7)", Fore.YELLOW, delai=0.03)
+            afficher_lent("  Quelle étape veux-tu refaire ? (1 à 8)", Fore.YELLOW, delai=0.03)
             afficher_lent("    1-Déplacement   2-Examiner/Prendre   3-Parler", Fore.GREEN, delai=0.02)
             afficher_lent("    4-Inventaire    5-Journal            6-Combat   7-Besoins", Fore.GREEN, delai=0.02)
-            num = demander_commande()
+            afficher_lent("    8-Écran et commandes", Fore.GREEN, delai=0.02)
+            num = demander_commande(choix=[(str(i), n) for i, n in enumerate(
+                ("Déplacement", "Examiner", "Parler", "Inventaire", "Journal", "Combat", "Besoins", "Écran"), 1)])
             if num in ETAPES:
                 ETAPES[num]()
             else:
-                afficher_message("  Numéro invalide (1 à 7).", Fore.RED)
+                afficher_message("  Numéro invalide (1 à 8).", Fore.RED)
         else:
             afficher_message("  Tape O ou N.", Fore.RED)
 

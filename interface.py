@@ -692,8 +692,11 @@ class InterfaceJeu:
             lignes.pop()
         if not lignes:
             return None, []
+        forces = getattr(self, "_choix_force", None)
+        if forces:                                              # le jeu a donné ses choix (création, tutoriel…)
+            return "ligne", list(forces)
         dern = lignes[-1]
-        if "[ Entrée pour continuer ]" in dern:
+        if "[ Entrée pour continuer ]" in dern or "Appuyez sur Entrée" in dern:
             return "ligne", [("", "Continuer")]
         if "(O/N)" in dern or "(o/n)" in dern:
             return "ligne", [("o", "Oui"), ("n", "Non")]
@@ -1128,7 +1131,8 @@ class InterfaceJeu:
         self._file.put(cmd)
         self.root.after(0, self._maj_dock)
 
-    def obtenir_commande(self, prompt="> ", purger=True):
+    def obtenir_commande(self, prompt="> ", purger=True, choix=None):
+        self._choix_force = list(choix) if choix else None
         while purger and not self._file.empty():     # touches validées pendant l'animation : jetées
             try:
                 self._file.get_nowait()
@@ -1148,6 +1152,7 @@ class InterfaceJeu:
             pass
         cmd = self._file.get()
         self._attend = False
+        self._choix_force = None
         return cmd
 
     def _hist_haut(self, event):

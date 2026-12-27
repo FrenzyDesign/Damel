@@ -45,7 +45,7 @@ def main():
             afficher_resume_sauvegarde()
             choix = ""
             while choix not in ("c", "n"):
-                choix = demander_commande()
+                choix = demander_commande(choix=[("c", "Continuer la partie"), ("n", "Nouvelle partie")])
 
             if choix == "c":
                 resultat = charger(monde)
@@ -59,9 +59,9 @@ def main():
                 supprimer_sauvegarde()
                 personnage = creer_personnage()
 
-                if personnage.difficulte == "Initié":
+                if True:
                     afficher_message("\n  Voulez-vous un tutoriel rapide ? (O/N)", Fore.YELLOW)
-                    tuto_choix = demander_commande()
+                    tuto_choix = demander_commande(choix=[("o", "Oui, tutoriel"), ("n", "Non, jouer")])
                     if tuto_choix == "o":
                         from tutoriel import lancer_tutoriel
                         monde_t, inv_t, j_t, gq_t, gpnj_t = initialiser_jeu(personnage, silencieux=True)
@@ -74,9 +74,9 @@ def main():
         else:
             personnage = creer_personnage()
 
-            if personnage.difficulte == "Initié":
+            if True:
                 afficher_message("\n  Voulez-vous un tutoriel rapide ? (O/N)", Fore.YELLOW)
-                tuto_choix = demander_commande()
+                tuto_choix = demander_commande(choix=[("o", "Oui, tutoriel"), ("n", "Non, jouer")])
                 if tuto_choix == "o":
                     from tutoriel import lancer_tutoriel
                     monde_t, inv_t, j_t, gq_t, gpnj_t = initialiser_jeu(personnage, silencieux=True)

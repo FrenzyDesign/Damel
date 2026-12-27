@@ -305,12 +305,16 @@ def vider_clavier():
         pass
 
 
-def demander_commande(prompt="> ", garder_casse=False, purger=True):
+def demander_commande(prompt="> ", garder_casse=False, purger=True, choix=None):
+    """choix : liste [(valeur envoyée, libellé)] → l'interface en fait des boutons cliquables."""
     if _interface:
         try:
-            commande = _interface.obtenir_commande(prompt, purger)
-        except TypeError:                      # interface qui ne connaît pas « purger »
-            commande = _interface.obtenir_commande(prompt)
+            commande = _interface.obtenir_commande(prompt, purger, choix)
+        except TypeError:                      # interface qui ne connaît pas « purger » / « choix »
+            try:
+                commande = _interface.obtenir_commande(prompt, purger)
+            except TypeError:
+                commande = _interface.obtenir_commande(prompt)
         return commande if garder_casse else commande.lower().strip()
     else:
         if purger:
@@ -322,7 +326,7 @@ def pause(secondes=0.5):
     """Petite respiration narrative — raccourcie et ignorée en mode FAST."""
     if FAST or VITESSE_TEXTE <= 0:
         return
-    time.sleep(min(secondes, 1.5) * PAUSE_FACTEUR * VITESSE_TEXTE)
+    _attendre(min(secondes, 1.5) * PAUSE_FACTEUR * VITESSE_TEXTE)      # une touche saute la pause
 
 def impact(secondes=0.25):
     """Courte respiration juste après un coup, pour sentir l'impact. Indépendante de la vitesse du texte
