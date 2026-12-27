@@ -8,7 +8,10 @@ RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, RACINE)
 import voix_pnj as V
 
-VOIX_PNJ = {"commandant_ibrahima": ("Commandant Ibrahima", "ibrahima")}
+VOIX_PNJ = {"commandant_ibrahima": ("Commandant Ibrahima", "ibrahima"),
+            "samba_laobe": ("Samba Laobé", "samba"), "prisonnier_ibou": ("Prisonnier Ibou", "ibou"),
+            "ndeye_fatou": ("Ndéye Fatou", "ndeye"), "thierno_kounta": ("Thierno Kounta", "thierno"),
+            "demba_watt": ("Demba Watt", "demba")}
 # Répliques écrites dans le code (pnj.py) : (qui, texte)
 EN_DUR = {"commandant_ibrahima": [
     ("pnj", "Le libérer ? Un homme qui sème des rumeurs en pleine crise… Pourquoi prendrais-je ce risque ? Donne-moi une raison."),
