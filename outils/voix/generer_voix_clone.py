@@ -46,6 +46,11 @@ EMOTIONS = {
     "sokhna_menace": (" Now she speaks with cold, seething menace: low, slow and dangerous, every word loaded with contempt and old hatred, "
                       "a sorceress toying with her prey, voice rasping and intense, strong dramatic emphasis.",
                       "Tu oses entrer chez moi, petit ? Je t'ai senti venir. Je sens déjà ta peur, et elle a un goût de fer."),
+    "sokhna_eloquente": (" Now she speaks like a grand, theatrical sorceress-queen holding court: imperious, magnificent and commanding, "
+                         "a rich, deep, resonant voice with wide sweeping intonation, savouring and rolling each word with relish, "
+                         "long deliberate pauses, cruel mocking irony, haughty contempt, swelling on the key words and dropping to a silky, "
+                         "menacing whisper for the threats, vivid, expressive and larger than life, every sentence performed like a speech.",
+                         "Tu oses entrer chez moi, petit ? Ah… je t'ai senti venir. Ta peur a un goût de fer, et j'aime ce goût."),
     "sokhna_rage": (" Now she is screaming with fury: ferocious, explosive anger, voice cracking and rising, shouting the words, "
                     "wild and terrifying, a sorceress calling down a curse with all her force.",
                     "Vous voulez ma colère ? Alors goûtez-la ! Je vous ferai tous payer, jusqu'au dernier !"),

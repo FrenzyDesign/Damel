@@ -690,9 +690,15 @@ class InterfaceJeu:
             return "ligne", [("", "Continuer")]
         if "(O/N)" in dern or "(o/n)" in dern:
             return "ligne", [("o", "Oui"), ("n", "Non")]
-        trouves = self._RE_OPTIONS_LIGNE.findall(dern) if re.match(r"^\s*1\.\s", dern) else []
-        if len(trouves) >= 2:                                   # combat : toutes les actions sur une ligne
-            return "ligne", [(n, f"{n}  {t.strip()}") for n, t in trouves]
+        if re.match(r"^\s*1\.\s", dern):                       # combat : toutes les actions sur une ligne
+            trouves = self._RE_OPTIONS_LIGNE.findall(dern)
+            if len(trouves) >= 2:
+                return "ligne", [(n, f"{n}  {t.strip()}") for n, t in trouves]
+        m = re.match(r"^\s*(.*?\?)\s+(1\.\s.*)$", dern)
+        if m:                                                    # « Quelle cible ?  1. Sokhna Diaw  2. Rab bu Ñuul » : le nom, pas « Option N »
+            trouves = self._RE_OPTIONS_LIGNE.findall(m.group(2))
+            if len(trouves) >= 2:
+                return "ligne", [(n, t.strip()) for n, t in trouves]
         opts = []
         for l in reversed(lignes[-12:]):
             m = self._RE_OPTION.match(l)

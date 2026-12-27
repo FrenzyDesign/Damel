@@ -728,19 +728,20 @@ def _fins_du_personnage(personnage):
 
 
 def _afficher_fins_decouvertes(vues, personnage):
-    import sys as _sys, time as _t, os as _os, ui as _ui
+    import sys as _sys, os as _os, ui as _ui
 
-    def _l(txt, couleur):
-        """Une ligne à la fois : affichage, flush, petite pause de lecture (muette en test)."""
+    def _l(txt, couleur, pause=None):
+        """Une ligne à la fois : affichage, flush, pause de lecture (une touche la saute ; muette en test)."""
         afficher_message(txt, couleur, mode="instant")
         _sys.stdout.flush()
-        if not (_ui.FAST or _ui.VITESSE_TEXTE <= 0 or _os.environ.get("HISTOIRE_AUTO")):
-            _t.sleep(0.45 if txt.strip() else 0.25)
+        if _ui.FAST or _ui.VITESSE_TEXTE <= 0 or _os.environ.get("HISTOIRE_AUTO"):
+            return
+        _ui._attendre(pause if pause is not None else (0.45 if txt.strip() else 0.25))
 
     rang = _fins_du_personnage(personnage)
     nb = sum(1 for k, _ in rang if k in vues)
     afficher_separateur()
-    _l(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN)
+    _l(f"  FINS DÉCOUVERTES : {nb} sur {len(rang)}", Fore.CYAN, 2.4)
     _l("", Fore.WHITE)
     moitie = (len(rang) + 1) // 2
 
@@ -751,22 +752,23 @@ def _afficher_fins_decouvertes(vues, personnage):
     for i in range(moitie):
         gauche = cellule(rang[i])
         droite = cellule(rang[i + moitie]) if i + moitie < len(rang) else ""
-        _l(f"    {gauche:<38}{droite}", Fore.CYAN)
-    _l("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN)
+        trouvee = rang[i][0] in vues or (i + moitie < len(rang) and rang[i + moitie][0] in vues)
+        _l(f"    {gauche:<38}{droite}", Fore.CYAN, 1.8 if trouvee else 1.0)   # une fin découverte se savoure
+    _l("    ☠  " + ("Le Couronnement" if "couronnement" in vues else "???"), Fore.CYAN, 1.8 if "couronnement" in vues else 1.0)
     _l("", Fore.WHITE)
-    _l("    ✘ = pas encore découverte", Fore.WHITE)
+    _l("    ✘ = pas encore découverte", Fore.WHITE, 2.2)
     _l("", Fore.WHITE)
-    _l("  ✦ À savoir : les fins 1 à 6 sont les mêmes pour tous les joueurs.", Fore.YELLOW)
-    _l("    La fin 7 dépend de ton personnage : un homme et une femme", Fore.YELLOW)
-    _l("    n'ont pas la même. Elle ne se débloque que sous certaines conditions.", Fore.YELLOW)
+    _l("  ✦ À savoir : les fins 1 à 6 sont les mêmes pour tous les joueurs.", Fore.YELLOW, 2.2)
+    _l("    La fin 7 dépend de ton personnage : un homme et une femme", Fore.YELLOW, 1.6)
+    _l("    n'ont pas la même. Elle ne se débloque que sous certaines conditions.", Fore.YELLOW, 3.0)
     afficher_separateur()
-    _l("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW)
+    _l("  ET MAINTENANT, QUE FAIS-TU ?", Fore.YELLOW, 2.0)
     _l("", Fore.WHITE)
-    _l("    recommencer   Une nouvelle aventure. Tes fins découvertes sont conservées.", Fore.GREEN)
-    _l("    charger       Reprendre une partie sauvegardée.", Fore.GREEN)
-    _l("    quitter       Fermer le jeu.", Fore.GREEN)
+    _l("    recommencer   Une nouvelle aventure. Tes fins découvertes sont conservées.", Fore.GREEN, 1.4)
+    _l("    charger       Reprendre une partie sauvegardée.", Fore.GREEN, 1.4)
+    _l("    quitter       Fermer le jeu.", Fore.GREEN, 1.8)
     _l("", Fore.WHITE)
-    _l("  Tu peux aussi continuer d'explorer le Cayor.", Fore.WHITE)
+    _l("  Tu peux aussi continuer d'explorer le Cayor.", Fore.WHITE, 1.6)
     _l("  ➜ Tape ce que tu veux faire : recommencer, charger ou quitter.", Fore.YELLOW)
     afficher_separateur()
 
