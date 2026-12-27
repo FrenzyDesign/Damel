@@ -697,55 +697,190 @@ EPILOGUES["seul"] = [
 ]
 
 EPILOGUES["mains_vides"] = [
-    ("n", "Le conseil te désigne Damel dans la nuit — pour quelques jours, le temps d'un deuil. Tu dors dans la chambre du roi mort, "
-          "sous un baldaquin qui sent la cire. Personne ne t'a donné la clé de la salle des archives."),
-    ("n", "Puis Ndéye Fatou paraît à l'aube, la lettre scellée du Damel à la main : la volonté du roi mort, noir sur blanc. "
+    ("l", "SALLE DU CONSEIL DE MBACKÉ"),
+    ("n", "Le conseil te désigne Damel dans la nuit, pour quelques jours, le temps d'un deuil. Personne n'ose regarder le corps de Sokhna Diaw que l'on a descendu de la grotte, "
+          "et personne n'ose non plus regarder celui qui l'a tuée."),
+    ("d", "Conseil de Mbacké", "Tu as livré le Cayor de sa meurtrière. Prends le sceau, prends la chambre du roi. Nous verrons ensuite ce qu'il reste à décider."),
+    ("d", "{nom}", "Je n'ai rien demandé. Je ne sais même pas si c'est une victoire."),
+    ("d", "Conseil de Mbacké", "C'en est une, tant que personne ne la conteste. Dors, Damel. Demain, il faudra juger."),
+    ("n", "Tu dors dans la chambre du roi mort, sous un baldaquin qui sent la cire. Personne ne t'a donné la clé de la salle des archives, "
+          "et personne ne t'a dit où le Damel rangeait ses papiers."),
+    ("b",),
+    ("l", "APPARTEMENTS DU DAMEL"),
+    ("a", "vent_grotte", 0.15),
+    ("d", "{nom}", "Je cherche une preuve dans une chambre vide. Un registre, un pli, une lettre. Quelque chose qui dise pourquoi elle l'a tué, et pourquoi je ne l'ai pas su avant."),
+    ("n", "Tu ouvres les coffres l'un après l'autre. Du linge, des sceaux de cire, un chapelet qui n'est pas celui d'un roi. "
+          "Aucune page ne porte l'écriture de Lat Soukabé. Tu comprends, trop tard, que celui qui détient la parole du Damel détient le Cayor."),
+    ("d", "{nom}", "J'ai tué la seule personne qui savait où elle était. Je n'ai plus de témoin, et je n'ai pas de papier."),
+    ("x",),
+    ("n", "Ndéye Fatou paraît à l'aube, la lettre scellée du Damel à la main : la volonté du roi mort, noir sur blanc. "
           "Elle n'élève pas la voix. Elle n'en a pas besoin."),
+    ("s", "pas", 0.5),
     ("d", "Ndéye Fatou", "Je n'ai pas demandé cette couronne. Je ne la voulais pas. Mais mon père avait écrit. Et tu n'avais rien."),
+    ("d", "{nom}", "Je n'avais que la vérité. Elle était dans la grotte, avec Sokhna, et je l'ai laissée mourir avec elle."),
+    ("d", "Ndéye Fatou", "On ne gouverne pas avec ce qu'on a vu. On gouverne avec ce qu'on peut montrer."),
+    ("b",),
+    ("l", "SALLE DU CONSEIL DE MBACKÉ"),
     ("n", "Le conseil se retourne ; la garde, lasse, ne bouge pas. Tu es dépouillé{e} du titre avant d'avoir porté la couronne."),
+    ("d", "Conseil de Mbacké", "La loi est la loi. La lettre est celle du roi. Le sceau revient à sa fille."),
+    ("d", "{nom}", "Alors lisez-la devant tous. Si elle dit ce que je crois, elle ne me condamnera pas. Elle dira pourquoi on a tué le roi."),
+    ("d", "Ndéye Fatou", "Elle le dit. Et elle dit aussi que je dois régner, pas toi. Je n'ai rien à ajouter."),
+    ("n", "Un silence. Personne n'ose contester ni l'un, ni l'autre. Le sceau change de main sans bruit."),
     ("d", "Ndéye Fatou", "Tu as tué pour moi, {nom}. Je ne te l'avais pas demandé. J'aurais voulu parler à Sokhna, la regarder, comprendre. "
                          "Tu m'as laissé un cadavre et une couronne.", "combat"),
+    ("d", "{nom}", "Je croyais t'épargner un danger. Je t'ai seulement épargné la peine de choisir.", "combat"),
+    ("d", "Ndéye Fatou", "Tu m'as épargné la peine de comprendre. C'est pire.", "combat"),
     ("n", "Samba Laobé est parti avant l'aube. Il n'a pas laissé de message. Sa maison, au fond de l'impasse, a la porte ouverte et les murs nus.", "samba"),
+    ("d", "{nom}", "Il a emporté son tambour. Un griot qui s'en va, c'est un pays qui n'a plus envie de se souvenir.", "samba"),
     ("n", "Ibou, libéré, te regarde partir de loin, la main levée. Il est le seul à t'adresser ce geste.", "ibou"),
-    ("n", "Tu quittes Mbacké avant l'aube, avec ta victoire — et rien dedans. Personne ne ferme la porte derrière toi. "
+    ("b",),
+    ("l", "PLACE DE MBACKÉ"),
+    ("n", "Tu traverses la place avant que les marchands n'ouvrent leurs étals. Les gardes se détournent. Personne ne te crache dessus, personne ne te salue : "
+          "on laisse passer quelqu'un dont on ne veut plus savoir le nom."),
+    ("d", "Garde", "Tu pars sans escorte ?"),
+    ("d", "{nom}", "Je n'ai plus personne à escorter, ni personne pour m'escorter."),
+    ("d", "Garde", "On dit que tu as sauvé le Cayor. On dit aussi que tu as tué une femme qui pleurait sa mère. Lequel des deux est vrai ?"),
+    ("d", "{nom}", "Les deux. C'est ce qui rend la chose difficile à raconter."),
+    ("s", "pas", 0.5),
+    ("b",),
+    ("l", "ROUTE DE MBACKÉ"),
+    ("n", "Tu quittes Mbacké avec ta victoire, et rien dedans. Personne ne ferme la porte derrière toi. "
           "Il n'y a pas de cérémonie, pas de remerciement, pas même d'insulte."),
+    ("a", "ambiance_savane", 0.25),
+    ("d", "{nom}", "Quarante lieues de savane devant moi. Je n'ai ni titre, ni dette, ni camp. Voilà donc ce que pèse une victoire sans preuve."),
+    ("n", "Au premier puits, une vieille femme te tend une calebasse d'eau sans te demander ton nom. Tu bois. Tu lui demandes ce qu'on raconte, au village. "
+          "Elle répond sans te regarder : que la sorcière est morte, que le Damel avait volé la terre d'une veuve, que celui qui l'a tuée est parti sans rien demander."),
+    ("d", "{nom}", "Et qu'en pensent les gens ?"),
+    ("n", "Elle hausse les épaules. Ils pensent que celui qui ne demande rien finit toujours par demander plus tard. « Bois, voyageur. L'eau ne juge personne. »"),
+    ("n", "Tu repars. Derrière toi, dans le vent sec, quelqu'un chante déjà ton histoire, sans ton nom, et sans la fin."),
+    ("x",),
+    ("b",),
+    ("l", "ROUTE DE MBACKÉ"),
+    ("n", "Des mois plus tard, un marchand de passage te parle de Mbacké. Ndéye Fatou y règne, prudemment, sous la garde du conseil. "
+          "La lettre de son père est lue chaque vendredi sur la place. Le nom d'Aïssatou n'y est jamais prononcé."),
+    ("d", "{nom}", "Quelqu'un finira par le dire. Quelqu'un finit toujours par demander ce que cela a coûté."),
     ("p", "Une victoire sans preuve se laisse reprendre par la première main qui ouvre la bonne porte."),
 ]
 
 EPILOGUES["mariage"] = [
-    ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a un Damel et une Linguère. Quarante jours de fête, de tambours, "
-          "d'ataya versé sur toutes les places. Les griots composent vingt chants différents sur la nuit de la grotte, et chacun la raconte autrement."),
+    ("l", "SALLE DU CONSEIL DE MBACKÉ"),
+    ("a", "foule_murmure", 0.22),
+    ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a un Damel et une Linguère : le roi a écrit, sa fille a lu, et celui qui l'a suivie "
+          "jusqu'au fond de la grotte reste à ses côtés devant tous."),
+    ("d", "Conseil de Mbacké", "Nous ne vous connaissions pas, soldat. Nous savons maintenant ce que vous avez fait. Le Cayor n'oublie pas ses dettes, même quand il tarde à les payer."),
+    ("d", "{nom}", "Je n'ai pas fait cela pour une dette. J'ai marché derrière Ndéye parce qu'elle était la seule à vouloir lire la lettre avant de la brandir."),
+    ("d", "Ndéye Fatou", "Et moi, je n'ai pas demandé qu'on t'élève. Mais je refuse de gouverner un pays où celui qui m'a aidée serait chassé par ceux qui ont attendu l'issue."),
+    ("n", "Les anciens se concertent à voix basse. Puis le plus âgé se lève, pose la main sur la lettre, puis sur ton épaule. Le conseil vous reconnaît tous les deux."),
+    ("x",),
+    ("b",),
+    ("l", "PLACE DE MBACKÉ"),
+    ("s", "foule_tambours", 0.3),
+    ("n", "Quarante jours de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants différents sur la nuit de la grotte, "
+          "et chacun la raconte autrement."),
+    ("d", "{nom}", "Vingt versions de la même nuit. Dans aucune, je ne reconnais ce que j'ai vraiment ressenti."),
+    ("d", "Ndéye Fatou", "C'est le prix des histoires : elles appartiennent à ceux qui les chantent. Laisse-les faire. Nous, nous savons ce qui s'est passé."),
     ("n", "Les premiers temps, on jase : un soldat sans sang royal épouse la fille du roi. Puis, quand vous refusez le premier tribut, "
           "quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent."),
-    ("d", "Ndéye Fatou", "J'avais peur de régner. J'ai appris une chose : on n'a pas peur à deux."),
     ("d", "Demba Watt", "Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye "
                         "blessée. Je sais reconnaître quelqu'un que quelque chose retient."),
+    ("d", "{nom}", "Tu sais aussi reconnaître quelqu'un qui n'a pas peur de se tromper, Demba. Je te le dis sans détour : j'aurai besoin de ta lance, pas de ta méfiance."),
+    ("d", "Demba Watt", "Tu auras les deux. Les Ceddos ne se donnent pas à moitié. Ils te surveilleront, et ils te défendront."),
+    ("b",),
+    ("l", "TERRASSE DU PALAIS"),
+    ("s", "ataya_verse", 0.5),
     ("n", "La paix est fragile ; elle tient à deux. Chaque soir, vous retrouvez la terrasse, l'ataya, le foulard noué sur ta main. "
           "Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."),
+    ("d", "Ndéye Fatou", "J'avais peur de régner. J'ai appris une chose : on n'a pas peur à deux."),
+    ("d", "{nom}", "Moi, j'avais peur de rester. J'ai passé ma vie à passer. Le Cayor est le premier endroit où l'on m'attende."),
     ("d", "Ndéye Fatou", "Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.", "sans_combat"),
+    ("d", "{nom}", "Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.", "sans_combat"),
+    ("d", "Ndéye Fatou", "Tu as tué Sokhna. Je ne peux pas l'oublier, et je ne te le reprocherai pas à voix haute. Mais ne me demande pas de ne pas y penser.", "combat"),
+    ("d", "{nom}", "Je ne te le demanderai jamais. Chaque soir, j'y pense aussi.", "combat"),
+    ("n", "Thierno Kounta vient un matin, un livre sous le bras. Il vous bénit tous les deux, sans cérémonie, et demande seulement que l'on rouvre les écoles coraniques."),
+    ("d", "Thierno Kounta", "Un pays se lit comme un livre. Vous en avez tourné la page la plus lourde. Veillez à ne pas déchirer la suivante."),
+    ("d", "{nom}", "Les écoles rouvriront dès la prochaine lune. Je te le promets devant elle."),
+    ("n", "Samba Laobé compose le chant de la grotte, version courte, sans la fin. Il te le chante un soir sur la terrasse, et ne te regarde pas."
+          " Il a toujours su ce qu'on ne chante pas.", "samba"),
+    ("n", "Ibou, libéré, passe par Mbacké. Il ne dit rien, ne te salue pas ; il regarde Ndéye, puis toi, hoche la tête et repart vers le sud.", "ibou"),
+    ("b",),
+    ("l", "PUITS DE MBACKÉ"),
+    ("n", "Sokhna Diaw, quand elle a été jugée, a demandé une seule chose : que le nom de sa mère soit gravé sur le puits. "
+          "Ndéye l'a fait faire le jour même, par un maçon qui ne sait pas lire."),
+    ("d", "Sokhna Diaw", "Vous êtes venus voir la pierre ? Elle est de travers. Aïssatou n'aurait pas aimé qu'on la fasse parfaite."),
+    ("d", "{nom}", "Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver."),
+    ("d", "Sokhna Diaw", "Vous avez de la chance, vous deux. Moi, j'ai perdu quelqu'un avant de le lui dire."),
+    ("n", "Elle essuie le sable sur la pierre, du pouce, avec le soin qu'on réserve aux enfants endormis."),
+    ("b",),
+    ("l", "CIMETIÈRE DE MBACKÉ"),
     ("n", "Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : "
           "AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé."),
+    ("d", "{nom}", "Quelqu'un se souvient. Cela suffit pour commencer."),
+    ("n", "Tu restes un moment devant la pierre. Au loin, un tambour de griot reprend, plus doux, comme s'il demandait pardon d'avoir tant frappé."),
     ("p", "Le Cayor respire. Il ne dort pas."),
 ]
 
 EPILOGUES["garde"] = [
-    ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a une Linguère et une générale de sa garde. Quarante jours de fête, "
-          "de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants sur la nuit de la grotte, et aucun ne la raconte pareil."),
+    ("l", "SALLE DU CONSEIL DE MBACKÉ"),
+    ("a", "foule_murmure", 0.22),
+    ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a une Linguère et une générale de sa garde. Elle a lu, tu as tenu la porte : "
+          "personne, dans la salle, n'ose dire que l'une valait mieux que l'autre."),
+    ("d", "Conseil de Mbacké", "Une femme sans sang royal à la tête de la garde de la Linguère. Le Cayor n'a pas l'habitude."),
+    ("d", "{nom}", "Le Cayor n'avait pas non plus l'habitude d'un roi qui écrit ses regrets. On apprend à tout, quand il le faut."),
+    ("d", "Ndéye Fatou", "Elle commandera la garde parce que je lui confie ma vie. Ceux qui veulent la contester peuvent le faire devant moi, en face."),
+    ("n", "Personne ne répond. Un à un, les anciens baissent les yeux, puis la tête. Le plus âgé pose la main sur la lettre, puis sur ton bras : la garde est à toi."),
+    ("x",),
+    ("b",),
+    ("l", "PLACE DE MBACKÉ"),
+    ("s", "foule_tambours", 0.3),
+    ("n", "Quarante jours de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants sur la nuit de la grotte, et aucun ne la raconte pareil."),
+    ("d", "{nom}", "On me dit que je suis dans toutes les chansons. Aucune ne dit que j'avais peur."),
+    ("d", "Ndéye Fatou", "Moi, je dirai à ceux qui m'écoutent que tu avais peur et que tu as avancé quand même. C'est la seule définition du courage que je connaisse."),
     ("n", "Les premiers temps, on jase : une femme sans sang royal à la tête de la garde de la Linguère. Puis, quand vous refusez le premier tribut, "
           "quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent."),
     ("n", "Le foulard indigo est taillé en quatre. Un quart reste à ton poignet ; les trois autres deviennent les fanions de la garde, "
           "et on dit dans les casernes qu'il porte chance à ceux qui jurent devant lui."),
-    ("d", "Ndéye Fatou", "J'avais peur de régner. J'ai appris une chose : on ne règne pas seule quand quelqu'un tient la porte."),
+    ("b",),
+    ("l", "CASERNE DE LA GARDE"),
+    ("s", "plaque_metal", 0.3),
+    ("n", "Tu inspectes la garde au lever du jour. Trois cents hommes et femmes en rang, la lance au pied, qui ne savent pas encore s'ils doivent te craindre ou te suivre."),
+    ("d", "{nom}", "Je ne vous demande pas de m'aimer. Je vous demande de tenir la ligne le jour où elle voudra plier. C'est tout ce que je promets en retour : tenir avec vous."),
+    ("d", "Garde", "Générale… Si la Linguère tombe, nous mourrons avant elle."),
+    ("d", "{nom}", "Si la Linguère tombe, nous aurons mal gardé. Ne mourez pas pour réparer. Vivez, et gardez mieux."),
     ("d", "Demba Watt", "Une Linguère et sa générale… Les Ceddos grondent, je ne te le cache pas. Mais ils t'ont vue tenir la ruelle. "
                         "Ils ne grondent pas fort."),
+    ("d", "{nom}", "Dis-leur que ma lance est à la Linguère, pas contre eux. Le jour où ils auront besoin d'une porte, ils sauront qui la garde."),
+    ("b",),
+    ("l", "TERRASSE DU PALAIS"),
+    ("s", "ataya_verse", 0.5),
     ("n", "La paix est fragile ; elle tient à deux. Chaque nuit, tu fais le tour des remparts avant de retrouver la terrasse et l'ataya de Ndéye. "
           "Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."),
+    ("d", "Ndéye Fatou", "J'avais peur de régner. J'ai appris une chose : on ne règne pas seule quand quelqu'un tient la porte."),
+    ("d", "{nom}", "Et moi, j'ai appris qu'on ne garde pas bien quand on ne sait pas ce qu'on garde. Maintenant, je le sais."),
     ("d", "Ndéye Fatou", "Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.", "sans_combat"),
+    ("d", "{nom}", "Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.", "sans_combat"),
+    ("d", "Ndéye Fatou", "Tu as tué Sokhna. Je ne peux pas l'oublier. Mais je sais pourquoi tu l'as fait, et je sais ce que cela t'a coûté.", "combat"),
+    ("d", "{nom}", "Ce n'est pas un coup dont on se vante. Je le porterai, Ndéye, aussi longtemps que je porterai la lance.", "combat"),
+    ("n", "Thierno Kounta vient un matin, un livre sous le bras. Il vous bénit sans cérémonie et demande seulement que l'on rouvre les écoles coraniques."),
+    ("d", "Thierno Kounta", "Une garde qui écoute avant de frapper est rare. Gardez cette habitude."),
+    ("d", "{nom}", "Les écoles rouvriront dès la prochaine lune. Tu as ma parole, Thierno, et celle de la Linguère."),
+    ("n", "Samba Laobé compose le chant de la grotte, version courte, sans la fin. Il te le chante un soir sur les remparts, et ne te regarde pas. "
+          "Il a toujours su ce qu'on ne chante pas.", "samba"),
+    ("n", "Ibou, libéré, passe par Mbacké. Il ne dit rien, ne te salue pas ; il regarde la lance à ta ceinture, hoche la tête et repart vers le sud.", "ibou"),
+    ("b",),
+    ("l", "PUITS DE MBACKÉ"),
+    ("n", "Sokhna Diaw, quand elle a été jugée, a demandé une seule chose : que le nom de sa mère soit gravé sur le puits. "
+          "Ndéye l'a fait faire le jour même, par un maçon qui ne sait pas lire."),
+    ("d", "Sokhna Diaw", "Vous êtes venue voir la pierre ? Elle est de travers. Aïssatou n'aurait pas aimé qu'on la fasse parfaite."),
+    ("d", "{nom}", "Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver."),
+    ("d", "Sokhna Diaw", "Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne."),
+    ("b",),
+    ("l", "CIMETIÈRE DE MBACKÉ"),
     ("n", "Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : "
           "AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé."),
+    ("d", "{nom}", "Quelqu'un se souvient. Cela suffit pour commencer."),
+    ("n", "Tu restes un moment devant la pierre. Au loin, un tambour de griot reprend, plus doux, comme s'il demandait pardon d'avoir tant frappé."),
     ("p", "Le Cayor respire. Il ne dort pas."),
 ]
-
 
 # ── Titre du lieu pendant les épilogues ─────────────────────────────────────────────────────────────
 # Les épilogues quittent le sanctuaire : on insère des éléments ("l", "NOM DU LIEU") avant l'élément d'indice i
@@ -754,9 +889,6 @@ _SALLE = "SALLE DU CONSEIL DE MBACKÉ"
 _LIEUX_EPILOGUES = {
     "marabouts": {1: "PLACE DE MBACKÉ", 12: _SALLE, 18: "PLACE DE MBACKÉ", 27: "MBACKÉ", 31: "PLACE DU MARCHÉ",
                   33: "REMPARTS DE MBACKÉ", 36: _SALLE, 39: "ROUTE DE MBACKÉ", 42: "BORD DU FLEUVE", 45: _SALLE},
-    "mains_vides": {0: "APPARTEMENTS DU DAMEL", 1: _SALLE, 7: "ROUTE DE MBACKÉ"},
-    "mariage": {0: _SALLE, 4: "TERRASSE DU PALAIS", 6: "CIMETIÈRE DE MBACKÉ"},
-    "garde": {0: _SALLE, 5: "TERRASSE DU PALAIS", 7: "CIMETIÈRE DE MBACKÉ"},
 }
 for _cle, _lieux in _LIEUX_EPILOGUES.items():
     for _i in sorted(_lieux, reverse=True):
