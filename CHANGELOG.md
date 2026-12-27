@@ -32,6 +32,9 @@
 - **Exe** : le dossier `voix/` est embarqué dans `DAMEL.spec`.
 
 
+## BANC.exe
+- `BANC.spec` : compile le banc de test en `dist\BANC.exe` (console, mêmes données/sons/voix que DAMEL.exe). `banc_test.py` détecte l'exe (`sys._MEIPASS`), garde la fenêtre ouverte à la fin et écrit `session_banc.txt` à côté de l'exe.
+
 ## Voix de la Fin 1 (Ceddos)
 - 56 répliques ajoutées dans `voix/` : ouverture, scène des armes, épilogue (narrateur, Sokhna, Demba, Ndéye Fatou, Thierno, joueur H/F, garde).
 - Références de Demba, Ndéye et Thierno tirées des voix existantes ; prononciation validée (Tiéddo, Sorkna, Ndaye, Dyaw) appliquée par le script Chatterbox.

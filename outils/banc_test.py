@@ -35,7 +35,9 @@ try:                                   # active les couleurs ANSI du terminal Wi
     _k.SetConsoleMode(_h, _m.value | 0x0004)
 except Exception:
     pass
-RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXE = bool(getattr(sys, "frozen", False))                 # True quand le banc tourne dans BANC.exe (voir BANC.spec)
+RACINE = sys._MEIPASS if EXE else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOSSIER_SORTIE = os.path.dirname(sys.executable) if EXE else RACINE     # session_banc.txt : à côté de BANC.exe
 sys.path.insert(0, RACINE)
 os.chdir(RACINE)
 # Vitesse du texte : par défaut celle de ton jeu (reglages.json, commande VITESSE). Pour forcer :
@@ -103,7 +105,7 @@ def copier_session():
     if ok:
         print(f"\n  ✔ Session copiée dans le presse-papiers ({len(texte)} caractères). Colle-la avec Ctrl+V.")
     else:
-        chemin = os.path.join(RACINE, "session_banc.txt")
+        chemin = os.path.join(DOSSIER_SORTIE, "session_banc.txt")
         with open(chemin, "w", encoding="utf-8") as f:
             f.write(texte)
         print(f"\n  Presse-papiers indisponible : session enregistrée dans {chemin}")
@@ -936,4 +938,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if EXE:                                   # dans l'exe : la fenêtre ne se ferme pas toute seule en cas d'erreur / de fin
+        try:
+            main()
+        except Exception:
+            traceback.print_exc()
+        input("\n  [ Entrée pour fermer le banc ] ")
+    else:
+        main()
