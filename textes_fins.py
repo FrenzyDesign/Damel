@@ -244,6 +244,16 @@ SCENES["garde_serment"] = [          # fin 7 de l'héroïne : le serment de sœu
 SCENES["reconciliation_fin"] = [     # Sans-nom sans mariage
     ("n", "Le conseil entre à son tour, les torches basses, et personne ne parle fort. Ndéye Fatou lit la lettre jusqu'au bout, "
           "d'une voix qu'elle contrôle à peine."),
+    ("n", "Sa voix faiblit, puis se tait. Et dans la grotte, c'est une autre voix qui continue, grave, lasse, venue de très loin : "
+          "celle du roi mort, comme si le papier lui-même se mettait à parler."),
+    ("d", "Voix du Damel", "Ma fille Ndéye. Si tu lis ces mots, je ne suis plus là pour te les dire, et la peur qui m'a fait taire toute ma vie ne me retient plus."),
+    ("d", "Voix du Damel", "Je te reconnais devant le Cayor. Tu es ma fille, de mon sang et de mon nom, et ce qui fut à moi te revient. Je n'ai pas osé l'écrire plus tôt."),
+    ("d", "Voix du Damel", "J'ai pris à une veuve du clan Diaw son champ, au bord du fleuve, pour agrandir mon verger. Elle s'appelait Aïssatou. "
+                            "Elle est morte de cette perte, et sa fille a grandi dans la haine que j'ai semée."),
+    ("d", "Voix du Damel", "Que cette fille sache que je regrette. Qu'on lui rende la terre. Qu'on grave le nom d'Aïssatou sur la pierre du puits. "
+                            "Et qu'on ne verse pas de sang pour racheter le mien."),
+    ("d", "Voix du Damel", "Gouverne par la loi, ma fille, et non par la peur. Pardonne-moi. Lat Soukabé, Damel du Cayor."),
+    ("n", "La dernière phrase reste suspendue sous la voûte, puis s'éteint. Pendant un long moment, personne n'ose rompre le silence."),
     ("d", "Ndéye Fatou", "Voilà la parole du Damel. Voilà ce qu'il avait écrit, et ce que nous n'avons pas voulu lire."),
     ("n", "Sokhna Diaw est conduite devant le conseil, sans chaînes, sans cris. Aucune goutte de sang ne coule."),
     ("d", "{nom}", "Elle mérite d'être entendue."),
@@ -281,7 +291,10 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("n", "On n'élève pas de tombe. Demba Watt fait seulement tourner sa lance au-dessus de la dépouille, une fois, "
           "comme on referme une porte qu'on ne rouvrira pas."),
     ("d", "Demba Watt", "Qu'elle repose. Ce qu'elle a fait, elle l'a payé. Ce qu'on lui a fait, personne ne le paiera jamais."),
+    ("d", "{nom}", "Tu as promis de dire le nom d'Aïssatou aux griots. Tiens parole, Demba."),
+    ("d", "Demba Watt", "Je tiendrai. Les griots le chanteront, mais ils le chanteront bas. Un nom n'est pas une grâce."),
     ("x",),
+    ("l", "PLACE DE MBACKÉ"),
     ("n", "Trois jours plus tard, les Ceddos se rassemblent sur la place de Mbacké. Ils sont des milliers. Ils ont laissé leurs lances au sol, "
           "pour que chacun voie que personne ne vient en ennemi. Demba Watt se tient au centre, les mains vides."),
     ("s", "foule_chant", 0.5),
@@ -289,10 +302,12 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
           "C'est ainsi que les Ceddos reconnaissent un chef : ils ne le couronnent pas, ils lui prêtent leur poids."),
     ("n", "Tu t'agenouilles devant eux, et tu jures le serment ceddo : Ngor, jusqu'à la mort. Puis tu déposes la Lame de l'Ancêtre aux pieds de Demba Watt."),
     ("d", "Demba Watt", "Tu as juré de servir, pas de régner. C'est pour cela que je peux te confier ma vie."),
+    ("d", "{nom}", "Je ne veux pas régner, Demba. Je veux seulement que ce serment vaille quelque chose."),
     ("s", "foule_acclame", 0.7),
     ("n", "Il lève le poing. Les Ceddos l'acclament : ce n'est pas une lignée qu'ils couronnent, c'est l'épée. Demba Watt est Damel."),
     ("d", "Demba Watt", "Je n'ai pas de palais dans le cœur, {soldat}. Je prends celui de Mbacké parce qu'il faut bien que quelqu'un dorme "
                         "sous ce toit, et qu'il se souvienne de qui l'a construit."),
+    ("d", "{nom}", "Alors dors-y sans oublier d'où tu viens. C'est tout ce que je te demande."),
     ("b",),
     ("n", "Ndéye Fatou traverse la foule, la lettre du Damel à la main. Elle la lève devant le conseil ; sa voix tremble, "
           "mais elle lit jusqu'au bout la volonté du roi mort, noir sur blanc."),
@@ -301,18 +316,25 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("n", "Personne ne répond. Le conseil baisse les yeux ; les Ceddos se resserrent d'un pas derrière leur chef. "
           "Une lettre ne pèse rien contre des milliers de lances."),
     ("n", "Ndéye replie le parchemin lentement, sans le déchirer. Quand tu passes devant elle, elle ne te salue pas."),
+    ("d", "{nom}", "Ndéye, attends. Cette lettre est vraie. Je ne dirai jamais le contraire."),
+    ("d", "Ndéye Fatou", "Alors dis-le à ceux qui ont des lances."),
     ("d", "Ndéye Fatou", "J'aurais pu lui parler, {nom}. Je le voulais. Elle m'aurait écoutée, à la fin. Tu as tué là où je voulais parler.", "combat"),
     ("d", "Ndéye Fatou", "Tu ne m'as pas demandé mon avis. Personne ne me le demande plus, maintenant.", "combat"),
     ("d", "{nom}", "Elle aurait tué encore, Ndéye. Je n'avais pas le temps de te demander.", "combat"),
     ("d", "Ndéye Fatou", "Il y a toujours le temps de demander. C'est pour cela qu'on a des bouches.", "combat"),
+    ("d", "{nom}", "Je ne peux pas défaire ce qui est fait. Mais tant que je porterai cette lance, personne ne te touchera."),
+    ("d", "Ndéye Fatou", "Une protection offerte par ceux qui m'ont tout pris. Je l'accepterai… faute de mieux."),
     ("n", "Elle est écartée du palais avant la fin de la semaine. On lui laisse une maison au bord du marché, un garde à la porte, "
           "et le droit de ne plus jamais être appelée Linguère."),
     ("n", "Les Marabouts, accusés d'avoir pactisé avec les Rab, sont chassés de Mbacké. "
           "Les mosquées se vident, les marchés se remplissent d'hommes en armes."),
     ("d", "Thierno Kounta", "Tu as choisi la lance, {nom}. Sache que la lance se retourne toujours contre celui qui la tend. Nous attendrons.", "combat"),
+    ("d", "{nom}", "J'ai choisi de finir ce qui devait finir, Thierno. Je n'ai pas choisi de vous haïr."),
+    ("d", "Thierno Kounta", "Garde cela longtemps : c'est rare. Que Dieu te garde de devenir ce que tu as combattu."),
     ("n", "Il quitte la ville à pied, un sac de cuir sur l'épaule, suivi de ses disciples. Il ne se retourne pas. "
           "Les vieilles femmes, au bord de la route, se couvrent la tête sur son passage."),
     ("b",),
+    ("l", "PALAIS ROYAL DE MBACKÉ"),
     ("s", "etoffe", 0.6),
     ("n", "On te nomme capitaine du Damel. On te remet un boubou rouge sombre, la couleur des Ceddos, et une lance à la hampe gravée de ton nom. "
           "Les griots chantent ton nom ; les enfants rejouent la bataille de la grotte avec des bâtons."),
@@ -320,8 +342,11 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
     ("d", "Demba Watt", "Le Cayor est fort. Il est craint. C'est le prix de la paix, {soldat} : on ne la fabrique pas avec des mots."),
     ("d", "{nom}", "Et si la paix qu'on fabrique ainsi ne dure que ce que dure la peur ?"),
     ("d", "Demba Watt", "Alors nous aurons la peur pour sentinelle. J'ai vu pire sentinelle."),
+    ("d", "{nom}", "Dis-moi une chose, Demba. Le jour où ton peuple te demandera de poser la lance, la poseras-tu ?"),
+    ("d", "Demba Watt", "Le jour où il me le demandera sans trembler. Je n'ai pas encore vu ce jour."),
     ("n", "Ibou, libéré, passe un jour par Mbacké. Il ne dit rien, ne te salue pas ; il regarde la lance à ta ceinture, hoche la tête, et repart vers le sud.", "ibou"),
     ("b",),
+    ("l", "FRONTIÈRES DU CAYOR"),
     ("s", "sabots", 0.5),
     ("n", "Aux frontières, les cavaliers ceddos remplacent les gardes du Damel. On ne les voit presque jamais sourire, "
           "mais les caravanes passent sans être pillées, et les marchands, par prudence, ont appris à les saluer."),
@@ -329,18 +354,24 @@ EPILOGUES["ceddos"] = [               # environ 40 lignes
           "la grotte, la Lame. Chaque griot ajoute un détail, et bientôt personne ne sait plus quelle version est la vraie."),
     ("n", "Dans les villages marabouts, on prie à voix basse. Les écoles coraniques ferment une à une. Les enfants apprennent à manier la lance "
           "avant d'apprendre à lire, et les mères n'osent pas s'en plaindre."),
+    ("l", "PLACE DU MARCHÉ"),
     ("s", "kora", 0.5),
     ("n", "Sur la place, un vieux griot accorde sa kora à voix basse. Il chante un air que tu ne connais pas, "
           "et quand tu t'approches, il s'arrête, sourit sans te regarder, et change de chanson."),
+    ("l", "REMPARTS DE MBACKÉ"),
     ("n", "Tu marches seul{e} sur les remparts. De là, tu vois au loin les feux des villages marabouts, qui ne s'éteignent plus. "
           "Un garde suit ton regard."),
     ("d", "Garde", "Ils attendent. Ils attendent toujours."),
     ("d", "{nom}", "Qu'ils attendent. Le jour viendra où il faudra leur répondre."),
+    ("d", "Garde", "Capitaine, vous avez l'air de quelqu'un qui compte ses morts."),
+    ("d", "{nom}", "Je les compte. C'est la seule façon de ne pas les oublier."),
     ("b",),
+    ("l", "PALAIS ROYAL DE MBACKÉ"),
     ("n", "Les années passent. Demba Watt gouverne comme il se bat : de face, sans détour, sans pardonner. "
           "Les révoltes sont brisées avant d'éclore ; les complots, étouffés avant d'être murmurés."),
     ("n", "Tu deviens un nom que l'on prononce avec respect, et parfois avec crainte. On dit que tu as tué la femme qui avait tué le roi. "
           "On ne dit pas ce qu'elle avait perdu avant."),
+    ("d", "{nom}", "Aïssatou. Quelqu'un sait encore son nom. Cela suffira peut-être."),
     ("s", "foule_tambours", 0.25),
     ("n", "Dans les mosquées, on murmure déjà la guerre qui viendra. Dans la nuit, quelque part, un tambour de griot cesse de jouer."),
     ("p", "Tu as choisi la lance. Le Cayor est debout, mais il ne sait plus se tenir autrement qu'armé."),
@@ -434,19 +465,58 @@ EPILOGUES["marabouts"] = [           # environ 40 lignes
     ("p", "Tu as brisé le pacte. Il fallait peut-être le briser. Mais plus personne, au Cayor, n'aura le droit de rêver autrement."),
 ]
 
-EPILOGUES["sans_nom"] = [
+EPILOGUES["sans_nom"] = [             # environ 40 lignes
+    ("l", "SALLE DU CONSEIL DE MBACKÉ"),
     ("n", "Ndéye Fatou est proclamée Linguère devant le conseil réuni. Le trône reste vide : elle gouverne en régente, au nom d'un roi mort "
           "dont elle porte désormais, noir sur blanc, le repentir."),
-    ("n", "Sokhna Diaw est condamnée sans qu'une goutte de sang ne coule : la terre de sa mère lui est rendue, le nom d'Aïssatou gravé "
-          "sur la pierre du puits de Mbacké. Elle y vit seule, entourée de vieilles femmes qui lui apportent du lait caillé et ne lui parlent pas."),
+    ("n", "Les anciens défilent devant elle, un à un, et posent la main sur la lettre avant de la poser sur son front. "
+          "Ce n'est pas un couronnement : c'est un serment de bonne foi, que chacun sait fragile."),
+    ("d", "Ndéye Fatou", "Je ne veux pas du trône. Je veux d'un pays où l'on puisse lire une lettre sans craindre de la lire."),
+    ("d", "{nom}", "Alors commence par ceci : que personne ne soit jugé sans avoir été entendu. Pas même elle."),
     ("d", "Ndéye Fatou", "Tu es mon bras droit, {nom}. Mais je te demande une chose : ne me demande jamais de choisir entre la loi et mon père."),
     ("d", "Ndéye Fatou", "Tu as posé ton épée, quand tu pouvais la tirer. Je n'oublierai pas ce que cela signifie.", "sans_combat"),
+    ("d", "{nom}", "Je serai ton bras droit tant que tu resteras fidèle à cette lettre. Le jour où tu l'oublieras, je serai le premier à te le dire."),
+    ("d", "Ndéye Fatou", "C'est exactement ce que j'attends de toi."),
+    ("b",),
+    ("l", "PUITS DE MBACKÉ"),
+    ("n", "Sokhna Diaw est condamnée sans qu'une goutte de sang ne coule : la terre de sa mère lui est rendue, le nom d'Aïssatou gravé "
+          "sur la pierre du puits de Mbacké. Elle y vit seule, entourée de vieilles femmes qui lui apportent du lait caillé et ne lui parlent pas."),
+    ("n", "Le jour où la pierre est posée, tu accompagnes Ndéye jusqu'au puits. Le nom est gravé en creux, et la poussière rouge le remplit déjà."),
+    ("n", "Sokhna est là, pieds nus, un bol de lait caillé entre les mains. Elle ne le boit pas : elle le pose au pied de la pierre, "
+          "comme on dépose une offrande."),
+    ("d", "Sokhna Diaw", "Elle avait un nom. Maintenant, tout le monde peut le lire."),
+    ("d", "Ndéye Fatou", "Je ne te demande pas de me pardonner. Je te demande de rester vivante, et de regarder ce pays changer."),
+    ("d", "{nom}", "Une pierre ne rend pas une mère. Mais elle empêche qu'on l'oublie."),
+    ("n", "Sokhna ne répond pas. Elle essuie le sable sur le nom, du pouce, avec le soin qu'on réserve aux enfants endormis."),
+    ("b",),
+    ("l", "PALAIS ROYAL DE MBACKÉ"),
     ("n", "Les Ceddos grondent. Les Marabouts réclament leur part. Ni armée, ni clergé derrière vous : votre pouvoir ne tient qu'à la vérité, "
           "et la vérité est lente."),
     ("d", "Demba Watt", "Une Linguère sans épée, une loi sans poing… Je vous laisse un an. Ensuite, nous reparlerons du Cayor."),
+    ("d", "{nom}", "Laisse-lui cette année, Demba. Si le Cayor tient sans qu'on lève une seule lance, tu auras gagné toi aussi."),
+    ("d", "Demba Watt", "Je ne gagne que ce que je prends, {soldat}. Mais je sais compter. Un an."),
+    ("n", "Thierno Kounta vient à son tour, un livre sous le bras et une requête : que les écoles coraniques rouvrent, et que les tambours "
+          "restent à leur place."),
+    ("d", "Thierno Kounta", "Un pays se lit comme un livre, Linguère. On ne déchire pas les pages qui dérangent."),
+    ("d", "Ndéye Fatou", "Alors nous les relirons ensemble, Thierno. Les tambours le jour, les prières à l'heure. Personne n'aura tout, et personne ne sera chassé."),
+    ("b",),
+    ("l", "PLACE DE MBACKÉ"),
+    ("n", "Les premiers mois sont lents. Sous le grand arbre de la place, Ndéye tient audience en public : plaintes de veuves, disputes de champs, "
+          "vieilles dettes que personne n'osait plus réclamer. Le conseil s'impatiente. Elle écoute quand même, jusqu'au dernier."),
+    ("d", "{nom}", "Tu les écoutes tous. Tu n'as pas peur qu'ils en profitent ?"),
+    ("d", "Ndéye Fatou", "Mon père n'écoutait personne, et il est mort entouré de gens qui se taisaient. Je préfère le bruit."),
+    ("n", "Ibou, libéré, passe un jour par Mbacké. Il ne dit rien, ne te salue pas ; il te regarde, hoche la tête, et repart vers le sud.", "ibou"),
+    ("n", "Peu à peu, les routes se rouvrent. Les Ceddos et les marabouts se croisent aux marchés sans baisser les yeux. Rien n'est réglé, "
+          "mais plus personne ne règle rien par le fer."),
+    ("b",),
+    ("l", "TERRASSE DU PALAIS"),
     ("n", "Un soir de pluie, vous vous retrouvez sur la terrasse du palais, Ndéye et toi, devant une théière d'ataya refroidie."),
     ("d", "Ndéye Fatou", "Tu crois qu'il m'aurait aimée, mon père, s'il avait osé envoyer la lettre ?"),
     ("d", "{nom}", "Je crois qu'il a aimé ce qu'il n'a pas su dire. C'est peut-être la même chose."),
+    ("d", "Ndéye Fatou", "Et toi, {nom} ? Tu resteras, quand le Cayor n'aura plus besoin d'un soldat ?"),
+    ("d", "{nom}", "Je resterai tant qu'il y aura quelqu'un à entendre. Les soldats servent aussi à ça."),
+    ("n", "Elle sourit à moitié, pour la première fois depuis la mort de son père. La pluie tombe sur la terrasse, et la théière refroidie "
+          "reste sur la table, intacte, comme un témoin."),
     ("p", "Le Cayor respire. Il ne dort pas."),
 ]
 
@@ -540,11 +610,8 @@ EPILOGUES["garde"] = [
 # (indices de la liste d'origine, sans les marqueurs). Le jeu change alors le titre de la page ; muet pour les voix.
 _SALLE = "SALLE DU CONSEIL DE MBACKÉ"
 _LIEUX_EPILOGUES = {
-    "ceddos": {5: "PLACE DE MBACKÉ", 28: "PALAIS ROYAL DE MBACKÉ", 36: "FRONTIÈRES DU CAYOR", 40: "PLACE DU MARCHÉ",
-               42: "REMPARTS DE MBACKÉ", 46: "PALAIS ROYAL DE MBACKÉ"},
     "marabouts": {1: "PLACE DE MBACKÉ", 12: _SALLE, 18: "PLACE DE MBACKÉ", 27: "MBACKÉ", 31: "PLACE DU MARCHÉ",
                   33: "REMPARTS DE MBACKÉ", 36: _SALLE, 39: "ROUTE DE MBACKÉ", 42: "BORD DU FLEUVE", 45: _SALLE},
-    "sans_nom": {0: _SALLE, 6: "TERRASSE DU PALAIS"},
     "pacte": {3: "ROUTE DE THIÈS", 4: "LE CAYOR"},
     "seul": {0: _SALLE, 3: "APPARTEMENTS DU DAMEL", 7: "MBACKÉ"},
     "mains_vides": {0: "APPARTEMENTS DU DAMEL", 1: _SALLE, 7: "ROUTE DE MBACKÉ"},
