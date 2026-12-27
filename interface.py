@@ -446,6 +446,8 @@ class InterfaceJeu:
         tk.Label(pg_c, text="", bg=C["fond_barre"]).pack()   # (marge)
         self._titre_lieu = tk.Label(pg_c, text="", bg=C["fond_barre"], fg=OR, font=(POLICE, 11, "bold"))
         self._titre_lieu.pack(fill=tk.X)
+        self._zone_aff = "BIENVENUE DANS LE CAYOR"          # titre d'accueil : création du personnage et début du tuto
+        self._titre_lieu.config(text="✦  " + self._zone_aff + "  ✦")
         o = tk.Canvas(pg_c, height=1, bg=C["fond_barre"], bd=0, highlightthickness=0)
         o.pack(fill=tk.X, padx=26, pady=(8, 8))
         o.bind("<Configure>", lambda e, c=o: self._dessiner_orn(c))
