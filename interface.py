@@ -131,6 +131,11 @@ class InterfaceJeu:
         self._bandeau_jours = tk.Label(self.root, text="", bg="#2A1A05", fg="#FFD27A",
                                        font=(POLICE, 11, "bold"), pady=3)
         self._bandeau_jours.pack(fill=tk.X)
+        # frise du temps : les 7 jours, avancement et marqueur soleil / lune
+        self._chrono = tk.Canvas(self.root, height=9, bg="#1A1004", bd=0, highlightthickness=0)
+        self._chrono.pack(fill=tk.X)
+        self._chrono.bind("<Configure>", lambda e: self._dessiner_chrono())
+        self._chrono_val = 0.0
 
         # Zone texte principale
         corps = tk.Frame(self.root, bg=C["fond"])
@@ -499,6 +504,16 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    def _F(self, famille, taille, style=""):
+        """Polices en cache (créer une police par élément à chaque image était le principal coût de la carte)."""
+        cache = self.__dict__.setdefault("_polices", {})
+        cle = (famille, taille, style)
+        f = cache.get(cle)
+        if f is None:
+            import tkinter.font as tkf
+            f = cache[cle] = tkf.Font(root=self.root, family=famille, size=taille, weight="bold" if "bold" in style else "normal")
+        return f
+
     @staticmethod
     def _rrect(cv, x0, y0, x1, y1, r, **kw):
         """Rectangle à coins arrondis."""
@@ -514,22 +529,25 @@ class InterfaceJeu:
             cv.create_line(x, y + dy * n, x, y, x + dx * n, y, fill=col, width=ep)
 
     def _boucle_carte(self):
-        """Une seule boucle : anneau qui pulse, glissement du curseur, étoiles. Rythme lent au repos."""
+        """Une seule boucle ; la cadence s'adapte au temps de dessin (jamais plus de ~60 % du temps en dessin)."""
         if self._ferme:
             return
+        t0 = time.time()
         try:
             self._dessiner_mini()
         except Exception:
             pass
         try:
             self._tic = getattr(self, "_tic", 0) + 1
-            if self._tic % 3 == 0 and any(v >= 75 for v in self._besoins_val):
+            if self._tic % 4 == 0 and any(v >= 75 for v in self._besoins_val):
                 self._dessiner_besoins()                  # pulsation des besoins critiques
         except Exception:
             pass
-        actif = self._anim is not None
+        duree = (time.time() - t0) * 1000.0
+        cible = 24 if self._anim is not None else 40
+        delai = int(max(cible - duree, duree * 0.7, 8))
         try:
-            self.root.after(40, self._boucle_carte)
+            self.root.after(delai, self._boucle_carte)
         except Exception:
             pass
 
@@ -545,6 +563,7 @@ class InterfaceJeu:
         """Mini-carte, fidèle à apercu_carte_fluide2 : zoom fixe, caméra qui suit en douceur, zones/liens en fondu,
         cercle de rayon, anneau qui pulse, piste rouge qui reste derrière soi, flèches de sortie."""
         cv = getattr(self, "_mini", None)
+        F = self._F
         d = getattr(self, "_donnees_mini", None)
         if cv is None:
             return
@@ -553,13 +572,13 @@ class InterfaceJeu:
         now = time.time()
         try:
             cv.configure(bg=pal["map"])
-            cv.delete("all")
+            cv.delete("dyn")
             L = max(cv.winfo_width(), 100); H = max(cv.winfo_height(), 100)
             ech = max(0.5, min(L / self.LARGEUR_VUE, H / 190.0))      # px par unité du monde (zoom fixe de l'aperçu)
             px_ = lambda u: -max(5, int(round(u * ech)))                # taille de police en pixels
             if not d:
                 cv.create_text(L / 2, H / 2, text="(la carte apparaît\nau début de la partie)",
-                               fill=pal["dim"], font=(POLICE, px_(9)), justify="center")
+                               fill=pal["dim"], font=F(POLICE, px_(9)), justify="center")
                 return
             noeuds = {n["cle"]: n for n in d["noeuds"]}
             actuelle = next((n for n in d["noeuds"] if n["etat"] == "actuelle"), None)
@@ -593,6 +612,7 @@ class InterfaceJeu:
                 st["trace"][frozenset((ancienne, pos))] = (prev, monde(actuelle), e)
             if fini:
                 self._anim = None
+                st["onde"] = now
             # caméra
             if st["cam"] is None:
                 st["cam"] = [cx, cy]
@@ -601,17 +621,22 @@ class InterfaceJeu:
             camx, camy = st["cam"]
             ecran = lambda wx, wy: ((wx - camx) * ech + L / 2, (wy - camy) * ech + H / 2)
             mixe = lambda c, o: melange(pal["map"], c, max(0.0, min(1.0, o)))
-            # ciel de nuit
+            # ciel de nuit (couche à part, redessinée ~8 fois par seconde ou quand la caméra bouge)
             nf = facteur_nuit(self._heure)
-            if nf > 0.02:
-                for (sx, sy, r, base, scint, per, ph) in self._champ_etoiles():
-                    x, y = ecran(sx, sy)
-                    if -2 <= x <= L + 2 and -2 <= y <= H + 2:
-                        op = base * (0.55 + 0.45 * math.sin(now / per * 6.28 + ph)) if scint else base
-                        rr = r * ech
-                        cv.create_oval(x - rr, y - rr, x + rr, y + rr, fill=mixe("#e4ecff", op * nf), outline="")
-                lx, ly = L * 0.88, H * 0.12
-                cv.create_oval(lx - 4 * ech, ly - 4 * ech, lx + 4 * ech, ly + 4 * ech, fill=mixe("#e8eeff", nf), outline="")
+            cle_ciel = (round(camx * ech), round(camy * ech), int(now * 8), round(nf, 2), L, H, pal["map"])
+            if cle_ciel != st.get("cle_ciel"):
+                st["cle_ciel"] = cle_ciel
+                cv.delete("ciel")
+                if nf > 0.02:
+                    for (sx, sy, r, base, scint, per, ph) in self._champ_etoiles():
+                        x, y = ecran(sx, sy)
+                        if -2 <= x <= L + 2 and -2 <= y <= H + 2:
+                            op = base * (0.55 + 0.45 * math.sin(now / per * 6.28 + ph)) if scint else base
+                            rr = r * ech
+                            cv.create_oval(x - rr, y - rr, x + rr, y + rr, fill=mixe("#e4ecff", op * nf), outline="", tags="ciel")
+                    lx, ly = L * 0.88, H * 0.12
+                    cv.create_oval(lx - 4 * ech, ly - 4 * ech, lx + 4 * ech, ly + 4 * ech, fill=mixe("#e8eeff", nf), outline="", tags="ciel")
+                cv.tag_lower("ciel")
             # zones visibles : la zone actuelle, ses voisines (et celles de la zone quittée pendant le glissement)
             montre = {pos, *voisines(pos)}
             if ancienne:
@@ -622,8 +647,8 @@ class InterfaceJeu:
             st["rad"] = lerp(st["rad"], cible, kf)
             pcx, pcy = ecran(cx, cy)
             R = st["rad"] * ech
-            for i in range(28, 0, -1):
-                f = i / 28.0
+            for i in range(16, 0, -1):
+                f = i / 16.0
                 a_ = .07 * f / .7 if f < .7 else .07 + .15 * (f - .7) / .3
                 rr = R * f
                 cv.create_oval(pcx - rr, pcy - rr, pcx + rr, pcy + rr, fill=mixe(pal["ink"], a_), outline="")
@@ -646,7 +671,8 @@ class InterfaceJeu:
                     continue
                 m = duree_trajet(a, b)
                 x1, y1 = ecran(*monde(noeuds[a])); x2, y2 = ecran(*monde(noeuds[b]))
-                cv.create_line(x1, y1, x2, y2, fill=mixe(pal["ink"], op), dash=(5, 4), width=max(1, (1 + m / 30.0) * ech * 0.8))
+                cv.create_line(x1, y1, x2, y2, fill=mixe(pal["ink"], op), dash=(5, 4), dashoffset=int(now * 16) % 9,
+                               width=max(1, (1 + m / 30.0) * ech * 0.8))
                 tr = st["trace"].get(frozenset((a, b)))
                 if tr and on:
                     (fx, fy), (tx, ty), pr = tr
@@ -665,7 +691,7 @@ class InterfaceJeu:
                     self._rrect(cv, xa - 3, ty_ - hh, xa + lw - 3, ty_ + hh, 5 * ech,
                                 fill=mixe(pal["map"], 1.0 - 0.0), outline=mixe(pal["acc"], .35 * lo))
                     cv.create_text(xa + (lw - 6) / 2, ty_, text=txt_m, anchor="center", fill=mixe(pal["acc"], lo),
-                                   font=(POLICE, px_(7.5)))
+                                   font=F(POLICE, px_(7.5)))
             # zones
             for k, n in noeuds.items():
                 on = k in montre
@@ -689,18 +715,21 @@ class InterfaceJeu:
                     rq = 12 * ech
                     cv.create_oval(x - rq, y - rq, x + rq, y + rq, outline=mixe(pal["dim"], op * (1 - dsc) * .45), dash=(2, 3))
                     cv.create_text(x, y, text="?", fill=mixe(pal["dim"], op * (1 - dsc) * .75),
-                                   font=(POLICE, px_(15), "bold"))
+                                   font=F(POLICE, px_(15), "bold"))
                 if dsc > 0.02:
                     col = mixe(pal["acc"], op * dsc)
                     if k != pos:
-                        rd = 13 * ech * sc
+                        rd = 13 * ech * sc * (1 + 0.05 * math.sin(now * 2.6 + hash(k) % 7))
                         cv.create_oval(x - rd, y - rd, x + rd, y + rd, fill=mixe(pal["acc"], .10 * op * dsc),
                                        outline=mixe(pal["acc"], .5 * op * dsc), width=1)
-                    cv.create_text(x, y, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", px_(17 * sc)))
+                    cv.create_text(x, y, text=self.ICONES.get(k, "◆"), fill=col, font=F("Segoe UI Symbol", px_(17 * sc)))
                     nom = n.get("court", n["nom"])
-                    for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                        cv.create_text(x + ox * 1.5, y + 24 * ech * sc + oy * 1.5, text=nom, fill=pal["map"], font=(POLICE, px_(8)))
-                    cv.create_text(x, y + 24 * ech * sc, text=nom, fill=col, font=(POLICE, px_(8)))
+                    cv.create_text(x + 1.5, y + 24 * ech * sc + 1.5, text=nom, fill=pal["map"], font=F(POLICE, px_(8)))
+                    cv.create_text(x, y + 24 * ech * sc, text=nom, fill=col, font=F(POLICE, px_(8)))
+            if now - st.get("onde", -9) < 1.1:
+                ag = (now - st["onde"]) / 1.1
+                ro = r0 * (0.8 + 3.2 * ag)
+                cv.create_oval(pcx - ro, pcy - ro, pcx + ro, pcy + ro, outline=mixe(pal["acc"], .8 * (1 - ag)), width=max(2, 3 * ech * (1 - ag)))
             # curseur : halo, anneau plein, anneau qui pulse en s'élargissant, flèches de sortie
             ph = (now % 1.8) / 1.8
             rp = r0 * (0.7 + 1.3 * ph)
@@ -724,19 +753,23 @@ class InterfaceJeu:
             for sgn in (-1, 1):
                 cv.create_line(L / 2 + sgn * (lg / 2 + 6), ty, L / 2 + sgn * (lg / 2 + 6 + 44 * min(ech, 1.4)), ty,
                                fill=mixe(pal["acc"], .45))
-            for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                cv.create_text(L / 2 + ox * 1.5, ty + oy * 1.5, text="✦  " + nom_lieu + "  ✦", fill=pal["map"],
-                               font=(POLICE, -max(9, int(10 * min(ech, 1.4))), "bold"))
+            cv.create_text(L / 2 + 1.5, ty + 1.5, text="✦  " + nom_lieu + "  ✦", fill=pal["map"],
+                           font=F(POLICE, -max(9, int(10 * min(ech, 1.4))), "bold"))
             cv.create_text(L / 2, ty, text="✦  " + nom_lieu + "  ✦", fill=pal["acc"],
-                           font=(POLICE, -max(9, int(10 * min(ech, 1.4))), "bold"))
+                           font=F(POLICE, -max(9, int(10 * min(ech, 1.4))), "bold"))
             # cadre : bords qui s'assombrissent + ornements d'angle
             for i in range(7):
                 cv.create_rectangle(i, i, L - 1 - i, H - 1 - i, outline=melange(pal["map"], "#000000", .55 * (1 - i / 7.0)))
             cv.create_rectangle(0, 0, L - 1, H - 1, outline=mixe(pal["acc"], .35))
             self._coins(cv, L, H, mixe(pal["acc"], .9))
-            cv.create_text(L - 10, H - 9, anchor="e", text="⤢ clic · M", fill=mixe(pal["dim"], .8), font=(POLICE, px_(7)))
+            cv.create_text(L - 10, H - 9, anchor="e", text="⤢ clic · M", fill=mixe(pal["dim"], .8), font=F(POLICE, px_(7)))
         except Exception:
             pass
+        finally:
+            try:
+                cv.addtag_withtag("dyn", "!ciel")
+            except Exception:
+                pass
 
     def _noter_deplacement(self, d):
         """(thread Tk) Détecte un changement de zone : lance le glissement et les apparitions en fondu."""
@@ -760,8 +793,33 @@ class InterfaceJeu:
             self._pos_prec = actuelle["cle"]
         self._demarre = True
 
+    def _dessiner_chrono(self):
+        cv = getattr(self, "_chrono", None)
+        if cv is None:
+            return
+        try:
+            from theme import melange
+            cv.delete("all")
+            L = max(cv.winfo_width(), 50); H = 9
+            f = max(0.0, min(1.0, self._chrono_val))
+            cv.create_rectangle(0, 0, L, H, fill="#140C03", outline="")
+            n = 7
+            for i in range(n):                                   # un segment par jour
+                x0 = L * i / n + 2; x1 = L * (i + 1) / n - 2
+                cv.create_rectangle(x0, 3, x1, H - 2, fill="#2A1A08", outline="")
+                part = max(0.0, min(1.0, f * n - i))
+                if part > 0:
+                    couleur = melange("#D4AC0D", "#C0392B", (i + part) / n)
+                    cv.create_rectangle(x0, 3, x0 + (x1 - x0) * part, H - 2, fill=couleur, outline="")
+            xm = L * f
+            nuit = self._heure % 24 < 5.5 or self._heure % 24 >= 20.5
+            cv.create_oval(xm - 4, 0, xm + 4, 8, fill="#E8EEFF" if nuit else "#FFD27A", outline="#000000")
+        except Exception:
+            pass
+
     def _dessiner_besoins(self):
         cv = getattr(self, "_besoins", None)
+        F = self._F
         if cv is None:
             return
         try:
@@ -779,7 +837,7 @@ class InterfaceJeu:
             self._coins(cv, L, H, mix(fond, pal["acc"], .9))
             k = max(1.0, min(1.25, L / 400.0))
             # titre entre deux filets
-            cv.create_text(L / 2, 16 * k, text="✦  TES BESOINS  ✦", fill=pal["acc"], font=(POLICE, int(9 * k), "bold"))
+            cv.create_text(L / 2, 16 * k, text="✦  TES BESOINS  ✦", fill=pal["acc"], font=F(POLICE, int(9 * k), "bold"))
             for sgn in (-1, 1):
                 cv.create_line(L / 2 + sgn * 78 * k, 16 * k, L / 2 + sgn * (78 + 60) * k, 16 * k, fill=mix(fond, pal["acc"], .4))
             poids, maxi = self._charge_val
@@ -804,9 +862,9 @@ class InterfaceJeu:
                 col = "#C0392B" if crit else ("#D4AC0D" if niv >= 50 else "#2E9E4F")
                 self._rrect(cv, 10, y0, L - 10, y1, 9 * k, fill=mix(fond, "#000000", .28),
                             outline=mix(fond, "#C0392B" if crit else pal["acc"], (.35 + .45 * pulse) if crit else .15))
-                cv.create_text(24, (y0 + y1) / 2 - ch * .12, text=ic, font=("Segoe UI Emoji", int(13 * k)), fill=pal["fg"])
-                cv.create_text(44 * k, y0 + ch * .30, anchor="w", text=nom, fill=pal["fg"], font=(POLICE, int(9 * k), "bold"))
-                cv.create_text(L - 20, y0 + ch * .30, anchor="e", text=txt, fill=pal["dim"], font=(POLICE, int(8 * k)))
+                cv.create_text(24, (y0 + y1) / 2 - ch * .12, text=ic, font=F("Segoe UI Emoji", int(13 * k)), fill=pal["fg"])
+                cv.create_text(44 * k, y0 + ch * .30, anchor="w", text=nom, fill=pal["fg"], font=F(POLICE, int(9 * k), "bold"))
+                cv.create_text(L - 20, y0 + ch * .30, anchor="e", text=txt, fill=pal["dim"], font=F(POLICE, int(8 * k)))
                 bx0, bx1 = 44 * k, L - 20
                 by = y0 + ch * .68
                 ep = max(4, ch * .13)
@@ -827,7 +885,7 @@ class InterfaceJeu:
                     cv.create_line(xq, by - ep, xq, by + ep, fill=mix("#050805", "#ffffff", .12))
                 cv.create_text(bx1, y0 + ch * .30 + 0, anchor="e", text="", fill=col)
                 cv.create_text(L - 20 - 52 * k, y0 + ch * .30, anchor="e", text=etat(niv, jeu_mots), fill=col,
-                               font=(POLICE, int(8 * k), "bold"))
+                               font=F(POLICE, int(8 * k), "bold"))
         except Exception:
             pass
 
@@ -963,6 +1021,8 @@ class InterfaceJeu:
                     bg, fg = self._couleur_bandeau(personnage)
                     self._bandeau_jours.config(bg=bg, fg=fg)
                 self._horloge_txt = f"J{_t.jour_de(personnage)} · {_t.texte_heure(personnage)}"
+                self._chrono_val = (_t.minutes_de(personnage) - _t.DEBUT) / float(_t.FIN - _t.DEBUT)
+                self._dessiner_chrono()
                 h = (_t.minutes_de(personnage) % 1440) / 60.0
                 mn = int(h * 60)
                 if mn != self._minute_theme:

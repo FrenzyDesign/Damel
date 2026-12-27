@@ -6,6 +6,8 @@
 - Mini-carte refaite d'après `apercu_carte_fluide2` : zoom fixe, caméra douce, zones et liens en fondu, cercle de rayon dégradé, anneau qui pulse en s'élargissant, piste rouge qui reste sur les liens parcourus, flèches de sortie, noms cerclés.
 - Prison royale : les rencontres sont des gardes du palais (plus de Sbire de la Guilde dans la prison du Damel).
 - Panneaux carte et besoins embellis : cadres à ornements dorés, cartouche du lieu, disques sous les icônes, étiquettes de durée en pastille, halo du curseur ; besoins en cartes arrondies avec icône, état (Frais/Gêné/Critique), barre dégradée vert-jaune-rouge et pulsation quand c'est critique.
+- Fluidité de la carte : polices en cache, ciel (étoiles) en couche séparée redessinée ~8 fois/s, une seule ombre de texte, cadence adaptée au temps de dessin. Animations : pointillés des liens qui défilent, disques qui respirent, onde à l'arrivée.
+- Frise du temps sous le bandeau : 7 segments (un par jour), avancement doré→rouge, marqueur soleil / lune.
 - Duel d'honneur perdu : la musique du duel s'arrête et celle du lieu revient.
 - La carte glisse dès que tu tapes une direction + Entrée, pendant le bruit de pas (plus après l'affichage de la zone).
 
