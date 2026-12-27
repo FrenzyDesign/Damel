@@ -581,7 +581,7 @@ class InterfaceJeu:
 
     def _remplir_sac(self, objets):
         """Sac : une petite icône dessinée devant chaque objet, puis la charge."""
-        cle = (tuple(objets), tuple(self._charge_val))
+        cle = (tuple(objets), tuple(self._charge_val), str(self._txt_sac.cget("bg")))
         if self._cache_txt.get("sac") == cle:
             return
         self._cache_txt["sac"] = cle
@@ -595,8 +595,9 @@ class InterfaceJeu:
         t.configure(state="normal")
         t.delete("1.0", "end")
         for nom, k, equipe, cat in objets:
-            ic = tk.Canvas(t, width=16, height=14, bg=C["fond_barre"], bd=0, highlightthickness=0)
-            _ic_objet(ic, 1, 7, cat, self._couleurs()["panel"])
+            fond = str(t.cget("bg"))                    # même fond que le panneau (il change avec l'heure du jour)
+            ic = tk.Canvas(t, width=16, height=14, bg=fond, bd=0, highlightthickness=0)
+            _ic_objet(ic, 1, 7, cat, fond)
             self._icones_sac.append(ic)
             t.window_create("end", window=ic, padx=2, align="center")
             t.insert("end", " " + nom + (f" ×{k}" if k > 1 else "") + (" (équipé)" if equipe else "") + "\n", "blanc")
