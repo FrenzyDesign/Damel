@@ -13,7 +13,39 @@ CAPACITE = {
     "Tëgg":           {"Door", "Weñ", "Dëgër"},
 }
 
+def _dire(ident, attendre=False):
+    """Voix du narrateur (voix/<ident>.ogg) : part avec la ligne affichée ; attendre=True laisse la voix finir (une touche la saute)."""
+    try:
+        import os, sys, music, threading, time as _t
+        base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+        c = os.path.join(base, "voix", ident + ".ogg")
+        if not os.path.exists(c):
+            return
+        music.couper_voix(120)
+        music.jouer_voix(c)
+    except Exception:
+        pass
+
+
+def _fin_voix():
+    """Attend la fin de la voix en cours ; une touche du joueur la coupe."""
+    try:
+        import music, ui as _ui, threading, time as _t
+        if _ui.FAST or threading.current_thread() is threading.main_thread():
+            return
+        limite = _t.time() + 25
+        while music.voix_en_cours() and _t.time() < limite:
+            if getattr(_ui._interface, "_skip", False):
+                _ui._interface._skip = False
+                music.couper_voix(150)
+                return
+            _t.sleep(0.05)
+    except Exception:
+        pass
+
+
 def choisir_nom():
+    _dire("INT_p_nom")
     afficher_lent("Entrez le nom de votre personnage : ", Fore.YELLOW, delai=0.04, mode="lecture")
     afficher_lent("(Tapez votre nom puis Entrée. Entrée seul = 'Bamba Diop')", Fore.WHITE, delai=0.04)
     nom = demander_commande(">", garder_casse=True, choix=[("", "Bamba Diop (par défaut)")])  # ← garder la casse
@@ -22,6 +54,7 @@ def choisir_nom():
     return nom.strip()
 
 def choisir_genre():
+    _dire("INT_p_genre")
     afficher_lent("Choisissez un genre", Fore.YELLOW, 0.04, mode="lecture")
     pause(0.5)
     afficher_message("1. Homme", Fore.GREEN, mode="instant")
@@ -61,6 +94,7 @@ CLASSES_TABLEAU = [
 
 
 def choisir_race():
+    _dire("INT_p_race")
     afficher_lent("Choisissez une race", Fore.YELLOW, mode="lecture")
     pause(0.5)
     afficher_message(f"  {'#':<2} {'Race':<10} {'Stats':<12} {'Atout':<29} Handicap", Fore.YELLOW, mode="instant")
@@ -81,6 +115,7 @@ def choisir_race():
 
 
 def choisir_classe():
+    _dire("INT_p_classe")
     afficher_lent("Choisissez une classe", Fore.YELLOW, mode="lecture")
     pause(0.5)
     afficher_message(f"  {'#':<2} {'Classe':<14} {'PV':<7} {'Actives':<14} {'Passive':<8} Handicap", Fore.YELLOW, mode="instant")
@@ -103,6 +138,7 @@ def choisir_classe():
 
 
 def choisir_difficulte():
+    _dire("INT_p_diff")
     afficher_lent("Choisissez la difficulté : ", Fore.YELLOW, mode="lecture")
     pause(0.7)
     afficher_message("1. Initié   — Mort = évanoui (retour au lieu sûr). Fuite toujours garantie.", Fore.GREEN)
@@ -164,29 +200,45 @@ def afficher_intro_creation():
     """Écran d'accueil avant la création : ambiance + aperçu des étapes."""
     afficher_separateur()
     afficher_message("", Fore.WHITE)
+    _dire("INT_titre")
     afficher_lent("  LE CAYOR, 1670", Fore.YELLOW, delai=0.04)
+    _fin_voix()
     afficher_message("", Fore.WHITE)
     pause(0.8)
+    _dire("INT_01")
     afficher_lent("  Sous le soleil de Mbacké, un roi vient de mourir.", Fore.WHITE, delai=0.03)
+    _fin_voix()
     pause(0.6)
+    _dire("INT_02")
     afficher_lent("  Tu es soldat de la garde royale. Tu étais de faction cette nuit-là.", Fore.WHITE, delai=0.03)
+    _fin_voix()
     pause(0.6)
+    _dire("INT_03")
     afficher_lent("  Les Ceddos, les Marabouts et les esprits Rab se disputent déjà son héritage,", Fore.WHITE, delai=0.03)
     afficher_lent("  et tous les regards se tournent vers toi.", Fore.WHITE, delai=0.03)
+    _fin_voix()
     pause(0.8)
     afficher_message("", Fore.WHITE)
+    _dire("INT_04")
     afficher_lent("  Avant d'enquêter, il faut savoir qui tu es. Cinq choix à faire :", Fore.YELLOW, delai=0.03)
+    _fin_voix()
     pause(0.5)
-    for ligne in ("  1. Ton nom",
+    for k, ligne in enumerate((
+                  "  1. Ton nom",
                   "  2. Ton genre",
                   "  3. Ton peuple (race) — il donne des bonus de caractéristiques",
                   "  4. Ta classe — elle décide de ta façon de combattre et de parler",
-                  "  5. La difficulté — elle décide de ce que coûte une défaite"):
+                  "  5. La difficulté — elle décide de ce que coûte une défaite"), 1):
+        _dire(f"INT_c{k}")
         afficher_message(ligne, Fore.GREEN)
-        pause(0.6)
+        _fin_voix()
+        pause(0.3)
     afficher_message("", Fore.WHITE)
+    _dire("INT_05")
     afficher_lent("  Tu pourras tout modifier avant de confirmer.", Fore.WHITE, delai=0.03)
+    _fin_voix()
     afficher_message("", Fore.WHITE)
+    _dire("INT_06")
     afficher_lent("  ─── Tape OK pour commencer ───", Fore.YELLOW, delai=0.02)
     while demander_commande(choix=[("ok", "OK, commencer")]).lower() not in ("ok", "o", "oui", ""):
         afficher_message("  Tape OK pour continuer.", Fore.RED)
@@ -267,17 +319,21 @@ def afficher_prologue(personnage):
     afficher_message("", Fore.WHITE)
     jouer_musique("scene_mort", volume=0.6, boucle=False, fondu=0, force=True)
     t0 = time.time()
+    _dire("INT_f1")
     afficher_lent(f"Le Cayor vous attend, {personnage.nom}.", Fore.YELLOW, delai=0.04)
     afficher_message("", Fore.WHITE)
     _jusqua(3.2)
+    _dire("INT_f2")
     afficher_lent("Cette nuit-là, vous étiez de garde.", Fore.YELLOW, delai=0.04)
     ligne = "Cette nuit-là, le Damel Lat Soukabé est mort."
     _jusqua(10.0 - _duree(ligne))          # la fin de la phrase tombe sur le coup de la musique
     # le coup de couteau part sur les derniers mots (« …est mort. »), pas après la phrase
     import threading
     threading.Timer(max(0.0, _duree(ligne) - 0.7), lambda: jouer_son_canal("couteau", canal=2, volume=1.0)).start()
+    _dire("INT_f3")
     afficher_lent(ligne, Fore.YELLOW, delai=0.04)
     _respirer(1.8)                           # silence : on laisse l'impact retomber
+    _dire("INT_f4")
     afficher_lent("Et tous les regards se sont tournés vers vous.", Fore.YELLOW, delai=0.04)
     afficher_message("", Fore.WHITE)
     _respirer(0.8)
@@ -288,6 +344,7 @@ def afficher_prologue(personnage):
     except Exception:
         pass
     jouer_son_canal("impact_sombre", canal=3, volume=1.0)
+    _dire("INT_f5")
     afficher_lent("Vous avez sept jours.", Fore.YELLOW, delai=0.04)
     try:
         import temps

@@ -1,0 +1,23 @@
+id;personnage;voix;exaggeration;cfg_weight;texte
+INT_titre;Narrateur;narrateur;0.5;0.5;Le Cayor, mille six cent soixante-dix.
+INT_01;Narrateur;narrateur;0.5;0.5;Sous le soleil de Mbacké, un roi vient de mourir.
+INT_02;Narrateur;narrateur;0.5;0.5;Tu es soldat de la garde royale. Tu étais de faction cette nuit-là.
+INT_03;Narrateur;narrateur;0.5;0.5;Les Ceddos, les Marabouts et les esprits Rab se disputent déjà son héritage, et tous les regards se tournent vers toi.
+INT_04;Narrateur;narrateur;0.5;0.5;Avant d'enquêter, il faut savoir qui tu es. Cinq choix à faire :
+INT_c1;Narrateur;narrateur;0.5;0.5;Un. Ton nom.
+INT_c2;Narrateur;narrateur;0.5;0.5;Deux. Ton genre.
+INT_c3;Narrateur;narrateur;0.5;0.5;Trois. Ton peuple. Il donne des bonus de caractéristiques.
+INT_c4;Narrateur;narrateur;0.5;0.5;Quatre. Ta classe. Elle décide de ta façon de combattre et de parler.
+INT_c5;Narrateur;narrateur;0.5;0.5;Cinq. La difficulté. Elle décide de ce que coûte une défaite.
+INT_05;Narrateur;narrateur;0.5;0.5;Tu pourras tout modifier avant de confirmer.
+INT_06;Narrateur;narrateur;0.5;0.5;Tape OK pour commencer.
+INT_p_nom;Narrateur;narrateur;0.5;0.5;Entrez le nom de votre personnage.
+INT_p_genre;Narrateur;narrateur;0.5;0.5;Choisissez un genre.
+INT_p_race;Narrateur;narrateur;0.5;0.5;Choisissez un peuple.
+INT_p_classe;Narrateur;narrateur;0.5;0.5;Choisissez une classe.
+INT_p_diff;Narrateur;narrateur;0.5;0.5;Choisissez la difficulté.
+INT_f1;Narrateur;narrateur;0.5;0.5;Le Cayor vous attend.
+INT_f2;Narrateur;narrateur;0.5;0.5;Cette nuit-là, vous étiez de garde.
+INT_f3;Narrateur;narrateur;0.5;0.5;Cette nuit-là, le Damel Lat Soukabé est mort.
+INT_f4;Narrateur;narrateur;0.5;0.5;Et tous les regards se sont tournés vers vous.
+INT_f5;Narrateur;narrateur;0.5;0.5;Vous avez sept jours.
