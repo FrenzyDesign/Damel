@@ -486,8 +486,8 @@ class InterfaceJeu:
         return self._pal
 
     FRAC_LARGEUR = 0.27               # colonne de droite : 27 % de la fenêtre
-    FRAC_CARTE = 0.36                 # carte : 36 % de la hauteur, en haut
-    FRAC_BESOINS = 0.36               # besoins : 36 % de la hauteur, en bas (le vide entre les deux reste vide)
+    FRAC_CARTE = 0.62                 # carte : tout l'espace au-dessus des besoins (y compris l'ancien vide)
+    FRAC_BESOINS = 0.36               # besoins : 36 % de la hauteur, en bas
 
     def _ajuster_panneau(self, event=None):
         if event is not None and event.widget is not self.root:
@@ -628,6 +628,10 @@ class InterfaceJeu:
                 rr = R * f
                 cv.create_oval(pcx - rr, pcy - rr, pcx + rr, pcy + rr, fill=mixe(pal["ink"], a_), outline="")
             cv.create_oval(pcx - R, pcy - R, pcx + R, pcy + R, outline=mixe(pal["ink"], .6), dash=(2, 5))
+            r0 = 15 * ech
+            for fct, al in ((2.1, .05), (1.7, .08), (1.35, .12)):
+                rg = r0 * fct
+                cv.create_oval(pcx - rg, pcy - rg, pcx + rg, pcy + rg, fill=mixe("#d03030", al), outline="")
             # liens
             from temps import duree_trajet
             for a, b in liens:
@@ -698,10 +702,6 @@ class InterfaceJeu:
                         cv.create_text(x + ox * 1.5, y + 24 * ech * sc + oy * 1.5, text=nom, fill=pal["map"], font=(POLICE, px_(8)))
                     cv.create_text(x, y + 24 * ech * sc, text=nom, fill=col, font=(POLICE, px_(8)))
             # curseur : halo, anneau plein, anneau qui pulse en s'élargissant, flèches de sortie
-            r0 = 15 * ech
-            for fct, al in ((2.1, .05), (1.7, .08), (1.35, .12)):
-                rg = r0 * fct
-                cv.create_oval(pcx - rg, pcy - rg, pcx + rg, pcy + rg, fill=mixe("#d03030", al), outline="")
             ph = (now % 1.8) / 1.8
             rp = r0 * (0.7 + 1.3 * ph)
             cv.create_oval(pcx - rp, pcy - rp, pcx + rp, pcy + rp, outline=mixe("#d03030", .9 * (1 - ph)), width=max(2, 2 * ech))
