@@ -92,7 +92,10 @@ def main():
             tref = os.path.join(a.refs, n + ".txt"); open(tref, "w", encoding="utf-8").write(G.REF_TEXT)
         wav = os.path.join(a.sortie, l["id"] + ".wav")
         with open("_t.txt", "w", encoding="utf-8") as f:
-            f.write(G.prononcer(l["texte"]).replace("\n", " "))
+            txt = G.prononcer(l["texte"]).replace("\n", " ")
+            if n in SANS_ICL:        # diction de sorcière : pauses marquées après chaque virgule, point et deux-points
+                txt = txt.replace(", ", ", … ").replace(" : ", " : … ").replace(". ", ". … ").replace("? ", "? … ").replace("! ", "! … ")
+            f.write(txt)
         try:
             with open("_t.txt", encoding="utf-8") as fin:
                 if n in SANS_ICL:       # timbre seul : l'intonation n'est pas recopiée de la référence

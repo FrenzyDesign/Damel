@@ -39,9 +39,9 @@ EFFETS = {
            "[d][pd]amix=inputs=2:normalize=0,aecho=0.8:0.88:60|120|190:0.45|0.35|0.25,lowpass=f=4200,volume=1.3",
 }
 # Voix de base de Sokhna (menace) : rythme posé et un peu de résonance de grotte, timbre inchangé
-EFFETS["sokhna_menace"] = "[0:a]atempo=0.93,aecho=0.8:0.5:55:0.14,volume=1.05"
+EFFETS["sokhna_menace"] = "[0:a]atempo=0.80,aecho=0.8:0.5:55:0.14,volume=1.05"
 # Incantation de Sokhna : voix DOUBLE et hypnotique (la voix, une seconde plus grave et légèrement en retard, un fantôme aigu murmuré, écho)
-EFFETS["sokhna_incant"] = ("[0:a]asplit=3[d][p][w];"
+EFFETS["sokhna_incant"] = ("[0:a]atempo=0.85,asplit=3[d][p][w];"
                            "[p]asetrate={sr}*0.84,aresample={sr},atempo=1.1905,volume=0.75,adelay=38|38[pd];"
                            "[w]asetrate={sr}*1.19,aresample={sr},atempo=0.84,volume=0.22,adelay=95|95[wd];"
                            "[d][pd][wd]amix=inputs=3:normalize=0,aecho=0.8:0.82:70|150|260:0.4|0.3|0.2,lowpass=f=6500,volume=1.35")
