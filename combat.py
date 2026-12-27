@@ -2151,6 +2151,9 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     _GENRE_JOUEUR = "f" if getattr(personnage, "genre", "") == "Femme" else "h"
     arme_avant = inventaire.arme_equipee if inventaire is not None else None
     duel = cle_monstre == "duel_demba"
+    if cle_monstre == "sokhna_diaw_boss":
+        import utils
+        utils.definir_nom_sokhna_connu(True)       # affronter Sokhna = Acte 3 : son vrai nom est connu (même dans le banc)
     if duel and inventaire is not None:
         inventaire.arme_equipee = None
         afficher_lent("  Un duel d'honneur se bat à mains nues : tu poses ton arme.", Fore.YELLOW, delai=0.03)
