@@ -2,7 +2,9 @@
 
 ## Interface : bandeau, carte, besoins
 - Bandeau : `⏳ Couronnement dans 5 jours · Jour 3/7 · 🌙 22h30`, avec une icône par moment (🌅 Fajar, ☀️ Matin, 🌞 Midi, 🌤️ Après-midi, 🌄 Timis, 🌙 Nuit).
-- Colonne de droite plus large (~28 %) : la carte (haut) et les besoins (bas) s'adaptent à leur zone (polices, anneau, flèches, barres).
+- Colonne de droite = 27 % de la fenêtre : carte en haut (36 % de la hauteur), besoins en bas (36 %), un vide entre les deux. Besoins sobres (polices et barres presque à taille fixe).
+- Mini-carte refaite d'après `apercu_carte_fluide2` : zoom fixe, caméra douce, zones et liens en fondu, cercle de rayon dégradé, anneau qui pulse en s'élargissant, piste rouge qui reste sur les liens parcourus, flèches de sortie, noms cerclés.
+- Duel d'honneur perdu : la musique du duel s'arrête et celle du lieu revient.
 - La carte glisse dès que tu tapes une direction + Entrée, pendant le bruit de pas (plus après l'affichage de la zone).
 
 - **Ibou (avant sa libération)** : chaîne étape par étape : « Tu en es certain ? » → « Pourquoi Ibrahima t'a-t-il emprisonné ? » → « Protéger qui ? Avoir peur de quoi ? » → « Mais qui est-elle ? » (« Libère-moi, et je te dirai tout ») → « Je vais essayer de te faire libérer ». Il ne nomme plus personne.

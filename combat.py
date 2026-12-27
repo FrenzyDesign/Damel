@@ -2059,6 +2059,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             personnage._rafraichir_hud()
             _foule("fin_demba")
             afficher_lent("  Tu t'écroules, le souffle coupé. Le duel est perdu — mais tu vis.", Fore.YELLOW, delai=0.025)
+            try:
+                from music import reprendre_musique_zone      # la musique du duel s'arrête, celle du lieu revient
+                reprendre_musique_zone()
+            except Exception:
+                pass
             return "duel_perdu"
         if resultat == "victoire":
             if son_fin:

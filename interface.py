@@ -140,16 +140,16 @@ class InterfaceJeu:
         panneau = tk.Frame(corps, bg=C["fond_barre"], width=270)
         panneau.pack(side=tk.RIGHT, fill=tk.Y)
         panneau.pack_propagate(False)
-        # Panneau « Tes besoins » (fatigue, faim, soif, charge), en bas à droite
+        self._panneau = panneau
         self._charge = None
         self._charge_val = (0, 10)
-        self._panneau = panneau
-        self._besoins = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, height=124)
-        self._besoins.pack(side=tk.BOTTOM, fill=tk.X)
+        # carte en haut (zone orange), besoins en bas (zone rouge), un vide entre les deux : placés en proportion de la fenêtre
+        self._besoins = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0)
+        self._besoins.place(relx=0, rely=1 - self.FRAC_BESOINS, relwidth=1, relheight=self.FRAC_BESOINS)
         self._besoins.bind("<Configure>", lambda e: self._dessiner_besoins())
         self._besoins_val = (0, 0, 0)
         self._mini = tk.Canvas(panneau, bg=C["fond_barre"], bd=0, highlightthickness=0, cursor="hand2")
-        self._mini.pack(fill=tk.BOTH, expand=True)
+        self._mini.place(relx=0, rely=0, relwidth=1, relheight=self.FRAC_CARTE)
         self._mini.bind("<Configure>", lambda e: self._dessiner_mini())
         self.root.after(200, self._boucle_carte)
         self.root.bind("<Configure>", self._ajuster_panneau, add="+")
@@ -485,18 +485,17 @@ class InterfaceJeu:
             return palette(self._heure)
         return self._pal
 
+    FRAC_LARGEUR = 0.27               # colonne de droite : 27 % de la fenêtre
+    FRAC_CARTE = 0.36                 # carte : 36 % de la hauteur, en haut
+    FRAC_BESOINS = 0.36               # besoins : 36 % de la hauteur, en bas (le vide entre les deux reste vide)
+
     def _ajuster_panneau(self, event=None):
-        """Colonne de droite : ~28 % de la largeur ; carte en haut (60 %), besoins en bas (40 %), les deux à l'échelle."""
         if event is not None and event.widget is not self.root:
             return
         try:
-            L = self.root.winfo_width(); H = self.root.winfo_height()
-            larg = int(max(270, min(640, L * 0.28)))
-            haut = max(124, int((H - 190) * 0.40))
+            larg = int(max(270, min(640, self.root.winfo_width() * self.FRAC_LARGEUR)))
             if abs(larg - int(self._panneau.cget("width"))) > 2:
                 self._panneau.configure(width=larg)
-            if abs(haut - int(self._besoins.cget("height"))) > 2:
-                self._besoins.configure(height=haut)
         except Exception:
             pass
 
@@ -510,7 +509,7 @@ class InterfaceJeu:
             pass
         actif = self._anim is not None
         try:
-            self.root.after(33 if actif else 110, self._boucle_carte)
+            self.root.after(40, self._boucle_carte)
         except Exception:
             pass
 
@@ -523,6 +522,8 @@ class InterfaceJeu:
         return self._etoiles
 
     def _dessiner_mini(self):
+        """Mini-carte, fidèle à apercu_carte_fluide2 : zoom fixe, caméra qui suit en douceur, zones/liens en fondu,
+        cercle de rayon, anneau qui pulse, piste rouge qui reste derrière soi, flèches de sortie."""
         cv = getattr(self, "_mini", None)
         d = getattr(self, "_donnees_mini", None)
         if cv is None:
@@ -534,11 +535,11 @@ class InterfaceJeu:
             cv.configure(bg=pal["map"])
             cv.delete("all")
             L = max(cv.winfo_width(), 100); H = max(cv.winfo_height(), 100)
-            ech = max(0.5, min(L / self.LARGEUR_VUE, H / 200.0))     # la carte remplit sa zone, sans déborder
-            fk = lambda base: max(base, int(round(base * ech * 1.0)))
+            ech = max(0.5, min(L / self.LARGEUR_VUE, H / 190.0))      # px par unité du monde (zoom fixe de l'aperçu)
+            px_ = lambda u: -max(5, int(round(u * ech)))                # taille de police en pixels
             if not d:
                 cv.create_text(L / 2, H / 2, text="(la carte apparaît\nau début de la partie)",
-                               fill=pal["dim"], font=(POLICE, fk(9)), justify="center")
+                               fill=pal["dim"], font=(POLICE, px_(9)), justify="center")
                 return
             noeuds = {n["cle"]: n for n in d["noeuds"]}
             actuelle = next((n for n in d["noeuds"] if n["etat"] == "actuelle"), None)
@@ -546,83 +547,143 @@ class InterfaceJeu:
                 return
             S = self.PAS_CARTE
             monde = lambda n: (n["x"] * S, n["y"] * S)
-            # curseur (glissement) et caméra
+            liens = d["liens"]
+            voisines = lambda k: [b if a == k else a for a, b in liens if k in (a, b)]
+            st = self.__dict__.setdefault("_ms", {"t": now, "op": {}, "disc": {}, "pop": {}, "lop": {}, "lien": {},
+                                                  "rad": 82.0, "cam": None, "trace": {}, "init": set()})
+            dt = min(0.05, max(0.0, now - st["t"])); st["t"] = now
+            kf = 1 - math.exp(-dt * 9); kc = 1 - math.exp(-dt * 5)
+            lerp = lambda a, b, k: a + (b - a) * k
+            # curseur : glisse entre l'ancienne et la nouvelle zone
             cx, cy = monde(actuelle)
-            prev = None
+            u = 1.0; prev = None; pos = actuelle["cle"]
             if self._anim:
                 u = min(1.0, (now - self._anim["t0"]) / self._anim["dur"])
                 e = 4 * u ** 3 if u < .5 else 1 - (-2 * u + 2) ** 3 / 2
                 ax, ay = self._anim["de"]; bx, by = self._anim["vers"]
                 cx, cy = ax + (bx - ax) * e, ay + (by - ay) * e
                 prev = self._anim["de"]
-                if u >= 1.0:
-                    self._anim = None
+                fini = u >= 1.0
             else:
-                u = 1.0
-            ecran = lambda wx, wy: ((wx - cx) * ech + L / 2, (wy - cy) * ech + H / 2)
-            # ciel de nuit : étoiles fixes dans le monde + lune
+                fini = False
+            en_route = self._anim is not None and not fini
+            ancienne = self._anim_depuis if self._anim is not None and getattr(self, "_anim_depuis", None) in noeuds else None
+            # trace rouge : reste dessinée sur les liens déjà parcourus
+            if self._anim is not None and ancienne:
+                st["trace"][frozenset((ancienne, pos))] = (prev, monde(actuelle), e)
+            if fini:
+                self._anim = None
+            # caméra
+            if st["cam"] is None:
+                st["cam"] = [cx, cy]
+            k_cam = 1.0 if en_route else kc * 1.6
+            st["cam"][0] = lerp(st["cam"][0], cx, k_cam); st["cam"][1] = lerp(st["cam"][1], cy, k_cam)
+            camx, camy = st["cam"]
+            ecran = lambda wx, wy: ((wx - camx) * ech + L / 2, (wy - camy) * ech + H / 2)
+            mixe = lambda c, o: melange(pal["map"], c, max(0.0, min(1.0, o)))
+            # ciel de nuit
             nf = facteur_nuit(self._heure)
             if nf > 0.02:
                 for (sx, sy, r, base, scint, per, ph) in self._champ_etoiles():
                     x, y = ecran(sx, sy)
                     if -2 <= x <= L + 2 and -2 <= y <= H + 2:
                         op = base * (0.55 + 0.45 * math.sin(now / per * 6.28 + ph)) if scint else base
-                        col = melange(pal["map"], "#e4ecff", op * nf)
                         rr = r * ech
-                        cv.create_oval(x - rr, y - rr, x + rr, y + rr, fill=col, outline="")
+                        cv.create_oval(x - rr, y - rr, x + rr, y + rr, fill=mixe("#e4ecff", op * nf), outline="")
                 lx, ly = L * 0.88, H * 0.12
-                cv.create_oval(lx - 4 * ech, ly - 4 * ech, lx + 4 * ech, ly + 4 * ech, fill=melange(pal["map"], "#aab4cc", nf), outline="")
-            # zones montrées : la zone actuelle, ses voisines, et celle d'où l'on vient pendant le glissement
-            liens = d["liens"]
-            def voisines(k):
-                return [b if a == k else a for a, b in liens if k in (a, b)]
-            montre = {actuelle["cle"], *voisines(actuelle["cle"])}
-            if self._anim and self._pos_prec in noeuds:
-                montre |= {self._pos_prec, *voisines(self._pos_prec)}
+                cv.create_oval(lx - 4 * ech, ly - 4 * ech, lx + 4 * ech, ly + 4 * ech, fill=mixe("#e8eeff", nf), outline="")
+            # zones visibles : la zone actuelle, ses voisines (et celles de la zone quittée pendant le glissement)
+            montre = {pos, *voisines(pos)}
+            if ancienne:
+                montre |= {ancienne, *voisines(ancienne)}
+            # cercle de rayon (dégradé radial + contour pointillé), centré sur le curseur
+            cible = max(40.0, *[math.hypot(noeuds[k]["x"] * S - actuelle["x"] * S, noeuds[k]["y"] * S - actuelle["y"] * S)
+                                for k in voisines(pos)] or [0]) + 12
+            st["rad"] = lerp(st["rad"], cible, kf)
+            pcx, pcy = ecran(cx, cy)
+            R = st["rad"] * ech
+            for i in range(28, 0, -1):
+                f = i / 28.0
+                a_ = .07 * f / .7 if f < .7 else .07 + .15 * (f - .7) / .3
+                rr = R * f
+                cv.create_oval(pcx - rr, pcy - rr, pcx + rr, pcy + rr, fill=mixe(pal["ink"], a_), outline="")
+            cv.create_oval(pcx - R, pcy - R, pcx + R, pcy + R, outline=mixe(pal["ink"], .6), dash=(2, 5))
             # liens
             from temps import duree_trajet
             for a, b in liens:
-                if a in montre and b in montre:
-                    x1, y1 = ecran(*monde(noeuds[a])); x2, y2 = ecran(*monde(noeuds[b]))
-                    connu = noeuds[a]["etat"] != "inconnue" and noeuds[b]["etat"] != "inconnue"
-                    cv.create_line(x1, y1, x2, y2, fill=pal["ink"] if connu else pal["dim"], dash=(5, 4), width=1)
-                    if connu and (actuelle["cle"] in (a, b) or (self._anim and self._pos_prec in (a, b))):
-                        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-                        vert = abs(x1 - x2) < 1
-                        txt = f"{duree_trajet(a, b)} min"
-                        cv.create_text(mx + (6 if vert else 0) * ech, my + (3 if vert else -8) * ech, text=txt,
-                                       anchor="w" if vert else "center", fill=pal["acc"], font=(POLICE, fk(7)))
-            # trace rouge derrière le curseur pendant le glissement
-            if self._anim and prev:
-                x1, y1 = ecran(*prev); x2, y2 = ecran(cx, cy)
-                cv.create_line(x1, y1, x2, y2, fill="#d03030", width=max(2, int(2 * ech)))
-            # zones
-            for k in montre:
-                n = noeuds[k]
-                x, y = ecran(*monde(n))
-                if n["etat"] == "inconnue":
-                    cv.create_text(x, y, text="?", fill=pal["dim"], font=(POLICE, fk(13), "bold"))
+                cle_l = (a, b)
+                on = a in montre and b in montre
+                connu = noeuds[a]["etat"] != "inconnue" and noeuds[b]["etat"] != "inconnue"
+                st["lien"][cle_l] = lerp(st["lien"].get(cle_l, 0.0), (0.9 if connu else 0.3) if on else 0.0, kf)
+                lon = on and connu and (pos in (a, b) or (ancienne and ancienne in (a, b)))
+                st["lop"][cle_l] = lerp(st["lop"].get(cle_l, 0.0), 1.0 if lon else 0.0, kf)
+                op = st["lien"][cle_l]
+                if op < 0.02:
                     continue
-                t0 = self._decouverte.get(k)
-                alpha = 1.0 if t0 is None else max(0.0, min(1.0, (now - t0) / 0.6))
-                col = melange(pal["map"], pal["acc"], alpha)
-                cv.create_text(x, y - 1, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", fk(15)))
-                cv.create_text(x, y + 17 * ech, text=n.get("court", n["nom"]), fill=col, font=(POLICE, fk(7)))
-            # curseur : anneau rouge qui pulse, centré sur l'icône + flèches de sortie
-            px, py = ecran(cx, cy)
-            r = (15 + 2.5 * (0.5 + 0.5 * math.sin(now * 3.5))) * ech
-            cv.create_oval(px - r, py - r, px + r, py + r, outline="#d03030", width=max(2, int(2 * ech)))
-            if not self._anim:
-                for k in voisines(actuelle["cle"]):
-                    dx, dy = noeuds[k]["x"] - actuelle["x"], noeuds[k]["y"] - actuelle["y"]
-                    ax, ay = px + dx * 24 * ech, py + dy * 24 * ech
-                    a4, a6 = 4 * ech, 6 * ech
-                    if dx:
-                        pts = [ax, ay - a4, ax, ay + a4, ax + a6 * dx, ay]
-                    else:
-                        pts = [ax - a4, ay, ax + a4, ay, ax, ay + a6 * dy]
-                    cv.create_polygon(*pts, fill="#d03030", outline="")
-            cv.create_text(L / 2, H - 8, text="clic ou M : carte complète", fill=pal["dim"], font=(POLICE, fk(7)))
+                m = duree_trajet(a, b)
+                x1, y1 = ecran(*monde(noeuds[a])); x2, y2 = ecran(*monde(noeuds[b]))
+                cv.create_line(x1, y1, x2, y2, fill=mixe(pal["ink"], op), dash=(5, 4), width=max(1, (1 + m / 30.0) * ech * 0.8))
+                tr = st["trace"].get(frozenset((a, b)))
+                if tr and on:
+                    (fx, fy), (tx, ty), pr = tr
+                    X1, Y1 = ecran(fx, fy); X2, Y2 = ecran(fx + (tx - fx) * pr, fy + (ty - fy) * pr)
+                    cv.create_line(X1, Y1, X2, Y2, fill=mixe("#d03030", .7), width=max(2, 2.5 * ech), capstyle="round")
+                lo = st["lop"][cle_l]
+                if lo > 0.05:
+                    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+                    vert = abs(x1 - x2) < 1
+                    tx_, ty_ = mx + (7 * ech if vert else 0), my + (3 * ech if vert else -7 * ech)
+                    anc = "w" if vert else "center"
+                    for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        cv.create_text(tx_ + ox * 1.5, ty_ + oy * 1.5, text=f"{m} min", anchor=anc, fill=pal["map"], font=(POLICE, px_(8)))
+                    cv.create_text(tx_, ty_, text=f"{m} min", anchor=anc, fill=mixe(pal["acc"], lo), font=(POLICE, px_(8)))
+            # zones
+            for k, n in noeuds.items():
+                on = k in montre
+                connue = n["etat"] != "inconnue"
+                if k == pos and en_route and u < .9:
+                    connue = False                                   # le lieu d'arrivée se dévoile à la fin du pas
+                if connue and k not in st["init"]:
+                    st["init"].add(k)
+                    if self._pos_prec is not None and getattr(self, "_demarre", False):
+                        st["pop"][k] = 0.4; st["op"][k] = 0.0
+                st["op"][k] = lerp(st["op"].get(k, 1.0 if k in montre else 0.0), 1.0 if on else 0.0, kf)
+                st["disc"][k] = lerp(st["disc"].get(k, 1.0 if connue else 0.0), 1.0 if connue else 0.0, kf)
+                st["pop"][k] = lerp(st["pop"].get(k, 1.0), 1.0, kf)
+                op = st["op"][k]
+                if op < 0.02:
+                    continue
+                x, y = ecran(*monde(n))
+                sc = st["pop"][k] if on else 1.0
+                dsc = st["disc"][k]
+                if dsc < 0.98:
+                    cv.create_text(x, y, text="?", fill=mixe(pal["dim"], op * (1 - dsc) * .75),
+                                   font=(POLICE, px_(18), "bold"))
+                if dsc > 0.02:
+                    col = mixe(pal["acc"], op * dsc)
+                    cv.create_text(x, y, text=self.ICONES.get(k, "◆"), fill=col, font=("Segoe UI Symbol", px_(18 * sc)))
+                    nom = n.get("court", n["nom"])
+                    for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        cv.create_text(x + ox * 1.5, y + 25 * ech * sc + oy * 1.5, text=nom, fill=pal["map"], font=(POLICE, px_(8)))
+                    cv.create_text(x, y + 25 * ech * sc, text=nom, fill=col, font=(POLICE, px_(8)))
+            # curseur : anneau plein, anneau qui pulse en s'élargissant, flèches de sortie
+            r0 = 15 * ech
+            ph = (now % 1.8) / 1.8
+            rp = r0 * (0.7 + 1.3 * ph)
+            cv.create_oval(pcx - rp, pcy - rp, pcx + rp, pcy + rp, outline=mixe("#d03030", .9 * (1 - ph)), width=max(2, 2 * ech))
+            cv.create_oval(pcx - r0, pcy - r0, pcx + r0, pcy + r0, outline="#d03030", width=max(2, 1.8 * ech))
+            if not en_route:
+                dirs = {(0, -1): 0, (1, 0): 90, (0, 1): 180, (-1, 0): 270}
+                for k in voisines(pos):
+                    dx = noeuds[k]["x"] - actuelle["x"]; dy = noeuds[k]["y"] - actuelle["y"]
+                    if (dx, dy) not in dirs:
+                        continue
+                    w, h1, h2 = 4 * ech, 17 * ech, 23 * ech
+                    pts = {(0, -1): [-w, -h2, w, -h2, 0, -h1], (0, 1): [-w, h2, w, h2, 0, h1],
+                           (1, 0): [h2, -w, h2, w, h1, 0], (-1, 0): [-h2, -w, -h2, w, -h1, 0]}[(dx, dy)]
+                    cv.create_polygon(*[pcx + c if i % 2 == 0 else pcy + c for i, c in enumerate(pts)],
+                                      fill=mixe("#d03030", .95), outline="")
+            cv.create_text(L / 2, H - 8, text="clic ou M : carte complète", fill=pal["dim"], font=(POLICE, px_(7)))
         except Exception:
             pass
 
@@ -643,8 +704,10 @@ class InterfaceJeu:
             if abs(a["x"] - actuelle["x"]) + abs(a["y"] - actuelle["y"]) == 1:          # zones voisines
                 self._anim = {"de": (a["x"] * S, a["y"] * S), "vers": (actuelle["x"] * S, actuelle["y"] * S),
                               "t0": time.time(), "dur": self.DUREE_GLISSE}
+                self._anim_depuis = self._pos_prec
         if self._pos_prec != actuelle["cle"]:
             self._pos_prec = actuelle["cle"]
+        self._demarre = True
 
     def _dessiner_besoins(self):
         cv = getattr(self, "_besoins", None)
@@ -655,24 +718,22 @@ class InterfaceJeu:
             cv.configure(bg=pal["panel"])
             cv.delete("all")
             L = max(cv.winfo_width(), 120); H = max(cv.winfo_height(), 100)
-            k = max(1.0, min(L / 270.0, H / 124.0))            # tout grandit avec la zone
-            fp = lambda base: max(base, int(round(base * k)))
-            cv.create_text(10 * k, 12 * k, anchor="w", text="TES BESOINS", fill=pal["acc"], font=(POLICE, fp(8), "bold"))
+            cv.create_rectangle(0, 0, L - 1, H - 1, outline=pal["map"])
+            k = max(1.0, min(1.25, L / 400.0))                  # presque pas d'agrandissement : sobre, comme l'aperçu
+            cv.create_text(12, 14, anchor="w", text="TES BESOINS", fill=pal["acc"], font=(POLICE, int(9 * k), "bold"))
             poids, maxi = self._charge_val
             maxi = max(1, int(maxi))
             lignes = [(n, v, f"{int(v)}/100", v) for n, v in zip(("Fatigue", "Faim", "Soif"), self._besoins_val)]
             lignes.append(("Charge", poids / maxi * 100, f"{poids}/{maxi}", poids / maxi * 100))
-            haut_titre = 26 * k
-            pas = (H - haut_titre - 6) / len(lignes)
-            ep = max(5, min(pas * 0.28, 11 * k))
+            pas = min(30 * k, (H - 32) / len(lignes))
             for i, (nom, v, txt, niveau) in enumerate(lignes):
-                y = haut_titre + pas * (i + 0.5)
+                y = 38 + i * pas
                 col = "#C0392B" if niveau >= 75 else ("#D4AC0D" if niveau >= 50 else "#2E9E4F")
-                cv.create_text(10 * k, y, anchor="w", text=nom, fill=pal["fg"], font=(POLICE, fp(8)))
-                x0, x1 = 66 * k, L - 50 * k
-                cv.create_rectangle(x0, y - ep, x1, y + ep, outline="#2a2a2a", fill="#000000")
-                cv.create_rectangle(x0, y - ep, x0 + (x1 - x0) * min(100, v) / 100.0, y + ep, outline=col, fill=col)
-                cv.create_text(L - 8 * k, y, anchor="e", text=txt, fill=pal["dim"], font=(POLICE, fp(8)))
+                cv.create_text(12, y, anchor="w", text=nom, fill=pal["dim"], font=(POLICE, int(9 * k)))
+                x0, x1 = 12 + 66 * k, L - 12 - 52 * k
+                cv.create_rectangle(x0, y - 5, x1, y + 5, outline="#2a2a2a", fill="#000000")
+                cv.create_rectangle(x0, y - 5, x0 + (x1 - x0) * min(100, v) / 100.0, y + 5, outline=col, fill=col)
+                cv.create_text(L - 12, y, anchor="e", text=txt, fill=pal["fg"], font=(POLICE, int(8 * k)))
         except Exception:
             pass
 
