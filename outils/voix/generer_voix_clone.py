@@ -83,7 +83,8 @@ def restaurer_ref(nom, fichiers_csv, dossier_refs):
     for f in fichiers_csv:
         with open(f, encoding="utf-8", newline="") as fh:
             cands += [l for l in csv.DictReader(fh, delimiter=";") if ALIAS.get(l["voix"], l["voix"]) == nom]
-    cands.sort(key=lambda l: (l["id"].startswith("CB_"), abs(len(l["texte"]) - 130)))   # d'abord les répliques déjà publiées (Fin 2…)
+    FIN1 = ("OUV_ceddos", "SC_armes_ceddos", "EP_ceddos")      # voix Chatterbox plates : jamais comme référence tant qu'une autre existe
+    cands.sort(key=lambda l: (l["id"].startswith(FIN1), l["id"].startswith("CB_"), abs(len(l["texte"]) - 130)))   # d'abord les répliques déjà publiées (Fin 2…)
     for l in cands[:40]:
         try:
             data = urllib.request.urlopen(DEPOT.replace("outils/voix/../../", "") + l["id"] + ".ogg", timeout=30).read()

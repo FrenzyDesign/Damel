@@ -110,3 +110,4 @@
 ## Fenêtre maximisée, voix de la Fin 1 plus expressives
 - Le jeu s'ouvre toujours maximisé (`state("zoomed")`).
 - Voix Fin 1 : `generer_voix.py` donne un ton par phrase (« ! » plus intense, « ? » plus vive, « … » lente), des silences selon la ponctuation et `--temperature 0.95` ; `regler_tons_fin1.py` règle exaggeration/cfg par personnage (56 répliques). À régénérer sur Colab (notebook mis à jour, avec `--refaire`).
+- Voix Fin 1 avec le moteur de la Fin 2 : `outils/voix/generer_voix_fin1_qwen_colab.ipynb` (Qwen3-TTS, mêmes voix que la Fin 2 ; références jamais prises dans la Fin 1).
