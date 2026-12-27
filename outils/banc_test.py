@@ -111,9 +111,12 @@ def copier_session():
         print(f"\n  Presse-papiers indisponible : session enregistrée dans {chemin}")
 
 
+INTERFACE_GUI = None      # la vraie fenêtre de DAMEL quand le banc tourne en mode fenêtre (BANC.exe ou --fenetre)
+
+
 def _touche_pressee():
     """True si le joueur a appuyé sur une touche (Windows : n'importe laquelle ; ailleurs : Entrée)."""
-    if not SAUT:
+    if INTERFACE_GUI is not None or not SAUT:
         return False
     try:
         import msvcrt
@@ -312,7 +315,7 @@ def nouvel_etat(sc, zone=None, extra=None):
     import ui, io, contextlib
     from personnage import Personnage
     from jeu import initialiser_jeu
-    ui.set_interface(InterfaceConsole())
+    ui.set_interface(INTERFACE_GUI or InterfaceConsole())
     p = Personnage("Testeur", sc.get("genre", "Homme"), sc.get("race", "Wolof"), sc.get("classe", "Ceddo"), "Guerrier")
     p.or_pieces = 20
     p.compte_actif = True
@@ -937,12 +940,72 @@ def main():
             return
 
 
-if __name__ == "__main__":
-    if EXE:                                   # dans l'exe : la fenêtre ne se ferme pas toute seule en cas d'erreur / de fin
+# ── Mode fenêtre : le banc dans l'interface de DAMEL.exe (print / input redirigés vers la fenêtre Tk) ──────────
+_ANSI_TAG = {"33": "or", "32": "vert", "31": "rouge", "0": "blanc", "90": "dim", "36": "vert", "95": "violet"}
+_PRINT_ORIG = print
+_GUI_SORTIE = None
+
+
+def _segments_ansi(ligne):
+    segs, tag = [], "blanc"
+    for m in _re.split("(\x1b\\[[0-9;]*m)", ligne):
+        if m.startswith("\x1b["):
+            tag = _ANSI_TAG.get(m[2:-1].split(";")[-1], tag)
+        elif m:
+            segs.append((tag, m))
+    return segs
+
+
+def _gui_print(*args, sep=" ", end="\n", file=None, flush=False):
+    if file is not None or sys.stdout is not _GUI_SORTIE:          # redirect_stdout du banc : on laisse faire
+        return _PRINT_ORIG(*args, sep=sep, end=end, file=file, flush=flush)
+    texte = sep.join(str(a) for a in args) + end
+    _SESSION.append(texte)
+    for ligne in (texte[:-1] if texte.endswith("\n") else texte).split("\n"):
+        segs = _segments_ansi(ligne)
+        if len(segs) <= 1:
+            INTERFACE_GUI.ecrire(segs[0][1] if segs else "", tag=segs[0][0] if segs else "blanc")
+        else:
+            INTERFACE_GUI.ecrire("\x1e".join(f"{t}\x1f{x}" for t, x in segs), tag="blanc")
+
+
+def _gui_input(prompt=""):
+    clair = _ANSI_RE.sub("", str(prompt))
+    if clair.strip():
+        INTERFACE_GUI.ecrire(clair, tag="vert")
+    r = INTERFACE_GUI.obtenir_commande(clair)
+    _SESSION.append(clair + r + "\n")
+    return r
+
+
+def lancer_fenetre():
+    """Ouvre la fenêtre de DAMEL (celle de DAMEL.exe) et y fait tourner le banc."""
+    global INTERFACE_GUI, _GUI_SORTIE
+    import builtins, io, ui
+    from interface import InterfaceJeu
+    INTERFACE_GUI = InterfaceJeu()
+    try:
+        INTERFACE_GUI.root.title("DAMEL — BANC DE TEST")
+    except Exception:
+        pass
+    ui.set_interface(INTERFACE_GUI)
+    _GUI_SORTIE = sys.stdout = _Tee(io.StringIO())
+    builtins.print, builtins.input = _gui_print, _gui_input
+
+    def corps():
         try:
             main()
+        except SystemExit:
+            pass
         except Exception:
-            traceback.print_exc()
-        input("\n  [ Entrée pour fermer le banc ] ")
+            print(traceback.format_exc())
+        print("\n  Banc terminé — ferme la fenêtre.")
+
+    INTERFACE_GUI.lancer(corps)
+
+
+if __name__ == "__main__":
+    if EXE or "--fenetre" in sys.argv:       # BANC.exe : toujours dans l'interface de DAMEL ; sinon : python outils/banc_test.py --fenetre
+        lancer_fenetre()
     else:
         main()

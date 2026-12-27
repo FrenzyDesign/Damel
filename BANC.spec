@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
-# BANC.exe = le banc de test (outils/banc_test.py) dans un exe, avec les mêmes données/sons/voix que DAMEL.exe.
-# Compiler :  pyinstaller --noconfirm BANC.spec      →  dist\BANC.exe   (fenêtre console, vraies musiques et voix)
+# BANC.exe = le banc de test (outils/banc_test.py) dans la fenêtre de DAMEL.exe, avec les mêmes données/sons/voix.
+# Compiler :  pyinstaller --noconfirm BANC.spec      →  dist\BANC.exe   (la fenêtre de DAMEL, avec le banc dedans)
 
 a = Analysis(
     ['outils/banc_test.py'],
@@ -40,7 +40,7 @@ exe = EXE(
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=True,
+    console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,

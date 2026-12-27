@@ -33,7 +33,7 @@
 
 
 ## BANC.exe
-- `BANC.spec` : compile le banc de test en `dist\BANC.exe` (console, mêmes données/sons/voix que DAMEL.exe). `banc_test.py` détecte l'exe (`sys._MEIPASS`), garde la fenêtre ouverte à la fin et écrit `session_banc.txt` à côté de l'exe.
+- `BANC.spec` : compile le banc de test en `dist\BANC.exe` : la vraie fenêtre de DAMEL (mêmes données/sons/voix que DAMEL.exe) avec le banc dedans. `banc_test.py` détecte l'exe (`sys._MEIPASS`) ; hors exe, `python outils\banc_test.py --fenetre` ouvre la même fenêtre.
 
 ## Voix de la Fin 1 (Ceddos)
 - 56 répliques ajoutées dans `voix/` : ouverture, scène des armes, épilogue (narrateur, Sokhna, Demba, Ndéye Fatou, Thierno, joueur H/F, garde).
