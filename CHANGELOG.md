@@ -8,7 +8,8 @@
 - Bandeau du haut allégé : compte à rebours au centre, arme équipée (nom) et or à droite.
 - Bas : frise des 7 jours sous le livre, saisie, « Parler à » (pastilles cliquables des personnages présents, objets de la zone), dock de commandes cliquable (N/O/E/S selon les sorties réelles, Regarder, Parler, Inventaire, Journal, Carte, Aide, Quitter).
 - Les boutons ne fonctionnent que sur l'invite d'exploration ; ils se grisent pendant les dialogues, combats et menus.
-- Fenêtre minimale 1100x660.
+- Fidèle à la maquette « format 6 » : cadre brun, bandeau sans bande colorée, PV (cœur) et XP (étoile) avec valeur à droite, besoins en barres fines, filets dorés entre les sections, carte dans un simple cadre, pastilles et boutons arrondis avec badge de touche, signet à 120 px du bord droit.
+- Fenêtre : 1280x740 au départ, minimum 1240x680.
 
 ## Interface : bandeau, carte, besoins
 - Bandeau : `⏳ Couronnement dans 5 jours · Jour 3/7 · 🌙 22h30`, avec une icône par moment (🌅 Fajar, ☀️ Matin, 🌞 Midi, 🌤️ Après-midi, 🌄 Timis, 🌙 Nuit).
