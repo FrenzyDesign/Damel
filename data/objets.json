@@ -552,5 +552,13 @@
     "description": "Réservée aux Griots. Le prochain Tagg soigne 4 PV de plus, ou Xas gagne +4 au jet de honte.",
     "classe": "Griot",
     "charge": "kora"
+  },
+  "tissu_samba": {
+    "nom": "Tissu pour Samba",
+    "type": "objet_quete",
+    "poids": 0,
+    "valeur_or": 0,
+    "objet_quete": true,
+    "description": "Un beau tissu acheté chez Mame Diarra. Samba Laobé l'attend."
   }
 }

@@ -5,7 +5,7 @@ Tout l'état de l'histoire tient dans `personnage.histoire` (dict, sauvegardé a
 """
 import random
 from colorama import Fore
-from ui import afficher_statut as afficher_lent, afficher_message, demander_commande, pause
+from ui import afficher_statut as afficher_lent, afficher_message, demander_commande, pause, afficher_separateur
 
 ORDRE = ["Inconnu", "Méfiant", "Neutre", "Confiant", "Allié"]
 SCENES = ("s1", "s2", "s3", "sauvetage")
@@ -105,8 +105,17 @@ def lettre_prise_par_ndeye(personnage, monde):
         zone["objets"].remove("lettre_scellee")
         h["lettre_prise_ndeye"] = True
         afficher_message("", Fore.WHITE)
-        afficher_lent("  Une rumeur court au palais : la porte des appartements du Damel a été forcée cette nuit.", Fore.YELLOW, delai=0.03)
-        afficher_lent("  On a vu Ndéye Fatou en repartir, un pli scellé contre elle. La lettre n'est plus là.", Fore.YELLOW, delai=0.03)
+        afficher_separateur()
+        afficher_lent("  ══ RUMEUR AU PALAIS ══", Fore.YELLOW, delai=0.04)
+        afficher_lent("  Pendant que tu enquêtais, la porte des appartements du Damel a été forcée une seconde fois.", Fore.WHITE, delai=0.03)
+        afficher_lent("  Des gardes ont vu Ndéye Fatou en repartir, un pli scellé contre elle.", Fore.WHITE, delai=0.03)
+        afficher_lent("  La lettre du Damel n'est plus là.", Fore.YELLOW, delai=0.03)
+        afficher_separateur()
+        try:
+            from ui import pause_annonce
+            pause_annonce(3.0)
+        except Exception:
+            pass
 
 
 # ══════════════════════════════════════════════════════════════════════════

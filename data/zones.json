@@ -1,7 +1,7 @@
 {
   "palais_royal": {
     "nom": "Palais Royal de Mbacké",
-    "description": "Les murs de banco ocre brillent sous le soleil matinal. Des gardes en armure te regardent avec méfiance depuis que la nouvelle de la mort du Damel s'est répandue.",
+    "description": "Les murs de banco ocre brillent sous le soleil. Des gardes en armure te regardent avec méfiance depuis que la nouvelle de la mort du Damel s'est répandue.",
     "sorties": {
       "nord": "appartements_damel",
       "sud": "prison_royale",

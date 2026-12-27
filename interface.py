@@ -315,11 +315,14 @@ class InterfaceJeu:
         chips = tk.Frame(barre, bg=FOND)
         chips.pack(side=tk.RIGHT)
         bord_chip = self._m("#0B1A10", OR, .30)
+        self._chip_acte = _Cap(chips, FOND, h=26, rayon=13)
+        self._chip_acte.pack(side=tk.LEFT, padx=(0, 8))
         self._chip_arme = _Cap(chips, FOND, h=26, rayon=13)
         self._chip_arme.pack(side=tk.LEFT, padx=(0, 8))
         self._chip_or = _Cap(chips, FOND, h=26, rayon=13)
         self._chip_or.pack(side=tk.LEFT)
         self._chips_style = (bord_chip,)
+        self._regler_chip_acte(1)
         self._regler_chip(self._chip_arme, _ic_epee, OR, "—")
         self._regler_chip(self._chip_or, _ic_piece, OR, "0 or")
         self._bandeau_jours = tk.Label(barre, text="", bg=FOND, fg="#FFD27A", font=(POLICE, 11, "bold"))
@@ -599,6 +602,10 @@ class InterfaceJeu:
     def _regler_chip(self, chip, icone, col, texte):
         chip.regler([("ic", icone, col), ("gap", 6), ("t", texte, "#E8DCB5", self._F(POLICE, 10))],
                     fill="#0B1A10", bord=self._chips_style[0], pad=11)
+
+    def _regler_chip_acte(self, acte):
+        self._chip_acte.regler([("t", f"ACTE {acte}", "#FFD27A", self._F(POLICE, 10, "bold"))],
+                               fill="#0B1A10", bord=self._chips_style[0], pad=11)
 
     # ── Dock du bas ─────────────────────────────────────────────────────────
 
@@ -1565,6 +1572,7 @@ class InterfaceJeu:
                 self._zone_vue = personnage.zone_actuelle
             self._zone_aff = zone_nom.upper()
             self._maj_titre_lieu()
+            self._regler_chip_acte(max(1, int(getattr(personnage, "acte", 1) or 1)))
             if arme is not None:
                 self._regler_chip(self._chip_arme, _ic_epee, self.OR, arme)
             self._regler_chip(self._chip_or, _ic_piece, self.OR, f"{personnage.or_pieces} or")

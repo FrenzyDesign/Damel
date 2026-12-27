@@ -676,8 +676,8 @@ def _acheter_tissu_samba(personnage, inventaire, gq, pnj_mame):
         personnage.or_pieces -= cout
         personnage._tissu_samba_achete = True
         afficher_lent("  Tu reçois le tissu. Retourne voir Samba Laobé.", Fore.GREEN, delai=0.02)
-        if gq and gq.est_active("lore_cayor_1"):
-            gq.completer_objectif("lore_cayor_1", 0)
+        if inventaire is not None:
+            inventaire.ajouter("tissu_samba")
     else:
         afficher_lent("  Tu repars sans le tissu.", Fore.WHITE)
 
@@ -873,6 +873,11 @@ def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
         personnage._tissu_demande = True
         return
 
+    if inventaire is not None and inventaire.possede("tissu_samba"):
+        inventaire.retirer("tissu_samba")
+        afficher_lent("  Tu tends le tissu à Samba Laobé. Il le plie avec soin sur ses genoux.", Fore.GREEN, delai=0.02)
+    if gq and gq.est_active("lore_cayor_1"):
+        gq.completer_objectif("lore_cayor_1", 0)       # (aussi pour les anciennes parties : tissu déjà acheté)
     afficher_lent(f"  {pnj_samba.nom} : \"Merci. Assieds-toi.\"", Fore.WHITE, 0.03)
     pause(3)
     try:

@@ -860,7 +860,8 @@ def menu_depart_libre(mem):
     zones = list(Monde().zones)
     sc = mem.setdefault("libre", {"classe": "Ceddo", "moment": "jour", "zone": "palais_royal", "besoins": "frais"})
     def e_zone(s):
-        r = choisir("Zone de départ", [(z, z) for z in zones], zones.index(s["zone"]), 3)
+        from journal import nom_zone_affichable
+        r = choisir("Zone de départ", [(z, nom_zone_affichable(z)) for z in zones], zones.index(s["zone"]), 3)
         if r is not BACK:
             s["zone"] = r
         return r

@@ -137,8 +137,13 @@ def initialiser_jeu(personnage, silencieux=False):
         jouer_son("act")
     except Exception:
         pass
-    afficher_lent("  ══ ACTE 1 — L'ENQUÊTE ══", Fore.YELLOW, delai=0.04)
-    afficher_lent("  Tu as sept jours pour trouver le vrai coupable.", Fore.WHITE, delai=0.03)
+    _a = max(1, int(getattr(personnage, "acte", 1) or 1))
+    _titres = {1: ("L'ENQUÊTE", "Tu as sept jours pour trouver le vrai coupable."),
+               2: ("LA VÉRITÉ CACHÉE", "Tu connais le suspect. Maintenant, trouve les preuves."),
+               3: ("LA CONFRONTATION", "Le moment de vérité approche. Marche sur le sanctuaire.")}
+    _t, _d = _titres.get(_a, _titres[1])
+    afficher_lent(f"  ══ ACTE {_a} — {_t} ══", Fore.YELLOW, delai=0.04)
+    afficher_lent(f"  {_d}", Fore.WHITE, delai=0.03)
     afficher_separateur()
     for cle in ("enquete_meurtre", "choisir_faction"):
         gq.annoncer_quete(cle)
@@ -950,6 +955,9 @@ def traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
     commande = commande.strip().lower()
     if commande in ("se reposer", "reposer", "se reposer."):
         commande = "repos"
+    _m = commande.split(" ", 1)
+    if len(_m) == 2 and _m[0] in ("regarder", "r", "voir", "observer") and _m[1].strip():
+        commande = "examiner " + _m[1].strip()      # « regarder amulette » = « examiner amulette »
     try:
         res = _executer(commande, personnage, monde, inventaire, journal, gq, gpnj)
         # durée des petites actions (les déplacements, dialogues et combats comptent déjà)
