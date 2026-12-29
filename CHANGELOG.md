@@ -1,3 +1,6 @@
+## Correctif : Dogal
+- Le son d'annonce de Dogal (`tech_dogal`) est rétabli ; le coup de hache retentit après la carte-titre.
+
 ## Correctifs : quête de Samba et musique du récit
 - La quête « La mémoire du Cayor — I » n'apparaît plus avant d'avoir parlé à Samba Laobé (elle s'active quand il demande le tissu).
 - Le thème « histoire » rejoue pendant les trois récits de Samba (la musique du lieu revient à la fin du récit).
