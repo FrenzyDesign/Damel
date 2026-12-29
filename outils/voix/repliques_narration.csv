@@ -1,0 +1,351 @@
+id;personnage;voix;exaggeration;cfg_weight;texte
+NV_764e0c01;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : Enquêter sur le meurtre du Damel.
+NV_d5d206df;Narrateur;narrateur;0.5;0.5;Quête accomplie : Enquêter sur le meurtre du Damel.
+NV_5540d726;Narrateur;narrateur;0.5;0.5;Objectif : Interroger le Commandant Ibrahima.
+NV_a46d7fd2;Narrateur;narrateur;0.5;0.5;Objectif accompli : Interroger le Commandant Ibrahima.
+NV_fb947eae;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Interroger le Commandant Ibrahima.
+NV_14893576;Narrateur;narrateur;0.5;0.5;Objectif : Interroger la Servante Rokhaya.
+NV_7b275f73;Narrateur;narrateur;0.5;0.5;Objectif accompli : Interroger la Servante Rokhaya.
+NV_2ce2fa93;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Interroger la Servante Rokhaya.
+NV_481079d7;Narrateur;narrateur;0.5;0.5;Objectif : Examiner la scène de crime.
+NV_48b1586b;Narrateur;narrateur;0.5;0.5;Objectif accompli : Examiner la scène de crime.
+NV_f1cf52b4;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Examiner la scène de crime.
+NV_81c46811;Narrateur;narrateur;0.5;0.5;Objectif : Parler à Samba Laobé.
+NV_0dd79595;Narrateur;narrateur;0.5;0.5;Objectif accompli : Parler à Samba Laobé.
+NV_b4076cb9;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Parler à Samba Laobé.
+NV_176cc237;Narrateur;narrateur;0.5;0.5;Objectif : Obtenir le témoignage d'Ibou, le prisonnier de la prison royale.
+NV_a591362f;Narrateur;narrateur;0.5;0.5;Objectif accompli : Obtenir le témoignage d'Ibou, le prisonnier de la prison royale.
+NV_d87705fe;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Obtenir le témoignage d'Ibou, le prisonnier de la prison royale.
+NV_65cd9534;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : Trouver le document scellé.
+NV_fdf7f523;Narrateur;narrateur;0.5;0.5;Quête accomplie : Trouver le document scellé.
+NV_d4658c37;Narrateur;narrateur;0.5;0.5;Objectif : Accéder aux appartements du Damel.
+NV_7ce7e36b;Narrateur;narrateur;0.5;0.5;Objectif accompli : Accéder aux appartements du Damel.
+NV_40f63610;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Accéder aux appartements du Damel.
+NV_3d6423d1;Narrateur;narrateur;0.5;0.5;Objectif : Fouiller les appartements.
+NV_9a7333bf;Narrateur;narrateur;0.5;0.5;Objectif accompli : Fouiller les appartements.
+NV_d57bb166;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Fouiller les appartements.
+NV_5f155739;Narrateur;narrateur;0.5;0.5;Objectif : Trouver la lettre scellée.
+NV_5f8fb48f;Narrateur;narrateur;0.5;0.5;Objectif accompli : Trouver la lettre scellée.
+NV_2c97d47d;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Trouver la lettre scellée.
+NV_c3640faa;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : Récupérer les trois gris-gris.
+NV_9aa54f06;Narrateur;narrateur;0.5;0.5;Quête accomplie : Récupérer les trois gris-gris.
+NV_d0500491;Narrateur;narrateur;0.5;0.5;Objectif : Trouver le premier gris-gris (Appartements du Damel).
+NV_e6435269;Narrateur;narrateur;0.5;0.5;Objectif accompli : Trouver le premier gris-gris (Appartements du Damel).
+NV_1ce6940a;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Trouver le premier gris-gris (Appartements du Damel).
+NV_c9ca0fe1;Narrateur;narrateur;0.5;0.5;Objectif : Trouver le second gris-gris (Forêt de Thiès).
+NV_8040faeb;Narrateur;narrateur;0.5;0.5;Objectif accompli : Trouver le second gris-gris (Forêt de Thiès).
+NV_f8d644c1;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Trouver le second gris-gris (Forêt de Thiès).
+NV_ec6b8e1a;Narrateur;narrateur;0.5;0.5;Objectif : Trouver le troisième gris-gris (Bords du fleuve — un Rab le garde).
+NV_a2d85919;Narrateur;narrateur;0.5;0.5;Objectif accompli : Trouver le troisième gris-gris (Bords du fleuve — un Rab le garde).
+NV_c68db5ab;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Trouver le troisième gris-gris (Bords du fleuve — un Rab le garde).
+NV_4564be43;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : Choisir ton camp.
+NV_a9a4d316;Narrateur;narrateur;0.5;0.5;Quête accomplie : Choisir ton camp.
+NV_38182157;Narrateur;narrateur;0.5;0.5;Objectif : Rencontrer Demba Watt.
+NV_7db05843;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rencontrer Demba Watt.
+NV_1eee5e48;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rencontrer Demba Watt.
+NV_d626be59;Narrateur;narrateur;0.5;0.5;Objectif : Rencontrer Thierno Kounta.
+NV_25f592bb;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rencontrer Thierno Kounta.
+NV_e5504b27;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rencontrer Thierno Kounta.
+NV_b58675a6;Narrateur;narrateur;0.5;0.5;Objectif : Rencontrer Ndéye Fatou.
+NV_dfe668f9;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rencontrer Ndéye Fatou.
+NV_6d60cbf4;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rencontrer Ndéye Fatou.
+NV_5134c503;Narrateur;narrateur;0.5;0.5;Objectif : Choisir une faction.
+NV_a7272fe8;Narrateur;narrateur;0.5;0.5;Objectif accompli : Choisir une faction.
+NV_d05d8f2b;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Choisir une faction.
+NV_3b66a299;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : Marche des Ceddos.
+NV_fb321e2f;Narrateur;narrateur;0.5;0.5;Quête accomplie : Marche des Ceddos.
+NV_9f5871a6;Narrateur;narrateur;0.5;0.5;Objectif : Atteindre les Falaises de Dakar.
+NV_dc577e0e;Narrateur;narrateur;0.5;0.5;Objectif accompli : Atteindre les Falaises de Dakar.
+NV_ae37739c;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Atteindre les Falaises de Dakar.
+NV_b97f7ec7;Narrateur;narrateur;0.5;0.5;Objectif : Entrer dans le sanctuaire.
+NV_0f92e4dc;Narrateur;narrateur;0.5;0.5;Objectif accompli : Entrer dans le sanctuaire.
+NV_4b38fdfb;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Entrer dans le sanctuaire.
+NV_60bd3512;Narrateur;narrateur;0.5;0.5;Objectif : Vaincre celle qu'on ne nomme pas.
+NV_d5c63e6b;Narrateur;narrateur;0.5;0.5;Objectif : Vaincre Sokhna Diaw.
+NV_ce11f05c;Narrateur;narrateur;0.5;0.5;Objectif accompli : Vaincre celle qu'on ne nomme pas.
+NV_3a916196;Narrateur;narrateur;0.5;0.5;Objectif accompli : Vaincre Sokhna Diaw.
+NV_67f40707;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Vaincre Sokhna Diaw.
+NV_6e2a0e69;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Vaincre celle qu'on ne nomme pas.
+NV_5e33b2d0;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : La Voie de la Foi.
+NV_9008933e;Narrateur;narrateur;0.5;0.5;Quête accomplie : La Voie de la Foi.
+NV_2456e964;Narrateur;narrateur;0.5;0.5;Objectif : Briser le pacte par la prière.
+NV_6b0490df;Narrateur;narrateur;0.5;0.5;Objectif accompli : Briser le pacte par la prière.
+NV_616fccec;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Briser le pacte par la prière.
+NV_04ad5fc8;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : La Parole du Griot.
+NV_4ee1e024;Narrateur;narrateur;0.5;0.5;Quête accomplie : La Parole du Griot.
+NV_1b126cf7;Narrateur;narrateur;0.5;0.5;Objectif : Laisser Samba Laobé parler.
+NV_319b55de;Narrateur;narrateur;0.5;0.5;Objectif accompli : Laisser Samba Laobé parler.
+NV_30dfc521;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Laisser Samba Laobé parler.
+NV_b8dc3e0e;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : Le Règne de Ndéye Fatou.
+NV_e922dc2a;Narrateur;narrateur;0.5;0.5;Quête accomplie : Le Règne de Ndéye Fatou.
+NV_f11bfba5;Narrateur;narrateur;0.5;0.5;Objectif : Avoir le document scellé.
+NV_0e861096;Narrateur;narrateur;0.5;0.5;Objectif accompli : Avoir le document scellé.
+NV_50508ef2;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Avoir le document scellé.
+NV_03b0ec6d;Narrateur;narrateur;0.5;0.5;Objectif : Avoir les trois gris-gris.
+NV_615ca3d5;Narrateur;narrateur;0.5;0.5;Objectif accompli : Avoir les trois gris-gris.
+NV_5a3aa2f7;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Avoir les trois gris-gris.
+NV_69105aa8;Narrateur;narrateur;0.5;0.5;Objectif : Atteindre le sanctuaire.
+NV_209b9966;Narrateur;narrateur;0.5;0.5;Objectif accompli : Atteindre le sanctuaire.
+NV_da3814ec;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Atteindre le sanctuaire.
+NV_7778a67d;Narrateur;narrateur;0.5;0.5;Objectif : Négocier avec Sokhna Diaw.
+NV_20bef03d;Narrateur;narrateur;0.5;0.5;Objectif : Négocier avec celle qu'on ne nomme pas.
+NV_581014e3;Narrateur;narrateur;0.5;0.5;Objectif accompli : Négocier avec celle qu'on ne nomme pas.
+NV_03f7a10d;Narrateur;narrateur;0.5;0.5;Objectif accompli : Négocier avec Sokhna Diaw.
+NV_29b2a120;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Négocier avec Sokhna Diaw.
+NV_3814a638;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Négocier avec celle qu'on ne nomme pas.
+NV_7c6f23a0;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : Un prisonnier affamé.
+NV_62a1977c;Narrateur;narrateur;0.5;0.5;Quête accomplie : Un prisonnier affamé.
+NV_89f0b835;Narrateur;narrateur;0.5;0.5;Objectif : Parler à l'Aubergiste Mariama pour un repas.
+NV_ba0a966d;Narrateur;narrateur;0.5;0.5;Objectif accompli : Parler à l'Aubergiste Mariama pour un repas.
+NV_c54697c4;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Parler à l'Aubergiste Mariama pour un repas.
+NV_12040872;Narrateur;narrateur;0.5;0.5;Objectif : Acheter les ingrédients chez la Marchande Mame Diarra (15 or).
+NV_ff0c6061;Narrateur;narrateur;0.5;0.5;Objectif accompli : Acheter les ingrédients chez la Marchande Mame Diarra (15 or).
+NV_74dba42e;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Acheter les ingrédients chez la Marchande Mame Diarra (15 or).
+NV_d7b29e8a;Narrateur;narrateur;0.5;0.5;Objectif : Récupérer le repas auprès de Mariama.
+NV_1dfbcbc1;Narrateur;narrateur;0.5;0.5;Objectif accompli : Récupérer le repas auprès de Mariama.
+NV_e20f274f;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Récupérer le repas auprès de Mariama.
+NV_bd622f49;Narrateur;narrateur;0.5;0.5;Objectif : Donner le repas à Ibou.
+NV_3177dbca;Narrateur;narrateur;0.5;0.5;Objectif accompli : Donner le repas à Ibou.
+NV_3759907b;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Donner le repas à Ibou.
+NV_e30b2910;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La liberté d'Ibou.
+NV_58d093f9;Narrateur;narrateur;0.5;0.5;Quête accomplie : La liberté d'Ibou.
+NV_9242eab2;Narrateur;narrateur;0.5;0.5;Objectif : Questionner Ibrahima sur l'emprisonnement d'Ibou.
+NV_8f7e22ad;Narrateur;narrateur;0.5;0.5;Objectif accompli : Questionner Ibrahima sur l'emprisonnement d'Ibou.
+NV_68996d60;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Questionner Ibrahima sur l'emprisonnement d'Ibou.
+NV_7b1bbe60;Narrateur;narrateur;0.5;0.5;Objectif : Accomplir la mission d'Ibrahima (quête : Appréhender le suspect).
+NV_c0d20154;Narrateur;narrateur;0.5;0.5;Objectif accompli : Accomplir la mission d'Ibrahima (quête : Appréhender le suspect).
+NV_6e81d59e;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Accomplir la mission d'Ibrahima (quête : Appréhender le suspect).
+NV_1c95bdbf;Narrateur;narrateur;0.5;0.5;Objectif : Annoncer la bonne nouvelle à Ibou.
+NV_4674a789;Narrateur;narrateur;0.5;0.5;Objectif accompli : Annoncer la bonne nouvelle à Ibou.
+NV_f10538e4;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Annoncer la bonne nouvelle à Ibou.
+NV_bfa1e3fd;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Le Glaive sacré.
+NV_08c05e74;Narrateur;narrateur;0.5;0.5;Quête accomplie : Le Glaive sacré.
+NV_b418f284;Narrateur;narrateur;0.5;0.5;Objectif : Obtenir les instructions d'Ibou.
+NV_4f463f7b;Narrateur;narrateur;0.5;0.5;Objectif accompli : Obtenir les instructions d'Ibou.
+NV_3ec264a1;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Obtenir les instructions d'Ibou.
+NV_a3a702b2;Narrateur;narrateur;0.5;0.5;Objectif : Trouver un fragment de fer sacré dans les Hautes Terres.
+NV_39b8c152;Narrateur;narrateur;0.5;0.5;Objectif accompli : Trouver un fragment de fer sacré dans les Hautes Terres.
+NV_16eba0d7;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Trouver un fragment de fer sacré dans les Hautes Terres.
+NV_6a2f1bba;Narrateur;narrateur;0.5;0.5;Objectif : Puiser de l'eau sacrée au bord du fleuve.
+NV_b03a8c75;Narrateur;narrateur;0.5;0.5;Objectif accompli : Puiser de l'eau sacrée au bord du fleuve.
+NV_09a6f305;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Puiser de l'eau sacrée au bord du fleuve.
+NV_d6717243;Narrateur;narrateur;0.5;0.5;Objectif : Faire forger le Glaive sacré par Tëgg Moussa (commande FORGER).
+NV_99157873;Narrateur;narrateur;0.5;0.5;Objectif accompli : Faire forger le Glaive sacré par Tëgg Moussa (commande FORGER).
+NV_0cea8b36;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Faire forger le Glaive sacré par Tëgg Moussa (commande FORGER).
+NV_46b92acb;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La Lame de l'Ancêtre.
+NV_9bc34aae;Narrateur;narrateur;0.5;0.5;Quête accomplie : La Lame de l'Ancêtre.
+NV_361d5e28;Narrateur;narrateur;0.5;0.5;Objectif : Recevoir les instructions secrètes d'Ibou.
+NV_354f4532;Narrateur;narrateur;0.5;0.5;Objectif accompli : Recevoir les instructions secrètes d'Ibou.
+NV_9a8b608f;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Recevoir les instructions secrètes d'Ibou.
+NV_de2c84a2;Narrateur;narrateur;0.5;0.5;Objectif : Obtenir les plumes d'un Rab vaincu (le Rab du fleuve en laisse).
+NV_b8c7a659;Narrateur;narrateur;0.5;0.5;Objectif accompli : Obtenir les plumes d'un Rab vaincu (le Rab du fleuve en laisse).
+NV_bf3d7068;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Obtenir les plumes d'un Rab vaincu (le Rab du fleuve en laisse).
+NV_8f763011;Narrateur;narrateur;0.5;0.5;Objectif : Faire forger la Lame de l'Ancêtre par Tëgg Moussa (commande FORGER).
+NV_736e92e2;Narrateur;narrateur;0.5;0.5;Objectif accompli : Faire forger la Lame de l'Ancêtre par Tëgg Moussa (commande FORGER).
+NV_659db325;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Faire forger la Lame de l'Ancêtre par Tëgg Moussa (commande FORGER).
+NV_037ce23b;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Menus services.
+NV_677a7417;Narrateur;narrateur;0.5;0.5;Quête accomplie : Menus services.
+NV_fe819921;Narrateur;narrateur;0.5;0.5;Objectif : Livrer un colis au Quartier des Nobles.
+NV_85c2dc38;Narrateur;narrateur;0.5;0.5;Objectif accompli : Livrer un colis au Quartier des Nobles.
+NV_46aacca3;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Livrer un colis au Quartier des Nobles.
+NV_2b0c86e9;Narrateur;narrateur;0.5;0.5;Objectif : Rapporter la confirmation à Fatou.
+NV_fde38465;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rapporter la confirmation à Fatou.
+NV_03389756;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rapporter la confirmation à Fatou.
+NV_6ac8022b;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La mémoire du Cayor — I.
+NV_34939704;Narrateur;narrateur;0.5;0.5;Quête accomplie : La mémoire du Cayor — I.
+NV_812ca52b;Narrateur;narrateur;0.5;0.5;Objectif : Rapporter un tissu de la Marchande Mame Diarra à Samba Laobé (5 or).
+NV_30d6ef01;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rapporter un tissu de la Marchande Mame Diarra à Samba Laobé (5 or).
+NV_a57253e6;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rapporter un tissu de la Marchande Mame Diarra à Samba Laobé (5 or).
+NV_61e38ece;Narrateur;narrateur;0.5;0.5;Objectif : Écouter le récit de Samba Laobé sur le Cayor, Détié Fou Ndiogou et Lat Soukabé.
+NV_77d4aeaf;Narrateur;narrateur;0.5;0.5;Objectif accompli : Écouter le récit de Samba Laobé sur le Cayor, Détié Fou Ndiogou et Lat Soukabé.
+NV_5724988a;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Écouter le récit de Samba Laobé sur le Cayor, Détié Fou Ndiogou et Lat Soukabé.
+NV_bf23fbdb;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La mémoire du Cayor — II.
+NV_3061b167;Narrateur;narrateur;0.5;0.5;Quête accomplie : La mémoire du Cayor — II.
+NV_2317e103;Narrateur;narrateur;0.5;0.5;Objectif : Interroger au moins un témoin sur le meurtre.
+NV_c605a173;Narrateur;narrateur;0.5;0.5;Objectif accompli : Interroger au moins un témoin sur le meurtre.
+NV_6c13b939;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Interroger au moins un témoin sur le meurtre.
+NV_df065dd1;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
+NV_1c553457;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
+NV_af7a0b0d;Narrateur;narrateur;0.5;0.5;Objectif accompli : Demander à Samba Laobé l'histoire de Sokhna Diaw.
+NV_7d2525af;Narrateur;narrateur;0.5;0.5;Objectif accompli : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
+NV_285451a8;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
+NV_9ac2ee4e;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
+NV_0b259537;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La mémoire du Cayor — III.
+NV_1f2c90cd;Narrateur;narrateur;0.5;0.5;Quête accomplie : La mémoire du Cayor — III.
+NV_8110f015;Narrateur;narrateur;0.5;0.5;Objectif : Atteindre l'Acte 3.
+NV_8537e828;Narrateur;narrateur;0.5;0.5;Objectif accompli : Atteindre l'Acte 3.
+NV_b4c4aa19;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Atteindre l'Acte 3.
+NV_3692ffe3;Narrateur;narrateur;0.5;0.5;Objectif : Écouter Samba Laobé sur les motivations de Sokhna Diaw.
+NV_ab76f8fe;Narrateur;narrateur;0.5;0.5;Objectif : Écouter Samba Laobé sur les motivations de celle qu'on ne nomme pas.
+NV_b1d7346f;Narrateur;narrateur;0.5;0.5;Objectif accompli : Écouter Samba Laobé sur les motivations de celle qu'on ne nomme pas.
+NV_94130228;Narrateur;narrateur;0.5;0.5;Objectif accompli : Écouter Samba Laobé sur les motivations de Sokhna Diaw.
+NV_b146f22c;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Écouter Samba Laobé sur les motivations de Sokhna Diaw.
+NV_25adba6b;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Écouter Samba Laobé sur les motivations de celle qu'on ne nomme pas.
+NV_d431154f;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Appréhender le suspect.
+NV_cb2b9130;Narrateur;narrateur;0.5;0.5;Quête accomplie : Appréhender le suspect.
+NV_b9c5275e;Narrateur;narrateur;0.5;0.5;Objectif : Se rendre au Quartier des Forgerons.
+NV_bab168e0;Narrateur;narrateur;0.5;0.5;Objectif accompli : Se rendre au Quartier des Forgerons.
+NV_5dbd9f07;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Se rendre au Quartier des Forgerons.
+NV_16fcf73f;Narrateur;narrateur;0.5;0.5;Objectif : Interroger Tëgg Moussa sur la lame courte.
+NV_541100fc;Narrateur;narrateur;0.5;0.5;Objectif accompli : Interroger Tëgg Moussa sur la lame courte.
+NV_f83b4f87;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Interroger Tëgg Moussa sur la lame courte.
+NV_27f912f5;Narrateur;narrateur;0.5;0.5;Objectif : Retrouver l'homme qui a commandé la lame courte.
+NV_2273cfcd;Narrateur;narrateur;0.5;0.5;Objectif accompli : Retrouver l'homme qui a commandé la lame courte.
+NV_172f5eb6;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Retrouver l'homme qui a commandé la lame courte.
+NV_2c23f375;Narrateur;narrateur;0.5;0.5;Objectif : Annoncer l'arrestation au Commandant Ibrahima.
+NV_91344b39;Narrateur;narrateur;0.5;0.5;Objectif accompli : Annoncer l'arrestation au Commandant Ibrahima.
+NV_29c47804;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Annoncer l'arrestation au Commandant Ibrahima.
+NV_8a1e195d;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Les courses de Kofi.
+NV_f2e1efdf;Narrateur;narrateur;0.5;0.5;Quête accomplie : Les courses de Kofi.
+NV_239b23a4;Narrateur;narrateur;0.5;0.5;Objectif : Accepter la course de Kofi (un message pour le Gardien Oumar).
+NV_76ea1043;Narrateur;narrateur;0.5;0.5;Objectif accompli : Accepter la course de Kofi (un message pour le Gardien Oumar).
+NV_bb7269e1;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Accepter la course de Kofi (un message pour le Gardien Oumar).
+NV_b000fa4c;Narrateur;narrateur;0.5;0.5;Objectif : Livrer un message au Gardien Oumar à la prison.
+NV_a36357ce;Narrateur;narrateur;0.5;0.5;Objectif accompli : Livrer un message au Gardien Oumar à la prison.
+NV_6b4e1f55;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Livrer un message au Gardien Oumar à la prison.
+NV_3cfa6d47;Narrateur;narrateur;0.5;0.5;Objectif : Retourner voir Kofi pour être payé.
+NV_f0c7f849;Narrateur;narrateur;0.5;0.5;Objectif accompli : Retourner voir Kofi pour être payé.
+NV_80157659;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Retourner voir Kofi pour être payé.
+NV_c163cb73;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Escorte du marchand Baye Mor.
+NV_6a6f15d3;Narrateur;narrateur;0.5;0.5;Quête accomplie : Escorte du marchand Baye Mor.
+NV_8652a3fc;Narrateur;narrateur;0.5;0.5;Objectif : Accepter la mission du marchand Baye Mor.
+NV_fba34be7;Narrateur;narrateur;0.5;0.5;Objectif accompli : Accepter la mission du marchand Baye Mor.
+NV_76253c42;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Accepter la mission du marchand Baye Mor.
+NV_39bb5d40;Narrateur;narrateur;0.5;0.5;Objectif : Escorter Baye Mor jusqu'aux bords du fleuve sans embûches.
+NV_5be280bd;Narrateur;narrateur;0.5;0.5;Objectif accompli : Escorter Baye Mor jusqu'aux bords du fleuve sans embûches.
+NV_bb6f465e;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Escorter Baye Mor jusqu'aux bords du fleuve sans embûches.
+NV_e67878f0;Narrateur;narrateur;0.5;0.5;Objectif : Retourner voir Baye Mor pour la récompense.
+NV_64cba5cf;Narrateur;narrateur;0.5;0.5;Objectif accompli : Retourner voir Baye Mor pour la récompense.
+NV_291eeee2;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Retourner voir Baye Mor pour la récompense.
+NV_e3d3aaad;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Objets perdus.
+NV_cca61717;Narrateur;narrateur;0.5;0.5;Quête accomplie : Objets perdus.
+NV_3393585e;Narrateur;narrateur;0.5;0.5;Objectif : Accepter d'aider Mariama.
+NV_262f17f8;Narrateur;narrateur;0.5;0.5;Objectif accompli : Accepter d'aider Mariama.
+NV_54066dfb;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Accepter d'aider Mariama.
+NV_44096126;Narrateur;narrateur;0.5;0.5;Objectif : Trouver le carnet de comptes dans l'auberge.
+NV_e2ca22e5;Narrateur;narrateur;0.5;0.5;Objectif accompli : Trouver le carnet de comptes dans l'auberge.
+NV_e9660b59;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Trouver le carnet de comptes dans l'auberge.
+NV_f2e04b70;Narrateur;narrateur;0.5;0.5;Objectif : Remettre le carnet à Mariama.
+NV_4b7dee49;Narrateur;narrateur;0.5;0.5;Objectif accompli : Remettre le carnet à Mariama.
+NV_705fbb7c;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Remettre le carnet à Mariama.
+NV_3bea3ee1;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La relique du forgeron.
+NV_46bc320d;Narrateur;narrateur;0.5;0.5;Quête accomplie : La relique du forgeron.
+NV_641b974a;Narrateur;narrateur;0.5;0.5;Objectif : Accepter la mission de Tëgg Moussa.
+NV_c6ad767a;Narrateur;narrateur;0.5;0.5;Objectif accompli : Accepter la mission de Tëgg Moussa.
+NV_0c87cf26;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Accepter la mission de Tëgg Moussa.
+NV_385bd429;Narrateur;narrateur;0.5;0.5;Objectif : Trouver le fragment de minerai dans les Hautes Terres.
+NV_cfb72209;Narrateur;narrateur;0.5;0.5;Objectif accompli : Trouver le fragment de minerai dans les Hautes Terres.
+NV_6b8e10c1;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Trouver le fragment de minerai dans les Hautes Terres.
+NV_fa487cb7;Narrateur;narrateur;0.5;0.5;Objectif : Rapporter le fragment à Moussa.
+NV_f7894f37;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rapporter le fragment à Moussa.
+NV_86d3a654;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rapporter le fragment à Moussa.
+NV_7eeceb5b;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Rumeurs au port.
+NV_11f70432;Narrateur;narrateur;0.5;0.5;Quête accomplie : Rumeurs au port.
+NV_7c5049f5;Narrateur;narrateur;0.5;0.5;Objectif : Parler à Alioune au bord du fleuve.
+NV_854a543b;Narrateur;narrateur;0.5;0.5;Objectif accompli : Parler à Alioune au bord du fleuve.
+NV_1b66f398;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Parler à Alioune au bord du fleuve.
+NV_7a2eabc9;Narrateur;narrateur;0.5;0.5;Objectif : Confirmer la rumeur au Village Lébou.
+NV_9159fad1;Narrateur;narrateur;0.5;0.5;Objectif accompli : Confirmer la rumeur au Village Lébou.
+NV_ed7d36e2;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Confirmer la rumeur au Village Lébou.
+NV_77dc9cc2;Narrateur;narrateur;0.5;0.5;Objectif : Retourner voir Alioune.
+NV_d5202453;Narrateur;narrateur;0.5;0.5;Objectif accompli : Retourner voir Alioune.
+NV_0866f9a6;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Retourner voir Alioune.
+NV_74a96bc2;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Prouver ta valeur à Ndéye Fatou.
+NV_fae3b739;Narrateur;narrateur;0.5;0.5;Quête accomplie : Prouver ta valeur à Ndéye Fatou.
+NV_d9e20de5;Narrateur;narrateur;0.5;0.5;Objectif : Aider la servante Rokhaya (lui donner 10 pièces d'or).
+NV_2b097ff2;Narrateur;narrateur;0.5;0.5;Objectif accompli : Aider la servante Rokhaya (lui donner 10 pièces d'or).
+NV_9c1a067b;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Aider la servante Rokhaya (lui donner 10 pièces d'or).
+NV_2ed01c00;Narrateur;narrateur;0.5;0.5;Objectif : Dire à Ndéye Fatou que Rokhaya a été aidée.
+NV_f4987af8;Narrateur;narrateur;0.5;0.5;Objectif accompli : Dire à Ndéye Fatou que Rokhaya a été aidée.
+NV_cab36f72;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Dire à Ndéye Fatou que Rokhaya a été aidée.
+NV_bd9458e0;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Remonter jusqu'à celle qu'on ne nomme pas.
+NV_21ad096a;Narrateur;narrateur;0.5;0.5;Quête accomplie : Remonter jusqu'à celle qu'on ne nomme pas.
+NV_f41dc145;Narrateur;narrateur;0.5;0.5;Objectif : Découvrir le nom du suspect principal.
+NV_c4c9824f;Narrateur;narrateur;0.5;0.5;Objectif accompli : Découvrir le nom du suspect principal.
+NV_9aba77c1;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Découvrir le nom du suspect principal.
+NV_8dcb721a;Narrateur;narrateur;0.5;0.5;Étape 1 — se déplacer.
+NV_5268aded;Narrateur;narrateur;0.5;0.5;Dans DAMEL, tu te déplaces avec des lettres :
+NV_7f4abad5;Narrateur;narrateur;0.5;0.5;Les sorties disponibles sont affichées après 'Sorties :'.
+NV_646414a6;Narrateur;narrateur;0.5;0.5;Tu peux aussi cliquer les boutons N / O / E / S du bas : ils s'allument quand une sortie existe.
+NV_a9891a9e;Narrateur;narrateur;0.5;0.5;Astuce : CARTE (ou M) ouvre la carte du Cayor, mise à jour à chaque déplacement.
+NV_bc06648c;Narrateur;narrateur;0.5;0.5;Va vers le SUD. Tape S ou SUD.
+NV_e953ce57;Narrateur;narrateur;0.5;0.5;Bien. Tu es à la Place du Marché.
+NV_22d6d6b9;Narrateur;narrateur;0.5;0.5;Étape 2 — examiner et prendre un objet.
+NV_49548f8c;Narrateur;narrateur;0.5;0.5;Tape : EXAMINER [nom ou partie du nom] — ou clique un objet dans la liste « Objets » en bas.
+NV_d8bb9d4e;Narrateur;narrateur;0.5;0.5;Exemple : 'examiner panneau'.
+NV_98e17c66;Narrateur;narrateur;0.5;0.5;Les indices trouvés sont ajoutés automatiquement à ton JOURNAL.
+NV_c611e74c;Narrateur;narrateur;0.5;0.5;Tape : examiner panneau.
+NV_966a2a13;Narrateur;narrateur;0.5;0.5;L'indice a été ajouté à ton journal.
+NV_4440f749;Narrateur;narrateur;0.5;0.5;Un caillou poli traîne sur la place.
+NV_670566ac;Narrateur;narrateur;0.5;0.5;Tape : PRENDRE [nom ou partie du nom].
+NV_25f5e107;Narrateur;narrateur;0.5;0.5;Exemple : 'prendre caillou'.
+NV_d0b50579;Narrateur;narrateur;0.5;0.5;Tape : prendre caillou.
+NV_42867594;Narrateur;narrateur;0.5;0.5;Objet ramassé : il est dans ton inventaire. Chaque objet pèse : ta CHARGE (panneau de gauche, ex. 0/9) a une limite qui dépend de ta race. Les objets de quête ne pèsent rien.
+NV_b534569a;Narrateur;narrateur;0.5;0.5;Étape 3 — parler à un pnj.
+NV_879aef1d;Narrateur;narrateur;0.5;0.5;Tape : PARLER [nom ou partie du nom].
+NV_585e00be;Narrateur;narrateur;0.5;0.5;Exemple : 'parler samba'.
+NV_6712242c;Narrateur;narrateur;0.5;0.5;Les dialogues proposent des choix numérotés : tape le numéro, ou clique le bouton.
+NV_45f8a6d0;Narrateur;narrateur;0.5;0.5;Améliorer la relation débloque de nouvelles répliques.
+NV_f94a3088;Narrateur;narrateur;0.5;0.5;Relation : Méfiant → Neutre → Confiant → Allié.
+NV_82cbfc2e;Narrateur;narrateur;0.5;0.5;Parle à Samba Laobé. Tape : parler samba.
+NV_5025a347;Narrateur;narrateur;0.5;0.5;Tu as parlé à Samba Laobé.
+NV_fa0b892e;Narrateur;narrateur;0.5;0.5;La commande REGARDER (ou R) réaffiche la zone actuelle.
+NV_f954dd1a;Narrateur;narrateur;0.5;0.5;Tape REGARDER ou R.
+NV_d8f057e0;Narrateur;narrateur;0.5;0.5;Étape 4 — ton inventaire.
+NV_e20048b0;Narrateur;narrateur;0.5;0.5;Tape INVENTAIRE (ou I) pour voir :
+NV_c78e5aab;Narrateur;narrateur;0.5;0.5;Tape INVENTAIRE ou I.
+NV_3a8b8ccb;Narrateur;narrateur;0.5;0.5;Tape : EQUIPER [nom ou partie du nom].
+NV_aaccb121;Narrateur;narrateur;0.5;0.5;Ton arme est maintenant équipée. Ses dégâts s'ajoutent en combat.
+NV_9b6f74ac;Narrateur;narrateur;0.5;0.5;Si ton inventaire est plein et tu es loin d'un marchand :
+NV_59549973;Narrateur;narrateur;0.5;0.5;Tape : LAISSER [nom ou partie du nom].
+NV_24c4fdaa;Narrateur;narrateur;0.5;0.5;⚠ L'objet disparaît définitivement. Les objets de quête ne peuvent pas être laissés.
+NV_12374f9b;Narrateur;narrateur;0.5;0.5;Exemple : 'laisser caillou'.
+NV_3bca4515;Narrateur;narrateur;0.5;0.5;Tape : laisser caillou (puis confirme avec O).
+NV_860de794;Narrateur;narrateur;0.5;0.5;Le caillou a disparu de ton inventaire.
+NV_c0dd89e0;Narrateur;narrateur;0.5;0.5;Étape 5 — ton journal.
+NV_80311f73;Narrateur;narrateur;0.5;0.5;Tape JOURNAL (ou J) pour consulter :
+NV_3694ab93;Narrateur;narrateur;0.5;0.5;Tape JOURNAL ou J.
+NV_4430b477;Narrateur;narrateur;0.5;0.5;Tu peux aussi taper LEXIQUE (ou L) pour les mots wolof.
+NV_5b8d2bc0;Narrateur;narrateur;0.5;0.5;Tape LEXIQUE ou L.
+NV_261c7bff;Narrateur;narrateur;0.5;0.5;Étape 6 — le combat.
+NV_d519d9e9;Narrateur;narrateur;0.5;0.5;Un sbire de la Guilde surgit des ombres !
+NV_4eb8283b;Narrateur;narrateur;0.5;0.5;Ce combat est guidé. Suis les instructions à chaque tour.
+NV_8e667dc8;Narrateur;narrateur;0.5;0.5;Règles de fuite.
+NV_89149264;Narrateur;narrateur;0.5;0.5;⚠ Contre le boss final, la fuite est IMPOSSIBLE quelle que soit la difficulté.
+NV_47352250;Narrateur;narrateur;0.5;0.5;Tour 1 — attaquer.
+NV_29580281;Narrateur;narrateur;0.5;0.5;Choix 1 = Attaquer : inflige dégâts (arme + modificateur FOR).
+NV_bc3c0cdb;Narrateur;narrateur;0.5;0.5;⚠ Sans arme contre un Rab/esprit : 0 dégâts — équipe une arme adaptée !
+NV_54c12d79;Narrateur;narrateur;0.5;0.5;Tape 1 ou ATTAQUER.
+NV_dc500dd4;Narrateur;narrateur;0.5;0.5;Choix 2 = Utiliser ta capacité de classe.
+NV_f45a1495;Narrateur;narrateur;0.5;0.5;Plus puissante qu'une attaque — mais utilisations limitées [Nx].
+NV_e319df02;Narrateur;narrateur;0.5;0.5;Choix 3 = Ta seconde capacité de classe, avec ses propres utilisations.
+NV_42dd9a21;Narrateur;narrateur;0.5;0.5;Tour 4 — utiliser un objet.
+NV_3593eef4;Narrateur;narrateur;0.5;0.5;Choix 4 = Utiliser un consommable.
+NV_f5f34728;Narrateur;narrateur;0.5;0.5;NOUVEAU : tape le nom ou une partie du nom !
+NV_0f4f1b16;Narrateur;narrateur;0.5;0.5;Exemples : 'potion soin', 'potion', 'soin' — tout fonctionne.
+NV_b5e73f2e;Narrateur;narrateur;0.5;0.5;Tape 4 ou UTILISER.
+NV_7f7128bd;Narrateur;narrateur;0.5;0.5;Choix 5 = Tenter de fuir.
+NV_014d5da5;Narrateur;narrateur;0.5;0.5;⚠ La fuite est IMPOSSIBLE contre le boss final.
+NV_f2318857;Narrateur;narrateur;0.5;0.5;Tape 5 ou FUIR.
+NV_61c21ba9;Narrateur;narrateur;0.5;0.5;Étape 7 — le temps et tes besoins.
+NV_27134ec4;Narrateur;narrateur;0.5;0.5;Étape 8 — l'écran, les boutons et les autres commandes.
+NV_60c17319;Narrateur;narrateur;0.5;0.5;Essaie : tape STATS.
+NV_74a63a72;Narrateur;narrateur;0.5;0.5;Bienvenue dans DAMEL, soldat.
+NV_132f5bd1;Narrateur;narrateur;0.5;0.5;Ce tutoriel va t'apprendre à survivre dans le Cayor.
+NV_87c2137f;Narrateur;narrateur;0.5;0.5;Lis chaque instruction et suis-la à la lettre.
+NV_5951185a;Narrateur;narrateur;0.5;0.5;Fin du tutoriel.
+NV_c81a4704;Narrateur;narrateur;0.5;0.5;Tes PV sont restaurés. Tu es prêt pour le Cayor.
+NV_30a4bffb;Narrateur;narrateur;0.5;0.5;En mode Initié : la fuite est TOUJOURS possible (sauf contre le boss final).
+NV_d62fde5a;Narrateur;narrateur;0.5;0.5;(Le sbire revient à la vie pour la suite du tutoriel.).
+NV_340a28c0;Narrateur;narrateur;0.5;0.5;(Le sbire revient à la vie.).
+NV_5186a4a0;Narrateur;narrateur;0.5;0.5;En Initié : la fuite est garantie. Tu quittes sans XP ni butin.
+NV_9220fa95;Narrateur;narrateur;0.5;0.5;La fuite n'est pas garantie — selon ta difficulté.
+NV_ac4e2848;Narrateur;narrateur;0.5;0.5;As-tu tout compris ? (O/N).
+NV_d57c6df2;Narrateur;narrateur;0.5;0.5;En mode Guerrier : la fuite a 65% de chances de réussir.
+NV_3d75ca1f;Narrateur;narrateur;0.5;0.5;En cas d'échec, l'ennemi attaque quand même.
+NV_be85357c;Narrateur;narrateur;0.5;0.5;En mode Damel : la fuite n'a que 35% de chances de réussir.
+NV_96534f46;Narrateur;narrateur;0.5;0.5;Quel objet ? (nom ou partie du nom).
+NV_8da8f971;Narrateur;narrateur;0.5;0.5;Tu prends tes jambes à ton cou.
+NV_8353d3ee;Narrateur;narrateur;0.5;0.5;Bonne chance, soldat.
+NV_ed4d52a0;Narrateur;narrateur;0.5;0.5;Objet introuvable. Essaie 'potion' ou 'soin'.
+NV_e8eaf663;Narrateur;narrateur;0.5;0.5;Quelle étape veux-tu refaire ? (1 à 8).

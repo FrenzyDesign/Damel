@@ -8,7 +8,19 @@ import time
 from colorama import Fore
 from music import arreter_musique, jouer_musique
 from personnage import Personnage
-from ui import afficher_statut as afficher_lent, afficher_message, afficher_separateur, demander_commande, pause
+from ui import afficher_statut as _afficher_statut, afficher_message as _afficher_message, afficher_separateur, demander_commande, pause
+import voix_texte as VT
+
+
+def afficher_lent(texte, *a, **k):
+    """Comme avant, mais la voix du narrateur dit la ligne (si elle est « parlable » et que son fichier existe)."""
+    VT.dire(VT.parlable(texte))
+    return _afficher_statut(texte, *a, **k)
+
+
+def afficher_message(texte, *a, **k):
+    VT.dire(VT.parlable(texte))
+    return _afficher_message(texte, *a, **k)
 from jeu import initialiser_jeu, traiter_commande
 
 

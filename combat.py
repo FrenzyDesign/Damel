@@ -298,7 +298,7 @@ def _est_boss(m):
 PAUSE_IMPACT = 1.3                         # pause APRÈS la carte-titre d'une technique : sentir l'impact
 PAUSE_TECHNIQUE = 0.6                      # secondes entre la réplique et l'annonce du nom (à régler ici)
 SONS_TECH = {                              # clé : (voix de la réplique, son du nom)
-    "dogal":  ("voix_malal_hmm", "tech_dogal"),
+    "dogal":  ("voix_malal_hmm", None),          # le coup de hache retentit APRÈS la carte-titre (voir _carte_technique)
     "poson":  ("voix_malal_hmm", None),
     "tej":    ("voix_maodo_souffle", "tech_tej"),
     "aar":    ("voix_maodo_souffle", "tech_aar"),
@@ -569,11 +569,14 @@ def _espace(texte):
     return "  ".join(" ".join(mot) for mot in texte.upper().split())
 
 
-def _titre_technique(nom, description, couleur=Fore.RED, saut=True):
-    """Carte-titre d'une technique : ───  N O M  ·  DESCRIPTION  ───  (puis une ligne vide)."""
+def _titre_technique(nom, description, couleur=Fore.RED, saut=True, son_apres=None):
+    """Carte-titre d'une technique : ───  N O M  ·  DESCRIPTION  ───  (puis une ligne vide).
+    son_apres : bruitage joué juste après l'affichage du titre."""
     _t = _voix_cri(nom, description)
     afficher_lent(f"        ───  {_espace(nom)}  ·  {_espace(description)}  ───", couleur, delai=0.02)
     _voix_fin(_t)
+    if son_apres:
+        bruitage(son_apres)
     _pause_tech(PAUSE_IMPACT)
     if saut:
         afficher_message("", Fore.WHITE)
@@ -1162,7 +1165,7 @@ def _parole(qui, texte, couleur=Fore.RED, voix=True, son=None):
     _voix_fin(_t)
 
 
-def _carte_technique(boss, cle, couleur=Fore.RED, saut=True):
+def _carte_technique(boss, cle, couleur=Fore.RED, saut=True, son_apres=None):
     """Technique d'un boss : voix + réplique (ou narration), pause, puis carte-titre avec son du nom."""
     rep, nom, desc, parole = T.TECHNIQUES[cle]
     voix, son_nom = SONS_TECH.get(cle, (None, None))
@@ -1176,7 +1179,7 @@ def _carte_technique(boss, cle, couleur=Fore.RED, saut=True):
     if son_nom:
         _pause_tech()
         bruitage(son_nom)
-    _titre_technique(nom, desc, couleur, saut)
+    _titre_technique(nom, desc, couleur, saut, son_apres)
 
 
 def _alerte(annonce):
@@ -1634,11 +1637,13 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         if special:
             bruitage(_son_ouverture(m))                              # son d'ouverture rejoué
             if cle == "executeur_guilde":
-                _carte_technique(m["nom"], "dogal")
+                _carte_technique(m["nom"], "dogal", son_apres="dogal_impact_hache")
                 if personnage.pv < personnage.pv_max * 0.5:
+                    bruitage("dogal_tombe")
                     afficher_lent("  La sentence tombe : la lame plonge sur toi.", Fore.RED, delai=0.04)
                     degats *= 2
                 else:
+                    bruitage("dogal_resiste")
                     afficher_lent("  Tu tiens encore debout : la sentence n'est pas exécutée.", Fore.YELLOW, delai=0.04)
             elif cle == "duel_demba":
                 m["feyu"] = True

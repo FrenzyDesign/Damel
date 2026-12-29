@@ -3,6 +3,7 @@ import time
 from colorama import Fore
 from ui import afficher_statut as afficher_lent, afficher_message, afficher_separateur, pause_annonce
 from utils import chemin_ressource
+import voix_texte as VT      # voix du narrateur : nouvelle quête, objectifs, fin de quête
 
 # Regroupement par acte — inclut les nouvelles quêtes secondaires
 ACTES_QUETES = {
@@ -96,13 +97,16 @@ class GestionnaireQuetes:
         principale = cle in PRINCIPALES
         marque = "★ PRINCIPALE" if principale else "✦ SECONDAIRE"
         afficher_message("", Fore.WHITE)
+        VT.dire(VT.phrase_quete(quete["nom"], principale))
         afficher_message(f"[ Nouvelle quête : {quete['nom']} ]  {marque}", Fore.YELLOW)
         for i, o in objectifs_visibles(quete):
             if o.get("complete"):
                 afficher_message(f"    ✔ {o['texte']}", Fore.GREEN, mode="info")
             else:
+                VT.dire(VT.phrase_objectif(o["texte"]))
                 afficher_message(f"    ○ {o['texte']}", Fore.WHITE, mode="info")
         pause_annonce(3.0)                                   # le joueur doit remarquer la nouvelle quête
+        VT.attendre()
 
     # ── Synchronisation état du monde → objectifs ──────────────────────────
     def _tick(self, cle, index):
@@ -208,6 +212,7 @@ class GestionnaireQuetes:
         if not all(o["complete"] for o in quete["objectifs"]):      # quête finie : c'est son propre jingle qui sonne
             _son("objectif_complete")
         afficher_message("", Fore.WHITE)
+        VT.dire(VT.phrase_accompli(objectif["texte"]))
         afficher_message(f"[ Objectif complété : {objectif['texte']} ]", Fore.GREEN)
         pause_annonce(2.8)                                   # long temps pour le remarquer
         tous_completes = all(o["complete"] for o in quete["objectifs"])
@@ -219,9 +224,11 @@ class GestionnaireQuetes:
             if apres > avant:               # étape terminée : la suivante se révèle
                 for i, o in objectifs_visibles(quete):
                     if etape_objectif(quete, i) == apres and not o.get("complete"):
+                        VT.dire(VT.phrase_nouvel_objectif(o["texte"]))
                         afficher_message(f"[ Nouvel objectif : {o['texte']} ]", Fore.YELLOW)
                         _son("nouvel_objectif", 0.7, delai=0.55)
                         pause_annonce(3.2)
+                        VT.attendre()
 
     def terminer_quete(self, cle, personnage=None, inventaire=None):
         if cle not in self.quetes_actives:
@@ -229,6 +236,7 @@ class GestionnaireQuetes:
         quete = self.quetes_actives[cle]["quete"]
         self.quetes_actives[cle]["statut"] = "terminée"
         _son("quete_terminee")
+        VT.dire(VT.phrase_quete_finie(quete["nom"]))
         afficher_message(f"[ Quête terminée : {quete['nom']} ]", Fore.GREEN)
         if personnage:
             xp = quete.get("recompense_xp", 0)
