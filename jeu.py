@@ -129,7 +129,6 @@ def initialiser_jeu(personnage, silencieux=False):
 
     gq.activer_quete("enquete_meurtre", silencieux=True)
     gq.activer_quete("choisir_faction", silencieux=True)
-    gq.activer_quete("lore_cayor_1", silencieux=True)
     afficher_message("", Fore.WHITE)
     afficher_separateur()
     try:

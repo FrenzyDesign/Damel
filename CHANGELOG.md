@@ -1,3 +1,7 @@
+## Correctifs : quête de Samba et musique du récit
+- La quête « La mémoire du Cayor — I » n'apparaît plus avant d'avoir parlé à Samba Laobé (elle s'active quand il demande le tissu).
+- Le thème « histoire » rejoue pendant les trois récits de Samba (la musique du lieu revient à la fin du récit).
+
 ## Fins 7 réécrites (mariage et garde de la Linguère)
 - Après la lettre (identique à la fin 3), Ndéye Fatou invite le joueur (terrasse / veille) : O → fin 7, N → fin 3.
 - Nouveaux épilogues complets (deuil, mariage coutumier, conseil, vie à deux / serment de sœurs d'armes) ; nouveaux locuteurs « L'ancien du conseil » et « Une tante de Ndéye ».

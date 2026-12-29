@@ -960,7 +960,7 @@ def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
     afficher_lent(f"  {pnj_samba.nom} : \"Merci. Assieds-toi.\"", Fore.WHITE, 0.03)
     pause(3)
     try:
-        reprendre_musique_zone()
+        jouer_musique("histoire")      # le thème du récit ; la musique du lieu revient à la fin
     except Exception:
         pass
     afficher_lent("  Samba Laobé ferme les yeux. Le brouhaha du marché semble s'éloigner.", Fore.WHITE, 0.03)
@@ -1099,7 +1099,7 @@ def _samba_lore_2(personnage, journal, gq, pnj_samba):
         Fore.WHITE, 0.04
     )
     try:
-        reprendre_musique_zone()
+        jouer_musique("histoire")      # le thème du récit ; la musique du lieu revient à la fin
     except Exception:
         pass
     pause(1.2)
@@ -1195,7 +1195,7 @@ def _samba_lore_3(personnage, journal, gq, pnj_samba):
         Fore.WHITE, 0.04
     )
     try:
-        reprendre_musique_zone()
+        jouer_musique("histoire")      # le thème du récit ; la musique du lieu revient à la fin
     except Exception:
         pass
     pause(1.0)
