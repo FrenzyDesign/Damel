@@ -1,3 +1,7 @@
+## Voix du narrateur à la création du personnage et PNJ lot 2
+- Le narrateur lit le genre, les peuples, les classes, les difficultés, la confirmation et la question du tutoriel (CR_*).
+- Voix des PNJ du lot 2 : Rokhaya, Mame Diarra, Mariama, Noble Amadou, Tëgg Moussa ; EP_garde_12 regénéré avec « Fâl ».
+
 ## Correctif : Dogal
 - Le son d'annonce de Dogal (`tech_dogal`) est rétabli ; le coup de hache retentit après la carte-titre.
 
