@@ -1,3 +1,8 @@
+
+## Bruitages des fins
+- 49 nouveaux sons `ef_*.wav` (portes, enclume, galop, foule, thé, sabar, cœur, vent, puits, épée, torche, grotte…) branchés dans les fins 1 à 7 et les scènes de la grotte (Sokhna).
+- Enveloppe de la lettre (Zenosounds) quand la lettre est dépliée devant Sokhna et dans la fin 5.
+- Ancien bruitage remplacé dans la grotte : lame, chute du corps, bougie, sanglots de Sokhna.
 ## Voix du narrateur : quêtes, objectifs, tutoriel
 - 350 voix (NV_*) : nouvelle quête, objectif accompli, nouvel objectif, quête accomplie, et les lignes du tutoriel.
 
