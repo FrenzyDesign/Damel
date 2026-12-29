@@ -17,7 +17,7 @@ TON = {   # identifiant -> voix (tout ce qui n'est pas listé reste « sokhna »
     "SC_parole_02": "sokhna_brisee", "SC_parole_04": "sokhna_brisee", "SC_sceller_01": "sokhna_rage",
     "SC_priere_05": "sokhna_brisee", "SC_priere_12": "sokhna_brisee", "SC_priere_18": "sokhna_brisee", "SC_priere_21": "sokhna_brisee",
     "SC_reconciliation_negocie_05": "sokhna_brisee", "SC_reconciliation_negocie_06": "sokhna_brisee",
-    "SC_mariage_demande_03": "sokhna_brisee", "SC_garde_serment_05": "sokhna_brisee",
+    "SC_mariage_invitation_02": "sokhna_brisee", "SC_garde_invitation_02": "sokhna_brisee",
     "SC_ecouter_02": "sokhna_brisee", "SC_ecouter_08": "sokhna_brisee", "EP_sans_nom_07": "sokhna_brisee",
 }
 NOUVELLES = [   # lignes jouées dans jeu.py au début du combat final
