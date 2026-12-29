@@ -299,7 +299,7 @@ PAUSE_IMPACT = 1.3                         # pause APRÈS la carte-titre d'une t
 PAUSE_TECHNIQUE = 0.6                      # secondes entre la réplique et l'annonce du nom (à régler ici)
 SONS_TECH = {                              # clé : (voix de la réplique, son du nom)
     "dogal":  ("voix_malal_hmm", "tech_dogal"),   # annonce = ancien son ; le coup de hache (dogal_impact_hache) retentit APRÈS la carte-titre
-    "poson":  ("voix_malal_hmm", None),
+    "poson":  ("voix_malal_hmm", "tech_poson"),
     "tej":    ("voix_maodo_souffle", "tech_tej"),
     "aar":    ("voix_maodo_souffle", "tech_aar"),
     "ndepp":  ("voix_rab", "tech_ndepp"),
