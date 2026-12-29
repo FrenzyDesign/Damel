@@ -5,6 +5,7 @@ FIX EXE : les chemins sont calculés À L'APPEL des fonctions,
 pas à l'import — sinon sys._MEIPASS n'existe pas encore.
 """
 import os
+import threading
 import sys
 
 # ── Initialisation pygame différée ────────────────────────────────────────
@@ -266,12 +267,56 @@ def jouer_voix(chemin, volume=1.0, fondu=0):
         c.play(son, fade_ms=int(fondu))
         global _voix_fin_prevue
         _voix_fin_prevue = time.time() + son.get_length()
+        _baisser_musique_voix()
         return True
     except Exception as e:
         print(f"[Voix] Erreur lecture {chemin} : {e}")
         return False
 
 _voix_fin_prevue = 0.0
+
+# ── La musique baisse pendant une voix (discussion, scène de fin) puis remonte doucement ──
+FACTEUR_MUSIQUE_VOIX = 0.35      # volume de la musique pendant une voix, par rapport à son volume normal
+_duck = {"base": None, "bas": None, "actif": False}
+_duck_verrou = threading.Lock()
+
+def _baisser_musique_voix():
+    """Baisse la musique tant qu'une voix parle ; elle remonte 1,5 s après la dernière voix (les répliques s'enchaînent)."""
+    if not _pygame_ok:
+        return
+    import pygame
+    try:
+        with _duck_verrou:
+            if _duck["actif"]:
+                return
+            vol = pygame.mixer.music.get_volume()
+            if vol <= 0.02:
+                return
+            _duck["base"], _duck["bas"], _duck["actif"] = vol, vol * FACTEUR_MUSIQUE_VOIX, True
+            pygame.mixer.music.set_volume(_duck["bas"])
+        threading.Thread(target=_remonter_musique_voix, daemon=True).start()
+    except Exception:
+        _duck["actif"] = False
+
+def _remonter_musique_voix():
+    import pygame
+    silence = 0.0
+    while silence < 1.5:                      # attendre la fin de toutes les voix enchaînées
+        time.sleep(0.1)
+        silence = 0.0 if voix_en_cours() else silence + 0.1
+    try:
+        with _duck_verrou:
+            base, bas = _duck["base"], _duck["bas"]
+            _duck["actif"] = False
+        if base is None or abs(pygame.mixer.music.get_volume() - bas) > 0.02:
+            return                            # la musique a changé entre-temps (autre morceau, autre réglage) : on n'y touche pas
+        for i in range(1, 11):                # remontée douce, environ 1 s
+            if abs(pygame.mixer.music.get_volume() - (bas + (base - bas) * (i - 1) / 10)) > 0.05:
+                return
+            pygame.mixer.music.set_volume(bas + (base - bas) * i / 10)
+            time.sleep(0.1)
+    except Exception:
+        pass
 
 def voix_restante():
     """Secondes qu'il reste à la voix en cours (None si aucune) : le texte s'y cale pour rester en harmonie."""

@@ -1,3 +1,6 @@
+## Son : la musique baisse pendant les voix
+- Quand une voix parle (discussion avec un personnage, tutoriel, scène de fin), la musique baisse à 35 % de son volume, puis remonte doucement 1,5 s après la dernière voix. Si la musique change entre-temps, on n'y touche pas.
+
 ## Fins : titre du lieu, voix de Sokhna, accord voix / texte
 - Épilogues des 8 fins : le titre du lieu change avec la scène (place de Mbacké, salle du conseil, remparts, terrasse du palais…) au lieu de rester « sanctuaire de Sokhna » ; il revient au vrai lieu dès qu'on bouge.
 - Début du combat final : « Ngor. Je ne te laisserai pas seul avec elle. » (Demba) et « Alors meurs, soldat. » (Sokhna) ont maintenant une voix (ENT_*).
