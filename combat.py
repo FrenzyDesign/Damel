@@ -1590,10 +1590,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                     bruitage("tech_appel_ombre_incantation")
                     _pause_tech(max(PAUSE_TECHNIQUE, 1.0))
                     bruitage("tech_appel_ombre_impact")
-                    _t = _voix_cri("L'appel de l'ombre", "")
-                    afficher_lent("        ───  L ' A P P E L  D E  L ' O M B R E  ───", Fore.RED, delai=0.02)
-                    _voix_fin(_t)
-                    afficher_message("", Fore.WHITE)
+                    _titre_technique("Rab bu Ñuul", "Le Pacte de l'Ombre")
                     bruitage(_son_ouverture({"cle": "rab_mauvais", "type": "rab"}))
                     afficher_lent("  Une ombre noire se détache de la roche. Sokhna est protégée par Rab bu Ñuul.", Fore.MAGENTA,
                                   delai=0.04, mode="lecture", cps=36)

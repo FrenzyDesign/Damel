@@ -121,22 +121,10 @@ SC_reconciliation_negocie_05;Sokhna Diaw;sokhna_brisee;0.7;0.3;…Peur. Lui qui 
 SC_reconciliation_negocie_N003;Narrateur;narrateur;0.5;0.5;Tu déposes les trois gris-gris devant elle, l'un après l'autre. Ils retrouvent la lumière de la pierre. Le Rab, privé de la rancœur qui le nourrissait, se retire de la grotte comme une marée basse.
 SC_reconciliation_negocie_N004;Narrateur;narrateur;0.5;0.5;Sokhna Diaw baisse enfin les mains. Elle s'agenouille. La lettre tombe sur ses genoux, ouverte.
 SC_reconciliation_negocie_06;Sokhna Diaw;sokhna_brisee;0.5;0.5;On ne tue pas une promesse tenue. Je… je ne savais pas qu'il y en avait une.
-SC_mariage_demande_N001;Narrateur;narrateur;0.5;0.5;Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard qu'elle t'a glissé dans la main, la ruelle où tu n'as pas hésité.
-SC_mariage_demande_01_h;Joueur;joueur_h;0.5;0.5;Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. Mais je ne veux pas être ailleurs que là où tu es. Veux-tu de moi ?
-SC_mariage_demande_01_f;Joueur;joueur_f;0.5;0.5;Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. Mais je ne veux pas être ailleurs que là où tu es. Veux-tu de moi ?
-SC_mariage_demande_N002;Narrateur;narrateur;0.5;0.5;Un silence. Elle regarde la lettre, le conseil, la grotte, toi. Puis elle sourit, cette fois sans fatigue.
-SC_mariage_demande_02;Ndéye Fatou;ndeye;0.5;0.5;Je ne veux pas régner seule. Je l'ai su dès la nuit de l'ataya. Je n'osais pas te le dire.
-SC_mariage_demande_N003;Narrateur;narrateur;0.5;0.5;Quelqu'un parmi les gardes rit, étouffé, et le rire se propage, soulagé, jusqu'au fond de la grotte. Même Sokhna Diaw, à genoux, esquisse un sourire, le premier depuis vingt ans.
-SC_mariage_demande_03;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous avez de la chance. Moi, j'ai perdu quelqu'un avant de le lui dire.
-SC_garde_serment_N001;Narrateur;narrateur;0.5;0.5;Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard indigo qu'elle t'a glissé dans la main, la ruelle où tu n'as pas hésité.
-SC_garde_serment_01_h;Joueur;joueur_h;0.5;0.5;Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée.
-SC_garde_serment_01_f;Joueur;joueur_f;0.5;0.5;Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée.
-SC_garde_serment_N002;Narrateur;narrateur;0.5;0.5;Un silence. Elle regarde la lettre, le conseil, la grotte, toi. Puis elle tire de sa ceinture un petit couteau de cérémonie, s'entaille la paume, et te tend la lame.
-SC_garde_serment_02;Ndéye Fatou;ndeye;0.5;0.5;Ma mère n'a pas eu de sœur. Mon père n'a pas eu d'armée à lui. Je ne veux pas régner entre des courtisans.
-SC_garde_serment_03;Ndéye Fatou;ndeye;0.5;0.5;Je te nomme générale de la garde de la Linguère. Si quelqu'un lève la main sur toi, c'est sur moi qu'il la lève.
-SC_garde_serment_N003;Narrateur;narrateur;0.5;0.5;Tu prends la lame, tu t'entailles la paume à ton tour, et vos mains se referment, serrées, sur le foulard indigo. Quelqu'un parmi les gardes frappe le sol de sa lance, puis un autre, puis tous : le bruit roule jusqu'au fond de la grotte.
-SC_garde_serment_04;Demba Watt;demba;0.5;0.5;Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi.
-SC_garde_serment_05;Sokhna Diaw;sokhna_brisee;0.5;0.5;Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne.
+SC_mariage_invitation_N001;Narrateur;narrateur;0.5;0.5;Le conseil se retire et se réunira à l'aube. Ndéye Fatou te retient du regard, la lettre entre les mains. Autour de vous, personne ne respire.
+SC_mariage_invitation_01;Ndéye Fatou;ndeye;0.5;0.5;Ce soir, j'aurai du thé et personne avec qui le partager. Tu viens ?
+SC_garde_invitation_N001;Narrateur;narrateur;0.5;0.5;Le conseil se retire et se réunira à l'aube. Ndéye Fatou te retient du regard, la lettre entre les mains. Autour de vous, personne ne respire.
+SC_garde_invitation_01;Ndéye Fatou;ndeye;0.5;0.5;Ce soir, le palais de mon père est trop grand pour une seule personne. Veille avec moi. Tu tiendras la porte.
 SC_reconciliation_fin_N001;Narrateur;narrateur;0.5;0.5;Le conseil entre à son tour, les torches basses, et personne ne parle fort. Ndéye Fatou lit la lettre jusqu'au bout, d'une voix qu'elle contrôle à peine.
 SC_reconciliation_fin_N002;Narrateur;narrateur;0.5;0.5;Sa voix faiblit, puis se tait. Et dans la grotte, c'est une autre voix qui continue, grave, lasse, venue de très loin : celle du roi mort, comme si le papier lui-même se mettait à parler.
 SC_reconciliation_fin_01;Voix du Damel;damel_mort;0.5;0.5;Ma fille Ndéye. Si tu lis ces mots, je ne suis plus là pour te les dire, et la peur qui m'a fait taire toute ma vie ne me retient plus.
@@ -402,11 +390,11 @@ EP_pacte_29;Voix des Rab;rab;0.7;0.3;Nous ne t'avons pas pris. Nous t'avons reco
 EP_pacte_N014;Narrateur;narrateur;0.5;0.5;Tu rentres à Mbacké à la nuit tombée. Au bout de la rue, une lampe t'attend, allumée par quelqu'un que tu ne verras pas.
 EP_pacte_N015;Narrateur;narrateur;0.5;0.5;Le Cayor prospère. Quelque part, une terre se tait, et personne ne demande pourquoi.
 EP_seul_N001;Narrateur;narrateur;0.5;0.5;Le conseil se réunit dans la nuit, à la hâte, comme on réunit des hommes autour d'un cadavre. Personne ne veut décider, et quelqu'un doit le faire. Les regards se tournent vers toi.
-EP_seul_01_h;Conseil de Mbacké;figurant_h;0.5;0.5;C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. Tu es le seul à qui personne ne peut rien reprocher.
-EP_seul_01_f;Conseil de Mbacké;figurant_h;0.5;0.5;C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. Tu es la seule à qui personne ne peut rien reprocher.
+EP_seul_01_h;Conseil de Mbacké;ancien;0.5;0.5;C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. Tu es le seul à qui personne ne peut rien reprocher.
+EP_seul_01_f;Conseil de Mbacké;ancien;0.5;0.5;C'est toi qui as démasqué la meurtrière. Tu n'as pas de faction, pas de dette, pas de serment. Tu es la seule à qui personne ne peut rien reprocher.
 EP_seul_02_h;Joueur;joueur_h;0.5;0.5;Je n'ai demandé ni couronne, ni siège. Je voulais seulement que la vérité sorte de cette grotte.
 EP_seul_02_f;Joueur;joueur_f;0.5;0.5;Je n'ai demandé ni couronne, ni siège. Je voulais seulement que la vérité sorte de cette grotte.
-EP_seul_03;Conseil de Mbacké;figurant_h;0.5;0.5;La vérité ne gouverne pas. Quelqu'un doit porter la lettre. Quelqu'un doit répondre de tout ce qui suivra.
+EP_seul_03;Conseil de Mbacké;ancien;0.5;0.5;La vérité ne gouverne pas. Quelqu'un doit porter la lettre. Quelqu'un doit répondre de tout ce qui suivra.
 EP_seul_04_h;Joueur;joueur_h;0.5;0.5;Alors je répondrai. Mais ne me demandez pas d'être aimé : je n'ai personne pour me le promettre.
 EP_seul_04_f;Joueur;joueur_f;0.5;0.5;Alors je répondrai. Mais ne me demandez pas d'être aimée : je n'ai personne pour me le promettre.
 EP_seul_N002_h;Narrateur;narrateur;0.5;0.5;"Tu gardes la lettre scellée du Damel ; sans preuve, Ndéye Fatou ne peut rien contre toi. Tu es acclamé Damel."
@@ -458,10 +446,10 @@ EP_seul_24_f;Joueur;joueur_f;0.5;0.5;J'ai gagné. J'ai gagné, et il n'y a perso
 EP_seul_N012;Narrateur;narrateur;0.5;0.5;Tu replies la lettre avec soin. Dehors, un tambour de griot cesse de jouer, quelque part, sans raison.
 EP_seul_N013;Narrateur;narrateur;0.5;0.5;Tu as gardé la vérité, et il n'y avait personne à qui la dire.
 EP_mains_vides_N001;Narrateur;narrateur;0.5;0.5;Le conseil te désigne Damel dans la nuit, pour quelques jours, le temps d'un deuil. Personne n'ose regarder le corps de Sokhna Diaw que l'on a descendu de la grotte, et personne n'ose non plus regarder celui qui l'a tuée.
-EP_mains_vides_01;Conseil de Mbacké;figurant_h;0.5;0.5;Tu as livré le Cayor de sa meurtrière. Prends le sceau, prends la chambre du roi. Nous verrons ensuite ce qu'il reste à décider.
+EP_mains_vides_01;Conseil de Mbacké;ancien;0.5;0.5;Tu as livré le Cayor de sa meurtrière. Prends le sceau, prends la chambre du roi. Nous verrons ensuite ce qu'il reste à décider.
 EP_mains_vides_02_h;Joueur;joueur_h;0.5;0.5;Je n'ai rien demandé. Je ne sais même pas si c'est une victoire.
 EP_mains_vides_02_f;Joueur;joueur_f;0.5;0.5;Je n'ai rien demandé. Je ne sais même pas si c'est une victoire.
-EP_mains_vides_03;Conseil de Mbacké;figurant_h;0.5;0.5;C'en est une, tant que personne ne la conteste. Dors, Damel. Demain, il faudra juger.
+EP_mains_vides_03;Conseil de Mbacké;ancien;0.5;0.5;C'en est une, tant que personne ne la conteste. Dors, Damel. Demain, il faudra juger.
 EP_mains_vides_N002;Narrateur;narrateur;0.5;0.5;Tu dors dans la chambre du roi mort, sous un baldaquin qui sent la cire. Personne ne t'a donné la clé de la salle des archives, et personne ne t'a dit où le Damel rangeait ses papiers.
 EP_mains_vides_04_h;Joueur;joueur_h;0.5;0.5;Je cherche une preuve dans une chambre vide. Un registre, un pli, une lettre. Quelque chose qui dise pourquoi elle l'a tué, et pourquoi je ne l'ai pas su avant.
 EP_mains_vides_04_f;Joueur;joueur_f;0.5;0.5;Je cherche une preuve dans une chambre vide. Un registre, un pli, une lettre. Quelque chose qui dise pourquoi elle l'a tué, et pourquoi je ne l'ai pas su avant.
@@ -475,7 +463,7 @@ EP_mains_vides_07_f;Joueur;joueur_f;0.5;0.5;Je n'avais que la vérité. Elle ét
 EP_mains_vides_08;Ndéye Fatou;ndeye;0.5;0.5;On ne gouverne pas avec ce qu'on a vu. On gouverne avec ce qu'on peut montrer.
 EP_mains_vides_N005_h;Narrateur;narrateur;0.5;0.5;"Le conseil se retourne ; la garde, lasse, ne bouge pas. Tu es dépouillé du titre avant d'avoir porté la couronne."
 EP_mains_vides_N005_f;Narrateur;narrateur;0.5;0.5;"Le conseil se retourne ; la garde, lasse, ne bouge pas. Tu es dépouillée du titre avant d'avoir porté la couronne."
-EP_mains_vides_09;Conseil de Mbacké;figurant_h;0.5;0.5;La loi est la loi. La lettre est celle du roi. Le sceau revient à sa fille.
+EP_mains_vides_09;Conseil de Mbacké;ancien;0.5;0.5;La loi est la loi. La lettre est celle du roi. Le sceau revient à sa fille.
 EP_mains_vides_10_h;Joueur;joueur_h;0.5;0.5;Alors lisez-la devant tous. Si elle dit ce que je crois, elle ne me condamnera pas. Elle dira pourquoi on a tué le roi.
 EP_mains_vides_10_f;Joueur;joueur_f;0.5;0.5;Alors lisez-la devant tous. Si elle dit ce que je crois, elle ne me condamnera pas. Elle dira pourquoi on a tué le roi.
 EP_mains_vides_11;Ndéye Fatou;ndeye;0.5;0.5;Elle le dit. Et elle dit aussi que je dois régner, pas toi. Je n'ai rien à ajouter.
@@ -507,94 +495,190 @@ EP_mains_vides_N014;Narrateur;narrateur;0.5;0.5;Des mois plus tard, un marchand 
 EP_mains_vides_22_h;Joueur;joueur_h;0.5;0.5;Quelqu'un finira par le dire. Quelqu'un finit toujours par demander ce que cela a coûté.
 EP_mains_vides_22_f;Joueur;joueur_f;0.5;0.5;Quelqu'un finira par le dire. Quelqu'un finit toujours par demander ce que cela a coûté.
 EP_mains_vides_N015;Narrateur;narrateur;0.5;0.5;Une victoire sans preuve se laisse reprendre par la première main qui ouvre la bonne porte.
-EP_mariage_N001;Narrateur;narrateur;0.5;0.5;Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a un Damel et une Linguère : le roi a écrit, sa fille a lu, et celui qui l'a suivie jusqu'au fond de la grotte reste à ses côtés devant tous.
-EP_mariage_01;Conseil de Mbacké;figurant_h;0.5;0.5;Nous ne vous connaissions pas, soldat. Nous savons maintenant ce que vous avez fait. Le Cayor n'oublie pas ses dettes, même quand il tarde à les payer.
-EP_mariage_02_h;Joueur;joueur_h;0.5;0.5;Je n'ai pas fait cela pour une dette. J'ai marché derrière Ndéye parce qu'elle était la seule à vouloir lire la lettre avant de la brandir.
-EP_mariage_02_f;Joueur;joueur_f;0.5;0.5;Je n'ai pas fait cela pour une dette. J'ai marché derrière Ndéye parce qu'elle était la seule à vouloir lire la lettre avant de la brandir.
-EP_mariage_03;Ndéye Fatou;ndeye;0.5;0.5;Et moi, je n'ai pas demandé qu'on t'élève. Mais je refuse de gouverner un pays où celui qui m'a aidée serait chassé par ceux qui ont attendu l'issue.
-EP_mariage_N002;Narrateur;narrateur;0.5;0.5;Les anciens se concertent à voix basse. Puis le plus âgé se lève, pose la main sur la lettre, puis sur ton épaule. Le conseil vous reconnaît tous les deux.
-EP_mariage_N003;Narrateur;narrateur;0.5;0.5;Quarante jours de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants différents sur la nuit de la grotte, et chacun la raconte autrement.
-EP_mariage_04_h;Joueur;joueur_h;0.5;0.5;Vingt versions de la même nuit. Dans aucune, je ne reconnais ce que j'ai vraiment ressenti.
-EP_mariage_04_f;Joueur;joueur_f;0.5;0.5;Vingt versions de la même nuit. Dans aucune, je ne reconnais ce que j'ai vraiment ressenti.
-EP_mariage_05;Ndéye Fatou;ndeye;0.5;0.5;C'est le prix des histoires : elles appartiennent à ceux qui les chantent. Laisse-les faire. Nous, nous savons ce qui s'est passé.
-EP_mariage_N004;Narrateur;narrateur;0.5;0.5;Les premiers temps, on jase : un soldat sans sang royal épouse la fille du roi. Puis, quand vous refusez le premier tribut, quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent.
-EP_mariage_06;Demba Watt;demba;0.5;0.5;Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye blessée. Je sais reconnaître quelqu'un que quelque chose retient.
-EP_mariage_07_h;Joueur;joueur_h;0.5;0.5;Tu sais aussi reconnaître quelqu'un qui n'a pas peur de se tromper, Demba. Je te le dis sans détour : j'aurai besoin de ta lance, pas de ta méfiance.
-EP_mariage_07_f;Joueur;joueur_f;0.5;0.5;Tu sais aussi reconnaître quelqu'un qui n'a pas peur de se tromper, Demba. Je te le dis sans détour : j'aurai besoin de ta lance, pas de ta méfiance.
-EP_mariage_08;Demba Watt;demba;0.5;0.5;Tu auras les deux. Les Ceddos ne se donnent pas à moitié. Ils te surveilleront, et ils te défendront.
-EP_mariage_N005;Narrateur;narrateur;0.5;0.5;"La paix est fragile ; elle tient à deux. Chaque soir, vous retrouvez la terrasse, l'ataya, le foulard noué sur ta main. Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."
-EP_mariage_09;Ndéye Fatou;ndeye;0.5;0.5;J'avais peur de régner. J'ai appris une chose : on n'a pas peur à deux.
-EP_mariage_10_h;Joueur;joueur_h;0.5;0.5;Moi, j'avais peur de rester. J'ai passé ma vie à passer. Le Cayor est le premier endroit où l'on m'attende.
-EP_mariage_10_f;Joueur;joueur_f;0.5;0.5;Moi, j'avais peur de rester. J'ai passé ma vie à passer. Le Cayor est le premier endroit où l'on m'attende.
-EP_mariage_11;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.
-EP_mariage_12_h;Joueur;joueur_h;0.5;0.5;Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.
-EP_mariage_12_f;Joueur;joueur_f;0.5;0.5;Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.
-EP_mariage_13;Ndéye Fatou;ndeye;0.5;0.5;Tu as tué Sokhna. Je ne peux pas l'oublier, et je ne te le reprocherai pas à voix haute. Mais ne me demande pas de ne pas y penser.
-EP_mariage_14_h;Joueur;joueur_h;0.5;0.5;Je ne te le demanderai jamais. Chaque soir, j'y pense aussi.
-EP_mariage_14_f;Joueur;joueur_f;0.5;0.5;Je ne te le demanderai jamais. Chaque soir, j'y pense aussi.
-EP_mariage_N006;Narrateur;narrateur;0.5;0.5;Thierno Kounta vient un matin, un livre sous le bras. Il vous bénit tous les deux, sans cérémonie, et demande seulement que l'on rouvre les écoles coraniques.
-EP_mariage_15;Thierno Kounta;thierno;0.5;0.5;Un pays se lit comme un livre. Vous en avez tourné la page la plus lourde. Veillez à ne pas déchirer la suivante.
-EP_mariage_16_h;Joueur;joueur_h;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Je te le promets devant elle.
-EP_mariage_16_f;Joueur;joueur_f;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Je te le promets devant elle.
-EP_mariage_N007;Narrateur;narrateur;0.5;0.5;Samba Laobé compose le chant de la grotte, version courte, sans la fin. Il te le chante un soir sur la terrasse, et ne te regarde pas. Il a toujours su ce qu'on ne chante pas.
-EP_mariage_N008;Narrateur;narrateur;0.5;0.5;"Ibou, libéré, passe par Mbacké. Il ne dit rien, ne te salue pas ; il regarde Ndéye, puis toi, hoche la tête et repart vers le sud."
-EP_mariage_N009;Narrateur;narrateur;0.5;0.5;Sokhna Diaw, quand elle a été jugée, a demandé une seule chose : que le nom de sa mère soit gravé sur le puits. Ndéye l'a fait faire le jour même, par un maçon qui ne sait pas lire.
-EP_mariage_17;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous êtes venus voir la pierre ? Elle est de travers. Aïssatou n'aurait pas aimé qu'on la fasse parfaite.
-EP_mariage_18_h;Joueur;joueur_h;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
-EP_mariage_18_f;Joueur;joueur_f;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
-EP_mariage_19;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous avez de la chance, vous deux. Moi, j'ai perdu quelqu'un avant de le lui dire.
-EP_mariage_N010;Narrateur;narrateur;0.5;0.5;Elle essuie le sable sur la pierre, du pouce, avec le soin qu'on réserve aux enfants endormis.
-EP_mariage_N011;Narrateur;narrateur;0.5;0.5;Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé.
-EP_mariage_20_h;Joueur;joueur_h;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
-EP_mariage_20_f;Joueur;joueur_f;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
-EP_mariage_N012;Narrateur;narrateur;0.5;0.5;Tu restes un moment devant la pierre. Au loin, un tambour de griot reprend, plus doux, comme s'il demandait pardon d'avoir tant frappé.
-EP_mariage_N013;Narrateur;narrateur;0.5;0.5;Le Cayor respire. Il ne dort pas.
-EP_garde_N001;Narrateur;narrateur;0.5;0.5;Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a une Linguère et une générale de sa garde. Elle a lu, tu as tenu la porte : personne, dans la salle, n'ose dire que l'une valait mieux que l'autre.
-EP_garde_01;Conseil de Mbacké;figurant_h;0.5;0.5;Une femme sans sang royal à la tête de la garde de la Linguère. Le Cayor n'a pas l'habitude.
-EP_garde_02_h;Joueur;joueur_h;0.5;0.5;Le Cayor n'avait pas non plus l'habitude d'un roi qui écrit ses regrets. On apprend à tout, quand il le faut.
-EP_garde_02_f;Joueur;joueur_f;0.5;0.5;Le Cayor n'avait pas non plus l'habitude d'un roi qui écrit ses regrets. On apprend à tout, quand il le faut.
-EP_garde_03;Ndéye Fatou;ndeye;0.5;0.5;Elle commandera la garde parce que je lui confie ma vie. Ceux qui veulent la contester peuvent le faire devant moi, en face.
-EP_garde_N002;Narrateur;narrateur;0.5;0.5;Personne ne répond. Un à un, les anciens baissent les yeux, puis la tête. Le plus âgé pose la main sur la lettre, puis sur ton bras : la garde est à toi.
-EP_garde_N003;Narrateur;narrateur;0.5;0.5;Quarante jours de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants sur la nuit de la grotte, et aucun ne la raconte pareil.
-EP_garde_04_h;Joueur;joueur_h;0.5;0.5;On me dit que je suis dans toutes les chansons. Aucune ne dit que j'avais peur.
-EP_garde_04_f;Joueur;joueur_f;0.5;0.5;On me dit que je suis dans toutes les chansons. Aucune ne dit que j'avais peur.
-EP_garde_05;Ndéye Fatou;ndeye;0.5;0.5;Moi, je dirai à ceux qui m'écoutent que tu avais peur et que tu as avancé quand même. C'est la seule définition du courage que je connaisse.
-EP_garde_N004;Narrateur;narrateur;0.5;0.5;Les premiers temps, on jase : une femme sans sang royal à la tête de la garde de la Linguère. Puis, quand vous refusez le premier tribut, quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent.
-EP_garde_N005;Narrateur;narrateur;0.5;0.5;"Le foulard indigo est taillé en quatre. Un quart reste à ton poignet ; les trois autres deviennent les fanions de la garde, et on dit dans les casernes qu'il porte chance à ceux qui jurent devant lui."
-EP_garde_N006;Narrateur;narrateur;0.5;0.5;Tu inspectes la garde au lever du jour. Trois cents hommes et femmes en rang, la lance au pied, qui ne savent pas encore s'ils doivent te craindre ou te suivre.
-EP_garde_06_h;Joueur;joueur_h;0.5;0.5;Je ne vous demande pas de m'aimer. Je vous demande de tenir la ligne le jour où elle voudra plier. C'est tout ce que je promets en retour : tenir avec vous.
-EP_garde_06_f;Joueur;joueur_f;0.5;0.5;Je ne vous demande pas de m'aimer. Je vous demande de tenir la ligne le jour où elle voudra plier. C'est tout ce que je promets en retour : tenir avec vous.
-EP_garde_07;Garde;figurant_h;0.5;0.5;Générale… Si la Linguère tombe, nous mourrons avant elle.
-EP_garde_08_h;Joueur;joueur_h;0.5;0.5;Si la Linguère tombe, nous aurons mal gardé. Ne mourez pas pour réparer. Vivez, et gardez mieux.
-EP_garde_08_f;Joueur;joueur_f;0.5;0.5;Si la Linguère tombe, nous aurons mal gardé. Ne mourez pas pour réparer. Vivez, et gardez mieux.
-EP_garde_09;Demba Watt;demba;0.5;0.5;Une Linguère et sa générale… Les Ceddos grondent, je ne te le cache pas. Mais ils t'ont vue tenir la ruelle. Ils ne grondent pas fort.
-EP_garde_10_h;Joueur;joueur_h;0.5;0.5;Dis-leur que ma lance est à la Linguère, pas contre eux. Le jour où ils auront besoin d'une porte, ils sauront qui la garde.
-EP_garde_10_f;Joueur;joueur_f;0.5;0.5;Dis-leur que ma lance est à la Linguère, pas contre eux. Le jour où ils auront besoin d'une porte, ils sauront qui la garde.
-EP_garde_N007;Narrateur;narrateur;0.5;0.5;"La paix est fragile ; elle tient à deux. Chaque nuit, tu fais le tour des remparts avant de retrouver la terrasse et l'ataya de Ndéye. Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."
-EP_garde_11;Ndéye Fatou;ndeye;0.5;0.5;J'avais peur de régner. J'ai appris une chose : on ne règne pas seule quand quelqu'un tient la porte.
-EP_garde_12_h;Joueur;joueur_h;0.5;0.5;Et moi, j'ai appris qu'on ne garde pas bien quand on ne sait pas ce qu'on garde. Maintenant, je le sais.
-EP_garde_12_f;Joueur;joueur_f;0.5;0.5;Et moi, j'ai appris qu'on ne garde pas bien quand on ne sait pas ce qu'on garde. Maintenant, je le sais.
-EP_garde_13;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.
-EP_garde_14_h;Joueur;joueur_h;0.5;0.5;Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.
-EP_garde_14_f;Joueur;joueur_f;0.5;0.5;Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.
-EP_garde_15;Ndéye Fatou;ndeye;0.5;0.5;Tu as tué Sokhna. Je ne peux pas l'oublier. Mais je sais pourquoi tu l'as fait, et je sais ce que cela t'a coûté.
-EP_garde_16_h;Joueur;joueur_h;0.5;0.5;Ce n'est pas un coup dont on se vante. Je le porterai, Ndéye, aussi longtemps que je porterai la lance.
-EP_garde_16_f;Joueur;joueur_f;0.5;0.5;Ce n'est pas un coup dont on se vante. Je le porterai, Ndéye, aussi longtemps que je porterai la lance.
-EP_garde_N008;Narrateur;narrateur;0.5;0.5;Thierno Kounta vient un matin, un livre sous le bras. Il vous bénit sans cérémonie et demande seulement que l'on rouvre les écoles coraniques.
-EP_garde_17;Thierno Kounta;thierno;0.5;0.5;Une garde qui écoute avant de frapper est rare. Gardez cette habitude.
-EP_garde_18_h;Joueur;joueur_h;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Tu as ma parole, Thierno, et celle de la Linguère.
-EP_garde_18_f;Joueur;joueur_f;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Tu as ma parole, Thierno, et celle de la Linguère.
-EP_garde_N009;Narrateur;narrateur;0.5;0.5;Samba Laobé compose le chant de la grotte, version courte, sans la fin. Il te le chante un soir sur les remparts, et ne te regarde pas. Il a toujours su ce qu'on ne chante pas.
-EP_garde_N010;Narrateur;narrateur;0.5;0.5;"Ibou, libéré, passe par Mbacké. Il ne dit rien, ne te salue pas ; il regarde la lance à ta ceinture, hoche la tête et repart vers le sud."
-EP_garde_N011;Narrateur;narrateur;0.5;0.5;Sokhna Diaw, quand elle a été jugée, a demandé une seule chose : que le nom de sa mère soit gravé sur le puits. Ndéye l'a fait faire le jour même, par un maçon qui ne sait pas lire.
-EP_garde_19;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous êtes venue voir la pierre ? Elle est de travers. Aïssatou n'aurait pas aimé qu'on la fasse parfaite.
-EP_garde_20_h;Joueur;joueur_h;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
-EP_garde_20_f;Joueur;joueur_f;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
-EP_garde_21;Sokhna Diaw;sokhna_brisee;0.5;0.5;Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne.
-EP_garde_N012;Narrateur;narrateur;0.5;0.5;Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé.
-EP_garde_22_h;Joueur;joueur_h;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
-EP_garde_22_f;Joueur;joueur_f;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
-EP_garde_N013;Narrateur;narrateur;0.5;0.5;Tu restes un moment devant la pierre. Au loin, un tambour de griot reprend, plus doux, comme s'il demandait pardon d'avoir tant frappé.
-EP_garde_N014;Narrateur;narrateur;0.5;0.5;Le Cayor respire. Il ne dort pas.
-ENT_ceddos_demba;Demba Watt;demba;0.5;0.5;Ngor. Je ne te laisserai pas seul avec elle.
-ENT_armes_sokhna;Sokhna Diaw;sokhna_menace;0.5;0.5;Alors meurs, soldat.
+EP_mariage_N001;Narrateur;narrateur;0.5;0.5;Mbacké dort à demi. Ndéye Fatou t'a fait chercher : elle t'attend sur la terrasse, là même où elle t'a versé l'ataya, la première nuit. Le charbon rougeoie sous la théière, et des lanternes de papier tremblent dans le vent tiède.
+EP_mariage_N002;Narrateur;narrateur;0.5;0.5;Elle verse de haut, trois fois, comme le veut l'usage. Dans la lumière des braises, elle n'a plus rien d'une héritière : elle a l'air d'une fille qui rit déjà de quelque chose avant de l'avoir dit.
+EP_mariage_01;Ndéye Fatou;ndeye;0.5;0.5;Le premier verre est amer comme la vie. Le deuxième est doux comme l'amour. Le troisième…
+EP_mariage_02_h;Joueur;joueur_h;0.5;0.5;…suave comme la mort. Ma grand-mère le disait aussi.
+EP_mariage_02_f;Joueur;joueur_f;0.5;0.5;…suave comme la mort. Ma grand-mère le disait aussi.
+EP_mariage_03;Ndéye Fatou;ndeye;0.5;0.5;Souviens-toi de la première nuit. Tu as bu le thé d'un trait, tu t'es brûlé la langue, et tu as juré que c'était voulu.
+EP_mariage_04_h;Joueur;joueur_h;0.5;0.5;C'était voulu. Je voulais voir si tu rirais. Tu as ri. Je n'ai plus jamais senti ma langue.
+EP_mariage_04_f;Joueur;joueur_f;0.5;0.5;C'était voulu. Je voulais voir si tu rirais. Tu as ri. Je n'ai plus jamais senti ma langue.
+EP_mariage_N003;Narrateur;narrateur;0.5;0.5;Elle rit, la main devant la bouche, puis renonce à se cacher. Le rire monte, et il est contagieux : tu ris aussi, pour la première fois depuis la mort du roi.
+EP_mariage_05;Ndéye Fatou;ndeye;0.7;0.3;Et le jour où tu t'es mis devant moi, sans armure, face à ces trois hommes ! Tu n'as pas reculé d'un pas, et tu as dit d'une voix ferme : « Passez d'abord par moi. »
+EP_mariage_06_h;Joueur;joueur_h;0.5;0.5;Je les ai laissés croire que j'étais seul. Ils ont compris trop tard que ce n'était pas un avantage pour eux.
+EP_mariage_06_f;Joueur;joueur_f;0.5;0.5;Je les ai laissés croire que j'étais seul. Ils ont compris trop tard que ce n'était pas un avantage pour eux.
+EP_mariage_N004;Narrateur;narrateur;0.5;0.5;Elle verse un deuxième tour, mousseux. Vous vous racontez le reste en vous coupant la parole. Elle rit encore. Puis le silence revient, plus doux qu'avant.
+EP_mariage_N005;Narrateur;narrateur;0.5;0.5;Tu portes encore, noué à ta ceinture, le foulard indigo qu'elle t'a glissé dans la main la nuit où elle avait peur. Tu le détaches. Elle le regarde sans le prendre.
+EP_mariage_07_h;Joueur;joueur_h;0.5;0.5;Tu me l'as donné cette nuit-là. Je ne l'ai jamais rendu.
+EP_mariage_07_f;Joueur;joueur_f;0.5;0.5;Tu me l'as donné cette nuit-là. Je ne l'ai jamais rendu.
+EP_mariage_08;Ndéye Fatou;ndeye;0.5;0.5;Je ne te l'ai pas demandé.
+EP_mariage_N006;Narrateur;narrateur;0.5;0.5;Tu ne dis rien encore. Tu poses le foulard sur la natte, entre vous, à côté du plateau. Ndéye Fatou baisse les yeux sur ses mains, puis les relève.
+EP_mariage_09;Ndéye Fatou;ndeye;0.5;0.5;Je ne sais pas dire ces choses-là. Chez nous, on les fait dire par les tantes. Alors je les dis mal, et vite : depuis le premier soir, quand tu entres quelque part, je ne vois plus que toi.
+EP_mariage_10;Ndéye Fatou;ndeye;0.5;0.5;Chaque matin, je te cherchais des yeux avant même de chercher la lumière. Et quand tu riais, j'oubliais le poids de tout ce qui m'attendait.
+EP_mariage_11_h;Joueur;joueur_h;0.5;0.5;Moi aussi, je les dis mal. Depuis la nuit de l'ataya, je ne me bats plus seulement pour le Cayor. Je me bats pour que tu rentres vivante, et pour t'entendre rire encore.
+EP_mariage_11_f;Joueur;joueur_f;0.5;0.5;Moi aussi, je les dis mal. Depuis la nuit de l'ataya, je ne me bats plus seulement pour le Cayor. Je me bats pour que tu rentres vivante, et pour t'entendre rire encore.
+EP_mariage_N007;Narrateur;narrateur;0.5;0.5;Le charbon craque. Aucun de vous deux ne bouge, comme si le moindre geste pouvait refermer ce qui vient de s'ouvrir. Sa main trouve la tienne sur la natte.
+EP_mariage_12_h;Joueur;joueur_h;0.5;0.5;Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. J'ai seulement ceci : chaque pas que j'ai fait depuis cette nuit, je l'ai fait en pensant à ta personne. Pas à la Linguère. À toi.
+EP_mariage_12_f;Joueur;joueur_f;0.5;0.5;Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. J'ai seulement ceci : chaque pas que j'ai fait depuis cette nuit, je l'ai fait en pensant à ta personne. Pas à la Linguère. À toi.
+EP_mariage_13_h;Joueur;joueur_h;0.5;0.5;Je veux te voir verser le thé quand nous serons vieux, et te regarder trop longtemps, et que tu fasses semblant de ne pas t'en apercevoir. Je veux m'endormir avec ton rire dans l'oreille et me réveiller en te cherchant des yeux, comme tu me cherches. Ndéye Fatou, veux-tu m'épouser ?
+EP_mariage_13_f;Joueur;joueur_f;0.5;0.5;Je veux te voir verser le thé quand nous serons vieux, et te regarder trop longtemps, et que tu fasses semblant de ne pas t'en apercevoir. Je veux m'endormir avec ton rire dans l'oreille et me réveiller en te cherchant des yeux, comme tu me cherches. Ndéye Fatou, veux-tu m'épouser ?
+EP_mariage_N008;Narrateur;narrateur;0.5;0.5;Elle ne répond pas tout de suite. Elle verse le deuxième verre, celui qui est doux comme l'amour, le pose entre vous, et pour une fois personne ne se presse de le boire.
+EP_mariage_14;Ndéye Fatou;ndeye;0.5;0.5;Doux comme l'amour, disait-on. Je n'y croyais pas, avant. Maintenant, chaque fois que j'en bois un, c'est ton nom que je goûte.
+EP_mariage_15;Ndéye Fatou;ndeye;0.5;0.5;Tout est plus clair quand tu es là, et plus drôle aussi. Je l'ai su dès la nuit de l'ataya, et je n'osais pas te le dire. Oui. Mille fois oui.
+EP_mariage_N009;Narrateur;narrateur;0.5;0.5;Elle prend le foulard, le noue autour de ton poignet, puis autour du sien : un seul nœud pour deux mains. Ce n'est pas encore une promesse, c'est la place où elle sera faite.
+EP_mariage_16;Ndéye Fatou;ndeye;0.5;0.5;Mais pas avant l'aube. D'abord la lettre. Mon père m'a laissé un devoir avant de me laisser un mari.
+EP_mariage_N010;Narrateur;narrateur;0.5;0.5;Vous restez là jusqu'à ce que les braises pâlissent, épaule contre épaule, à rire doucement des mêmes souvenirs. Le troisième verre refroidit, intact.
+EP_mariage_N011;Narrateur;narrateur;0.5;0.5;Le conseil se réunit à l'aube, les torches basses, et personne ne parle fort. Sokhna Diaw est sous bonne garde, la lettre est posée ouverte sur la table. Ndéye Fatou se tient debout devant les anciens, le foulard indigo noué à son poignet.
+EP_mariage_17;Conseil de Mbacké;ancien;0.5;0.5;Ndéye Fatou, fille de Lat Soukabé, la lettre est vraie, et nul ici ne la conteste. Nous te reconnaissons Linguère du Cayor.
+EP_mariage_18;Ndéye Fatou;ndeye;0.5;0.5;Cayor, regardez cet homme.
+EP_mariage_N012;Narrateur;narrateur;0.5;0.5;Tu t'avances devant l'assemblée, seul au milieu de la salle. Les anciens se redressent sur leurs nattes, les gardes retiennent leur souffle, et les torches basses tirent des visages graves, tendus, ceux de tout un peuple qui attend. Personne ne parle.
+EP_mariage_19;Ndéye Fatou;ndeye;0.5;0.5;Regardez-le bien, car vous ne le reverrez pas ainsi : debout devant vous, sans titre, sans nom, et pourtant le seul ici que je n'aie pas eu à convaincre.
+EP_mariage_N013;Narrateur;narrateur;0.5;0.5;Ndéye Fatou descend d'un pas vers le centre de la salle, puis d'un autre, et s'arrête à ta hauteur. Un frisson d'étonnement parcourt la foule : la Linguère vient de quitter sa place.
+EP_mariage_20;Ndéye Fatou;ndeye;0.5;0.5;Cet homme a marché derrière moi quand personne ne me suivait. Il s'est tenu devant moi, sans armure, face à trois lames. Il est descendu seul dans la grotte. Sans lui, il n'y aurait pas de paix, et je ne me tiendrais pas devant vous pour que vous me reconnaissiez.
+EP_mariage_21;Ndéye Fatou;ndeye;0.5;0.5;Cet homme avait la garde du roi, et il n'a pas su le sauver. Alors il a sauvé son royaume, sans verser une goutte de sang. Sa valeur ne tient pas à son nom, il n'en a pas : elle tient à ce qu'il a fait quand personne ne regardait.
+EP_mariage_22;Ndéye Fatou;ndeye;0.5;0.5;Alors écoutez-moi, Cayor. Moi, Ndéye Fatou Yacine Fall, fille de Lat Soukabé Fall et de la Linguère Awa Samb, je choisis cet homme et je le reconnais comme Damel. Moi, je serai sa Linguère : je marcherai à ses côtés, je suivrai ses pas, et je les guiderai quand ils hésiteront.
+EP_mariage_N014;Narrateur;narrateur;0.5;0.5;Un silence stupéfait, puis les chuchotements montent de toutes parts : des anciens se regardent, des gardes baissent la tête. Toi, tu restes immobile, la gorge serrée. Tout ce que tu as traversé te revient d'un coup, et tu sens ta main trembler dans la sienne, sous le foulard.
+EP_mariage_N015;Narrateur;narrateur;0.5;0.5;Le plus âgé des anciens se lève, regarde le foulard noué à vos poignets, puis la lettre.
+EP_mariage_23;L'ancien du conseil;ancien;0.5;0.5;"Le roi a écrit : « Gouverne par la loi. » Mais la loi n'est qu'une ombre, tant qu'un homme ne la porte pas. Un nom se reçoit ; une valeur se prouve. La fille du Damel a le droit de choisir, et elle a choisi en connaissance de ce qu'il a fait. Que Thierno Kounta unisse ce que vous avez déjà noué."
+EP_mariage_N016;Narrateur;narrateur;0.5;0.5;"Le conseil a parlé : le mariage attendra la fin du deuil. Pendant quarante jours, Mbacké pleure son Damel. On ne chante pas, on ne danse pas ; chaque vendredi, les marabouts récitent, et les femmes cuisent pour les pauvres. Au quarantième jour, une dernière prière, et le deuil est levé."
+EP_mariage_24;Ndéye Fatou;ndeye;0.5;0.5;Quarante jours, c'est long. Mon père m'a fait attendre toute ma vie. Je peux bien attendre encore un peu pour lui rendre ses honneurs.
+EP_mariage_25_h;Joueur;joueur_h;0.5;0.5;Je ne bougerai pas d'ici. Les soldats savent attendre : c'est la seule chose qu'ils savent faire.
+EP_mariage_25_f;Joueur;joueur_f;0.5;0.5;Je ne bougerai pas d'ici. Les soldats savent attendre : c'est la seule chose qu'ils savent faire.
+EP_mariage_N017;Narrateur;narrateur;0.5;0.5;Tu n'as ni père, ni oncle, ni village. La coutume veut que ce soit la famille du fiancé qui vienne demander. Alors tu vas voir ton chef.
+EP_mariage_26_h;Joueur;joueur_h;0.5;0.5;Commandant, je n'ai personne à envoyer. Je n'ai que vous.
+EP_mariage_26_f;Joueur;joueur_f;0.5;0.5;Commandant, je n'ai personne à envoyer. Je n'ai que vous.
+EP_mariage_27;Commandant Ibrahima;ibrahima;0.5;0.5;C'est déjà plus que beaucoup de soldats n'ont. Je te connais depuis ta première garde. Je ne parlerai pas pour un inconnu : je parlerai pour un des miens.
+EP_mariage_N018;Narrateur;narrateur;0.5;0.5;Le lendemain, à la tombée de la nuit, Ibrahima se présente en grand boubou à la porte de l'ancien du conseil, celui qui a posé la main sur la lettre. Il tient une calebasse de noix de cola, la tête couverte, et attend qu'on l'invite à entrer.
+EP_mariage_28;Commandant Ibrahima;ibrahima;0.5;0.5;Salam aleykoum. Je viens au nom d'un homme qui n'a ni famille ni terre. C'est moi qui parle pour lui. Il demande la main de la fille de Lat Soukabé, et il t'apporte ces noix de cola.
+EP_mariage_29;L'ancien du conseil;ancien;0.5;0.5;Nous avons entendu. On ne répond jamais le jour même. Reviens quand la parole aura mûri.
+EP_mariage_N019;Narrateur;narrateur;0.5;0.5;Ndéye n'a pas de mère pour la conseiller, mais elle a des tantes, et elles se réunissent trois nuits de suite. Quand Ibrahima revient, on devine derrière le rideau une silhouette qui écoute et ne dira rien, comme l'usage le veut. L'ancien tend à Ibrahima des noix de cola blanches.
+EP_mariage_30;L'ancien du conseil;ancien;0.5;0.5;Les tantes ont parlé. Les anciens ont parlé. La fille a parlé aussi, à sa façon. Ces noix sont blanches : c'est oui. Que la dot soit dite.
+EP_mariage_N020;Narrateur;narrateur;0.5;0.5;Les deux côtés se retrouvent dans la cour de l'ancien, assis sur les nattes. Les griots récitent les lignées. On n'aborde la dot qu'après les salutations, sans éclats, comme on déplie un tissu précieux.
+EP_mariage_31;Commandant Ibrahima;ibrahima;0.5;0.5;Il offre sa lame de soldat, la seule chose qui lui appartienne, et sa parole de la protéger. Si elle manque, qu'elle serve à le juger.
+EP_mariage_32;L'ancien du conseil;ancien;0.5;0.5;Un soldat qui donne son arme donne sa vie à garder. Pour la fille d'un roi, aucune dot ne se compte en or. J'accepte.
+EP_mariage_33;Thierno Kounta;thierno;0.5;0.5;Je propose un vendredi, après la prière. C'est un jour béni, et il tombe après la fin du deuil.
+EP_mariage_N021;Narrateur;narrateur;0.5;0.5;Pendant trois jours, les tantes s'emparent de Ndéye : bain de lait et de plantes, tresses, henné sur les mains et les pieds, encens qui parfume le boubou. Elle rit, elle proteste, et on ne la laisse pas partir. De loin, on entend les chants des femmes.
+EP_mariage_N022;Narrateur;narrateur;0.5;0.5;Toi, on te rase et on te baigne, puis on te donne un grand boubou blanc. Demba Watt te le noue lui-même.
+EP_mariage_34;Demba Watt;demba;0.5;0.5;Un soldat ne devrait pas savoir être beau. Tiens-toi droit, Damel : demain, tout Mbacké te regarde.
+EP_mariage_N023;Narrateur;narrateur;0.5;0.5;La cérémonie a lieu sur la place de Mbacké, au coucher du soleil, pour que tout le peuple soit là. Les tambours se taisent pour la prière. Ndéye est en boubou blanc, les mains et les pieds teints au henné par les tantes, un voile indigo sur les cheveux. Les griots récitent la lignée de Lat Soukabé, et les enfants portent les noix de cola. Demba Watt et Ibou se tiennent à ton côté : ce sont tes deux témoins.
+EP_mariage_35;Thierno Kounta;thierno;0.5;0.5;Bismillah. Louange à Celui qui unit les cœurs. Ndéye Fatou n'a plus de père pour la conduire : qui est son répondant, et qui la remet à cet homme ?
+EP_mariage_N024;Narrateur;narrateur;0.5;0.5;Le doyen du conseil, celui qui a posé la main sur la lettre, s'avance en grand boubou. Il est le répondant de Ndéye, son wali. Il prend sa main et la place dans la tienne. À ton côté, le commandant Ibrahima se tient droit, comme à la parade : c'est lui qui répond de toi.
+EP_mariage_36;L'ancien du conseil;ancien;0.5;0.5;Son père n'est plus, alors je réponds d'elle devant le Cayor. Je te la donne, avec la bénédiction de sa famille. Prends soin de ce qu'on te confie.
+EP_mariage_37;Commandant Ibrahima;ibrahima;0.5;0.5;Il n'a ni famille ni terre. C'est moi qui parle pour lui, et je l'ai vu tenir toutes ses paroles.
+EP_mariage_38;Thierno Kounta;thierno;0.5;0.5;Quelle dot offres-tu à ton épouse ?
+EP_mariage_39_h;Joueur;joueur_h;0.5;0.5;Ma lame de soldat, la seule chose qui m'appartienne, et ma parole de la protéger. Si je manque à ma parole, qu'elle serve à me juger.
+EP_mariage_39_f;Joueur;joueur_f;0.5;0.5;Ma lame de soldat, la seule chose qui m'appartienne, et ma parole de la protéger. Si je manque à ma parole, qu'elle serve à me juger.
+EP_mariage_40;Thierno Kounta;thierno;0.5;0.5;Une lame offerte par un soldat qui n'a rien d'autre : c'est la plus belle des dots. Ndéye Fatou, fille de Lat Soukabé, consens-tu à prendre cet homme pour époux ?
+EP_mariage_41;Ndéye Fatou;ndeye;0.5;0.5;Je consens.
+EP_mariage_42;Thierno Kounta;thierno;0.5;0.5;Soldat de la garde, consens-tu à prendre cette femme pour épouse, et à la défendre devant le Cayor ?
+EP_mariage_43_h;Joueur;joueur_h;0.5;0.5;Je consens. Devant Dieu, devant le Cayor, et devant Lat Soukabé.
+EP_mariage_43_f;Joueur;joueur_f;0.5;0.5;Je consens. Devant Dieu, devant le Cayor, et devant Lat Soukabé.
+EP_mariage_N025;Narrateur;narrateur;0.5;0.5;Thierno Kounta pose une main sur la lettre, l'autre sur vos mains jointes, le foulard indigo noué entre elles. La foule retient son souffle.
+EP_mariage_N026;Narrateur;narrateur;0.5;0.5;Les deux témoins confirment d'un mot que le consentement a été donné. Thierno Kounta lève les mains, et la place entière récite avec lui la Fatiha.
+EP_mariage_44;Thierno Kounta;thierno;0.5;0.5;Que Dieu bénisse votre union et rassemble vos deux vies dans le bien. Ce que Dieu a noué, que nul ne le dénoue. Que cette maison soit une maison de loi, et non de peur.
+EP_mariage_N027;Narrateur;narrateur;0.5;0.5;"À la fin de la prière, les anciens, les marabouts et les tantes viennent poser la main sur vos têtes. Chacun fait un vœu à voix haute : des enfants, la paix, une maison toujours pleine. Ibrahima n'a pas de vœu à faire ; il te serre l'épaule et détourne le visage."
+EP_mariage_N028;Narrateur;narrateur;0.5;0.5;Les tantes de Ndéye défilent avec pagnes, calebasses et encens, et les griots annoncent chaque offrande à voix haute : on est généreux sous les yeux de tous. Puis on s'assoit en cercles autour des grands plats de thiéboudiène, les enfants passent l'eau, les noix de cola, et l'ataya trois fois, bien sucré.
+EP_mariage_N029;Narrateur;narrateur;0.5;0.5;La nuit, le sabar prend la place. Les griots composent déjà vingt chants différents sur la nuit de la grotte, et chacun la raconte autrement. Même Sokhna, au bord de la foule, bat la mesure d'un doigt, et esquisse un sourire : le premier depuis vingt ans.
+EP_mariage_45;Demba Watt;demba;0.5;0.5;Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye blessée. Je sais reconnaître quelqu'un que quelque chose retient.
+EP_mariage_46_h;Joueur;joueur_h;0.5;0.5;Tu sais aussi reconnaître quelqu'un qui n'a pas peur de se tromper, Demba. Je te le dis sans détour : j'aurai besoin de ta lance, pas de ta méfiance.
+EP_mariage_46_f;Joueur;joueur_f;0.5;0.5;Tu sais aussi reconnaître quelqu'un qui n'a pas peur de se tromper, Demba. Je te le dis sans détour : j'aurai besoin de ta lance, pas de ta méfiance.
+EP_mariage_47;Demba Watt;demba;0.5;0.5;Tu auras les deux. Les Ceddos ne se donnent pas à moitié. Ils te surveilleront, et ils te défendront.
+EP_mariage_N030;Narrateur;narrateur;0.5;0.5;Elle ne quitte pas le palais : c'est sa maison, celle où elle a grandi. Les tantes la conduisent en chantant, une torche à chaque main, à travers la cour qu'elle connaît par cœur, jusqu'à l'aile du palais qui devient la vôtre. À la porte, elle se retourne une dernière fois vers la cour de son enfance. Une tante lui prend les mains.
+EP_mariage_48;Une tante de Ndéye;tante;0.5;0.5;Sois patiente avec lui, et fais-toi respecter de lui. Tu seras Linguère devant le Cayor, mais dans cette chambre, tu es sa femme.
+EP_mariage_N031;Narrateur;narrateur;0.5;0.5;Elle entre. Ibrahima te pousse doucement vers la porte, et tu entres derrière elle. La porte se ferme, le tambour s'éloigne, et le reste n'appartient qu'à vous deux.
+EP_mariage_N032;Narrateur;narrateur;0.5;0.5;Pendant sept jours, les tantes, les voisins et les anciens viennent saluer le couple, avec du lait caillé, des beignets et des conseils dont personne n'a besoin. Ndéye rit de tout, et toi, tu apprends à recevoir.
+EP_mariage_N033;Narrateur;narrateur;0.5;0.5;Le matin, avant les affaires du royaume, Ndéye verse le thé sur la terrasse. Elle tend le premier verre, le plus amer, toujours à toi.
+EP_mariage_49_h;Joueur;joueur_h;0.5;0.5;Pourquoi toujours le plus fort pour moi ?
+EP_mariage_49_f;Joueur;joueur_f;0.5;0.5;Pourquoi toujours le plus fort pour moi ?
+EP_mariage_50;Ndéye Fatou;ndeye;0.5;0.5;Pour que tu n'oublies jamais la vie. Le deuxième, tu le sais déjà.
+EP_mariage_N034;Narrateur;narrateur;0.5;0.5;"La paix est fragile ; elle tient à deux. Chaque soir, vous retrouvez la terrasse, l'ataya, le foulard noué sur ta main."
+EP_mariage_51;Ndéye Fatou;ndeye;0.5;0.5;J'avais peur de régner. J'ai appris une chose : on n'a pas peur à deux.
+EP_mariage_52_h;Joueur;joueur_h;0.5;0.5;Moi, j'avais peur de rester. J'ai passé ma vie à passer. Le Cayor est le premier endroit où l'on m'attende.
+EP_mariage_52_f;Joueur;joueur_f;0.5;0.5;Moi, j'avais peur de rester. J'ai passé ma vie à passer. Le Cayor est le premier endroit où l'on m'attende.
+EP_mariage_N035;Narrateur;narrateur;0.5;0.5;Un matin, Thierno Kounta vient, un livre sous le bras. Il ne vient plus bénir : il vient demander.
+EP_mariage_53;Thierno Kounta;thierno;0.5;0.5;Un pays se lit comme un livre. Vous en avez tourné la page la plus lourde. Veillez à ne pas déchirer la suivante. Je ne demande qu'une chose : que l'on rouvre les écoles coraniques.
+EP_mariage_54_h;Joueur;joueur_h;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Je te le promets devant elle.
+EP_mariage_54_f;Joueur;joueur_f;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Je te le promets devant elle.
+EP_mariage_55;Ndéye Fatou;ndeye;0.5;0.5;Et que les filles aient leur place sur les nattes, comme les garçons. Mon père n'a pas osé l'écrire. Moi, je l'ordonne.
+EP_mariage_N036;Narrateur;narrateur;0.5;0.5;Samba Laobé compose le chant de la grotte, version courte, sans la fin. Il te le chante un soir sur la terrasse, et ne te regarde pas. Il a toujours su ce qu'on ne chante pas.
+EP_mariage_N037;Narrateur;narrateur;0.5;0.5;"Ibou, libéré, passe par Mbacké. Il ne dit rien, ne te salue pas ; il regarde Ndéye, puis toi, hoche la tête et repart vers le sud."
+EP_mariage_N038;Narrateur;narrateur;0.5;0.5;Sokhna Diaw, quand elle a été jugée, a demandé une seule chose : que le nom de sa mère soit gravé sur le puits. Ndéye l'a fait faire le jour même, par un maçon qui ne sait pas lire.
+EP_mariage_56;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous êtes venus voir la pierre ? Elle est de travers. Aïssatou n'aurait pas aimé qu'on la fasse parfaite.
+EP_mariage_57_h;Joueur;joueur_h;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
+EP_mariage_57_f;Joueur;joueur_f;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
+EP_mariage_58;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous avez de la chance, vous deux. Moi, j'ai perdu quelqu'un avant de le lui dire.
+EP_mariage_N039;Narrateur;narrateur;0.5;0.5;Elle essuie le sable sur la pierre, du pouce, avec le soin qu'on réserve aux enfants endormis.
+EP_mariage_N040;Narrateur;narrateur;0.5;0.5;Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé.
+EP_mariage_59_h;Joueur;joueur_h;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
+EP_mariage_59_f;Joueur;joueur_f;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
+EP_mariage_N041;Narrateur;narrateur;0.5;0.5;Tu restes un moment devant la pierre. Au loin, un tambour de griot reprend, plus doux, comme s'il demandait pardon d'avoir tant frappé.
+EP_mariage_N042;Narrateur;narrateur;0.5;0.5;Le Cayor respire. Il ne dort pas.
+EP_garde_N001;Narrateur;narrateur;0.5;0.5;Mbacké dort à demi. Ndéye Fatou t'attend sur la terrasse, là même où elle t'a versé l'ataya, la première nuit. Le charbon rougeoie sous la théière. Elle te tend le premier verre, le plus amer, sans rien dire.
+EP_garde_01;Ndéye Fatou;ndeye;0.5;0.5;Le premier verre est amer comme la vie. Le deuxième est doux comme l'amour. Le troisième…
+EP_garde_02_h;Joueur;joueur_h;0.5;0.5;…suave comme la mort. Ma grand-mère le disait aussi.
+EP_garde_02_f;Joueur;joueur_f;0.5;0.5;…suave comme la mort. Ma grand-mère le disait aussi.
+EP_garde_N002;Narrateur;narrateur;0.5;0.5;Vous buvez en silence, côte à côte, le regard sur les toits de Mbacké. Puis Ndéye Fatou baisse les yeux sur le foulard indigo, celui qu'elle t'a glissé dans la main la nuit où elle avait peur.
+EP_garde_03;Ndéye Fatou;ndeye;0.5;0.5;Ma mère n'a pas eu de sœur. Mon père n'a pas eu d'armée à lui. Demain, on voudra me faire régner entre des courtisans, et je n'ai personne.
+EP_garde_04_h;Joueur;joueur_h;0.5;0.5;Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée.
+EP_garde_04_f;Joueur;joueur_f;0.5;0.5;Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée.
+EP_garde_N003;Narrateur;narrateur;0.5;0.5;Un silence. Elle regarde le foulard, la lettre, toi. Puis elle tire de sa ceinture un petit couteau de cérémonie, s'entaille la paume, et te tend la lame.
+EP_garde_05;Ndéye Fatou;ndeye;0.5;0.5;Je te nomme générale de la garde de la Linguère. Si quelqu'un lève la main sur toi, c'est sur moi qu'il la lève.
+EP_garde_N004;Narrateur;narrateur;0.5;0.5;Tu prends la lame, tu t'entailles la paume à ton tour, et vos mains se referment, serrées, sur le foulard indigo. À l'entrée de la terrasse, Demba Watt frappe le sol de sa lance, puis un autre garde, puis tous : le bruit roule jusqu'au bas du palais.
+EP_garde_06;Demba Watt;demba;0.5;0.5;Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi.
+EP_garde_N005;Narrateur;narrateur;0.5;0.5;Le conseil se réunit à l'aube, les torches basses, et personne ne parle fort. Sokhna Diaw est sous bonne garde, la lettre est posée ouverte sur la table. Ndéye Fatou se tient debout devant les anciens, le foulard indigo noué à son poignet.
+EP_garde_07;Conseil de Mbacké;ancien;0.5;0.5;Ndéye Fatou, fille de Lat Soukabé, la lettre est vraie, et nul ici ne la conteste. Nous te reconnaissons Linguère du Cayor.
+EP_garde_08;Ndéye Fatou;ndeye;0.5;0.5;Cayor, regardez cette femme.
+EP_garde_N006;Narrateur;narrateur;0.5;0.5;Tu t'avances devant l'assemblée, seule au milieu de la salle. Les anciens se redressent sur leurs nattes, les gardes retiennent leur souffle, et les torches basses tirent des visages graves, tendus, ceux de tout un peuple qui attend. Personne ne parle.
+EP_garde_09;Ndéye Fatou;ndeye;0.5;0.5;Regardez-la bien, car vous ne la reverrez pas ainsi : debout devant vous, sans titre, sans lignée, et pourtant la seule ici que je n'aie pas eu à convaincre.
+EP_garde_N007;Narrateur;narrateur;0.5;0.5;Ndéye Fatou descend d'un pas vers le centre de la salle, puis d'un autre, et s'arrête à ta hauteur. Un frisson d'étonnement parcourt la foule : la Linguère vient de quitter sa place.
+EP_garde_10;Ndéye Fatou;ndeye;0.5;0.5;Cette femme a marché derrière moi quand personne ne me suivait. Elle s'est tenue devant moi, sans armure, face à trois lames. Elle est descendue seule dans la grotte. Sans elle, il n'y aurait pas de paix, et je ne me tiendrais pas devant vous pour que vous me reconnaissiez.
+EP_garde_11;Ndéye Fatou;ndeye;0.5;0.5;Cette femme avait la garde du roi, et elle n'a pas su le sauver. Alors elle a sauvé son royaume, sans verser une goutte de sang. Sa valeur ne tient pas à son nom, elle n'en a pas : elle tient à ce qu'elle a fait quand personne ne regardait.
+EP_garde_12;Ndéye Fatou;ndeye;0.5;0.5;Alors écoutez-moi, Cayor. Moi, Ndéye Fatou Yacine Fall, fille de Lat Soukabé Fall et de la Linguère Awa Samb, je la choisis et je la nomme générale de la garde de la Linguère. Elle tiendra ma porte, elle me suivra, et elle me dira quand je me tromperai. Si quelqu'un lève la main sur elle, c'est sur moi qu'il la lève.
+EP_garde_N008;Narrateur;narrateur;0.5;0.5;Un silence stupéfait, puis les chuchotements montent de toutes parts : des anciens se regardent, des gardes baissent la tête. Toi, tu restes immobile, la gorge serrée. Tout ce que tu as traversé te revient d'un coup, et tu sens ta main trembler dans la sienne, sous le foulard.
+EP_garde_13;Conseil de Mbacké;ancien;0.5;0.5;Une femme sans sang royal à la tête de la garde de la Linguère. Le Cayor n'a pas l'habitude.
+EP_garde_14_h;Joueur;joueur_h;0.5;0.5;Le Cayor n'avait pas non plus l'habitude d'un roi qui écrit ses regrets. On apprend à tout, quand il le faut.
+EP_garde_14_f;Joueur;joueur_f;0.5;0.5;Le Cayor n'avait pas non plus l'habitude d'un roi qui écrit ses regrets. On apprend à tout, quand il le faut.
+EP_garde_15;Ndéye Fatou;ndeye;0.5;0.5;Elle commandera la garde parce que je lui confie ma vie. Ceux qui veulent la contester peuvent le faire devant moi, en face.
+EP_garde_N009;Narrateur;narrateur;0.5;0.5;Le plus âgé des anciens se lève, regarde le foulard noué à ton poignet, puis la lettre.
+EP_garde_16;L'ancien du conseil;ancien;0.5;0.5;"Le roi a écrit : « Gouverne par la loi. » Mais la loi n'est qu'une ombre, tant qu'une main ne la porte pas. Un nom se reçoit ; une valeur se prouve. La fille du Damel a le droit de choisir celle qui tient sa porte, et elle a choisi en connaissance de ce qu'elle a fait. Que la garde de la Linguère soit à toi."
+EP_garde_N010;Narrateur;narrateur;0.5;0.5;Le plus âgé pose la main sur la lettre, puis sur ton bras. Un à un, les anciens baissent la tête : la garde est à toi.
+EP_garde_N011;Narrateur;narrateur;0.5;0.5;Quarante jours de deuil, puis de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants sur la nuit de la grotte, et aucun ne la raconte pareil.
+EP_garde_17_h;Joueur;joueur_h;0.5;0.5;On me dit que je suis dans toutes les chansons. Aucune ne dit que j'avais peur.
+EP_garde_17_f;Joueur;joueur_f;0.5;0.5;On me dit que je suis dans toutes les chansons. Aucune ne dit que j'avais peur.
+EP_garde_18;Ndéye Fatou;ndeye;0.5;0.5;Moi, je dirai à ceux qui m'écoutent que tu avais peur et que tu as avancé quand même. C'est la seule définition du courage que je connaisse.
+EP_garde_N012;Narrateur;narrateur;0.5;0.5;Les premiers temps, on jase : une femme sans sang royal à la tête de la garde de la Linguère. Puis, quand vous refusez le premier tribut, quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent.
+EP_garde_N013;Narrateur;narrateur;0.5;0.5;"Le foulard indigo est taillé en quatre. Un quart reste à ton poignet ; les trois autres deviennent les fanions de la garde, et on dit dans les casernes qu'il porte chance à ceux qui jurent devant lui."
+EP_garde_N014;Narrateur;narrateur;0.5;0.5;Tu inspectes la garde au lever du jour. Trois cents hommes et femmes en rang, la lance au pied, qui ne savent pas encore s'ils doivent te craindre ou te suivre.
+EP_garde_19_h;Joueur;joueur_h;0.5;0.5;Je ne vous demande pas de m'aimer. Je vous demande de tenir la ligne le jour où elle voudra plier. C'est tout ce que je promets en retour : tenir avec vous.
+EP_garde_19_f;Joueur;joueur_f;0.5;0.5;Je ne vous demande pas de m'aimer. Je vous demande de tenir la ligne le jour où elle voudra plier. C'est tout ce que je promets en retour : tenir avec vous.
+EP_garde_20;Garde;figurant_h;0.5;0.5;Générale… Si la Linguère tombe, nous mourrons avant elle.
+EP_garde_21_h;Joueur;joueur_h;0.5;0.5;Si la Linguère tombe, nous aurons mal gardé. Ne mourez pas pour réparer. Vivez, et gardez mieux.
+EP_garde_21_f;Joueur;joueur_f;0.5;0.5;Si la Linguère tombe, nous aurons mal gardé. Ne mourez pas pour réparer. Vivez, et gardez mieux.
+EP_garde_22;Demba Watt;demba;0.5;0.5;Une Linguère et sa générale… Les Ceddos grondent, je ne te le cache pas. Mais ils t'ont vue tenir la ruelle. Ils ne grondent pas fort.
+EP_garde_23_h;Joueur;joueur_h;0.5;0.5;Dis-leur que ma lance est à la Linguère, pas contre eux. Le jour où ils auront besoin d'une porte, ils sauront qui la garde.
+EP_garde_23_f;Joueur;joueur_f;0.5;0.5;Dis-leur que ma lance est à la Linguère, pas contre eux. Le jour où ils auront besoin d'une porte, ils sauront qui la garde.
+EP_garde_N015;Narrateur;narrateur;0.5;0.5;"La paix est fragile ; elle tient à deux. Chaque nuit, tu fais le tour des remparts avant de retrouver la terrasse et l'ataya de Ndéye. Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."
+EP_garde_24;Ndéye Fatou;ndeye;0.5;0.5;J'avais peur de régner. J'ai appris une chose : on ne règne pas seule quand quelqu'un tient la porte.
+EP_garde_25_h;Joueur;joueur_h;0.5;0.5;Et moi, j'ai appris qu'on ne garde pas bien quand on ne sait pas ce qu'on garde. Maintenant, je le sais.
+EP_garde_25_f;Joueur;joueur_f;0.5;0.5;Et moi, j'ai appris qu'on ne garde pas bien quand on ne sait pas ce qu'on garde. Maintenant, je le sais.
+EP_garde_26;Ndéye Fatou;ndeye;0.5;0.5;Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.
+EP_garde_27_h;Joueur;joueur_h;0.5;0.5;Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.
+EP_garde_27_f;Joueur;joueur_f;0.5;0.5;Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.
+EP_garde_N016;Narrateur;narrateur;0.5;0.5;Thierno Kounta vient un matin, un livre sous le bras. Il vous bénit sans cérémonie et demande seulement que l'on rouvre les écoles coraniques.
+EP_garde_28;Thierno Kounta;thierno;0.5;0.5;Une garde qui écoute avant de frapper est rare. Gardez cette habitude.
+EP_garde_29_h;Joueur;joueur_h;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Tu as ma parole, Thierno, et celle de la Linguère.
+EP_garde_29_f;Joueur;joueur_f;0.5;0.5;Les écoles rouvriront dès la prochaine lune. Tu as ma parole, Thierno, et celle de la Linguère.
+EP_garde_N017;Narrateur;narrateur;0.5;0.5;Samba Laobé compose le chant de la grotte, version courte, sans la fin. Il te le chante un soir sur les remparts, et ne te regarde pas. Il a toujours su ce qu'on ne chante pas.
+EP_garde_N018;Narrateur;narrateur;0.5;0.5;"Ibou, libéré, passe par Mbacké. Il ne dit rien, ne te salue pas ; il regarde la lance à ta ceinture, hoche la tête et repart vers le sud."
+EP_garde_N019;Narrateur;narrateur;0.5;0.5;Sokhna Diaw, quand elle a été jugée, a demandé une seule chose : que le nom de sa mère soit gravé sur le puits. Ndéye l'a fait faire le jour même, par un maçon qui ne sait pas lire.
+EP_garde_30;Sokhna Diaw;sokhna_brisee;0.5;0.5;Vous êtes venue voir la pierre ? Elle est de travers. Aïssatou n'aurait pas aimé qu'on la fasse parfaite.
+EP_garde_31_h;Joueur;joueur_h;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
+EP_garde_31_f;Joueur;joueur_f;0.5;0.5;Elle est bien comme elle est. Un nom gravé de travers est un nom qu'on a voulu graver.
+EP_garde_32;Sokhna Diaw;sokhna_brisee;0.5;0.5;Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne.
+EP_garde_N020;Narrateur;narrateur;0.5;0.5;Un jour, tu retrouves, dans la fosse commune du cimetière de Mbacké, une pierre plate où quelqu'un a gravé, d'une main maladroite : AÏSSATOU. Le nom est neuf. Tu ne demandes pas qui l'a gravé.
+EP_garde_33_h;Joueur;joueur_h;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
+EP_garde_33_f;Joueur;joueur_f;0.5;0.5;Quelqu'un se souvient. Cela suffit pour commencer.
+EP_garde_N021;Narrateur;narrateur;0.5;0.5;Tu restes un moment devant la pierre. Au loin, un tambour de griot reprend, plus doux, comme s'il demandait pardon d'avoir tant frappé.
+EP_garde_N022;Narrateur;narrateur;0.5;0.5;Le Cayor respire. Il ne dort pas.
+FIN_dernier_h;Narrateur;narrateur;0.5;0.5;Le Cayor ne t'oubliera pas, guerrier. Et toi, tu ne l'oublieras jamais.
+FIN_dernier_f;Narrateur;narrateur;0.5;0.5;Le Cayor ne t'oubliera pas, guerrière. Et toi, tu ne l'oublieras jamais.

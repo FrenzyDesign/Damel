@@ -27,7 +27,10 @@ VOIX = {
     "Voix du Damel": "damel_mort",  # la lettre lue : le roi mort parle (écho, voix lointaine)
     "Voix des Rab": "rab",          # voix caverneuse (ralentie / grave)
     "Garde": "figurant_h",
-    "Conseil de Mbacké": "figurant_h",
+    "Conseil de Mbacké": "ancien",  # voix d'ancien (posée, grave) : distincte de la garde
+    "L'ancien du conseil": "ancien",
+    "Une tante de Ndéye": "tante",
+    "Commandant Ibrahima": "ibrahima",
 }
 
 
@@ -88,6 +91,10 @@ def principal():
             else:
                 lignes.append((f"{nom}_{n:02d}_h", qui, voix, ex, cfg, h))
                 lignes.append((f"{nom}_{n:02d}_f", qui, voix, ex, cfg, f))
+    # Dernière phrase de chaque fin (jeu.py) : le prénom du joueur n'est pas dit, la voix dit « guerrier » / « guerrière »
+    for suffixe, mot in (("h", "guerrier"), ("f", "guerrière")):
+        lignes.append((f"FIN_dernier_{suffixe}", "Narrateur", "narrateur", "0.5", "0.5",
+                       f"Le Cayor ne t'oubliera pas, {mot}. Et toi, tu ne l'oublieras jamais."))
     chemin = os.path.join(os.path.dirname(__file__), "repliques.csv")
     with open(chemin, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter=";")

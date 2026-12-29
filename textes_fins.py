@@ -233,33 +233,16 @@ SCENES["reconciliation_negocie"] = [   # Sans-nom : première partie, avant la d
     ("d", "Sokhna Diaw", "On ne tue pas une promesse tenue. Je… je ne savais pas qu'il y en avait une."),
 ]
 
-SCENES["mariage_demande"] = [        # après la demande : réponse de Ndéye
-    ("n", "Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. "
-          "Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard qu'elle t'a glissé dans la main, "
-          "la ruelle où tu n'as pas hésité."),
-    ("d", "{nom}", "Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. Mais je ne veux pas être ailleurs que là où tu es. "
-                   "Veux-tu de moi ?"),
-    ("n", "Un silence. Elle regarde la lettre, le conseil, la grotte, toi. Puis elle sourit, cette fois sans fatigue."),
-    ("d", "Ndéye Fatou", "Je ne veux pas régner seule. Je l'ai su dès la nuit de l'ataya. Je n'osais pas te le dire."),
-    ("n", "Quelqu'un parmi les gardes rit, étouffé, et le rire se propage, soulagé, jusqu'au fond de la grotte. "
-          "Même Sokhna Diaw, à genoux, esquisse un sourire, le premier depuis vingt ans."),
-    ("d", "Sokhna Diaw", "Vous avez de la chance. Moi, j'ai perdu quelqu'un avant de le lui dire."),
+SCENES["mariage_invitation"] = [
+    ("n", "Le conseil se retire et se réunira à l'aube. Ndéye Fatou te retient du regard, la lettre entre les mains. "
+          "Autour de vous, personne ne respire."),
+    ("d", "Ndéye Fatou", "Ce soir, j'aurai du thé et personne avec qui le partager. Tu viens ?"),
 ]
 
-SCENES["garde_serment"] = [          # fin 7 de l'héroïne : le serment de sœurs d'armes
-    ("n", "Ndéye Fatou lit la lettre devant le conseil réuni à l'entrée de la grotte, puis te cherche du regard. "
-          "Tu as traversé le Cayor avec elle : l'ataya de cette nuit-là, le foulard indigo qu'elle t'a glissé dans la main, "
-          "la ruelle où tu n'as pas hésité."),
-    ("d", "{nom}", "Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. "
-                   "Prends mon épée."),
-    ("n", "Un silence. Elle regarde la lettre, le conseil, la grotte, toi. Puis elle tire de sa ceinture un petit couteau de cérémonie, "
-          "s'entaille la paume, et te tend la lame."),
-    ("d", "Ndéye Fatou", "Ma mère n'a pas eu de sœur. Mon père n'a pas eu d'armée à lui. Je ne veux pas régner entre des courtisans."),
-    ("d", "Ndéye Fatou", "Je te nomme générale de la garde de la Linguère. Si quelqu'un lève la main sur toi, c'est sur moi qu'il la lève."),
-    ("n", "Tu prends la lame, tu t'entailles la paume à ton tour, et vos mains se referment, serrées, sur le foulard indigo. "
-          "Quelqu'un parmi les gardes frappe le sol de sa lance, puis un autre, puis tous : le bruit roule jusqu'au fond de la grotte."),
-    ("d", "Demba Watt", "Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi."),
-    ("d", "Sokhna Diaw", "Gardez-vous l'une l'autre. Quand ils ont pris mon champ, je n'avais personne."),
+SCENES["garde_invitation"] = [
+    ("n", "Le conseil se retire et se réunira à l'aube. Ndéye Fatou te retient du regard, la lettre entre les mains. "
+          "Autour de vous, personne ne respire."),
+    ("d", "Ndéye Fatou", "Ce soir, le palais de mon père est trop grand pour une seule personne. Veille avec moi. Tu tiendras la porte."),
 ]
 
 SCENES["reconciliation_fin"] = [     # Sans-nom sans mariage
@@ -763,42 +746,169 @@ EPILOGUES["mains_vides"] = [
 ]
 
 EPILOGUES["mariage"] = [
+    ("l", "TERRASSE DU PALAIS"),
+    ("s", "ataya_verse", 0.5),
+    ("n", "Mbacké dort à demi. Ndéye Fatou t'a fait chercher : elle t'attend sur la terrasse, là même où elle t'a versé l'ataya, la première nuit. "
+          "Le charbon rougeoie sous la théière, et des lanternes de papier tremblent dans le vent tiède."),
+    ("n", "Elle verse de haut, trois fois, comme le veut l'usage. Dans la lumière des braises, elle n'a plus rien d'une héritière : "
+          "elle a l'air d'une fille qui rit déjà de quelque chose avant de l'avoir dit."),
+    ("d", "Ndéye Fatou", "Le premier verre est amer comme la vie. Le deuxième est doux comme l'amour. Le troisième…"),
+    ("d", "{nom}", "…suave comme la mort. Ma grand-mère le disait aussi."),
+    ("d", "Ndéye Fatou", "Souviens-toi de la première nuit. Tu as bu le thé d'un trait, tu t'es brûlé la langue, et tu as juré que c'était voulu."),
+    ("d", "{nom}", "C'était voulu. Je voulais voir si tu rirais. Tu as ri. Je n'ai plus jamais senti ma langue."),
+    ("n", "Elle rit, la main devant la bouche, puis renonce à se cacher. Le rire monte, et il est contagieux : "
+          "tu ris aussi, pour la première fois depuis la mort du roi."),
+    ("d", "Ndéye Fatou", "Et le jour où tu t'es mis devant moi, sans armure, face à ces trois hommes ! "
+                         "Tu n'as pas reculé d'un pas, et tu as dit d'une voix ferme : « Passez d'abord par moi. »"),
+    ("d", "{nom}", "Je les ai laissés croire que j'étais seul. Ils ont compris trop tard que ce n'était pas un avantage pour eux."),
+    ("n", "Elle verse un deuxième tour, mousseux. Vous vous racontez le reste en vous coupant la parole. Elle rit encore. "
+          "Puis le silence revient, plus doux qu'avant."),
+    ("n", "Tu portes encore, noué à ta ceinture, le foulard indigo qu'elle t'a glissé dans la main la nuit où elle avait peur. "
+          "Tu le détaches. Elle le regarde sans le prendre."),
+    ("d", "{nom}", "Tu me l'as donné cette nuit-là. Je ne l'ai jamais rendu."),
+    ("d", "Ndéye Fatou", "Je ne te l'ai pas demandé."),
+    ("n", "Tu ne dis rien encore. Tu poses le foulard sur la natte, entre vous, à côté du plateau. "
+          "Ndéye Fatou baisse les yeux sur ses mains, puis les relève."),
+    ("d", "Ndéye Fatou", "Je ne sais pas dire ces choses-là. Chez nous, on les fait dire par les tantes. "
+                         "Alors je les dis mal, et vite : depuis le premier soir, quand tu entres quelque part, je ne vois plus que toi."),
+    ("d", "Ndéye Fatou", "Chaque matin, je te cherchais des yeux avant même de chercher la lumière. Et quand tu riais, j'oubliais le poids de tout ce qui m'attendait."),
+
+    # ───── l'aube : le conseil, le choix de Ndéye ─────
+    ("d", "{nom}", "Moi aussi, je les dis mal. Depuis la nuit de l'ataya, je ne me bats plus seulement pour le Cayor. "
+                   "Je me bats pour que tu rentres vivante, et pour t'entendre rire encore."),
+    ("n", "Le charbon craque. Aucun de vous deux ne bouge, comme si le moindre geste pouvait refermer ce qui vient de s'ouvrir. "
+          "Sa main trouve la tienne sur la natte."),
+    ("d", "{nom}", "Je ne suis pas un roi, Ndéye. Je n'ai ni armée, ni lignée. J'ai seulement ceci : chaque pas que j'ai fait depuis cette nuit, "
+                   "je l'ai fait en pensant à ta personne. Pas à la Linguère. À toi."),
+    ("d", "{nom}", "Je veux te voir verser le thé quand nous serons vieux, et te regarder trop longtemps, et que tu fasses semblant de ne pas t'en apercevoir. "
+                   "Je veux m'endormir avec ton rire dans l'oreille et me réveiller en te cherchant des yeux, comme tu me cherches. "
+                   "Ndéye Fatou, veux-tu m'épouser ?"),
+    ("n", "Elle ne répond pas tout de suite. Elle verse le deuxième verre, celui qui est doux comme l'amour, le pose entre vous, "
+          "et pour une fois personne ne se presse de le boire."),
+    ("d", "Ndéye Fatou", "Doux comme l'amour, disait-on. Je n'y croyais pas, avant. Maintenant, chaque fois que j'en bois un, c'est ton nom que je goûte."),
+    ("d", "Ndéye Fatou", "Tout est plus clair quand tu es là, et plus drôle aussi. Je l'ai su dès la nuit de l'ataya, et je n'osais pas te le dire. Oui. Mille fois oui."),
+    ("n", "Elle prend le foulard, le noue autour de ton poignet, puis autour du sien : un seul nœud pour deux mains. "
+          "Ce n'est pas encore une promesse, c'est la place où elle sera faite."),
+    ("d", "Ndéye Fatou", "Mais pas avant l'aube. D'abord la lettre. Mon père m'a laissé un devoir avant de me laisser un mari."),
+    ("n", "Vous restez là jusqu'à ce que les braises pâlissent, épaule contre épaule, à rire doucement des mêmes souvenirs. "
+          "Le troisième verre refroidit, intact."),
+    ("b",),
     ("l", "SALLE DU CONSEIL DE MBACKÉ"),
-    ("a", "foule_murmure", 0.22),
-    ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a un Damel et une Linguère : le roi a écrit, sa fille a lu, et celui qui l'a suivie "
-          "jusqu'au fond de la grotte reste à ses côtés devant tous."),
-    ("d", "Conseil de Mbacké", "Nous ne vous connaissions pas, soldat. Nous savons maintenant ce que vous avez fait. Le Cayor n'oublie pas ses dettes, même quand il tarde à les payer."),
-    ("d", "{nom}", "Je n'ai pas fait cela pour une dette. J'ai marché derrière Ndéye parce qu'elle était la seule à vouloir lire la lettre avant de la brandir."),
-    ("d", "Ndéye Fatou", "Et moi, je n'ai pas demandé qu'on t'élève. Mais je refuse de gouverner un pays où celui qui m'a aidée serait chassé par ceux qui ont attendu l'issue."),
-    ("n", "Les anciens se concertent à voix basse. Puis le plus âgé se lève, pose la main sur la lettre, puis sur ton épaule. Le conseil vous reconnaît tous les deux."),
-    ("x",),
+    ("s", "pas", 0.5),
+    ("n", "Le conseil se réunit à l'aube, les torches basses, et personne ne parle fort. Sokhna Diaw est sous bonne garde, la lettre est posée ouverte sur la table. "
+          "Ndéye Fatou se tient debout devant les anciens, le foulard indigo noué à son poignet."),
+    ("d", "Conseil de Mbacké", "Ndéye Fatou, fille de Lat Soukabé, la lettre est vraie, et nul ici ne la conteste. Nous te reconnaissons Linguère du Cayor."),
+    ("d", "Ndéye Fatou", "Cayor, regardez cet homme."),
+    ("n", "Tu t'avances devant l'assemblée, seul au milieu de la salle. Les anciens se redressent sur leurs nattes, les gardes retiennent leur souffle, "
+          "et les torches basses tirent des visages graves, tendus, ceux de tout un peuple qui attend. Personne ne parle."),
+    ("d", "Ndéye Fatou", "Regardez-le bien, car vous ne le reverrez pas ainsi : debout devant vous, sans titre, sans nom, "
+                         "et pourtant le seul ici que je n'aie pas eu à convaincre."),
+    ("n", "Ndéye Fatou descend d'un pas vers le centre de la salle, puis d'un autre, et s'arrête à ta hauteur. "
+          "Un frisson d'étonnement parcourt la foule : la Linguère vient de quitter sa place."),
+    ("d", "Ndéye Fatou", "Cet homme a marché derrière moi quand personne ne me suivait. Il s'est tenu devant moi, sans armure, face à trois lames. "
+                         "Il est descendu seul dans la grotte. "
+                         "Sans lui, il n'y aurait pas de paix, et je ne me tiendrais pas devant vous pour que vous me reconnaissiez."),
+    ("d", "Ndéye Fatou", "Cet homme avait la garde du roi, et il n'a pas su le sauver. Alors il a sauvé son royaume, sans verser une goutte de sang. "
+                         "Sa valeur ne tient pas à son nom, il n'en a pas : elle tient à ce qu'il a fait quand personne ne regardait."),
+    ("d", "Ndéye Fatou", "Alors écoutez-moi, Cayor. Moi, Ndéye Fatou Yacine Fall, fille de Lat Soukabé Fall et de la Linguère Awa Samb, je choisis cet homme et je le reconnais comme Damel. "
+                         "Moi, je serai sa Linguère : je marcherai à ses côtés, je suivrai ses pas, et je les guiderai quand ils hésiteront."),
+    ("n", "Un silence stupéfait, puis les chuchotements montent de toutes parts : des anciens se regardent, des gardes baissent la tête. "
+          "Toi, tu restes immobile, la gorge serrée. Tout ce que tu as traversé te revient d'un coup, et tu sens ta main trembler dans la sienne, sous le foulard."),
+    ("n", "Le plus âgé des anciens se lève, regarde le foulard noué à vos poignets, puis la lettre."),
+    ("d", "L'ancien du conseil", "Le roi a écrit : « Gouverne par la loi. » Mais la loi n'est qu'une ombre, tant qu'un homme ne la porte pas. "
+                                 "Un nom se reçoit ; une valeur se prouve. La fille du Damel a le droit de choisir, et elle a choisi en connaissance de ce qu'il a fait. "
+                                 "Que Thierno Kounta unisse ce que vous avez déjà noué."),
+    ("b",),
+    # ───── du deuil à la cérémonie ─────
+    ("l", "MBACKÉ"),
+    ("n", "Le conseil a parlé : le mariage attendra la fin du deuil. Pendant quarante jours, Mbacké pleure son Damel. On ne chante pas, on ne danse pas ; "
+          "chaque vendredi, les marabouts récitent, et les femmes cuisent pour les pauvres. Au quarantième jour, une dernière prière, et le deuil est levé."),
+    ("d", "Ndéye Fatou", "Quarante jours, c'est long. Mon père m'a fait attendre toute ma vie. Je peux bien attendre encore un peu pour lui rendre ses honneurs."),
+    ("d", "{nom}", "Je ne bougerai pas d'ici. Les soldats savent attendre : c'est la seule chose qu'ils savent faire."),
+    ("b",),
+    ("l", "CASERNE DE MBACKÉ"),
+    ("n", "Tu n'as ni père, ni oncle, ni village. La coutume veut que ce soit la famille du fiancé qui vienne demander. Alors tu vas voir ton chef."),
+    ("d", "{nom}", "Commandant, je n'ai personne à envoyer. Je n'ai que vous."),
+    ("d", "Commandant Ibrahima", "C'est déjà plus que beaucoup de soldats n'ont. Je te connais depuis ta première garde. Je ne parlerai pas pour un inconnu : je parlerai pour un des miens."),
+    ("n", "Le lendemain, à la tombée de la nuit, Ibrahima se présente en grand boubou à la porte de l'ancien du conseil, celui qui a posé la main sur la lettre. "
+          "Il tient une calebasse de noix de cola, la tête couverte, et attend qu'on l'invite à entrer."),
+    ("d", "Commandant Ibrahima", "Salam aleykoum. Je viens au nom d'un homme qui n'a ni famille ni terre. C'est moi qui parle pour lui. "
+                                 "Il demande la main de la fille de Lat Soukabé, et il t'apporte ces noix de cola."),
+    ("d", "L'ancien du conseil", "Nous avons entendu. On ne répond jamais le jour même. Reviens quand la parole aura mûri."),
+    ("n", "Ndéye n'a pas de mère pour la conseiller, mais elle a des tantes, et elles se réunissent trois nuits de suite. "
+          "Quand Ibrahima revient, on devine derrière le rideau une silhouette qui écoute et ne dira rien, comme l'usage le veut. "
+          "L'ancien tend à Ibrahima des noix de cola blanches."),
+    ("d", "L'ancien du conseil", "Les tantes ont parlé. Les anciens ont parlé. La fille a parlé aussi, à sa façon. Ces noix sont blanches : c'est oui. Que la dot soit dite."),
+    ("n", "Les deux côtés se retrouvent dans la cour de l'ancien, assis sur les nattes. Les griots récitent les lignées. "
+          "On n'aborde la dot qu'après les salutations, sans éclats, comme on déplie un tissu précieux."),
+    ("d", "Commandant Ibrahima", "Il offre sa lame de soldat, la seule chose qui lui appartienne, et sa parole de la protéger. Si elle manque, qu'elle serve à le juger."),
+    ("d", "L'ancien du conseil", "Un soldat qui donne son arme donne sa vie à garder. Pour la fille d'un roi, aucune dot ne se compte en or. J'accepte."),
+    ("d", "Thierno Kounta", "Je propose un vendredi, après la prière. C'est un jour béni, et il tombe après la fin du deuil."),
+    ("n", "Pendant trois jours, les tantes s'emparent de Ndéye : bain de lait et de plantes, tresses, henné sur les mains et les pieds, encens qui parfume le boubou. "
+          "Elle rit, elle proteste, et on ne la laisse pas partir. De loin, on entend les chants des femmes."),
+    ("n", "Toi, on te rase et on te baigne, puis on te donne un grand boubou blanc. Demba Watt te le noue lui-même."),
+    ("d", "Demba Watt", "Un soldat ne devrait pas savoir être beau. Tiens-toi droit, Damel : demain, tout Mbacké te regarde."),
     ("b",),
     ("l", "PLACE DE MBACKÉ"),
+    ("a", "foule_murmure", 0.22),
     ("s", "foule_tambours", 0.3),
-    ("n", "Quarante jours de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants différents sur la nuit de la grotte, "
-          "et chacun la raconte autrement."),
-    ("d", "{nom}", "Vingt versions de la même nuit. Dans aucune, je ne reconnais ce que j'ai vraiment ressenti."),
-    ("d", "Ndéye Fatou", "C'est le prix des histoires : elles appartiennent à ceux qui les chantent. Laisse-les faire. Nous, nous savons ce qui s'est passé."),
-    ("n", "Les premiers temps, on jase : un soldat sans sang royal épouse la fille du roi. Puis, quand vous refusez le premier tribut, "
-          "quand vous ouvrez les greniers pendant la sécheresse, les langues se taisent."),
-    ("d", "Demba Watt", "Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye "
-                        "blessée. Je sais reconnaître quelqu'un que quelque chose retient."),
+    ("n", "La cérémonie a lieu sur la place de Mbacké, au coucher du soleil, pour que tout le peuple soit là. Les tambours se taisent pour la prière. "
+          "Ndéye est en boubou blanc, les mains et les pieds teints au henné par les tantes, un voile indigo sur les cheveux. "
+          "Les griots récitent la lignée de Lat Soukabé, et les enfants portent les noix de cola. Demba Watt et Ibou se tiennent à ton côté : ce sont tes deux témoins."),
+    ("d", "Thierno Kounta", "Bismillah. Louange à Celui qui unit les cœurs. Ndéye Fatou n'a plus de père pour la conduire : qui est son répondant, et qui la remet à cet homme ?"),
+    ("n", "Le doyen du conseil, celui qui a posé la main sur la lettre, s'avance en grand boubou. Il est le répondant de Ndéye, son wali. "
+          "Il prend sa main et la place dans la tienne. À ton côté, le commandant Ibrahima se tient droit, comme à la parade : c'est lui qui répond de toi."),
+    ("d", "L'ancien du conseil", "Son père n'est plus, alors je réponds d'elle devant le Cayor. Je te la donne, {nom}, avec la bénédiction de sa famille. Prends soin de ce qu'on te confie."),
+    ("d", "Commandant Ibrahima", "Il n'a ni famille ni terre. C'est moi qui parle pour lui, et je l'ai vu tenir toutes ses paroles."),
+    ("d", "Thierno Kounta", "{nom}, quelle dot offres-tu à ton épouse ?"),
+    ("d", "{nom}", "Ma lame de soldat, la seule chose qui m'appartienne, et ma parole de la protéger. Si je manque à ma parole, qu'elle serve à me juger."),
+    ("d", "Thierno Kounta", "Une lame offerte par un soldat qui n'a rien d'autre : c'est la plus belle des dots. Ndéye Fatou, fille de Lat Soukabé, consens-tu à prendre cet homme pour époux ?"),
+    ("d", "Ndéye Fatou", "Je consens."),
+    ("d", "Thierno Kounta", "{nom}, soldat de la garde, consens-tu à prendre cette femme pour épouse, et à la défendre devant le Cayor ?"),
+    ("d", "{nom}", "Je consens. Devant Dieu, devant le Cayor, et devant Lat Soukabé."),
+    ("n", "Thierno Kounta pose une main sur la lettre, l'autre sur vos mains jointes, le foulard indigo noué entre elles. La foule retient son souffle."),
+    ("n", "Les deux témoins confirment d'un mot que le consentement a été donné. Thierno Kounta lève les mains, et la place entière récite avec lui la Fatiha."),
+    ("d", "Thierno Kounta", "Que Dieu bénisse votre union et rassemble vos deux vies dans le bien. Ce que Dieu a noué, que nul ne le dénoue. Que cette maison soit une maison de loi, et non de peur."),
+    ("x",),
+    ("b",),
+    # ───── après la cérémonie ─────
+    ("a", "foule_murmure", 0.22),
+    ("s", "foule_tambours", 0.3),
+    ("n", "À la fin de la prière, les anciens, les marabouts et les tantes viennent poser la main sur vos têtes. Chacun fait un vœu à voix haute : "
+          "des enfants, la paix, une maison toujours pleine. Ibrahima n'a pas de vœu à faire ; il te serre l'épaule et détourne le visage."),
+    ("n", "Les tantes de Ndéye défilent avec pagnes, calebasses et encens, et les griots annoncent chaque offrande à voix haute : on est généreux sous les yeux de tous. "
+          "Puis on s'assoit en cercles autour des grands plats de thiéboudiène, les enfants passent l'eau, les noix de cola, et l'ataya trois fois, bien sucré."),
+    ("n", "La nuit, le sabar prend la place. Les griots composent déjà vingt chants différents sur la nuit de la grotte, et chacun la raconte autrement. "
+          "Même Sokhna, au bord de la foule, bat la mesure d'un doigt, et esquisse un sourire : le premier depuis vingt ans."),
+    ("d", "Demba Watt", "Un Damel et une Linguère… Je n'aurais pas parié sur ce mariage. Mais j'ai vu ta lame trembler, une fois, le jour où tu as vu Ndéye blessée. "
+                        "Je sais reconnaître quelqu'un que quelque chose retient."),
     ("d", "{nom}", "Tu sais aussi reconnaître quelqu'un qui n'a pas peur de se tromper, Demba. Je te le dis sans détour : j'aurai besoin de ta lance, pas de ta méfiance."),
     ("d", "Demba Watt", "Tu auras les deux. Les Ceddos ne se donnent pas à moitié. Ils te surveilleront, et ils te défendront."),
+    ("x",),
+    ("b",),
+    ("l", "PALAIS DE MBACKÉ"),
+    ("n", "Elle ne quitte pas le palais : c'est sa maison, celle où elle a grandi. Les tantes la conduisent en chantant, une torche à chaque main, "
+          "à travers la cour qu'elle connaît par cœur, jusqu'à l'aile du palais qui devient la vôtre. "
+          "À la porte, elle se retourne une dernière fois vers la cour de son enfance. Une tante lui prend les mains."),
+    ("d", "Une tante de Ndéye", "Sois patiente avec lui, et fais-toi respecter de lui. Tu seras Linguère devant le Cayor, mais dans cette chambre, tu es sa femme."),
+    ("n", "Elle entre. Ibrahima te pousse doucement vers la porte, et tu entres derrière elle. "
+          "La porte se ferme, le tambour s'éloigne, et le reste n'appartient qu'à vous deux."),
+    ("n", "Pendant sept jours, les tantes, les voisins et les anciens viennent saluer le couple, avec du lait caillé, des beignets et des conseils dont personne n'a besoin. "
+          "Ndéye rit de tout, et toi, tu apprends à recevoir."),
     ("b",),
     ("l", "TERRASSE DU PALAIS"),
     ("s", "ataya_verse", 0.5),
-    ("n", "La paix est fragile ; elle tient à deux. Chaque soir, vous retrouvez la terrasse, l'ataya, le foulard noué sur ta main. "
-          "Elle sait ce que tu as fait, et elle sait aussi ce que tu n'as pas fait."),
+    ("n", "Le matin, avant les affaires du royaume, Ndéye verse le thé sur la terrasse. Elle tend le premier verre, le plus amer, toujours à toi."),
+    ("d", "{nom}", "Pourquoi toujours le plus fort pour moi ?"),
+    ("d", "Ndéye Fatou", "Pour que tu n'oublies jamais la vie. Le deuxième, tu le sais déjà."),
+    ("n", "La paix est fragile ; elle tient à deux. Chaque soir, vous retrouvez la terrasse, l'ataya, le foulard noué sur ta main."),
     ("d", "Ndéye Fatou", "J'avais peur de régner. J'ai appris une chose : on n'a pas peur à deux."),
     ("d", "{nom}", "Moi, j'avais peur de rester. J'ai passé ma vie à passer. Le Cayor est le premier endroit où l'on m'attende."),
-    ("d", "Ndéye Fatou", "Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.", "sans_combat"),
-    ("d", "{nom}", "Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.", "sans_combat"),
-    ("d", "Ndéye Fatou", "Tu as tué Sokhna. Je ne peux pas l'oublier, et je ne te le reprocherai pas à voix haute. Mais ne me demande pas de ne pas y penser.", "combat"),
-    ("d", "{nom}", "Je ne te le demanderai jamais. Chaque soir, j'y pense aussi.", "combat"),
-    ("n", "Thierno Kounta vient un matin, un livre sous le bras. Il vous bénit tous les deux, sans cérémonie, et demande seulement que l'on rouvre les écoles coraniques."),
-    ("d", "Thierno Kounta", "Un pays se lit comme un livre. Vous en avez tourné la page la plus lourde. Veillez à ne pas déchirer la suivante."),
+    ("n", "Un matin, Thierno Kounta vient, un livre sous le bras. Il ne vient plus bénir : il vient demander."),
+    ("d", "Thierno Kounta", "Un pays se lit comme un livre. Vous en avez tourné la page la plus lourde. Veillez à ne pas déchirer la suivante. "
+                            "Je ne demande qu'une chose : que l'on rouvre les écoles coraniques."),
     ("d", "{nom}", "Les écoles rouvriront dès la prochaine lune. Je te le promets devant elle."),
+    ("d", "Ndéye Fatou", "Et que les filles aient leur place sur les nattes, comme les garçons. Mon père n'a pas osé l'écrire. Moi, je l'ordonne."),
     ("n", "Samba Laobé compose le chant de la grotte, version courte, sans la fin. Il te le chante un soir sur la terrasse, et ne te regarde pas."
           " Il a toujours su ce qu'on ne chante pas.", "samba"),
     ("n", "Ibou, libéré, passe par Mbacké. Il ne dit rien, ne te salue pas ; il regarde Ndéye, puis toi, hoche la tête et repart vers le sud.", "ibou"),
@@ -820,19 +930,60 @@ EPILOGUES["mariage"] = [
 ]
 
 EPILOGUES["garde"] = [
+    # ───── la veille : le serment de sœurs d'armes ─────
+    ("l", "TERRASSE DU PALAIS"),
+    ("s", "ataya_verse", 0.5),
+    ("n", "Mbacké dort à demi. Ndéye Fatou t'attend sur la terrasse, là même où elle t'a versé l'ataya, la première nuit. "
+          "Le charbon rougeoie sous la théière. Elle te tend le premier verre, le plus amer, sans rien dire."),
+    ("d", "Ndéye Fatou", "Le premier verre est amer comme la vie. Le deuxième est doux comme l'amour. Le troisième… "),
+    ("d", "{nom}", "…suave comme la mort. Ma grand-mère le disait aussi."),
+    ("n", "Vous buvez en silence, côte à côte, le regard sur les toits de Mbacké. Puis Ndéye Fatou baisse les yeux sur le foulard indigo, "
+          "celui qu'elle t'a glissé dans la main la nuit où elle avait peur."),
+    ("d", "Ndéye Fatou", "Ma mère n'a pas eu de sœur. Mon père n'a pas eu d'armée à lui. Demain, on voudra me faire régner entre des courtisans, et je n'ai personne."),
+    ("d", "{nom}", "Je n'ai ni lignée, ni armée, Ndéye. Mais le jour où tu régneras, je veux être celle qui tient la porte. Prends mon épée."),
+    ("n", "Un silence. Elle regarde le foulard, la lettre, toi. Puis elle tire de sa ceinture un petit couteau de cérémonie, "
+          "s'entaille la paume, et te tend la lame."),
+    ("d", "Ndéye Fatou", "Je te nomme générale de la garde de la Linguère. Si quelqu'un lève la main sur toi, c'est sur moi qu'il la lève."),
+    ("n", "Tu prends la lame, tu t'entailles la paume à ton tour, et vos mains se referment, serrées, sur le foulard indigo. "
+          "À l'entrée de la terrasse, Demba Watt frappe le sol de sa lance, puis un autre garde, puis tous : le bruit roule jusqu'au bas du palais."),
+    ("d", "Demba Watt", "Je suis Ceddo, je ne jure pas deux fois. Mais je mourrai devant elle avant de la laisser seule. Et devant toi aussi."),
+    ("b",),
+    # ───── l'aube : le conseil ─────
     ("l", "SALLE DU CONSEIL DE MBACKÉ"),
     ("a", "foule_murmure", 0.22),
-    ("n", "Le conseil, qui ne peut contester la lettre, s'incline. Le Cayor a une Linguère et une générale de sa garde. Elle a lu, tu as tenu la porte : "
-          "personne, dans la salle, n'ose dire que l'une valait mieux que l'autre."),
+    ("n", "Le conseil se réunit à l'aube, les torches basses, et personne ne parle fort. Sokhna Diaw est sous bonne garde, la lettre est posée ouverte sur la table. "
+          "Ndéye Fatou se tient debout devant les anciens, le foulard indigo noué à son poignet."),
+    ("d", "Conseil de Mbacké", "Ndéye Fatou, fille de Lat Soukabé, la lettre est vraie, et nul ici ne la conteste. Nous te reconnaissons Linguère du Cayor."),
+    ("d", "Ndéye Fatou", "Cayor, regardez cette femme."),
+    ("n", "Tu t'avances devant l'assemblée, seule au milieu de la salle. Les anciens se redressent sur leurs nattes, les gardes retiennent leur souffle, "
+          "et les torches basses tirent des visages graves, tendus, ceux de tout un peuple qui attend. Personne ne parle."),
+    ("d", "Ndéye Fatou", "Regardez-la bien, car vous ne la reverrez pas ainsi : debout devant vous, sans titre, sans lignée, "
+                         "et pourtant la seule ici que je n'aie pas eu à convaincre."),
+    ("n", "Ndéye Fatou descend d'un pas vers le centre de la salle, puis d'un autre, et s'arrête à ta hauteur. "
+          "Un frisson d'étonnement parcourt la foule : la Linguère vient de quitter sa place."),
+    ("d", "Ndéye Fatou", "Cette femme a marché derrière moi quand personne ne me suivait. Elle s'est tenue devant moi, sans armure, face à trois lames. "
+                         "Elle est descendue seule dans la grotte. "
+                         "Sans elle, il n'y aurait pas de paix, et je ne me tiendrais pas devant vous pour que vous me reconnaissiez."),
+    ("d", "Ndéye Fatou", "Cette femme avait la garde du roi, et elle n'a pas su le sauver. Alors elle a sauvé son royaume, sans verser une goutte de sang. "
+                         "Sa valeur ne tient pas à son nom, elle n'en a pas : elle tient à ce qu'elle a fait quand personne ne regardait."),
+    ("d", "Ndéye Fatou", "Alors écoutez-moi, Cayor. Moi, Ndéye Fatou Yacine Fall, fille de Lat Soukabé Fall et de la Linguère Awa Samb, je la choisis et je la nomme "
+                         "générale de la garde de la Linguère. Elle tiendra ma porte, elle me suivra, et elle me dira quand je me tromperai. "
+                         "Si quelqu'un lève la main sur elle, c'est sur moi qu'il la lève."),
+    ("n", "Un silence stupéfait, puis les chuchotements montent de toutes parts : des anciens se regardent, des gardes baissent la tête. "
+          "Toi, tu restes immobile, la gorge serrée. Tout ce que tu as traversé te revient d'un coup, et tu sens ta main trembler dans la sienne, sous le foulard."),
     ("d", "Conseil de Mbacké", "Une femme sans sang royal à la tête de la garde de la Linguère. Le Cayor n'a pas l'habitude."),
     ("d", "{nom}", "Le Cayor n'avait pas non plus l'habitude d'un roi qui écrit ses regrets. On apprend à tout, quand il le faut."),
     ("d", "Ndéye Fatou", "Elle commandera la garde parce que je lui confie ma vie. Ceux qui veulent la contester peuvent le faire devant moi, en face."),
-    ("n", "Personne ne répond. Un à un, les anciens baissent les yeux, puis la tête. Le plus âgé pose la main sur la lettre, puis sur ton bras : la garde est à toi."),
+    ("n", "Le plus âgé des anciens se lève, regarde le foulard noué à ton poignet, puis la lettre."),
+    ("d", "L'ancien du conseil", "Le roi a écrit : « Gouverne par la loi. » Mais la loi n'est qu'une ombre, tant qu'une main ne la porte pas. "
+                                 "Un nom se reçoit ; une valeur se prouve. La fille du Damel a le droit de choisir celle qui tient sa porte, et elle a choisi en connaissance de ce qu'elle a fait. "
+                                 "Que la garde de la Linguère soit à toi."),
+    ("n", "Le plus âgé pose la main sur la lettre, puis sur ton bras. Un à un, les anciens baissent la tête : la garde est à toi."),
     ("x",),
     ("b",),
     ("l", "PLACE DE MBACKÉ"),
     ("s", "foule_tambours", 0.3),
-    ("n", "Quarante jours de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants sur la nuit de la grotte, et aucun ne la raconte pareil."),
+    ("n", "Quarante jours de deuil, puis de fête, de tambours, d'ataya versé sur toutes les places. Les griots composent vingt chants sur la nuit de la grotte, et aucun ne la raconte pareil."),
     ("d", "{nom}", "On me dit que je suis dans toutes les chansons. Aucune ne dit que j'avais peur."),
     ("d", "Ndéye Fatou", "Moi, je dirai à ceux qui m'écoutent que tu avais peur et que tu as avancé quand même. C'est la seule définition du courage que je connaisse."),
     ("n", "Les premiers temps, on jase : une femme sans sang royal à la tête de la garde de la Linguère. Puis, quand vous refusez le premier tribut, "
@@ -858,8 +1009,6 @@ EPILOGUES["garde"] = [
     ("d", "{nom}", "Et moi, j'ai appris qu'on ne garde pas bien quand on ne sait pas ce qu'on garde. Maintenant, je le sais."),
     ("d", "Ndéye Fatou", "Tu aurais pu tuer Sokhna. Tu ne l'as pas fait. C'est ce qui m'a décidée.", "sans_combat"),
     ("d", "{nom}", "Je ne voulais pas gagner contre elle. Je voulais qu'elle puisse enfin dire ce qu'elle avait à dire.", "sans_combat"),
-    ("d", "Ndéye Fatou", "Tu as tué Sokhna. Je ne peux pas l'oublier. Mais je sais pourquoi tu l'as fait, et je sais ce que cela t'a coûté.", "combat"),
-    ("d", "{nom}", "Ce n'est pas un coup dont on se vante. Je le porterai, Ndéye, aussi longtemps que je porterai la lance.", "combat"),
     ("n", "Thierno Kounta vient un matin, un livre sous le bras. Il vous bénit sans cérémonie et demande seulement que l'on rouvre les écoles coraniques."),
     ("d", "Thierno Kounta", "Une garde qui écoute avant de frapper est rare. Gardez cette habitude."),
     ("d", "{nom}", "Les écoles rouvriront dès la prochaine lune. Tu as ma parole, Thierno, et celle de la Linguère."),

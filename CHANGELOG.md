@@ -1,3 +1,10 @@
+## Fins 7 réécrites (mariage et garde de la Linguère)
+- Après la lettre (identique à la fin 3), Ndéye Fatou invite le joueur (terrasse / veille) : O → fin 7, N → fin 3.
+- Nouveaux épilogues complets (deuil, mariage coutumier, conseil, vie à deux / serment de sœurs d'armes) ; nouveaux locuteurs « L'ancien du conseil » et « Une tante de Ndéye ».
+- La dernière phrase de chaque fin est dite à voix haute (« guerrier » / « guerrière »).
+- Sokhna : l'appel devient « RAB BU ÑUUL — LE PACTE DE L'OMBRE », annoncé avec l'intonation du cri de Deret.
+- Voix : Conseil de Mbacké = nouvelle voix d'ancien (distincte de la garde).
+
 ## Son : la musique baisse pendant les voix
 - Quand une voix parle (discussion avec un personnage, tutoriel, scène de fin), la musique baisse à 35 % de son volume, puis remonte doucement 1,5 s après la dernière voix. Si la musique change entre-temps, on n'y touche pas.
 

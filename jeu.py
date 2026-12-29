@@ -659,7 +659,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
             scene = "armes_seul" if methode == "armes" else methode
     if scene in TF.SCENES:
         _jouer_texte_fin(TF.SCENES[scene], personnage, prefixe=f"SC_{scene}")
-    if methode != "armes" and cle_fin != "marabouts":      # fin sans combat : Sokhna souffre (la prière joue son propre cri)
+    if methode != "armes" and cle_fin != "marabouts" and not (scene == "" and cle_fin in ("mariage", "garde")):      # fin sans combat : Sokhna souffre (la prière joue son propre cri)
         try:
             from music import jouer_son
             jouer_son("detresse_sokhna_2")
@@ -697,7 +697,9 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     afficher_message("", Fore.WHITE)
     _couper_ambiances_fin(2500)
     _respire(1.0)
+    _voix_replique(_chemin_voix("FIN_dernier", getattr(personnage, "genre", "") == "Femme"))     # « …guerrier / guerrière. »
     afficher_lent(f"  Le Cayor ne t'oubliera pas, {personnage.nom}. Et toi, tu ne l'oublieras jamais.", Fore.YELLOW, delai=0.04)
+    _attendre_fin_voix()
     _respire(2.5)
     _sortie_musicale_fin()
     vues = _enregistrer_fin(cle_fin)
@@ -904,22 +906,24 @@ def scene_finale(personnage, monde, inventaire, journal, gq, gpnj):
             gq.completer_objectif("acte3_reconciliation", 3)
             import textes_fins as TF
             _jouer_texte_fin(TF.SCENES["reconciliation_negocie"], personnage, prefixe="SC_reconciliation_negocie")
-            if ndeye.conditions_mariage(personnage, gpnj):
+            # Le héros (mariage) et l'héroïne (garde de la Linguère) ont la même scène de la lettre que la fin 3, puis une invitation de Ndéye
+            proposition = ("mariage" if ndeye.conditions_mariage(personnage, gpnj)
+                           else "garde" if ndeye.conditions_garde(personnage, gpnj) else None)
+            if proposition:
+                _jouer_texte_fin(TF.SCENES["reconciliation_fin"], personnage, prefixe="SC_reconciliation_fin")
+                cle_inv = f"{proposition}_invitation"
+                _jouer_texte_fin(TF.SCENES[cle_inv], personnage, prefixe=f"SC_{cle_inv}")
                 afficher_message("", Fore.WHITE)
-                afficher_lent("  Ndéye Fatou te regarde, la lettre entre les mains. Autour de vous, personne ne respire.", Fore.WHITE, 0.03)
-                afficher_lent("  Demander la main de Ndéye Fatou ? (O/N)", Fore.YELLOW, 0.03)
+                if proposition == "mariage":
+                    afficher_lent("  Rejoindre Ndéye Fatou sur la terrasse ce soir ? (O/N)   O : Je viens · N : Une autre fois", Fore.YELLOW, 0.03)
+                else:
+                    afficher_lent("  Veiller avec Ndéye Fatou cette nuit ? (O/N)   O : Je tiens la porte · N : Une autre fois", Fore.YELLOW, 0.03)
                 if demander_commande().strip().lower() in ("o", "oui"):
-                    _terminer_aventure(personnage, monde, "mariage", scene="mariage_demande")
+                    _terminer_aventure(personnage, monde, proposition, scene="")      # scene="" : la scène a déjà été jouée
                     return
-                afficher_lent("  Tu te tais. Elle te regarde un instant de plus, puis détourne les yeux, et la lettre redevient ce qu'elle est : un papier.", Fore.WHITE, 0.03)
-            if ndeye.conditions_garde(personnage, gpnj):
-                afficher_message("", Fore.WHITE)
-                afficher_lent("  Ndéye Fatou te regarde, la lettre entre les mains. Autour de vous, personne ne respire.", Fore.WHITE, 0.03)
-                afficher_lent("  Offrir ton épée à Ndéye Fatou et jurer le serment de sœurs d'armes ? (O/N)", Fore.YELLOW, 0.03)
-                if demander_commande().strip().lower() in ("o", "oui"):
-                    _terminer_aventure(personnage, monde, "garde", scene="garde_serment")
-                    return
-                afficher_lent("  Tu gardes ton épée au fourreau. Elle te regarde un instant de plus, puis hoche la tête : elle n'insistera pas.", Fore.WHITE, 0.03)
+                afficher_lent("  Elle hoche la tête, et repart vers le conseil.", Fore.WHITE, 0.03)
+                _terminer_aventure(personnage, monde, "sans_nom", scene="")
+                return
             _terminer_aventure(personnage, monde, "sans_nom", scene="reconciliation_fin")
             return
 
