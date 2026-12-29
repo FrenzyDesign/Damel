@@ -93,6 +93,7 @@ TECHNIQUES_PHONETIQUE = {
     "Door": "Dôr", "Weñ": "Ouègne", "Moytu": "Moytou", "Loxo-weñ": "Lokho-ouègne", "Tagg": "Tague", "Xas": "Khasse",
     "Safara": "Safara", "Ñaan": "Gnane", "Garab": "Garab", "Setlou": "Setlou",
     "Jàpp": "Djappe", "Du la laal": "Dou la lâl", "Bokk": "Bokke",
+    "Fall": "Fal",
     "Jàmbaar": "Djambâr", "Dëgër": "Deugueur", "Ngor": "N'gor", "Baraka": "Baraka",
 }
 
