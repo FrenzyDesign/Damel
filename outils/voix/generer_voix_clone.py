@@ -20,6 +20,11 @@ DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référen
     "tante": "Female voice. A mature African woman around 55 years old, warm and firm voice, motherly authority, affectionate gravity, speaking with the dignity of an aunt who gives advice to a bride. Speaks French with a West African accent.",
     "narrateur": "Male voice. An African storyteller, a griot, around 55 years old, warm medium-low voice, calm and slow, measured and expressive storytelling cadence, intimate and grave, like telling an ancient legend at night. Speaks French with a light West African accent.",
     "samba": "Male voice. An African griot around 45 years old, warm resonant tenor-baritone, lively and theatrical, melodic storytelling cadence with a playful ironic edge, expressive and charming, a showman of the market square who hides sharp wits behind jokes. Clearly different from an old solemn narrator. Speaks French with a West African accent.",
+    "rokhaya": "Female voice. A young African woman around 22 years old, a palace servant, soft light voice, discreet and a little nervous, quick and quiet speech, polite and eager to be useful, lowers her voice when she speaks of the powerful. Speaks French with a West African accent.",
+    "mame_diarra": "Female voice. An African woman around 45 years old, a market trader, strong carrying voice, brisk and shrewd, sharp wit and a bargaining tone, warm when she likes you, lively and talkative, used to calling out over a crowd. Speaks French with a West African accent.",
+    "mariama": "Female voice. A mature African woman around 52 years old, an innkeeper, warm and hearty voice, motherly and generous, unhurried, a tired but kind smile in the voice, who has heard every story told in her inn. Speaks French with a West African accent.",
+    "amadou": "Male voice. An African nobleman around 40 years old, refined and haughty, smooth medium-low voice, languid and measured, polite but distrustful, a courtier who weighs every word and never raises his voice. Speaks French with a West African accent.",
+    "moussa": "Male voice. A powerfully built African blacksmith around 50 years old, very deep gravelly voice, slow and laconic, few words, blunt and honest, the voice of a man hardened by the forge. Speaks French with a West African accent.",
     "ibou": "Male voice. An African man around 35 years old, a tired prisoner, slightly hoarse medium voice, nervous and wary, quick and defensive speech, bitter humour, stubborn dignity under pressure, a man who talks too much and knows it. Speaks French with a West African accent.",
     "joueur_h": "Male voice. A young African man around 25 years old, clear medium voice, steady and determined, slightly tense, a soldier who keeps his calm. Speaks French with a West African accent.",
     "joueur_f": "Female voice. A young African woman around 25 years old, clear medium-low voice, firm and determined, controlled, a warrior who keeps her calm. Speaks French with a West African accent.",
@@ -78,7 +83,7 @@ CRI_FILTRE = ("aecho=0.8:0.7:120|260:0.35|0.2,equalizer=f=140:t=q:w=1:g=4,"
               "acompressor=threshold=-20dB:ratio=4:attack=5:release=120,volume=1.5,alimiter=limit=0.95")
 
 # Prononciation : orthographe lue par la synthèse (le texte affiché dans le jeu ne change pas)
-PRONONCIATION = [("Ma gui dem", "Ma gui dèm"), ("Linguère", "Lingaire"), ("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw")]
+PRONONCIATION = [("Ma gui dem", "Ma gui dèm"), ("Linguère", "Lingaire"), ("Ceddos", "Tiéddos"), ("Ceddo", "Tiéddo"), ("Sokhna", "Sorkna"), ("Ndéye", "Ndaye"), ("Ndèye", "Ndaye"), ("Diaw", "Dyaw"), ("Wolof", "Ouolofe"), ("Diola", "Dyola"), ("Peul", "Peule")]
 # (validé à l'oreille : Tiéddo, Sorkna, Ndaye, Dyaw)
 
 
@@ -93,7 +98,7 @@ TECHNIQUES_PHONETIQUE = {
     "Door": "Dôr", "Weñ": "Ouègne", "Moytu": "Moytou", "Loxo-weñ": "Lokho-ouègne", "Tagg": "Tague", "Xas": "Khasse",
     "Safara": "Safara", "Ñaan": "Gnane", "Garab": "Garab", "Setlou": "Setlou",
     "Jàpp": "Djappe", "Du la laal": "Dou la lâl", "Bokk": "Bokke",
-    "Fall": "Fâl",
+    "Fall": "Fâl", "Tëgg": "Tègue", "Borom Xam-Xam": "Borome Kham-Kham",
     "Jàmbaar": "Djambâr", "Dëgër": "Deugueur", "Ngor": "N'gor", "Baraka": "Baraka",
 }
 

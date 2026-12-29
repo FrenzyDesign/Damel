@@ -57,9 +57,14 @@ def choisir_genre():
     _dire("INT_p_genre")
     afficher_lent("Choisissez un genre", Fore.YELLOW, 0.04, mode="lecture")
     pause(0.5)
+    _fin_voix()
+    _dire("CR_genre_h")
     afficher_message("1. Homme", Fore.GREEN, mode="instant")
+    _fin_voix()
     pause(0.3)
+    _dire("CR_genre_f")
     afficher_message("2. Femme", Fore.GREEN, mode="instant")
+    _fin_voix()
     pause(0.3)
     while True:
         genre = demander_commande(choix=[("1", "Homme"), ("2", "Femme")]).lower()
@@ -96,12 +101,15 @@ CLASSES_TABLEAU = [
 def choisir_race():
     _dire("INT_p_race")
     afficher_lent("Choisissez une race", Fore.YELLOW, mode="lecture")
+    _fin_voix()
     pause(0.5)
     afficher_message(f"  {'#':<2} {'Race':<10} {'Stats':<12} {'Atout':<29} Handicap", Fore.YELLOW, mode="instant")
     for i, (nom, stats, atout, hand) in enumerate(RACES_TABLEAU, 1):
+        _dire(f"CR_race_{i}")
         afficher_segments([(f"  {i:<2} {nom:<10} {stats:<12} ", Fore.GREEN),
                            (f"+ {atout}".ljust(29) + " ", Fore.GREEN),
                            (f"- {hand}", Fore.RED)], mode="instant")
+        _fin_voix()
         pause(0.15)
     noms = [r[0] for r in RACES_TABLEAU]
     while True:
@@ -117,11 +125,14 @@ def choisir_race():
 def choisir_classe():
     _dire("INT_p_classe")
     afficher_lent("Choisissez une classe", Fore.YELLOW, mode="lecture")
+    _fin_voix()
     pause(0.5)
     afficher_message(f"  {'#':<2} {'Classe':<14} {'PV':<7} {'Actives':<14} {'Passive':<8} Handicap", Fore.YELLOW, mode="instant")
     for i, (nom, pv, act, pas, hand) in enumerate(CLASSES_TABLEAU, 1):
+        _dire(f"CR_classe_{i}")
         afficher_segments([(f"  {i:<2} {nom:<14} {pv:<7} {act:<14} {pas:<8} ", Fore.GREEN),
                            (f"- {hand}", Fore.RED)], mode="instant")
+        _fin_voix()
         pause(0.15)
     noms = [c[0] for c in CLASSES_TABLEAU]
     while True:
@@ -140,17 +151,26 @@ def choisir_classe():
 def choisir_difficulte():
     _dire("INT_p_diff")
     afficher_lent("Choisissez la difficulté : ", Fore.YELLOW, mode="lecture")
+    _fin_voix()
     pause(0.7)
+    _dire("CR_diff_1")
     afficher_message("1. Initié   — Mort = évanoui (retour au lieu sûr). Fuite toujours garantie.", Fore.GREEN)
     afficher_message("           Le plus accessible pour découvrir le jeu.", Fore.WHITE)
+    _fin_voix()
     pause(0.7)
+    _dire("CR_diff_2")
     afficher_message("2. Guerrier — Mort = retour à la sauvegarde. Fuite : 65% de réussite.", Fore.GREEN)
     afficher_message("           Parfois un second ennemi apparaît après une victoire.", Fore.WHITE)
+    _fin_voix()
     pause(0.7)
+    _dire("CR_diff_3")
     afficher_message("3. Damel    — Mort permanente. Fuite : 35% seulement.", Fore.GREEN)
     afficher_message("           Ennemis renforcés. Spawn fréquents.", Fore.WHITE)
+    _fin_voix()
     pause(0.7)
+    _dire("CR_diff_alerte")
     afficher_message("⚠  Quel que soit le mode : fuite IMPOSSIBLE contre le boss final.", Fore.RED)
+    _fin_voix()
     pause(0.7)
     while True:
         choix = demander_commande(choix=[("1", "Initié"), ("2", "Guerrier"), ("3", "Damel")]).lower()
@@ -194,7 +214,9 @@ def afficher_recapitulatif(nom, genre, race, classe, difficulte):
     afficher_lent(f"  SAG  {personnage.stats.get('SAG', 0)}  (+{personnage.BONUS_RACE.get(personnage.race, {}).get('SAG', 0)})", Fore.GREEN)
     afficher_lent(f"  CHR  {personnage.stats.get('CHR', 0)}  (+{personnage.BONUS_RACE.get(personnage.race, {}).get('CHR', 0)})", Fore.GREEN)
     afficher_separateur()
+    _dire("CR_confirm")
     afficher_lent("Ces informations sont-elles correctes ? (O/N)", Fore.YELLOW)
+    _fin_voix()
 
 def afficher_intro_creation():
     """Écran d'accueil avant la création : ambiance + aperçu des étapes."""

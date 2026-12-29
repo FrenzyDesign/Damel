@@ -21,3 +21,24 @@ INT_f2;Narrateur;narrateur;0.5;0.5;Cette nuit-là, vous étiez de garde.
 INT_f3;Narrateur;narrateur;0.5;0.5;Cette nuit-là, le Damel Lat Soukabé est mort.
 INT_f4;Narrateur;narrateur;0.5;0.5;Et tous les regards se sont tournés vers vous.
 INT_f5;Narrateur;narrateur;0.5;0.5;Vous avez sept jours.
+CR_genre_h;Narrateur;narrateur;0.5;0.5;Homme.
+CR_genre_f;Narrateur;narrateur;0.5;0.5;Femme.
+CR_race_1;Narrateur;narrateur;0.5;0.5;Wolof.
+CR_race_2;Narrateur;narrateur;0.5;0.5;Sérère.
+CR_race_3;Narrateur;narrateur;0.5;0.5;Peul.
+CR_race_4;Narrateur;narrateur;0.5;0.5;Mandingue.
+CR_race_5;Narrateur;narrateur;0.5;0.5;Lébou.
+CR_race_6;Narrateur;narrateur;0.5;0.5;Soninké.
+CR_race_7;Narrateur;narrateur;0.5;0.5;Diola.
+CR_classe_1;Narrateur;narrateur;0.5;0.5;Ceddo.
+CR_classe_2;Narrateur;narrateur;0.5;0.5;Griot.
+CR_classe_3;Narrateur;narrateur;0.5;0.5;Marabout.
+CR_classe_4;Narrateur;narrateur;0.5;0.5;Borom Xam-Xam.
+CR_classe_5;Narrateur;narrateur;0.5;0.5;Gaïndé.
+CR_classe_6;Narrateur;narrateur;0.5;0.5;Tëgg.
+CR_diff_1;Narrateur;narrateur;0.5;0.5;Initié. Mort : tu t'évanouis, et tu reviens au lieu sûr. La fuite est toujours garantie. C'est le plus accessible pour découvrir le jeu.
+CR_diff_2;Narrateur;narrateur;0.5;0.5;Guerrier. Mort : retour à la sauvegarde. Fuite : soixante-cinq pour cent de réussite. Parfois, un second ennemi apparaît après une victoire.
+CR_diff_3;Narrateur;narrateur;0.5;0.5;Damel. Mort permanente. Fuite : trente-cinq pour cent seulement. Ennemis renforcés, et ils apparaissent souvent.
+CR_diff_alerte;Narrateur;narrateur;0.5;0.5;Attention : quel que soit le mode, la fuite est impossible contre le boss final.
+CR_confirm;Narrateur;narrateur;0.5;0.5;Ces informations sont-elles correctes ?
+CR_tuto;Narrateur;narrateur;0.5;0.5;Voulez-vous un tutoriel rapide ?

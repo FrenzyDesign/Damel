@@ -1,5 +1,6 @@
 import sys
 import traceback
+from creation import _dire as _dire_creation, _fin_voix as _fin_voix_creation
 from colorama import Fore
 from interface import InterfaceJeu
 from ui import set_interface, afficher_message, afficher_lent, demander_commande
@@ -60,7 +61,9 @@ def main():
                 personnage = creer_personnage()
 
                 if True:
+                    _dire_creation("CR_tuto")
                     afficher_message("\n  Voulez-vous un tutoriel rapide ? (O/N)", Fore.YELLOW)
+                    _fin_voix_creation()
                     tuto_choix = demander_commande(choix=[("o", "Oui, tutoriel"), ("n", "Non, jouer")])
                     if tuto_choix == "o":
                         from tutoriel import lancer_tutoriel
@@ -75,7 +78,9 @@ def main():
             personnage = creer_personnage()
 
             if True:
+                _dire_creation("CR_tuto")
                 afficher_message("\n  Voulez-vous un tutoriel rapide ? (O/N)", Fore.YELLOW)
+                _fin_voix_creation()
                 tuto_choix = demander_commande(choix=[("o", "Oui, tutoriel"), ("n", "Non, jouer")])
                 if tuto_choix == "o":
                     from tutoriel import lancer_tutoriel

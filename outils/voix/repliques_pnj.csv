@@ -259,5 +259,72 @@ PN_demba_watt_64c0ebe0;Demba Watt;demba;0.5;0.5;Un Ceddo qui demande le Ngor ? A
 PN_demba_watt_8c20ebed;Demba Watt;demba;0.5;0.5;Tu as du cœur, soldat.
 PN_demba_watt_093c21cb;Demba Watt;demba;0.5;0.5;Reviens quand tu auras plus de souffle. Le Ngor ne s'offre pas.
 PN_demba_watt_f4360c76;Demba Watt;demba;0.5;0.5;Comme tu voudras. Ne viens pas pleurer à ma porte.
+PN_servante_rokhaya_1c8316d3;Servante Rokhaya;rokhaya;0.5;0.5;Je ne sais rien. Je ne veux pas d'ennuis.
+PN_J_377d15a6_h;Joueur;joueur_h;0.5;0.5;Personne ne saura que tu m'as parlé.
+PN_J_377d15a6_f;Joueur;joueur_f;0.5;0.5;Personne ne saura que tu m'as parlé.
+PN_servante_rokhaya_03a2097a;Servante Rokhaya;rokhaya;0.5;0.5;"Rokhaya serre les pièces sans oser te regarder. ""Personne ne m'a jamais aidée sans rien demander... Je le dirai à Ndéye Fatou."""
+PN_servante_rokhaya_eafd5571;Servante Rokhaya;rokhaya;0.5;0.5;J'ai entendu des voix cette nuit-là. Une femme. Elle chantait quelque chose d'étrange près des appartements.
+PN_J_34d208d1_h;Joueur;joueur_h;0.5;0.5;À quoi ressemblait-elle ?
+PN_J_34d208d1_f;Joueur;joueur_f;0.5;0.5;À quoi ressemblait-elle ?
+PN_servante_rokhaya_f82b02c8;Servante Rokhaya;rokhaya;0.5;0.5;Grande, boubou indigo, des cauris dans les cheveux. Elle sentait l'encens et la mer.
+PN_J_00ab3ece_h;Joueur;joueur_h;0.5;0.5;À quelle heure ?
+PN_J_00ab3ece_f;Joueur;joueur_f;0.5;0.5;À quelle heure ?
+PN_servante_rokhaya_3d526fad;Servante Rokhaya;rokhaya;0.5;0.5;Peu après minuit. Elle chantait tout bas. Je n'ai pas osé m'approcher.
+PN_marchande_fatou_ff3af58b;Marchande Mame Diarra;mame_diarra;0.5;0.5;Je vends, je n'espionne pas.
+PN_J_78c4ee43_h;Joueur;joueur_h;0.5;0.5;Tu as besoin d'un service ?
+PN_J_78c4ee43_f;Joueur;joueur_f;0.5;0.5;Tu as besoin d'un service ?
+PN_marchande_fatou_ec522d86;Marchande Mame Diarra;mame_diarra;0.5;0.5;Justement ! J'ai un colis à livrer au Noble Amadou dans le Quartier des Nobles. 30 pièces d'or si tu le déposes et reviens me confirmer.
+PN_J_b5e63b6a_h;Joueur;joueur_h;0.5;0.5;Où dois-je livrer le colis ?
+PN_J_b5e63b6a_f;Joueur;joueur_f;0.5;0.5;Où dois-je livrer le colis ?
+PN_marchande_fatou_778e1ebc;Marchande Mame Diarra;mame_diarra;0.5;0.5;Chez le Noble Amadou, au Quartier des Nobles. Dépose-le, puis reviens me confirmer.
+PN_J_db4fe22e_h;Joueur;joueur_h;0.5;0.5;Tu vends de quoi manger et boire ?
+PN_J_db4fe22e_f;Joueur;joueur_f;0.5;0.5;Tu vends de quoi manger et boire ?
+PN_J_f87fe549_h;Joueur;joueur_h;0.5;0.5;Je cherche des ingrédients pour un repas.
+PN_J_f87fe549_f;Joueur;joueur_f;0.5;0.5;Je cherche des ingrédients pour un repas.
+PN_marchande_fatou_29a602e3;Marchande Mame Diarra;mame_diarra;0.5;0.5;Riz, poisson séché, légumes... Pour 15 pièces d'or, je te prépare tout ce qu'il faut.
+PN_J_14c3064a_h;Joueur;joueur_h;0.5;0.5;La livraison chez Amadou est faite.
+PN_J_14c3064a_f;Joueur;joueur_f;0.5;0.5;La livraison chez Amadou est faite.
+PN_J_4864bd1e_h;Joueur;joueur_h;0.5;0.5;Le tissu pour Samba Laobé — j'en ai besoin.
+PN_J_4864bd1e_f;Joueur;joueur_f;0.5;0.5;Le tissu pour Samba Laobé — j'en ai besoin.
+PN_aubergiste_mariama_ca54b23c;Aubergiste Mariama;mariama;0.5;0.5;Bienvenue. Tape SAUVEGARDER ici pour ne pas perdre ta progression.
+PN_aubergiste_mariama_b862b5af;Aubergiste Mariama;mariama;0.5;0.5;Te revoilà. Que puis-je faire pour toi ?
+PN_J_1f656838_h;Joueur;joueur_h;0.5;0.5;As-tu vu quelque chose de suspect ?
+PN_J_1f656838_f;Joueur;joueur_f;0.5;0.5;As-tu vu quelque chose de suspect ?
+PN_aubergiste_mariama_248445fc;Aubergiste Mariama;mariama;0.5;0.5;Un homme est passé la nuit du meurtre. Boubou sombre, capuche relevée. Il n'a pas pris de chambre — il cherchait quelque chose.
+PN_J_a24ada88_h;Joueur;joueur_h;0.5;0.5;Je veux acheter à manger, à boire ou des potions.
+PN_J_a24ada88_f;Joueur;joueur_f;0.5;0.5;Je veux acheter à manger, à boire ou des potions.
+PN_J_3df79d44_h;Joueur;joueur_h;0.5;0.5;Je dois nourrir un prisonnier. Peux-tu préparer quelque chose ?
+PN_J_3df79d44_f;Joueur;joueur_f;0.5;0.5;Je dois nourrir un prisonnier. Peux-tu préparer quelque chose ?
+PN_J_be72b738_h;Joueur;joueur_h;0.5;0.5;Voilà les ingrédients — prépare le repas.
+PN_J_be72b738_f;Joueur;joueur_f;0.5;0.5;Voilà les ingrédients — prépare le repas.
+PN_J_11513fe0_h;Joueur;joueur_h;0.5;0.5;J'ai trouvé ton carnet de comptes.
+PN_J_11513fe0_f;Joueur;joueur_f;0.5;0.5;J'ai trouvé ton carnet de comptes.
+PN_J_65f6bc75_h;Joueur;joueur_h;0.5;0.5;Tu as besoin d'aide pour quelque chose ?
+PN_J_65f6bc75_f;Joueur;joueur_f;0.5;0.5;Tu as besoin d'aide pour quelque chose ?
+PN_aubergiste_mariama_3fce63ee;Aubergiste Mariama;mariama;0.5;0.5;Mon carnet de comptes a disparu ! Il doit être quelque part dans la salle...
+PN_noble_amadou_db4f7131;Noble Amadou;amadou;0.5;0.5;Un soldat de basse extraction qui pose des questions. Va voir ailleurs.
+PN_J_1329a970_h;Joueur;joueur_h;0.5;0.5;Je viens livrer un colis de la Marchande Mame Diarra.
+PN_J_1329a970_f;Joueur;joueur_f;0.5;0.5;Je viens livrer un colis de la Marchande Mame Diarra.
+PN_noble_amadou_2b5d6ac7;Noble Amadou;amadou;0.5;0.5;Ah, enfin ! Merci, soldat. Dis à Mame Diarra que la commande est reçue.
+PN_tegg_moussa_24a58e39;Tëgg Moussa;moussa;0.5;0.5;Je forge. Je ne parle pas. Reviens avec une commande ou pars.
+PN_J_4f6ef2ec_h;Joueur;joueur_h;0.5;0.5;Montre-moi tes armes.
+PN_J_4f6ef2ec_f;Joueur;joueur_f;0.5;0.5;Montre-moi tes armes.
+PN_J_bafe8682_h;Joueur;joueur_h;0.5;0.5;Je veux vendre un objet.
+PN_J_bafe8682_f;Joueur;joueur_f;0.5;0.5;Je veux vendre un objet.
+PN_J_78904c9e_h;Joueur;joueur_h;0.5;0.5;As-tu forgé quelque chose de spécial récemment ?
+PN_J_78904c9e_f;Joueur;joueur_f;0.5;0.5;As-tu forgé quelque chose de spécial récemment ?
+PN_tegg_moussa_97d7739d;Tëgg Moussa;moussa;0.5;0.5;Une lame courte, commandée par un homme que je ne connaissais pas. Il payait bien. Trop bien.
+PN_J_5c68a32a_h;Joueur;joueur_h;0.5;0.5;Cet homme, tu sais où je peux le trouver ?
+PN_J_5c68a32a_f;Joueur;joueur_f;0.5;0.5;Cet homme, tu sais où je peux le trouver ?
+PN_tegg_moussa_2b341e19;Tëgg Moussa;moussa;0.5;0.5;Il a un nom, maintenant que j'y repense : Birane. Un nerveux, qui traîne dans la rue depuis des semaines sans jamais toucher un outil. Il parle beaucoup du palais, pour quelqu'un qui n'y a rien à faire. Tu le trouveras plus bas, près des forges.
+PN_J_db734260_h;Joueur;joueur_h;0.5;0.5;Je veux faire forger une arme sacrée contre les Rab.
+PN_J_db734260_f;Joueur;joueur_f;0.5;0.5;Je veux faire forger une arme sacrée contre les Rab.
+PN_tegg_moussa_82316562;Tëgg Moussa;moussa;0.5;0.5;Un Glaive sacré ? Apporte-moi du fer sacré des Hautes Terres et de l'eau du fleuve, puis tape FORGER ici. Pour la Lame de l'Ancêtre, il me faudra ce glaive et des plumes de Rab. Ibou connaît les rites.
+PN_J_e32e1208_h;Joueur;joueur_h;0.5;0.5;As-tu besoin d'un service, Moussa ?
+PN_J_e32e1208_f;Joueur;joueur_f;0.5;0.5;As-tu besoin d'un service, Moussa ?
+PN_tegg_moussa_4a286b93;Tëgg Moussa;moussa;0.5;0.5;Il y a un minerai étrange dans les Hautes Terres, différent du fer sacré. Rapporte-m'en un fragment, je saurai le travailler. Je paierai.
+PN_J_a902ec8d_h;Joueur;joueur_h;0.5;0.5;Voici le minerai des Hautes Terres.
+PN_J_a902ec8d_f;Joueur;joueur_f;0.5;0.5;Voici le minerai des Hautes Terres.
+PN_tegg_moussa_2ed234f9;Tëgg Moussa;moussa;0.5;0.5;Hm... oui. Ce métal chante sous le marteau. Voilà qui paie bien ton voyage.
 PN_J_0b991de6_h;Joueur;joueur_h;0.5;0.5;Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, et toi, tu es le seul à ne rien en savoir.
 PN_J_0b991de6_f;Joueur;joueur_f;0.5;0.5;Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, et toi, tu es le seul à ne rien en savoir.
