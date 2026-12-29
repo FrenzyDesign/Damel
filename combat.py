@@ -689,10 +689,11 @@ def _demba_carte(cle, narration, couleur=Fore.GREEN):
 
 
 def _scene_defaite(monstre, allies):
-    """Ta défaite : tu tombes, le vainqueur parle (voix, réplique), puis l'écroulement renforcé."""
+    """Ta défaite : tu tombes, l'écroulement retentit aussitôt, puis le vainqueur parle (voix, réplique)."""
     cle = monstre.get("cle")
     if monstre.get("type") == "sokhna":
         afficher_lent("  " + T.CHUTE_JOUEUR, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+        bruitage("ecroulement_corps")                   # l'écroulement retentit à la fin de la phrase
         demba = [a for a in allies if a.get("nom", "").startswith("Demba") and not a.get("tombe")]
         if demba:
             bruitage("voix_demba_non")
@@ -702,6 +703,7 @@ def _scene_defaite(monstre, allies):
     elif cle in T.DEFAITES:
         voix, qui, texte, fin = T.DEFAITES[cle]
         afficher_lent("  " + T.CHUTE_JOUEUR, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+        bruitage("ecroulement_corps")                   # l'écroulement retentit à la fin de la phrase
         if qui:
             bruitage(voix)
             _parole(qui, texte, Fore.GREEN if qui == "Demba Watt" else Fore.RED, voix=False)
@@ -712,8 +714,6 @@ def _scene_defaite(monstre, allies):
             afficher_lent("  " + fin, Fore.RED, delai=0.03, mode="lecture", cps=40)
     else:
         return
-    pause(0.5)
-    bruitage("ecroulement_renforce")
     pause(0.6)
 
 
