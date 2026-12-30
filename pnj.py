@@ -183,6 +183,10 @@ class PNJ:
                 if len(objs) > 1 and objs[1].get("complete"):
                     return False
             return getattr(personnage, "_tissu_samba_achete", False) or not getattr(personnage, "_tissu_demande", False)
+        if cond.startswith("zone:"):
+            return personnage.zone_actuelle == cond[len("zone:"):]
+        if cond.startswith("sans_zone:"):
+            return personnage.zone_actuelle != cond[len("sans_zone:"):]
         if cond.startswith("avant_acte:"):
             return getattr(personnage, "acte", 1) < int(cond[len("avant_acte:"):])
         if cond.startswith("sans_possede:"):
@@ -403,7 +407,10 @@ class PNJ:
                         inventaire.catalogue["gris_gris_1"]["nom"] = "Gris-gris — Premier"
                 info = option.get("info", "")
                 note = option.get("note")
-                afficher_lent(f"  {self.nom} : \"{info}\"", Fore.WHITE, 0.03)
+                if option.get("narration"):                  # le PNJ se tait : texte narratif, sans guillemets ni voix
+                    afficher_lent("  " + option["narration"], Fore.YELLOW, 0.03)
+                else:
+                    afficher_lent(f"  {self.nom} : \"{info}\"", Fore.WHITE, 0.03)
                 if note and journal:
                     pause(0.8)
                     journal.ajouter_indice(note, self.zone)

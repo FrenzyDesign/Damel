@@ -1388,11 +1388,42 @@
             "texte": "\"Que fais-tu ici ?\"",
             "effet": "info",
             "info": "Je travaille. Comme tout le monde. Maintenant laisse-moi tranquille.",
+            "note": null,
+            "condition": "sans_zone:prison_royale"
+          },
+          {
+            "texte": "\"Qui t'a envoyé semer ces rumeurs ?\"",
+            "effet": "info",
+            "condition": "zone:prison_royale",
+            "info": "",
+            "narration": "Birane ne répond pas. Il fixe le mur, la mâchoire serrée, comme s'il n'avait rien entendu.",
             "note": null
+          },
+          {
+            "texte": "\"Tu travaillais pour celle qu'on ne nomme pas.\"",
+            "effet": "info",
+            "condition": "zone:prison_royale",
+            "info": "",
+            "narration": "Le nom que tu ne prononces pas passe entre vous comme un courant d'air froid. Un muscle tremble sur la joue de Birane. Il ne dit rien : il a plus peur d'elle que de toi.",
+            "note": null
+          },
+          {
+            "texte": "(Le saisir par l'épaule) \"Parle, ou je te laisse croupir ici.\"",
+            "effet": "info",
+            "condition": "zone:prison_royale",
+            "info": "",
+            "narration": "Tu le secoues. Birane ferme les yeux et serre les lèvres, comme un homme qui a déjà choisi son silence. Au fond de la cellule, l'eau goutte. Rien d'autre.",
+            "note": "Birane, sbire de la Guilde, refuse de parler de celle qu'on ne nomme pas : il la craint plus que la prison."
           },
           {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
+          }
+        ],
+        "textes_alt": [
+          {
+            "condition": "zone:prison_royale",
+            "texte": "Birane est assis dans l'ombre de sa cellule, les poignets marqués par les chaînes. Il lève à peine les yeux vers toi, puis se détourne vers le mur."
           }
         ]
       },
@@ -1679,7 +1710,7 @@
     }
   },
   "biram_seck": {
-    "nom": "Biram Seck",
+    "nom": "Meïssa Seck",
     "zone": "quartier_nobles",
     "relation": "Neutre",
     "faction": "ceddos",
@@ -1709,7 +1740,7 @@
       "Marabout"
     ],
     "dialogue_classe_hostile": {
-      "Marabout": "Biram crache à terre. \"Un homme de livres. Passe ton chemin.\""
+      "Marabout": "Meïssa crache à terre. \"Un homme de livres. Passe ton chemin.\""
     }
   },
   "awa_gueye": {
