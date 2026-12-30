@@ -239,6 +239,13 @@ EVENEMENTS = {
               "effets": {"pv": 5, "fatigue": -12, "soif": -15}},
              {"label": "Lui demander une bénédiction contre un peu d'or", "texte": "Il sourit, accepte tes 5 pièces et trace un signe sur ton front.",
               "effets": {"or": -5, "stat": ("SAG", 1)}}]},
+        {"id": "fd_pacte_rab", "type": "dilemme", "temps": 20, "cond": "rab",
+         "texte": "Seul face à la mer, tu sens une présence : ceux qui n'appartiennent à personne entendent parfois ce que les autres ne perçoivent pas.",
+         "ligne": ("Une voix sans corps", "Les hommes oublient leurs morts. Nous, nous nous souvenons. Veux-tu marcher avec nous ?"),
+         "choix": [
+             {"label": "Accepter le pacte des Rab (tu devras rester seul : appel d'un Rab en combat)", "texte": "Tu tends la main vers le vide. L'ombre répond.",
+              "effets": {"faction": "rab", "pv_max": -2}},
+             {"label": "Refuser et garder ta solitude", "texte": "La voix se retire, sans colère. Elle sait attendre.", "effets": {"xp": 10}}]},
         {"id": "fd_nuit", "type": "combat", "temps": 10, "monstre": "rab_mauvais", "nuit": True,
          "texte": "Dans la brume de la nuit, une silhouette d'ombre se détache de la falaise.",
          "ligne": ("L'ombre", "Tu n'aurais pas dû venir ici…"),
@@ -273,6 +280,16 @@ def _appliquer(personnage, inventaire, eff):
     if eff.get("item") and inventaire is not None:
         if inventaire.ajouter(eff["item"]):
             afficher_message(f"  + {inventaire.catalogue.get(eff['item'], {}).get('nom', eff['item'])}", Fore.GREEN)
+    if eff.get("pv_max"):
+        personnage.pv_max = max(5, personnage.pv_max + eff["pv_max"])
+        personnage.pv = min(personnage.pv, personnage.pv_max)
+        afficher_message(f"  PV max {eff['pv_max']:+d} (définitif)", Fore.RED)
+    if eff.get("faction"):
+        try:
+            import pnj
+            pnj._rejoindre_faction(eff["faction"], personnage, None)
+        except Exception:
+            personnage.faction = eff["faction"]
     if eff.get("stat"):
         nom, n = eff["stat"]
         personnage.stats[nom] = personnage.stats.get(nom, 10) + n
@@ -314,6 +331,9 @@ def eligibles(personnage, zone_cle):
         if e.get("apres") and e["apres"] not in faits:
             continue
         if e.get("nuit") and not nuit:
+            continue
+        if e.get("cond") == "rab" and not (getattr(personnage, "solitaire", False) and not getattr(personnage, "faction", None)
+                                           and len(getattr(personnage, "factions_refusees", ())) >= 3):
             continue
         res.append(e)
     return res

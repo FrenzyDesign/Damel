@@ -170,6 +170,11 @@ def dormir_auberge(p, monde, inventaire, gpnj=None):
         p.or_pieces -= prix
     _dormir(p, h, gpnj=gpnj)
     soigner_blessure(p)
+    try:
+        import compagnon
+        compagnon.repos(p)
+    except Exception:
+        pass
     afficher_lent(f"  Tu te réveilles reposé. Il est {texte_heure(p)}. PV : {p.pv}/{p.pv_max}.", Fore.GREEN, delai=0.03)
     afficher_message("  (N'oublie pas SAUVEGARDER.)", Fore.YELLOW)
     return True

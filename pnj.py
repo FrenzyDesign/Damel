@@ -1479,6 +1479,7 @@ def _refuser_faction(option, personnage, journal, gq):
     afficher_lent(f"  {chef} : \"Comme tu voudras. Ne viens pas pleurer à ma porte.\"", Fore.WHITE, delai=0.03)
     if len(refusees) >= 3:
         personnage.faction = None
+        personnage.solitaire = True
         afficher_message("", Fore.WHITE)
         afficher_lent("  Les trois chefs ont entendu ta réponse : tu n'appartiens à personne.", Fore.YELLOW, delai=0.03)
         afficher_lent("  Tu as choisi la solitude. Ni les Ceddos, ni les Marabouts, ni les Sans-nom ne te tendront plus la main :", Fore.YELLOW, delai=0.03)
@@ -1518,6 +1519,12 @@ def _rejoindre_faction(nouvelle_faction, personnage, gq):
         afficher_lent(ligne, Fore.YELLOW, delai=0.03)
     if gq and gq.est_active("choisir_faction"):
         gq.completer_objectif("choisir_faction", 3)
+    if nouvelle_faction in ("ceddos", "marabouts", "sans_nom"):
+        try:
+            import compagnon
+            compagnon.proposer(personnage, nouvelle_faction)
+        except Exception:
+            pass
 
 def _appliquer_penalite_trahison(faction_trahie, personnage, gq):
     chefs = {"ceddos": "demba_watt", "marabouts": "thierno_kounta", "sans_nom": "ndeye_fatou"}

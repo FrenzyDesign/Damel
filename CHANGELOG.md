@@ -1,4 +1,9 @@
 
+## Compagnons, solitude, Rab
+- Rejoindre une faction (Ceddos, Marabouts, Sans-nom) propose un compagnon (pas le chef) : Bakary Ndiaye (lancier), Souleymane Sy (talibé, soigne), Yaya l'Ombre (croc-en-jambe). Combat à tes côtés, **aucun effet sur les fins**. À terre : indisponible jusqu'à une nuit à l'auberge.
+- Continuer seul (ou refuser les trois chefs) : **+15 % d'XP**.
+- Faction des Rab (réservée à ceux qui ont refusé les trois camps, pacte proposé aux falaises de Dakar) : action de combat **7. Appeler un Rab** (−8 PV, 3 tours, une fois par combat), pacte = −2 PV max définitif.
+
 ## Événements de voyage
 - Nouveau module `evenements.py` : 42 événements dans les 7 zones sauvages (6 par zone), une fois par partie, 10 à 30 min chacun. Types : ambiance, épreuve de compétence, dilemme (bonus ET malus, dont une bénédiction à +1 SAG), combat évitable par un test. Chaînes (forêt de Thiès : traces → campement → chasseur). Une ligne de dialogue par événement.
 - Déclenchés à l'arrivée (55 %, 80 % pour une suite de chaîne), jamais juste après un combat.

@@ -202,6 +202,8 @@ class Personnage:
         self._rafraichir_hud()
 
     def gagner_xp(self,quantite):
+        if getattr(self, "solitaire", False) and quantite > 0:
+            quantite = int(quantite * 1.15 + 0.5)          # le poids de la solitude se récompense
         self.xp += quantite
         self._rafraichir_hud()
         try:

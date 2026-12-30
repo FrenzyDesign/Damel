@@ -999,11 +999,16 @@ def menu_combat(personnage, utilisations, fuite_impossible=False, duel=False, in
         if fuite_impossible or duel:
             segs.append((tag_f, Fore.RED))
         segs.append(("   6. Garde", Fore.GREEN))
+        if getattr(personnage, "faction", None) == "rab" and not getattr(personnage, "_rab_appele", False):
+            segs.append(("   7. Appeler un Rab (−8 PV)", Fore.MAGENTA))
         afficher_segments(segs, mode="zone")
         choix = demander_commande()
         if isinstance(choix, str) and choix.strip().isdigit():
             choix = str(int(choix.strip()))
-        if choix in ("1", "attaquer", "2", capacite.lower(), "3", capacite2.lower(), "4", "utiliser", "5", "fuir", "6", "garde"):
+        if choix in ("1", "attaquer", "2", capacite.lower(), "3", capacite2.lower(), "4", "utiliser", "5", "fuir", "6", "garde", "7"):
+            if choix == "7" and not (getattr(personnage, "faction", None) == "rab" and not getattr(personnage, "_rab_appele", False)):
+                afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
+                continue
             return choix
         afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
 
@@ -1387,6 +1392,15 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     monstre["cle"] = cle_monstre
     ennemis = [monstre]                         # l'ennemi principal en premier ; ses compagnons ensuite
     allies = [_nouvel_allie_demba() if a == "demba" else a for a in (allies or [])]
+    if not allies and not duel and cle_monstre not in ("duel_demba",):
+        try:
+            import compagnon
+            _ac = compagnon.allie_pour_combat(personnage)
+            if _ac:
+                allies.append(_ac)
+        except Exception:
+            pass
+    personnage._rab_appele = False
     for a in allies:
         a.setdefault("soins", 0)
         a.setdefault("n_tech", 0)
@@ -1398,7 +1412,9 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             neuf["nom"] = f"{neuf['nom']} ({_i})"
             ennemis.append(neuf)
     _intro_combat(monstre, son_debut, fuite_impossible)
-    if allies:
+    if allies and allies[0].get("generique"):
+        afficher_lent(f"  {allies[0]['nom']} se tient à ton côté.", Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+    elif allies:
         afficher_lent("  Demba Watt se tient à ton côté, les poings serrés.", Fore.GREEN, delai=0.03, mode="lecture", cps=40)
 
     diff = getattr(personnage, 'difficulte', 'Guerrier')
@@ -1748,6 +1764,34 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             if a["tombe"] or not _vivants(ennemis):
                 continue
             a["tour"] += 1
+            if a.get("generique"):
+                cible_g = _vivants(ennemis)[0]
+                _sep()
+                if a.get("duree") is not None:
+                    a["duree"] -= 1
+                if a["tour"] % 3 == 0 and a.get("cle_comp"):
+                    import compagnon as _cp
+                    _nom_t, _txt = _cp.COMPAGNONS[a["faction"]]["tech"]
+                    if a["faction"] == "marabouts":
+                        personnage.soigner(4)
+                        afficher_lent("  " + _txt, Fore.GREEN, delai=0.03)
+                    elif a["faction"] == "sans_nom":
+                        cible_g["paralyse"] = max(cible_g.get("paralyse", 0), 1)
+                        afficher_lent("  " + _txt.format(cible=cible_g["nom"]), Fore.GREEN, delai=0.03)
+                    else:
+                        n = a["degats"] + random.randint(3, 5)
+                        afficher_lent("  " + _txt.format(cible=cible_g["nom"], n=n), Fore.GREEN, delai=0.03)
+                        _frappe_directe(cible_g, n, ennemis)
+                else:
+                    n = a["degats"] + random.randint(0, 3)
+                    bruitage("coup_poing")
+                    afficher_lent(f"  {a['nom']} frappe {cible_g['nom']} : {n} {_pl(n)}.", Fore.GREEN, delai=0.03)
+                    _frappe_directe(cible_g, n, ennemis)
+                if a.get("duree") == 0:
+                    a["tombe"] = True
+                    a["pv"] = 0
+                    afficher_lent(f"  {a['nom']} se dissout dans l'ombre : l'appel prend fin.", Fore.MAGENTA, delai=0.03)
+                continue
             rab = [e for e in _vivants(ennemis) if e.get("cle") == "rab_bu_nuul"]
             cible = rab[0] if rab else _vivants(ennemis)[0]        # le Rab d'abord : il protège Sokhna de moitié
             _i = a["n_tech"]
@@ -1901,6 +1945,20 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 if effet == "fuite":
                     resultat = "fuite"
 
+        elif choix == "7":
+            if personnage.pv <= 8:
+                afficher_lent("  Tu n'as plus assez de force pour lancer l'Appel.", Fore.RED, delai=0.025)
+                continue
+            personnage.pv -= 8
+            personnage._rab_appele = True
+            personnage._rafraichir_hud()
+            import compagnon
+            allies.append(compagnon.allie_rab())
+            bruitage("tech_appel_ombre_incantation")
+            afficher_lent("  Tu offres un peu de ton sang à l'ombre. Une forme noire se dresse à tes côtés.", Fore.MAGENTA, delai=0.03)
+            etat["derniere"], etat["suite_attaques"], etat["suite_gardes"] = "technique", 0, 0
+            maj_barre_joueur(personnage, inventaire)
+
         elif choix in ("6", "garde"):
             _suite_g = etat.get("suite_gardes", 0) + 1
             etat["suite_gardes"] = _suite_g
@@ -1928,7 +1986,7 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 else:
                     vus[cle_o] = {"cle": cle_o, "objet": o, "n": 1}
                     lignes.append(vus[cle_o])
-            dem = allies[0] if allies else None
+            dem = allies[0] if allies and not allies[0].get("generique") else None
 
             def _note_demba():
                 if dem["soins"] >= dem["soins_max"]:
@@ -2147,6 +2205,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     personnage._garde_tour = False
     personnage._garde_bonus = 0
     personnage._peur = 0
+    try:
+        import compagnon
+        compagnon.synchroniser(personnage, allies)
+    except Exception:
+        pass
     if getattr(personnage, "_saigne", 0) > 0 and personnage.est_vivant():     # la plaie reste ouverte : à soigner
         personnage._saigne = 0
         personnage.blessure = True
