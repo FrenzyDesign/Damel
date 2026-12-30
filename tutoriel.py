@@ -497,7 +497,7 @@ def etape_besoins(personnage, monde, inventaire, journal, gq, gpnj):
     L("  Où trouver à manger ? Achète d'abord (PARLER, puis « boutique »), puis MANGER / BOIRE :", Fore.YELLOW)
     L("    • Auberge, Mariama : Thieboudienne (12 or, copieux), Thiéré (3), Ataya (2), eau (1)", Fore.GREEN)
     L("    • Marché, Mame Diarra : Pain, Soow, Lakh, Bissap, Bouye, Gerte, eau", Fore.GREEN)
-    L("    • Village lébou, Ndèye : Kéthiakh (poisson fumé), Gerte, Bouye — bon pour la route", Fore.GREEN)
+    L("    • Village lébou, Ndéye : Kéthiakh (poisson fumé), Gerte, Bouye — bon pour la route", Fore.GREEN)
     L("  Ta CHARGE compte aussi : trop porter te ralentit. Pense à emporter des vivres avant de partir.")
     pause_ok()
 

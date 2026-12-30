@@ -1178,6 +1178,19 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 afficher_message("  Tu examines la lettre mais tu ne sais pas encore ce que tu cherches.", Fore.YELLOW)
                 afficher_message("  (Ndéye Fatou, au palais, pourrait t'en dire plus.)", Fore.YELLOW)
                 return "ok"
+            if cle_trouvee == "minerai_hautes_terres" and not getattr(personnage, "loup_minerai_vaincu", False):
+                afficher_lent("  Tes doigts se referment sur le minerai. Il vibre, froid comme une lame de nuit.", Fore.YELLOW, delai=0.03)
+                afficher_lent("  Derrière toi, un souffle rauque. Quelque chose gardait cette pierre, et il n'aime pas qu'on la touche.", Fore.RED, delai=0.03)
+                from combat import combat as lancer_combat
+                resultat = lancer_combat(personnage, "loup_garou", inventaire)
+                if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
+                    monde.gerer_defaite(personnage, resultat)
+                    return "ok"
+                if resultat != "victoire":
+                    afficher_message("  Tu lâches le minerai et recules : le gardien rôde encore.", Fore.YELLOW)
+                    return "ok"
+                personnage.loup_minerai_vaincu = True
+                afficher_lent("  Le Loup-Garou s'effondre. Le minerai est à toi.", Fore.GREEN, delai=0.03)
             if inventaire.ajouter(cle_trouvee):
                 zone["objets"].remove(cle_trouvee)
             return "ok"

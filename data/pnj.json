@@ -1038,14 +1038,14 @@
           {
             "texte": "\"Qui a ordonné son emprisonnement ?\"",
             "effet": "info",
-            "info": "Ordre direct du Commandant Ibrahima. Le lendemain du meurtre, à l'aube.",
+            "info": "C'est le Commandant Ibrahima en personne qui l'a fait mettre au cachot, à l'aube, le lendemain du meurtre.",
             "note": "Prisonnier Ibou — emprisonné par ordre du Commandant — lendemain du meurtre"
           },
           {
             "texte": "\"Pourquoi Ibou a-t-il été emprisonné ?\"",
             "effet": "info",
-            "info": "Ordre direct du Commandant Ibrahima. Le lendemain du meurtre, à l'aube. Ibrahima a dit qu'Ibou savait des choses gênantes.",
-            "note": "Ibou emprisonné sur ordre d'Ibrahima — lendemain du meurtre — car il savait quelque chose"
+            "info": "Officiellement, il propageait des rumeurs. Entre gardes, on dit surtout que le Commandant le trouvait trop bien informé.",
+            "note": "Ibou accusé de rumeurs, mais surtout trop bien informé selon les gardes"
           },
           {
             "texte": "\"Je veux voir le prisonnier Ibou.\"",

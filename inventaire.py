@@ -154,7 +154,12 @@ class Inventaire:
                     pass
                 self.retirer(cle_effective)
                 if effet == "nourriture":
+                    avait_faim = getattr(personnage, "faim", 0) >= 30
                     besoins.manger(personnage, objet["valeur_effet"])
+                    if avait_faim and personnage.pv < personnage.pv_max:     # un vrai repas redonne un peu de force
+                        _pv = 4
+                        personnage.soigner(_pv)
+                        afficher_message(f"  Le repas te redonne des forces : +{_pv} PV.", Fore.GREEN)
                     afficher_message(f"  Tu manges : {objet['nom']}. La faim recule.", Fore.GREEN)
                 else:
                     besoins.boire(personnage, objet["valeur_effet"])
