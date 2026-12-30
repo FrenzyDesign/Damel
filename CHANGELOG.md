@@ -2,6 +2,7 @@
 ## Événements de voyage
 - Nouveau module `evenements.py` : 42 événements dans les 7 zones sauvages (6 par zone), une fois par partie, 10 à 30 min chacun. Types : ambiance, épreuve de compétence, dilemme (bonus ET malus, dont une bénédiction à +1 SAG), combat évitable par un test. Chaînes (forêt de Thiès : traces → campement → chasseur). Une ligne de dialogue par événement.
 - Déclenchés à l'arrivée (55 %, 80 % pour une suite de chaîne), jamais juste après un combat.
+- **Recherché** (`garde.py`) : fuir ou abattre un garde monte ton niveau de recherche (1 à 3, −1 par jour). En ville, patrouilles qui te barrent la route : payer 8 or, te battre, fuir (DEX) ou te rendre. Arrestation = Prison Royale (3 h, 10 or) avec une évasion en 4 choix (serrure DEX, geôlier CHR, fers FOR, attendre). Avec Ibrahima allié, sa garde ne te touche pas. Jamais de blocage de la quête principale.
 
 ## Enquête et épreuves
 - Commande **OÙ** (ou « où j'en suis », BILAN) : jour, délai, mission principale, prochain pas, alertes de santé.

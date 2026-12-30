@@ -145,6 +145,19 @@ class Monde:
                 self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
                 return False
 
+        # ── Contrôle de la garde (statut recherché) ────────────────────────
+        if getattr(personnage, "compte_actif", False) and not a_combattu and not cle_m:
+            try:
+                import garde
+                r_g = garde.controle(personnage, self, inventaire, (self.session or {}).get("gpnj"), cle_destination)
+                if r_g in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
+                    self._gerer_defaite_deplacement(personnage, zone, direction, r_g)
+                    return False
+            except Exception:
+                import os
+                if os.environ.get("DAMEL_DEBUG"):
+                    raise
+
         # ── Événement de voyage (zones sauvages) ───────────────────────────
         if getattr(personnage, "compte_actif", False) and not a_combattu and not cle_m:
             try:

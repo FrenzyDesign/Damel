@@ -63,6 +63,8 @@ def _ou_en_suis(personnage, monde, inventaire, journal, gq, gpnj):
     afficher_message(f"  Tu es à : {nom_zone}.   PV {personnage.pv}/{personnage.pv_max} · Or {personnage.or_pieces}", Fore.WHITE)
     if getattr(personnage, "blessure", False):
         afficher_message("  ⚠ Une plaie reste ouverte : soigne-la (potion ou auberge).", Fore.RED)
+    if getattr(personnage, "recherche", 0) > 0:
+        afficher_message(f"  ⚠ Recherché par la garde ({personnage.recherche}/3) : évite la ville ou fais-toi pardonner.", Fore.RED)
     for b, mot in (("fatigue", "fatigue"), ("faim", "faim"), ("soif", "soif")):
         if getattr(personnage, b, 0) >= 75:
             afficher_message(f"  ⚠ {mot.capitalize()} critique.", Fore.RED)

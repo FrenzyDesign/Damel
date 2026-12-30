@@ -2282,7 +2282,13 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     except Exception:
         _itf = None
     try:
-        return _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible, degats_initiaux, allies, compagnons)
+        _res = _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible, degats_initiaux, allies, compagnons)
+        try:
+            import garde
+            garde.apres_combat(personnage, cle_monstre, _res)
+        except Exception:
+            pass
+        return _res
     finally:
         if _itf is not None and hasattr(_itf, "mode_combat"):
             _itf.mode_combat(None)
