@@ -1,4 +1,8 @@
 
+## Événements de voyage
+- Nouveau module `evenements.py` : 42 événements dans les 7 zones sauvages (6 par zone), une fois par partie, 10 à 30 min chacun. Types : ambiance, épreuve de compétence, dilemme (bonus ET malus, dont une bénédiction à +1 SAG), combat évitable par un test. Chaînes (forêt de Thiès : traces → campement → chasseur). Une ligne de dialogue par événement.
+- Déclenchés à l'arrivée (55 %, 80 % pour une suite de chaîne), jamais juste après un combat.
+
 ## Enquête et épreuves
 - Commande **OÙ** (ou « où j'en suis », BILAN) : jour, délai, mission principale, prochain pas, alertes de santé.
 - Commande **ENQUETE** : tableau des suspects interrogés (mobile, alibi, ce que dit ton camp) ; **ACCUSER [nom]** sans preuve coûte une relation et 1 h 30, sans fermer la quête.

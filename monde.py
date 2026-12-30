@@ -145,6 +145,21 @@ class Monde:
                 self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
                 return False
 
+        # ── Événement de voyage (zones sauvages) ───────────────────────────
+        if getattr(personnage, "compte_actif", False) and not a_combattu and not cle_m:
+            try:
+                import temps as _t
+                if cle_destination not in _t.VILLE:
+                    import evenements
+                    resultat = evenements.declencher(personnage, self, inventaire, cle_destination)
+                    if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
+                        self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
+                        return False
+            except Exception as err:
+                import os
+                if os.environ.get("DAMEL_DEBUG"):
+                    raise
+
         # ── Cocher objectif accès appartements ─────────────────────────────
         if cle_destination == "appartements_damel":
             try:
