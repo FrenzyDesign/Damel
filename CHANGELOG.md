@@ -1,4 +1,11 @@
 
+## Session : cohérence et confort
+- Embuscade contre Ndéye Fatou réécrite : trois assaillants à la fois, texte narratif et dialogues au début, pendant le combat et à la fin, indice dans le journal, relation Allié.
+- Tutoriel : n'efface plus les états du joueur, la quête « Histoire du Cayor » revient. Carte : plus de « ? » sur une zone déjà découverte. Boutiques : boutons conservés après un achat.
+- Annonces des actes dites par le narrateur (3 voix à générer). Compte à rebours : « Jour 2 : il reste 6 jours ».
+- Carnet rendu avant d'accepter la quête : la quête se clôt. Plus de seconde rencontre juste après un combat fixe. Étiquettes Pain/Soow/Calebasse corrigées. Objectif « Mame Diarra ».
+- Duel de Demba : le Ngor se déclenche à 20 % de PV. Recensement des lignes sans voix : `outils/voix/lignes_sans_voix.md`.
+
 ## Bruitages des fins
 - 49 nouveaux sons `ef_*.wav` (portes, enclume, galop, foule, thé, sabar, cœur, vent, puits, épée, torche, grotte…) branchés dans les fins 1 à 7 et les scènes de la grotte (Sokhna).
 - Enveloppe de la lettre (Zenosounds) quand la lettre est dépliée devant Sokhna et dans la fin 5.
