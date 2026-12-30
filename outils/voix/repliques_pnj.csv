@@ -328,3 +328,145 @@ PN_J_a902ec8d_f;Joueur;joueur_f;0.5;0.5;Voici le minerai des Hautes Terres.
 PN_tegg_moussa_2ed234f9;Tëgg Moussa;moussa;0.5;0.5;Hm... oui. Ce métal chante sous le marteau. Voilà qui paie bien ton voyage.
 PN_J_0b991de6_h;Joueur;joueur_h;0.5;0.5;Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, et toi, tu es le seul à ne rien en savoir.
 PN_J_0b991de6_f;Joueur;joueur_f;0.5;0.5;Drôle de coïncidence. Les rumeurs sur le palais ont commencé dans ce quartier, et toi, tu es le seul à ne rien en savoir.
+PN_gardien_oumar_2ccedbd4;Gardien Oumar;oumar;0.5;0.5;Le prisonnier ne veut parler qu'à quelqu'un qui lui apporte de quoi manger. C'est tout ce que je sais.
+PN_J_ce47cf18_h;Joueur;joueur_h;0.5;0.5;Qui a ordonné son emprisonnement ?
+PN_J_ce47cf18_f;Joueur;joueur_f;0.5;0.5;Qui a ordonné son emprisonnement ?
+PN_gardien_oumar_d7dd0208;Gardien Oumar;oumar;0.5;0.5;Ordre direct du Commandant Ibrahima. Le lendemain du meurtre, à l'aube.
+PN_J_01c9a5eb_h;Joueur;joueur_h;0.5;0.5;Pourquoi Ibou a-t-il été emprisonné ?
+PN_J_01c9a5eb_f;Joueur;joueur_f;0.5;0.5;Pourquoi Ibou a-t-il été emprisonné ?
+PN_gardien_oumar_f68a5f84;Gardien Oumar;oumar;0.5;0.5;Ordre direct du Commandant Ibrahima. Le lendemain du meurtre, à l'aube. Ibrahima a dit qu'Ibou savait des choses gênantes.
+PN_J_597860fb_h;Joueur;joueur_h;0.5;0.5;Je veux voir le prisonnier Ibou.
+PN_J_597860fb_f;Joueur;joueur_f;0.5;0.5;Je veux voir le prisonnier Ibou.
+PN_gardien_oumar_5ca4eb0a;Gardien Oumar;oumar;0.5;0.5;Tu peux lui parler — sa cellule est au fond. Mais il ne parlera pas sans manger. C'est ce qu'il répète depuis deux jours.
+PN_J_65d3bd90_h;Joueur;joueur_h;0.5;0.5;J'ai un message de Kofi le marchand.
+PN_J_65d3bd90_f;Joueur;joueur_f;0.5;0.5;J'ai un message de Kofi le marchand.
+PN_vieux_temoin_abdou_d7ddd4fa;Vieux Témoin Abdou;abdou;0.5;0.5;Sokhna Diaw... je connais ce nom depuis trop longtemps.
+PN_vieux_temoin_abdou_25d7d2d4;Vieux Témoin Abdou;abdou;0.5;0.5;Celle qu'on ne nomme pas... je connais ce nom depuis trop longtemps.
+PN_J_565f1156_h;Joueur;joueur_h;0.5;0.5;Qui est-elle vraiment ?
+PN_J_565f1156_f;Joueur;joueur_f;0.5;0.5;Qui est-elle vraiment ?
+PN_vieux_temoin_abdou_6f321c4a;Vieux Témoin Abdou;abdou;0.5;0.5;Fille d'un pêcheur du clan Diaw, dont les terres ont été confisquées par le Damel il y a quinze ans. Elle a juré vengeance à son père mourant.
+PN_guerisseuse_ndeye_495cde17;Guérisseuse Coumba;guerisseuse;0.5;0.5;Un étranger au village Lébou. Qu'est-ce que tu veux ?
+PN_J_6417bb26_h;Joueur;joueur_h;0.5;0.5;Je cherche Sokhna Diaw.
+PN_J_6417bb26_f;Joueur;joueur_f;0.5;0.5;Je cherche Sokhna Diaw.
+PN_J_1275690b_h;Joueur;joueur_h;0.5;0.5;Je cherche celle qu'on ne nomme pas.
+PN_J_1275690b_f;Joueur;joueur_f;0.5;0.5;Je cherche celle qu'on ne nomme pas.
+PN_guerisseuse_ndeye_94788685;Guérisseuse Coumba;guerisseuse;0.5;0.5;Sokhna Diaw a appris les arts des Rab ici. Puis elle est devenue quelque chose que nous ne reconnaissons plus.
+PN_guerisseuse_ndeye_0f8f463e;Guérisseuse Coumba;guerisseuse;0.5;0.5;Celle qu'on ne nomme pas a appris les arts des Rab ici. Puis elle est devenue quelque chose que nous ne reconnaissons plus.
+PN_J_703ebfb6_h;Joueur;joueur_h;0.5;0.5;Où se trouve son sanctuaire ?
+PN_J_703ebfb6_f;Joueur;joueur_f;0.5;0.5;Où se trouve son sanctuaire ?
+PN_guerisseuse_ndeye_c1190305;Guérisseuse Coumba;guerisseuse;0.5;0.5;Sous les falaises au sud du port de Dakar. Une grotte que seuls les Lébou connaissent. Va au port, puis au sud.
+PN_J_f16ab892_h;Joueur;joueur_h;0.5;0.5;Peut-elle être vaincue ?
+PN_J_f16ab892_f;Joueur;joueur_f;0.5;0.5;Peut-elle être vaincue ?
+PN_guerisseuse_ndeye_83566979;Guérisseuse Coumba;guerisseuse;0.5;0.5;Les armes normales ne font rien contre les Rab. Il lui faut une prière, une parole de griot, ou l'eau bénite d'un marabout.
+PN_J_7d7c5001_h;Joueur;joueur_h;0.5;0.5;Vous vendez du poisson fumé ?
+PN_J_7d7c5001_f;Joueur;joueur_f;0.5;0.5;Vous vendez du poisson fumé ?
+PN_J_c695274b_h;Joueur;joueur_h;0.5;0.5;Alioune parle d'hommes de la Guilde qui achètent le silence. C'est vrai ?
+PN_J_c695274b_f;Joueur;joueur_f;0.5;0.5;Alioune parle d'hommes de la Guilde qui achètent le silence. C'est vrai ?
+PN_guerisseuse_ndeye_50b11a43;Guérisseuse Coumba;guerisseuse;0.5;0.5;C'est vrai. Ils sont venus avec des bourses pleines. Certains ont accepté. Ceux qui ont refusé ont eu des ennuis.
+PN_pecheur_alioune_b2a0917b;Pêcheur Alioune;alioune;0.5;0.5;Tu cherches quelque chose dans le fleuve ? Les Rab du fleuve gardent bien leurs secrets.
+PN_J_0b515567_h;Joueur;joueur_h;0.5;0.5;Que sais-tu du meurtre du Damel ?
+PN_J_0b515567_f;Joueur;joueur_f;0.5;0.5;Que sais-tu du meurtre du Damel ?
+PN_pecheur_alioune_4ea60646;Pêcheur Alioune;alioune;0.5;0.5;Je n'étais pas au palais cette nuit-là. Mais j'ai vu des lumières étranges sur le fleuve. Bleues. Comme des Rab.
+PN_J_26cd0fbd_h;Joueur;joueur_h;0.5;0.5;Y a-t-il quelque chose d'étrange dans ce fleuve ?
+PN_J_26cd0fbd_f;Joueur;joueur_f;0.5;0.5;Y a-t-il quelque chose d'étrange dans ce fleuve ?
+PN_pecheur_alioune_ada9815b;Pêcheur Alioune;alioune;0.5;0.5;Au fond, là où le courant ralentit entre les deux rochers... j'y ai plongé une fois. J'ai vu quelque chose briller. Je n'y retournerai jamais. Mais toi, si tu oses, tu peux essayer.
+PN_J_218bb829_h;Joueur;joueur_h;0.5;0.5;Qui est ce Rab dont tu parles ?
+PN_J_218bb829_f;Joueur;joueur_f;0.5;0.5;Qui est ce Rab dont tu parles ?
+PN_pecheur_alioune_6e760d1f;Pêcheur Alioune;alioune;0.5;0.5;On l'appelle Mbayang. Les anciens disent qu'elle était là avant le premier village. Nous ne jetons jamais un filet sans lui laisser un peu de poisson sur la rive. Ceux qui l'oublient la sentent, la nuit. Une main froide aux chevilles, et le fleuve qui monte… Ceux-là ne reviennent pas toujours. Si tu vas là-bas, ne lui tourne jamais le dos.
+PN_J_3b23d70d_h;Joueur;joueur_h;0.5;0.5;Des rumeurs courent sur le port. Tu sais quelque chose ?
+PN_J_3b23d70d_f;Joueur;joueur_f;0.5;0.5;Des rumeurs courent sur le port. Tu sais quelque chose ?
+PN_pecheur_alioune_595d4a8b;Pêcheur Alioune;alioune;0.5;0.5;On dit que des hommes de la Guilde achètent le silence des pêcheurs, du côté du village Lébou. Va voir la guérisseuse Coumba : elle saura si c'est vrai.
+PN_J_42c15e1a_h;Joueur;joueur_h;0.5;0.5;La guérisseuse confirme : la Guilde paie les pêcheurs pour se taire.
+PN_J_42c15e1a_f;Joueur;joueur_f;0.5;0.5;La guérisseuse confirme : la Guilde paie les pêcheurs pour se taire.
+PN_pecheur_alioune_f081d252;Pêcheur Alioune;alioune;0.5;0.5;Alors c'est vrai... Merci de m'avoir écouté, soldat. Je ne ferai plus confiance à ceux qui paient sans rien demander.
+PN_birane_a2003b4d;Birane;birane;0.5;0.5;Toppeul fale — va voir ailleurs. T'as rien à faire ici.
+PN_J_437fdf6b_h;Joueur;joueur_h;0.5;0.5;Que fais-tu ici ?
+PN_J_437fdf6b_f;Joueur;joueur_f;0.5;0.5;Que fais-tu ici ?
+PN_birane_71b6fd5e;Birane;birane;0.5;0.5;Je travaille. Comme tout le monde. Maintenant laisse-moi tranquille.
+PN_J_0ba9d782_h;Joueur;joueur_h;0.5;0.5;Qui t'a envoyé semer ces rumeurs ?
+PN_J_0ba9d782_f;Joueur;joueur_f;0.5;0.5;Qui t'a envoyé semer ces rumeurs ?
+PN_J_b35502e7_h;Joueur;joueur_h;0.5;0.5;Tu travaillais pour celle qu'on ne nomme pas.
+PN_J_b35502e7_f;Joueur;joueur_f;0.5;0.5;Tu travaillais pour celle qu'on ne nomme pas.
+PN_J_2194daee_h;Joueur;joueur_h;0.5;0.5;On dit que les rumeurs sur le palais ont commencé dans ce quartier.
+PN_J_2194daee_f;Joueur;joueur_f;0.5;0.5;On dit que les rumeurs sur le palais ont commencé dans ce quartier.
+PN_mourtada_b5bb8fe0;Mourtada;mourtada;0.5;0.5;Bienvenue dans la maison d'Allah, étranger. Je vends protection et remèdes pour l'âme et le corps.
+PN_J_47661d82_h;Joueur;joueur_h;0.5;0.5;Montre-moi ce que tu vends.
+PN_J_47661d82_f;Joueur;joueur_f;0.5;0.5;Montre-moi ce que tu vends.
+PN_J_83ffc236_h;Joueur;joueur_h;0.5;0.5;Tu es marabout ? Qui t'a formé ?
+PN_J_83ffc236_f;Joueur;joueur_f;0.5;0.5;Tu es marabout ? Qui t'a formé ?
+PN_mourtada_2ed5ab89;Mourtada;mourtada;0.5;0.5;Thierno Kounta m'a initié. Mais nos chemins ont divergé. Je sers Allah à ma manière.
+PN_baye_ibou_c409cd91;Marchand Baye Mor;baye;0.5;0.5;Soldat, j'ai besoin d'une escorte jusqu'au fleuve. La route est dangereuse. Je paie bien.
+PN_J_c39e2ab1_h;Joueur;joueur_h;0.5;0.5;Où dois-tu aller ?
+PN_J_c39e2ab1_f;Joueur;joueur_f;0.5;0.5;Où dois-tu aller ?
+PN_baye_ibou_6a5a5bbb;Marchand Baye Mor;baye;0.5;0.5;Aux bords du fleuve, mais la route du nord est encore barrée. Reviens quand le royaume sera ouvert, soldat.
+PN_J_fa0bac03_h;Joueur;joueur_h;0.5;0.5;Je t'escorte. Quel est ton prix ?
+PN_J_fa0bac03_f;Joueur;joueur_f;0.5;0.5;Je t'escorte. Quel est ton prix ?
+PN_baye_ibou_c40ff2b4;Marchand Baye Mor;baye;0.5;0.5;Soixante pièces d'or à l'arrivée. On part quand tu veux.
+PN_J_433b11c0_h;Joueur;joueur_h;0.5;0.5;On continue la route ensemble.
+PN_J_433b11c0_f;Joueur;joueur_f;0.5;0.5;On continue la route ensemble.
+PN_baye_ibou_ec052242;Marchand Baye Mor;baye;0.5;0.5;Je te suis. Montre le chemin, soldat.
+PN_J_00957823_h;Joueur;joueur_h;0.5;0.5;Nous sommes arrivés au fleuve.
+PN_J_00957823_f;Joueur;joueur_f;0.5;0.5;Nous sommes arrivés au fleuve.
+PN_marchand_kofi_77fbda8f;Marchand Kofi;kofi;0.5;0.5;Eh, soldat ! Tu cherches à gagner quelques pièces ?
+PN_J_6ede0478_h;Joueur;joueur_h;0.5;0.5;Qu'est-ce que tu proposes ?
+PN_J_6ede0478_f;Joueur;joueur_f;0.5;0.5;Qu'est-ce que tu proposes ?
+PN_marchand_kofi_8eec247e;Marchand Kofi;kofi;0.5;0.5;J'ai besoin que tu portes un message au Gardien Oumar à la prison. 20 pièces à la clé.
+PN_J_8d7b85be_h;Joueur;joueur_h;0.5;0.5;J'accepte de porter le message.
+PN_J_8d7b85be_f;Joueur;joueur_f;0.5;0.5;J'accepte de porter le message.
+PN_J_03c2b297_h;Joueur;joueur_h;0.5;0.5;Message remis à Oumar.
+PN_J_03c2b297_f;Joueur;joueur_f;0.5;0.5;Message remis à Oumar.
+PN_serigne_modou_467a4332;Serigne Modou;serigne;0.5;0.5;Un Ceddo à la porte de la mosquée... Va en paix, mais va ailleurs.
+PN_serigne_modou_48ef3d22;Serigne Modou;serigne;0.5;0.5;La paix soit sur toi, soldat. Que cherches-tu ici ?
+PN_J_c464c31d_h;Joueur;joueur_h;0.5;0.5;Que fait l'Ordre de Thierno Kounta ?
+PN_J_c464c31d_f;Joueur;joueur_f;0.5;0.5;Que fait l'Ordre de Thierno Kounta ?
+PN_serigne_modou_363f3856;Serigne Modou;serigne;0.5;0.5;Nous gardons le Livre et la mémoire des morts. Quand un roi tombe, c'est nous qui disons s'il faut pleurer ou craindre.
+PN_J_d92c565c_h;Joueur;joueur_h;0.5;0.5;Avez-vous senti quelque chose d'anormal cette nuit-là ?
+PN_J_d92c565c_f;Joueur;joueur_f;0.5;0.5;Avez-vous senti quelque chose d'anormal cette nuit-là ?
+PN_serigne_modou_91855a9a;Serigne Modou;serigne;0.5;0.5;Les prières du Fajar sont restées sans réponse. Quand le ciel se tait, c'est qu'un Rab marche parmi les hommes.
+PN_J_43ca0684_h;Joueur;joueur_h;0.5;0.5;Que puis-je faire pour l'Ordre ?
+PN_J_43ca0684_f;Joueur;joueur_f;0.5;0.5;Que puis-je faire pour l'Ordre ?
+PN_serigne_modou_53fec5ae;Serigne Modou;serigne;0.5;0.5;Cherche les trois gris-gris avant qu'on ne s'en serve contre nous. Thierno t'en dira davantage.
+PN_talibe_moussa_ea2961a9;Talibé Ousmane;talibe;0.5;0.5;Le maître ne reçoit pas les Ceddos.
+PN_talibe_moussa_354611bd;Talibé Ousmane;talibe;0.5;0.5;Tu... tu veux voir le maître ?
+PN_J_4425414d_h;Joueur;joueur_h;0.5;0.5;Tu connais Thierno depuis longtemps ?
+PN_J_4425414d_f;Joueur;joueur_f;0.5;0.5;Tu connais Thierno depuis longtemps ?
+PN_talibe_moussa_d777ffb4;Talibé Ousmane;talibe;0.5;0.5;Depuis que j'ai sept ans. Il dit que le Cayor n'a pas besoin d'un roi, mais d'un guide.
+PN_J_243042b2_h;Joueur;joueur_h;0.5;0.5;Tu as vu des étrangers au Fajar ?
+PN_J_243042b2_f;Joueur;joueur_f;0.5;0.5;Tu as vu des étrangers au Fajar ?
+PN_talibe_moussa_aed3212e;Talibé Ousmane;talibe;0.5;0.5;Une femme en boubou indigo est venue prier le matin de la mort du Damel. Elle sentait la mer. Elle n'a pas touché le sol de la mosquée.
+PN_capitaine_ngagne_ce670471;Capitaine Ngagne Sarr;ngagne;0.5;0.5;Un homme de Thierno. Retourne à tes prières, nous n'avons rien à te dire.
+PN_capitaine_ngagne_48195550;Capitaine Ngagne Sarr;ngagne;0.5;0.5;Un soldat de la garde. Tu portes bien la poussière du palais.
+PN_J_9813b21c_h;Joueur;joueur_h;0.5;0.5;Que veut Demba Watt ?
+PN_J_9813b21c_f;Joueur;joueur_f;0.5;0.5;Que veut Demba Watt ?
+PN_capitaine_ngagne_458a4a7d;Capitaine Ngagne Sarr;ngagne;0.5;0.5;Un Damel qui monte à cheval, pas un Damel qui lit. Le Cayor s'est fait par la lance, il ne se gardera que par elle.
+PN_J_9ee7e56a_h;Joueur;joueur_h;0.5;0.5;Qui rôdait autour du palais ?
+PN_J_9ee7e56a_f;Joueur;joueur_f;0.5;0.5;Qui rôdait autour du palais ?
+PN_capitaine_ngagne_4d9e6c2b;Capitaine Ngagne Sarr;ngagne;0.5;0.5;Des gens du palais. Et des hommes de la Guilde, à la solde de qui paie le mieux. Cherche du côté de Dakar.
+PN_J_a48e6f3e_h;Joueur;joueur_h;0.5;0.5;Comment gagner l'estime des Ceddos ?
+PN_J_a48e6f3e_f;Joueur;joueur_f;0.5;0.5;Comment gagner l'estime des Ceddos ?
+PN_capitaine_ngagne_d8e47e5e;Capitaine Ngagne Sarr;ngagne;0.5;0.5;Bats-toi avec honneur. Demba respecte ceux qui relèvent un défi à mains nues.
+PN_biram_seck_8cf2c65c;Meïssa Seck;meissa;0.5;0.5;Un homme de livres. Passe ton chemin.
+PN_biram_seck_67923e1e;Meïssa Seck;meissa;0.5;0.5;Tu es avec Demba ? Moi, j'attends qu'on me donne un ennemi.
+PN_J_70fe26d3_h;Joueur;joueur_h;0.5;0.5;Tu as déjà combattu ?
+PN_J_70fe26d3_f;Joueur;joueur_f;0.5;0.5;Tu as déjà combattu ?
+PN_biram_seck_ea3fd1bc;Meïssa Seck;meissa;0.5;0.5;Deux fois, contre des bandits sur la route de Thiès. Ils sont plus nombreux la nuit, et ils te vident la bourse en plein combat : tue-les avant qu'ils ne détalent avec ton or !
+PN_J_38697cae_h;Joueur;joueur_h;0.5;0.5;Des conseils pour voyager ?
+PN_J_38697cae_f;Joueur;joueur_f;0.5;0.5;Des conseils pour voyager ?
+PN_biram_seck_59df256d;Meïssa Seck;meissa;0.5;0.5;Ne marche pas la nuit hors de la ville : les bêtes rôdent, les Rab aussi. Dors à l'auberge. Et mange, bois : un soldat qui a faim frappe moins fort.
+PN_awa_gueye_c196ffa2;Awa Gueye;awa;0.5;0.5;Des yeux fatigués de soldat... tu cherches quelqu'un, n'est-ce pas ?
+PN_J_305f9ef4_h;Joueur;joueur_h;0.5;0.5;Tu connais Ndéye Fatou ?
+PN_J_305f9ef4_f;Joueur;joueur_f;0.5;0.5;Tu connais Ndéye Fatou ?
+PN_awa_gueye_41160769;Awa Gueye;awa;0.5;0.5;Elle a grandi parmi nous. Le Damel l'avait reconnue, mais le palais l'a fait taire.
+PN_J_11cf35b5_h;Joueur;joueur_h;0.5;0.5;Que savent les gens qu'on efface ?
+PN_J_11cf35b5_f;Joueur;joueur_f;0.5;0.5;Que savent les gens qu'on efface ?
+PN_awa_gueye_f064f437;Awa Gueye;awa;0.5;0.5;Les servantes savent tout : qui entre, qui sort. Nous avons vu une femme en indigo se glisser par la porte des servantes.
+PN_J_26e41520_h;Joueur;joueur_h;0.5;0.5;Que puis-je faire pour les Sans-nom ?
+PN_J_26e41520_f;Joueur;joueur_f;0.5;0.5;Que puis-je faire pour les Sans-nom ?
+PN_awa_gueye_63e5ab77;Awa Gueye;awa;0.5;0.5;Cherche la vérité sans écraser personne. Et protège Ndéye : elle est tout ce qui nous reste.
+PN_khady_mbaye_20c06967;Khady Mbaye;khady;0.5;0.5;On ne parle pas fort ici, soldat.
+PN_J_f877a4fd_h;Joueur;joueur_h;0.5;0.5;Tu étais du palais ?
+PN_J_f877a4fd_f;Joueur;joueur_f;0.5;0.5;Tu étais du palais ?
+PN_khady_mbaye_454b1615;Khady Mbaye;khady;0.5;0.5;J'y ai servi douze ans. On m'a renvoyée sans un mot. Mais je connais chaque couloir.
+PN_J_1e36e0f0_h;Joueur;joueur_h;0.5;0.5;Le Damel venait-il ici ?
+PN_J_1e36e0f0_f;Joueur;joueur_f;0.5;0.5;Le Damel venait-il ici ?
+PN_khady_mbaye_f1625a56;Khady Mbaye;khady;0.5;0.5;Jamais. Mais il voyait Ndéye en secret, par le couloir des cuisines. Il disait que le Cayor lui devait une place. Il l'a écrit quelque part.

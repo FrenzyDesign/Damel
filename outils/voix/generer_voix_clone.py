@@ -25,6 +25,20 @@ DESCRIPTIONS = {   # voix dessinées par le script quand le fichier de référen
     "mariama": "Female voice. A mature African woman around 52 years old, an innkeeper, warm and hearty voice, motherly and generous, unhurried, a tired but kind smile in the voice, who has heard every story told in her inn. Speaks French with a West African accent.",
     "amadou": "Male voice. An African nobleman around 40 years old, refined and haughty, smooth medium-low voice, languid and measured, polite but distrustful, a courtier who weighs every word and never raises his voice. Speaks French with a West African accent.",
     "moussa": "Male voice. A powerfully built blacksmith around 50 years old, very deep gravelly voice, slow and laconic, few words, blunt and honest. Speaks neutral standard French with a plain accent, no Scottish, English or regional accent.",
+    "oumar": "Male voice. An African prison guard around 45 years old, heavy gravelly voice, gruff and bored, suspicious, speaks in short curt sentences, a tired man who has seen every excuse. Speaks French with a West African accent.",
+    "abdou": "Male voice. A very old African man around 80 years old, thin cracked trembling voice, slow and hesitant, a frail witness who remembers too much and fears to say it. Speaks French with a West African accent.",
+    "guerisseuse": "Female voice. A mature African healer around 60 years old, low calm raspy voice, wary and reserved toward strangers, slow measured speech, the quiet authority of a village herbalist. Speaks French with a West African accent.",
+    "alioune": "Male voice. An African fisherman around 50 years old, weathered rough voice, laconic and superstitious, speaks slowly like a man used to silence and the river, a hint of dread when he mentions spirits. Speaks French with a West African accent.",
+    "birane": "Male voice. An agitated African man around 30 years old, nervous sharp voice, quick and defensive, shifty and hostile, a street informer who spits his words. Speaks French with a West African accent.",
+    "mourtada": "Male voice. An African merchant of charms and remedies around 50 years old, smooth honeyed medium voice, pious and ingratiating, a salesman who invokes God between every price. Speaks French with a West African accent.",
+    "baye": "Male voice. An African trader around 55 years old, worried hurried voice, anxious and polite, speaks fast like a man afraid of the road, asks for help with embarrassment. Speaks French with a West African accent.",
+    "kofi": "Male voice. An African trader around 35 years old, cheerful cunning voice, quick and jovial, a smooth talker always proposing a deal, a grin in the voice. Speaks French with a West African accent.",
+    "serigne": "Male voice. A venerable African marabout around 65 years old, deep serene voice, calm and gentle, speaks slowly with spiritual gravity, never raises his voice. Speaks French with a West African accent.",
+    "talibe": "Male voice. A young African student of the Quran around 17 years old, soft shy voice, polite and timid, respectful, speaks quietly and a little too fast when nervous. Speaks French with a West African accent.",
+    "ngagne": "Male voice. An African army captain around 50 years old, loud firm commanding voice, proud and blunt, a veteran warrior who despises talkers, short martial sentences. Speaks French with a West African accent.",
+    "meissa": "Male voice. An African scholar around 45 years old, dry cool precise voice, disdainful and intellectual, clipped diction, a bookish man who looks down on others. Speaks French with a West African accent.",
+    "awa": "Female voice. An African woman around 40 years old, tired but alert voice, low and guarded, a former palace servant who speaks softly and watches who is listening. Speaks French with a West African accent.",
+    "khady": "Female voice. An African woman around 38 years old, hushed wary voice, almost whispering, careful and tense, a former palace insider who never speaks loud. Speaks French with a West African accent.",
     "ibou": "Male voice. An African man around 35 years old, a tired prisoner, slightly hoarse medium voice, nervous and wary, quick and defensive speech, bitter humour, stubborn dignity under pressure, a man who talks too much and knows it. Speaks French with a West African accent.",
     "joueur_h": "Male voice. A young African man around 25 years old, clear medium voice, steady and determined, slightly tense, a soldier who keeps his calm. Speaks French with a West African accent.",
     "joueur_f": "Female voice. A young African woman around 25 years old, clear medium-low voice, firm and determined, controlled, a warrior who keeps her calm. Speaks French with a West African accent.",
@@ -191,7 +205,7 @@ def principal():
 
     # Session Colab perdue : les références (essais/<nom>.wav) sont reconstruites depuis une réplique déjà publiée dans le dépôt
     for n in noms:
-        if not os.path.exists(os.path.join(a.refs, n + ".wav")) and n not in ("rab",):
+        if not os.path.exists(os.path.join(a.refs, n + ".wav")) and n not in ("rab",) and n not in a.redessiner:
             restaurer_ref(n, a.csv, a.refs)
     manquantes = [n for n in noms if not os.path.exists(os.path.join(a.refs, n + ".wav"))]
     if manquantes:

@@ -14,7 +14,13 @@ VOIX_PNJ = {"commandant_ibrahima": ("Commandant Ibrahima", "ibrahima"),
             "demba_watt": ("Demba Watt", "demba"),
             "servante_rokhaya": ("Servante Rokhaya", "rokhaya"), "marchande_fatou": ("Marchande Mame Diarra", "mame_diarra"),
             "aubergiste_mariama": ("Aubergiste Mariama", "mariama"), "noble_amadou": ("Noble Amadou", "amadou"),
-            "tegg_moussa": ("Tëgg Moussa", "moussa")}
+            "tegg_moussa": ("Tëgg Moussa", "moussa"),
+            "gardien_oumar": ("Gardien Oumar", "oumar"), "vieux_temoin_abdou": ("Vieux Témoin Abdou", "abdou"),
+            "guerisseuse_ndeye": ("Guérisseuse Coumba", "guerisseuse"), "pecheur_alioune": ("Pêcheur Alioune", "alioune"),
+            "birane": ("Birane", "birane"), "mourtada": ("Mourtada", "mourtada"), "baye_ibou": ("Marchand Baye Mor", "baye"),
+            "marchand_kofi": ("Marchand Kofi", "kofi"), "serigne_modou": ("Serigne Modou", "serigne"),
+            "talibe_moussa": ("Talibé Ousmane", "talibe"), "capitaine_ngagne": ("Capitaine Ngagne Sarr", "ngagne"),
+            "biram_seck": ("Meïssa Seck", "meissa"), "awa_gueye": ("Awa Gueye", "awa"), "khady_mbaye": ("Khady Mbaye", "khady")}
 # Répliques écrites dans le code (pnj.py) : (qui, texte)
 EN_DUR = {"commandant_ibrahima": [
     ("pnj", "Le libérer ? Un homme qui sème des rumeurs en pleine crise… Pourquoi prendrais-je ce risque ? Donne-moi une raison."),
