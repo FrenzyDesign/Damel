@@ -1750,15 +1750,15 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 _frappe_directe(cible, extra, ennemis)
 
     def _ngor():
-        """Duel d'honneur : il s'arrête quand l'un des deux passe sous 15 % de PV."""
+        """Duel d'honneur : il s'arrête quand l'un des deux passe sous 20 % de PV."""
         nonlocal resultat
         if not duel or resultat is not None:
             return
-        if monstre["pv"] <= monstre["pv_max"] * 0.15:
+        if monstre["pv"] <= monstre["pv_max"] * 0.20:
             bruitage("voix_demba_hmph")
             _dire("  " + T.NGOR_VICTOIRE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
             resultat = "victoire"
-        elif personnage.pv <= personnage.pv_max * 0.15:
+        elif personnage.pv <= personnage.pv_max * 0.20:
             bruitage("voix_demba_hmph")
             _dire("  " + T.NGOR_DEFAITE, Fore.YELLOW, delai=0.04, mode="lecture", cps=36)
             etat["ngor_dit"] = True
