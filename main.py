@@ -6,6 +6,31 @@ from interface import InterfaceJeu
 from ui import set_interface, afficher_message, afficher_lent, demander_commande
 
 
+def _partie_plus(personnage):
+    """Partie+ : si tu as déjà vu une fin, un petit bonus à la création (aucun contenu essentiel n'est caché)."""
+    try:
+        import jeu
+        if not jeu._fins_vues():
+            return
+        from ui import afficher_message, demander_commande
+        from colorama import Fore
+        stats = ["FOR", "DEX", "CON", "INT", "SAG", "CHR"]
+        afficher_message("", Fore.WHITE)
+        afficher_message("  ✦ PARTIE+ : tu as déjà vu une fin du Cayor. Choisis une qualité qui gagne +1 :", Fore.YELLOW)
+        afficher_message("  " + "   ".join(f"{i}. {s}" for i, s in enumerate(stats, 1)) + "   0. Aucune", Fore.GREEN)
+        while True:
+            c = demander_commande().strip()
+            if c == "0":
+                return
+            if c.isdigit() and 1 <= int(c) <= 6:
+                personnage.stats[stats[int(c) - 1]] += 1
+                personnage.partie_plus = True
+                afficher_message(f"  {stats[int(c) - 1]} +1.", Fore.GREEN)
+                return
+    except Exception:
+        pass
+
+
 def main():
     interface = InterfaceJeu()
     set_interface(interface)
@@ -71,6 +96,7 @@ def main():
                     afficher_message("  Les 3 emplacements sont pleins : la nouvelle partie remplacera l'emplacement 1.", Fore.RED)
                 supprimer_sauvegarde()
                 personnage = creer_personnage()
+                _partie_plus(personnage)
 
                 if True:
                     _dire_creation("CR_tuto")
@@ -88,6 +114,7 @@ def main():
 
         else:
             personnage = creer_personnage()
+            _partie_plus(personnage)
 
             if True:
                 _dire_creation("CR_tuto")

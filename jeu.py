@@ -692,6 +692,25 @@ def _drapeaux_fin(personnage, inventaire, gq, gpnj, combat=False, samba=False):
 SCENE_DE_FIN = {"ceddos": "armes_ceddos", "marabouts": "priere", "pacte": "ecouter"}
 
 
+def _afficher_bilan_partie(personnage):
+    """Statistiques de fin : ce que ta route a laissé derrière elle."""
+    try:
+        import temps
+        s = getattr(personnage, "suivi", {}) or {}
+        afficher_message("", Fore.WHITE)
+        afficher_separateur()
+        afficher_lent("  TON PASSAGE EN CHIFFRES", Fore.YELLOW, delai=0.03)
+        afficher_message(f"  Jours écoulés : {min(temps.jour_de(personnage), temps.JOURS_TOTAL)} sur {temps.JOURS_TOTAL}", Fore.WHITE)
+        afficher_message(f"  Combats : {s.get('combats', 0)} (victoires {s.get('victoires', 0)}, fuites {s.get('fuites', 0)}, défaites {s.get('defaites', 0)})", Fore.WHITE)
+        afficher_message(f"  Événements de route vécus : {len(getattr(personnage, '_evts', []) or [])}", Fore.WHITE)
+        afficher_message(f"  Niveau {personnage.niveau} · {personnage.or_pieces} or · faction : {personnage.faction or 'aucune'}", Fore.WHITE)
+        c = getattr(personnage, "compagnon", None)
+        afficher_message("  Compagnon : " + (c["nom"] if c else "aucun (tu as marché seul)" if getattr(personnage, "solitaire", False) else "aucun"), Fore.WHITE)
+        afficher_separateur()
+    except Exception:
+        pass
+
+
 def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, scene=None):
     import textes_fins as TF
     numero, titre, lignes = FINS[cle_fin]
@@ -748,6 +767,7 @@ def _terminer_aventure(personnage, monde, cle_fin, methode=None, extras=None, sc
     _voix_replique(_chemin_voix("FIN_dernier", getattr(personnage, "genre", "") == "Femme"))     # « …guerrier / guerrière. »
     afficher_lent(f"  Le Cayor ne t'oubliera pas, {personnage.nom}. Et toi, tu ne l'oublieras jamais.", Fore.YELLOW, delai=0.04)
     _attendre_fin_voix()
+    _afficher_bilan_partie(personnage)
     _respire(2.5)
     _sortie_musicale_fin()
     vues = _enregistrer_fin(cle_fin)

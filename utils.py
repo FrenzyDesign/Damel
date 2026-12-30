@@ -68,3 +68,14 @@ def chemin_donnees_utilisateur(nom_fichier):
     else:
         base = os.path.dirname(os.path.abspath(__file__))
     return os.path.join(base, nom_fichier)
+
+
+def journaliser_erreur(contexte=""):
+    """Journal de bugs automatique : écrit l'erreur en cours dans damel_erreurs.log (à côté de l'exe)."""
+    try:
+        import os, sys, traceback, datetime
+        base = os.path.dirname(sys.executable) if hasattr(sys, "_MEIPASS") else os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(base, "damel_erreurs.log"), "a", encoding="utf-8") as f:
+            f.write(f"--- {datetime.datetime.now():%Y-%m-%d %H:%M:%S} · {contexte}\n{traceback.format_exc()}\n")
+    except Exception:
+        pass

@@ -8,3 +8,5 @@ reglages.json
 session_dev.txt
 fins.json
 musique_log.txt
+sauvegarde_*.json
+damel_erreurs.log

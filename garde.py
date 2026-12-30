@@ -48,6 +48,16 @@ def decroitre(personnage):
 
 
 def apres_combat(personnage, cle_monstre, resultat):
+    suivi = getattr(personnage, "suivi", None)
+    if suivi is None:
+        suivi = personnage.suivi = {}
+    suivi["combats"] = suivi.get("combats", 0) + 1
+    if resultat == "victoire":
+        suivi["victoires"] = suivi.get("victoires", 0) + 1
+    elif resultat == "fuite":
+        suivi["fuites"] = suivi.get("fuites", 0) + 1
+    elif resultat in ("defaite", "evanoui"):
+        suivi["defaites"] = suivi.get("defaites", 0) + 1
     if cle_monstre in GARDES and resultat in ("fuite", "victoire"):
         monter(personnage, "tu as fui la garde" if resultat == "fuite" else "tu as blessé des hommes du Damel")
 

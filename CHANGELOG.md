@@ -1,4 +1,10 @@
 
+## Confort et fin de partie
+- **3 emplacements de sauvegarde** (SAUVEGARDER 1/2/3) + **sauvegarde automatique avant chaque boss** (emplacement « A » au menu de départ).
+- **Bilan de fin** : jours, combats, événements vécus, niveau, faction, compagnon.
+- **Partie+** : après avoir vu une fin, +1 à une qualité à la création (aucun contenu essentiel caché).
+- **Journal d'erreurs automatique** `damel_erreurs.log` (à côté de l'exe) pour les événements et patrouilles.
+
 ## Compagnons, solitude, Rab
 - Rejoindre une faction (Ceddos, Marabouts, Sans-nom) propose un compagnon (pas le chef) : Bakary Ndiaye (lancier), Souleymane Sy (talibé, soigne), Yaya l'Ombre (croc-en-jambe). Combat à tes côtés, **aucun effet sur les fins**. À terre : indisponible jusqu'à une nuit à l'auberge.
 - Continuer seul (ou refuser les trois chefs) : **+15 % d'XP**.

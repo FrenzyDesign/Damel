@@ -157,6 +157,8 @@ class Monde:
                 import os
                 if os.environ.get("DAMEL_DEBUG"):
                     raise
+                from utils import journaliser_erreur
+                journaliser_erreur("controle de la garde")
 
         # ── Événement de voyage (zones sauvages) ───────────────────────────
         if getattr(personnage, "compte_actif", False) and not a_combattu and not cle_m:
@@ -168,10 +170,12 @@ class Monde:
                     if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
                         self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
                         return False
-            except Exception as err:
+            except Exception:
                 import os
                 if os.environ.get("DAMEL_DEBUG"):
                     raise
+                from utils import journaliser_erreur
+                journaliser_erreur("evenement de voyage")
 
         # ── Cocher objectif accès appartements ─────────────────────────────
         if cle_destination == "appartements_damel":

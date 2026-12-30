@@ -107,6 +107,7 @@ def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, mond
             "fatigue":        getattr(personnage, 'fatigue', 0),
             "blessure":       bool(getattr(personnage, "blessure", False)),
             "compagnon":      getattr(personnage, "compagnon", None),
+            "suivi":          dict(getattr(personnage, "suivi", {}) or {}),
             "solitaire":      bool(getattr(personnage, "solitaire", False)),
             "evts":           sorted(getattr(personnage, "_evts", set()) or []),
             "recherche":      int(getattr(personnage, "recherche", 0)),
@@ -192,6 +193,7 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     personnage.fatigue = p.get("fatigue", 10.0)
     personnage.blessure = bool(p.get("blessure", False))
     personnage.compagnon = p.get("compagnon")
+    personnage.suivi = dict(p.get("suivi", {}))
     personnage.solitaire = bool(p.get("solitaire", False))
     personnage._evts = set(p.get("evts", []))
     personnage.recherche = int(p.get("recherche", 0))
