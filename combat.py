@@ -1833,6 +1833,12 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         if choix in ("1", "attaquer"):
             _son_attaque(inventaire)
             degats = calculer_degats_joueur(personnage, inventaire, cible.get("type", "humain"))
+            if degats > 0 and getattr(personnage, "fatigue", 0) >= 75 and random.random() < 0.2:
+                degats = 0
+                afficher_lent("  → Épuisé, ton geste part trop lent : l'ennemi l'évite.", Fore.YELLOW, delai=0.025, mode="reponse")
+                impact(0.2)
+                etat["suite_attaques"] = etat.get("suite_attaques", 0)
+                degats = -1
             if degats > 0:
                 _bg = getattr(personnage, "_garde_bonus", 0)
                 if _bg:
@@ -1845,7 +1851,9 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 if etat.get("suite_attaques", 0) >= 2:
                     degats = max(1, degats - 1)
                     afficher_lent("  ✦ Tes gestes se répètent, l'ennemi les lit : −1 dégât. Varie tes actions.", Fore.YELLOW, delai=0.02)
-            if degats == 0:
+            if degats == -1:
+                pass
+            elif degats == 0:
                 afficher_lent(f"  → {decrire_attaque_joueur(0, cible['nom'], inefficace=True)}", Fore.RED, delai=0.025, mode="reponse")
                 afficher_lent("  ⚠  Il te faut une arme sacrée : 4. Utiliser / équiper un objet (ça prend ton tour).", Fore.RED, delai=0.025)
             elif cible.get("feyu"):

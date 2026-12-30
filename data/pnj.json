@@ -532,7 +532,11 @@
               "gerte": 1,
               "calebasse_eau": 1
             },
-            "permanent": true
+            "permanent": true,
+            "stock_jour": {
+              "lakh": 2
+            },
+            "faction_remise": "sans_nom"
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -829,7 +833,12 @@
               "armure_lourde": 60,
               "boubou_protege": 10
             },
-            "permanent": true
+            "permanent": true,
+            "stock_jour": {
+              "lance_ceddo": 2,
+              "armure_lourde": 3
+            },
+            "faction_remise": "ceddos"
           },
           {
             "texte": "\"Je veux vendre un objet.\"",
@@ -1471,7 +1480,12 @@
               "chapelet_beni": 25,
               "bande_forge": 25
             },
-            "permanent": true
+            "permanent": true,
+            "stock_jour": {
+              "amulette_protection_forte": 3,
+              "potion_grands_soins": 2
+            },
+            "faction_remise": "marabouts"
           },
           {
             "texte": "\"Tu es marabout ? Qui t'a formé ?\"",

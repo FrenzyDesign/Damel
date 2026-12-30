@@ -6,6 +6,8 @@
 - Ennemis humains et animaux : un COUP LOURD annoncé au tour 2 (×1,5), à parer par la garde.
 - Saignement (−1 PV par tour, plaie qui reste après le combat : −1 dégât jusqu'à potion ou auberge) et peur des Rab (−1 dégât).
 - Maodo Ka : si le combat traîne (8 tours), son voile Aar est plus dense.
+- Boutiques : stock qui évolue par jour (lance et armure lourde chez Moussa dès le jour 2/3, amulette forte chez Mourtada dès le jour 3, etc.), remise de 15 % chez les marchands de ta faction.
+- Fatigue critique : 20 % de chances que ton attaque parte trop lente.
 
 ## Session : cohérence et confort
 - Embuscade contre Ndéye Fatou réécrite : trois assaillants à la fois, texte narratif et dialogues au début, pendant le combat et à la fin, indice dans le journal, relation Allié.

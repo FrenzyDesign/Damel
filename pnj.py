@@ -1502,10 +1502,23 @@ def _ouvrir_boutique(option, personnage, inventaire):
     afficher_message("", Fore.WHITE)
     disponibles = []
     largeur_nom = max([len(cat[c]["nom"]) for c in catalogue_cles if c in cat] + [10]) + 2
+    try:
+        import temps
+        _jour = temps.jour_de(personnage)
+    except Exception:
+        _jour = 1
+    _stock = option.get("stock_jour", {})
+    _remise = option.get("faction_remise")
+    _cachees = [c for c in catalogue_cles if _stock.get(c, 1) > _jour]
+    catalogue_cles = [c for c in catalogue_cles if c not in _cachees]
+    if _remise and getattr(personnage, "faction", None) == _remise:
+        afficher_lent("  Le marchand te sourit : prix de la maison pour les tiens (−15 %).", Fore.GREEN, delai=0.02)
     for i, cle in enumerate(catalogue_cles, 1):
         obj = cat.get(cle)
         if obj:
             p = prix.get(cle, obj.get("valeur_or", "?"))
+            if _remise and getattr(personnage, "faction", None) == _remise and isinstance(p, (int, float)):
+                p = max(1, round(p * 0.85))
             p = personnage.prix_ajuste(p)
             afficher_lent(f"  {i}. {obj['nom']:<{largeur_nom}} {p:>3} or", Fore.GREEN, delai=0.02)
             disponibles.append((cle, obj, p))
