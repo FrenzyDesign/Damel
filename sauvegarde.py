@@ -14,16 +14,63 @@ from ui import afficher_fiche as afficher_lent, afficher_message
 from utils import chemin_ressource
 
 
-def _chemin_sauvegarde():
+SLOT = 1                      # emplacement courant : 1, 2, 3 ; 0 = sauvegarde automatique (avant un boss)
+_NOMS = {0: "sauvegarde_auto.json", 1: "sauvegarde.json", 2: "sauvegarde_2.json", 3: "sauvegarde_3.json"}
+
+
+def definir_slot(n):
+    global SLOT
+    SLOT = n if n in _NOMS else 1
+
+
+def _chemin_sauvegarde(slot=None):
     """
-    Chemin du fichier sauvegarde.
+    Chemin du fichier sauvegarde (un par emplacement).
     Dans l'exe, on écrit à côté de l'exe (pas dans _MEIPASS qui est temporaire).
     En développement, dans le dossier du projet.
     """
+    nom = _NOMS.get(SLOT if slot is None else slot, "sauvegarde.json")
     if hasattr(sys, '_MEIPASS'):
-        # Dossier de l'exe lui-même
-        return os.path.join(os.path.dirname(sys.executable), "sauvegarde.json")
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "sauvegarde.json")
+        return os.path.join(os.path.dirname(sys.executable), nom)
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), nom)
+
+
+def slots_existants():
+    return [n for n in (1, 2, 3, 0) if os.path.exists(_chemin_sauvegarde(n))]
+
+
+def resume_slot(n):
+    try:
+        with open(_chemin_sauvegarde(n), encoding="utf-8") as f:
+            p = json.load(f)["personnage"]
+        nom = "Auto (avant un boss)" if n == 0 else f"Emplacement {n}"
+        return f"{nom} : {p['nom']} — {p['classe']} {p['race']}, niv. {p['niveau']}, acte {p['acte']}, {p['pv']}/{p['pv_max']} PV"
+    except Exception:
+        return None
+
+
+def premier_slot_libre():
+    for n in (1, 2, 3):
+        if not os.path.exists(_chemin_sauvegarde(n)):
+            return n
+    return 1
+
+
+def sauvegarder_auto(personnage):
+    """Sauvegarde automatique avant un boss : emplacement 0, sans toucher à l'emplacement courant."""
+    global SLOT
+    try:
+        s = getattr(personnage, "_session_sauv", None)
+        if not s:
+            return
+        ancien = SLOT
+        SLOT = 0
+        try:
+            sauvegarder(personnage, *s)
+        finally:
+            SLOT = ancien
+    except Exception:
+        pass
 
 
 def _cle_objet(inventaire, objet):

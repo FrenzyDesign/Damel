@@ -2328,6 +2328,13 @@ def combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, d
     if duel and inventaire is not None:
         inventaire.arme_equipee = None
         afficher_lent("  Un duel d'honneur se bat à mains nues : tu poses ton arme.", Fore.YELLOW, delai=0.03)
+    try:
+        _m0 = charger_monstre(cle_monstre) or {}
+        if cle_monstre in set(MUSIQUE_BOSS) | {"loup_garou"} or _m0.get("type") == "sokhna":
+            import sauvegarde
+            sauvegarde.sauvegarder_auto(personnage)         # point de reprise avant un boss
+    except Exception:
+        pass
     _itf = None
     try:
         from ui import get_interface

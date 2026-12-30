@@ -113,6 +113,7 @@ def resume_etat(personnage, monde, inventaire, journal, gq, gpnj):
 
 def lier_session(personnage, monde, inventaire, journal, gq, gpnj):
     """Relie tous les gestionnaires entre eux (nouvelle partie ET partie chargée)."""
+    personnage._session_sauv = (inventaire, journal, gq, gpnj, monde)
     gq._personnage = personnage
     gq._gpnj = gpnj
     gq._inventaire = inventaire
@@ -1110,6 +1111,10 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             import ndeye
             ndeye.remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj)
             return "ok"
+        if commande.startswith("sauvegarder ") and commande.split()[1] in ("1", "2", "3"):
+            import sauvegarde as _sv
+            _sv.definir_slot(int(commande.split()[1]))
+            return _executer("sauvegarder", personnage, monde, inventaire, journal, gq, gpnj)
         if commande.startswith("accuser "):
             import enquete
             enquete.accuser(_norm(commande[8:].strip()), personnage, gpnj, gq)
@@ -1399,6 +1404,8 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
 
         case "sauvegarder":
             sauvegarder(personnage, inventaire, journal, gq, gpnj, monde)
+            import sauvegarde as _sv
+            afficher_message(f"  (Emplacement {_sv.SLOT}. SAUVEGARDER 2 ou 3 pour changer d'emplacement.)", Fore.WHITE)
             try:
                 from music import jouer_son
                 jouer_son("save")

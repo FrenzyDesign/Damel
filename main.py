@@ -42,14 +42,23 @@ def main():
 
         monde = Monde()
 
-        if sauvegarde_existe():
-            afficher_resume_sauvegarde()
+        import sauvegarde as _sv
+        _slots = _sv.slots_existants()
+        if _slots:
+            afficher_message("Parties sauvegardées :", Fore.YELLOW)
+            for _n in _slots:
+                afficher_message("  " + str(_n if _n else "A") + ". " + (_sv.resume_slot(_n) or "illisible"), Fore.GREEN)
+            afficher_message("  Tape le numéro (ou A pour l'auto) pour continuer, N pour une nouvelle partie.", Fore.YELLOW)
+            _valides = [str(_n) if _n else "a" for _n in _slots] + ["n"]
             choix = ""
-            while choix not in ("c", "n"):
-                choix = demander_commande(choix=[("c", "Continuer la partie"), ("n", "Nouvelle partie")])
+            while choix not in _valides:
+                choix = demander_commande(choix=[(v, "Nouvelle partie" if v == "n" else ("Auto" if v == "a" else f"Emplacement {v}")) for v in _valides]).strip().lower()
 
-            if choix == "c":
+            if choix != "n":
+                _sv.definir_slot(0 if choix == "a" else int(choix))
                 resultat = charger(monde)
+                if _sv.SLOT == 0:
+                    _sv.definir_slot(1)            # reprise depuis l'auto : on continuera d'écrire dans l'emplacement 1
                 if resultat is None:
                     afficher_message("Erreur de chargement.", Fore.RED)
                     return
@@ -57,6 +66,9 @@ def main():
                 boucle_jeu(personnage, monde, inventaire, journal, gq, gpnj)
 
             else:
+                _sv.definir_slot(_sv.premier_slot_libre())
+                if len([n for n in _slots if n]) >= 3:
+                    afficher_message("  Les 3 emplacements sont pleins : la nouvelle partie remplacera l'emplacement 1.", Fore.RED)
                 supprimer_sauvegarde()
                 personnage = creer_personnage()
 
