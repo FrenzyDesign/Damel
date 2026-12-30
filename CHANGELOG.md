@@ -1,4 +1,9 @@
 
+## Enquête et épreuves
+- Commande **OÙ** (ou « où j'en suis », BILAN) : jour, délai, mission principale, prochain pas, alertes de santé.
+- Commande **ENQUETE** : tableau des suspects interrogés (mobile, alibi, ce que dit ton camp) ; **ACCUSER [nom]** sans preuve coûte une relation et 1 h 30, sans fermer la quête.
+- Épreuves de compétence visibles dans les dialogues : `[CHR : dé 12 +1 = 13 contre 11] RÉUSSITE / À MOITIÉ / ÉCHEC` (l'échec ferme le sujet jusqu'au lendemain). Premiers exemples : la marchande (CHR) et le gardien Oumar (SAG).
+
 ## Combat : Garde, enchaînements, états
 - Nouvelle action **6. Garde** (+2 fatigue) : absorbe 50 % du prochain coup ; si elle absorbe, ta prochaine attaque gagne +3 dégâts. Trois gardes de suite : la garde faiblit (25 %).
 - Enchaînement : attaque après une garde, une technique ou un objet = +1 dégât. Trois attaques de suite : −1 dégât (lassitude).

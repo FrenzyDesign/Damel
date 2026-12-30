@@ -384,6 +384,7 @@ def afficher_aide():
     afficher_message("  Personnage   : STATS                — affiche tes statistiques", Fore.GREEN)
     afficher_message("                 JOURNAL (ou J)       — indices et quêtes", Fore.GREEN)
     afficher_message("                 OÙ (ou BILAN)       — où j'en suis : jour, mission, prochain pas", Fore.GREEN)
+    afficher_message("                 ENQUETE              — tableau des suspects, alibis et contradictions ; ACCUSER [nom]", Fore.GREEN)
     afficher_message("                 LEXIQUE (ou L)       — mots wolof", Fore.GREEN)
     afficher_message("                 BESOINS (ou ETAT)    — fatigue, faim et soif", Fore.GREEN)
     afficher_message("                 MANGER / BOIRE       — vivres ; l'eau est libre au fleuve et aux puits", Fore.GREEN)

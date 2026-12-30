@@ -42,6 +42,7 @@ COMMANDES = {
     "factions": "factions", "faction": "factions",
     "copier": "copier",
     "aide": "aide", "a": "aide",
+    "enquete": "enquete", "enquête": "enquete", "accuser": "accuser",
     "où": "ouensuis", "ou": "ouensuis", "bilan": "ouensuis", "resume": "ouensuis", "résumé": "ouensuis",
     "sauvegarder": "sauvegarder",
     "quitter": "quitter", "q": "quitter",
@@ -1107,6 +1108,10 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             import ndeye
             ndeye.remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj)
             return "ok"
+        if commande.startswith("accuser "):
+            import enquete
+            enquete.accuser(_norm(commande[8:].strip()), personnage, gpnj, gq)
+            return "ok"
         # ── PARLER ─────────────────────────────────────────────────────────
         if commande.startswith("parler "):
             nom_saisi = _norm(commande[7:].strip())
@@ -1373,6 +1378,13 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
 
         case "aide":
             afficher_aide()
+
+        case "enquete":
+            import enquete
+            enquete.afficher_tableau(personnage, gpnj)
+
+        case "accuser":
+            afficher_message("  Accuser qui ? Exemple : ACCUSER SAMBA  (voir ENQUETE)", Fore.YELLOW)
 
         case "ouensuis":
             _ou_en_suis(personnage, monde, inventaire, journal, gq, gpnj)
