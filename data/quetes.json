@@ -30,7 +30,7 @@
         "etape": 3
       }
     ],
-    "recompense_xp": 200,
+    "recompense_xp": 120,
     "recompense_or": 0
   },
   "trouver_document": {
@@ -51,7 +51,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 300,
+    "recompense_xp": 180,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -73,7 +73,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 500,
+    "recompense_xp": 300,
     "recompense_or": 50
   },
   "choisir_faction": {
@@ -102,7 +102,7 @@
         "etape": 4
       }
     ],
-    "recompense_xp": 100,
+    "recompense_xp": 60,
     "recompense_or": 0
   },
   "acte3_ceddo": {
@@ -219,7 +219,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 100,
+    "recompense_xp": 60,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -241,7 +241,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 150,
+    "recompense_xp": 90,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -267,7 +267,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 300,
+    "recompense_xp": 180,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -289,7 +289,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 400,
+    "recompense_xp": 240,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -307,7 +307,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 80,
+    "recompense_xp": 50,
     "recompense_or": 30,
     "lineaire": true
   },
@@ -325,7 +325,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 80,
+    "recompense_xp": 50,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -343,7 +343,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 100,
+    "recompense_xp": 60,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -361,7 +361,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 120,
+    "recompense_xp": 70,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -387,7 +387,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 150,
+    "recompense_xp": 90,
     "recompense_or": 20,
     "lineaire": true
   },
@@ -409,7 +409,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 50,
+    "recompense_xp": 30,
     "recompense_or": 20,
     "lineaire": true
   },
@@ -431,7 +431,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 180,
+    "recompense_xp": 110,
     "recompense_or": 60,
     "lineaire": true
   },
@@ -453,7 +453,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 60,
+    "recompense_xp": 35,
     "recompense_or": 25,
     "lineaire": true
   },
@@ -475,7 +475,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 150,
+    "recompense_xp": 90,
     "recompense_or": 45,
     "lineaire": true
   },
@@ -497,7 +497,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 100,
+    "recompense_xp": 60,
     "recompense_or": 35,
     "lineaire": true
   },
@@ -515,7 +515,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 100,
+    "recompense_xp": 60,
     "recompense_or": 0,
     "lineaire": true
   },
@@ -529,7 +529,7 @@
         "complete": false
       }
     ],
-    "recompense_xp": 200,
+    "recompense_xp": 120,
     "recompense_or": 0
   }
 }
