@@ -60,12 +60,12 @@ NV_ae37739c;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Atteindre les Falaises
 NV_b97f7ec7;Narrateur;narrateur;0.5;0.5;Objectif : Entrer dans le sanctuaire.
 NV_0f92e4dc;Narrateur;narrateur;0.5;0.5;Objectif accompli : Entrer dans le sanctuaire.
 NV_4b38fdfb;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Entrer dans le sanctuaire.
-NV_60bd3512;Narrateur;narrateur;0.5;0.5;Objectif : Vaincre celle qu'on ne nomme pas.
 NV_d5c63e6b;Narrateur;narrateur;0.5;0.5;Objectif : Vaincre Sokhna Diaw.
+NV_60bd3512;Narrateur;narrateur;0.5;0.5;Objectif : Vaincre celle qu'on ne nomme pas.
 NV_3a916196;Narrateur;narrateur;0.5;0.5;Objectif accompli : Vaincre Sokhna Diaw.
 NV_ce11f05c;Narrateur;narrateur;0.5;0.5;Objectif accompli : Vaincre celle qu'on ne nomme pas.
-NV_67f40707;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Vaincre Sokhna Diaw.
 NV_6e2a0e69;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Vaincre celle qu'on ne nomme pas.
+NV_67f40707;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Vaincre Sokhna Diaw.
 NV_5e33b2d0;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : La Voie de la Foi.
 NV_9008933e;Narrateur;narrateur;0.5;0.5;Quête accomplie : La Voie de la Foi.
 NV_2456e964;Narrateur;narrateur;0.5;0.5;Objectif : Briser le pacte par la prière.
@@ -148,9 +148,9 @@ NV_677a7417;Narrateur;narrateur;0.5;0.5;Quête accomplie : Menus services.
 NV_fe819921;Narrateur;narrateur;0.5;0.5;Objectif : Livrer un colis au Quartier des Nobles.
 NV_85c2dc38;Narrateur;narrateur;0.5;0.5;Objectif accompli : Livrer un colis au Quartier des Nobles.
 NV_46aacca3;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Livrer un colis au Quartier des Nobles.
-NV_2b0c86e9;Narrateur;narrateur;0.5;0.5;Objectif : Rapporter la confirmation à Fatou.
-NV_fde38465;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rapporter la confirmation à Fatou.
-NV_03389756;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rapporter la confirmation à Fatou.
+NV_5d83af37;Narrateur;narrateur;0.5;0.5;Objectif : Rapporter la confirmation à Mame Diarra.
+NV_ee421230;Narrateur;narrateur;0.5;0.5;Objectif accompli : Rapporter la confirmation à Mame Diarra.
+NV_376747f6;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Rapporter la confirmation à Mame Diarra.
 NV_6ac8022b;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La mémoire du Cayor — I.
 NV_34939704;Narrateur;narrateur;0.5;0.5;Quête accomplie : La mémoire du Cayor — I.
 NV_812ca52b;Narrateur;narrateur;0.5;0.5;Objectif : Rapporter un tissu de la Marchande Mame Diarra à Samba Laobé (5 or).
@@ -164,12 +164,12 @@ NV_3061b167;Narrateur;narrateur;0.5;0.5;Quête accomplie : La mémoire du Cayor 
 NV_2317e103;Narrateur;narrateur;0.5;0.5;Objectif : Interroger au moins un témoin sur le meurtre.
 NV_c605a173;Narrateur;narrateur;0.5;0.5;Objectif accompli : Interroger au moins un témoin sur le meurtre.
 NV_6c13b939;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Interroger au moins un témoin sur le meurtre.
-NV_1c553457;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
 NV_df065dd1;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
+NV_1c553457;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
 NV_7d2525af;Narrateur;narrateur;0.5;0.5;Objectif accompli : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
 NV_af7a0b0d;Narrateur;narrateur;0.5;0.5;Objectif accompli : Demander à Samba Laobé l'histoire de Sokhna Diaw.
-NV_285451a8;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
 NV_9ac2ee4e;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
+NV_285451a8;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
 NV_0b259537;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La mémoire du Cayor — III.
 NV_1f2c90cd;Narrateur;narrateur;0.5;0.5;Quête accomplie : La mémoire du Cayor — III.
 NV_8110f015;Narrateur;narrateur;0.5;0.5;Objectif : Atteindre l'Acte 3.
@@ -177,10 +177,10 @@ NV_8537e828;Narrateur;narrateur;0.5;0.5;Objectif accompli : Atteindre l'Acte 3.
 NV_b4c4aa19;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Atteindre l'Acte 3.
 NV_3692ffe3;Narrateur;narrateur;0.5;0.5;Objectif : Écouter Samba Laobé sur les motivations de Sokhna Diaw.
 NV_ab76f8fe;Narrateur;narrateur;0.5;0.5;Objectif : Écouter Samba Laobé sur les motivations de celle qu'on ne nomme pas.
-NV_b1d7346f;Narrateur;narrateur;0.5;0.5;Objectif accompli : Écouter Samba Laobé sur les motivations de celle qu'on ne nomme pas.
 NV_94130228;Narrateur;narrateur;0.5;0.5;Objectif accompli : Écouter Samba Laobé sur les motivations de Sokhna Diaw.
-NV_b146f22c;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Écouter Samba Laobé sur les motivations de Sokhna Diaw.
+NV_b1d7346f;Narrateur;narrateur;0.5;0.5;Objectif accompli : Écouter Samba Laobé sur les motivations de celle qu'on ne nomme pas.
 NV_25adba6b;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Écouter Samba Laobé sur les motivations de celle qu'on ne nomme pas.
+NV_b146f22c;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Écouter Samba Laobé sur les motivations de Sokhna Diaw.
 NV_d431154f;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : Appréhender le suspect.
 NV_cb2b9130;Narrateur;narrateur;0.5;0.5;Quête accomplie : Appréhender le suspect.
 NV_b9c5275e;Narrateur;narrateur;0.5;0.5;Objectif : Se rendre au Quartier des Forgerons.
