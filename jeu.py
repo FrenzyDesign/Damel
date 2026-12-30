@@ -42,10 +42,50 @@ COMMANDES = {
     "factions": "factions", "faction": "factions",
     "copier": "copier",
     "aide": "aide", "a": "aide",
+    "où": "ouensuis", "ou": "ouensuis", "bilan": "ouensuis", "resume": "ouensuis", "résumé": "ouensuis",
     "sauvegarder": "sauvegarder",
     "quitter": "quitter", "q": "quitter",
     "recommencer": "menu", "charger": "menu", "menu": "menu",
 }
+
+def _ou_en_suis(personnage, monde, inventaire, journal, gq, gpnj):
+    """OÙ J'EN SUIS : un point clair sur le jour, la mission en cours et le prochain pas."""
+    import temps
+    from quetes import objectifs_visibles
+    afficher_separateur()
+    afficher_lent("  OÙ J'EN SUIS", Fore.YELLOW, delai=0.03)
+    afficher_separateur()
+    r = temps.jours_restants(personnage)
+    afficher_message(f"  Jour {temps.jour_de(personnage)} sur {temps.JOURS_TOTAL} — {temps.texte_heure(personnage)} — "
+                     f"il te reste {r} jour{'s' if r > 1 else ''} avant la fin du délai.", Fore.GREEN)
+    nom_zone = monde.zones.get(personnage.zone_actuelle, {}).get("nom", personnage.zone_actuelle)
+    afficher_message(f"  Tu es à : {nom_zone}.   PV {personnage.pv}/{personnage.pv_max} · Or {personnage.or_pieces}", Fore.WHITE)
+    if getattr(personnage, "blessure", False):
+        afficher_message("  ⚠ Une plaie reste ouverte : soigne-la (potion ou auberge).", Fore.RED)
+    for b, mot in (("fatigue", "fatigue"), ("faim", "faim"), ("soif", "soif")):
+        if getattr(personnage, b, 0) >= 75:
+            afficher_message(f"  ⚠ {mot.capitalize()} critique.", Fore.RED)
+    principales = ("enquete_meurtre", "choisir_faction", "trouver_document", "trouver_gris_gris",
+                   "acte3_ceddo", "acte3_marabout", "acte3_samba", "acte3_reconciliation", "nourrir_ibou")
+    afficher_message("", Fore.WHITE)
+    vu = False
+    for cle, data in gq.quetes_actives.items():
+        if data["statut"] != "active" or cle not in principales:
+            continue
+        vu = True
+        afficher_message(f"  Quête principale : {data['quete']['nom']}", Fore.YELLOW)
+        for i, obj in objectifs_visibles(data["quete"]):
+            if not obj.get("complete"):
+                afficher_message(f"    ○ {obj['texte']}", Fore.WHITE)
+    if not vu:
+        afficher_message("  Aucune quête principale active : parle aux gens, explore.", Fore.WHITE)
+    sec = [d["quete"]["nom"] for c, d in gq.quetes_actives.items() if d["statut"] == "active" and c not in principales]
+    if sec:
+        afficher_message("  Autres pistes : " + " · ".join(sec), Fore.WHITE)
+    afficher_message("", Fore.WHITE)
+    afficher_message("  (J = journal détaillé · CARTE = la carte)", Fore.WHITE)
+    afficher_separateur()
+
 
 def resume_etat(personnage, monde, inventaire, journal, gq, gpnj):
     """Résumé lisible de l'état du jeu (outil de développement : copié avec la partie)."""
@@ -966,6 +1006,8 @@ def traiter_commande(commande, personnage, monde, inventaire, journal, gq, gpnj)
     commande = commande.strip().lower()
     if commande in ("se reposer", "reposer", "se reposer."):
         commande = "repos"
+    if commande.replace("’", "'") in ("où j'en suis", "ou j'en suis", "où j en suis", "ou j en suis"):
+        commande = "ou"
     _m = commande.split(" ", 1)
     if len(_m) == 2 and _m[0] in ("regarder", "r", "voir", "observer") and _m[1].strip():
         commande = "examiner " + _m[1].strip()      # « regarder amulette » = « examiner amulette »
@@ -1331,6 +1373,9 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
 
         case "aide":
             afficher_aide()
+
+        case "ouensuis":
+            _ou_en_suis(personnage, monde, inventaire, journal, gq, gpnj)
 
         case "parler":
             afficher_message("  Parler à qui ? Exemple : PARLER SAMBA", Fore.YELLOW)

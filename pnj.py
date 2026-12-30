@@ -382,6 +382,43 @@ class PNJ:
             afficher_lent(f"  {self.nom} : \"{r}\"", Fore.WHITE, 0.03)
             afficher_message("", Fore.WHITE)
 
+    def _epreuve(self, option, personnage, inventaire, journal, gq, monde=None):
+        """Test de compétence visible : d20 + modificateur contre un DD. Trois issues, l'échec dure jusqu'à demain."""
+        import random
+        try:
+            import temps
+            jour = temps.jour_de(personnage)
+        except Exception:
+            jour = 1
+        vus = getattr(personnage, "_epreuves", None)
+        if vus is None:
+            vus = personnage._epreuves = {}
+        cle = f"{self.cle}:{option.get('texte', '')[:30]}"
+        if vus.get(cle, {}).get("jour") == jour and vus[cle].get("issue") == "echec":
+            afficher_lent(f"  {self.nom} ne veut plus rien dire sur ce sujet aujourd'hui. Reviens demain.", Fore.YELLOW, 0.03)
+            return
+        if vus.get(cle, {}).get("issue") in ("reussite", "partiel") and option.get("une_fois", True):
+            afficher_lent(f"  {self.nom} : \"Je t'ai déjà dit ce que je savais.\"", Fore.WHITE, 0.03)
+            return
+        stat = option.get("stat", "CHR")
+        dd = int(option.get("dd", 12))
+        mod = personnage.calculer_modificateur(stat)
+        jet = random.randint(1, 20)
+        total = jet + mod
+        if total >= dd:
+            issue = "reussite"
+        elif total >= dd - 3:
+            issue = "partiel"
+        else:
+            issue = "echec"
+        couleur = {"reussite": Fore.GREEN, "partiel": Fore.YELLOW, "echec": Fore.RED}[issue]
+        mot = {"reussite": "RÉUSSITE", "partiel": "À MOITIÉ", "echec": "ÉCHEC"}[issue]
+        afficher_lent(f"  [{stat} : dé {jet} {mod:+d} = {total} contre {dd}]  {mot}", couleur, 0.02)
+        vus[cle] = {"jour": jour, "issue": issue}
+        suite = option.get(issue)
+        if suite:
+            self.appliquer_effet(suite, personnage, inventaire, journal, gq, monde)
+
     def appliquer_effet(self, option, personnage, inventaire, journal, gq, monde=None):
         effet = option["effet"]
         depuis_quete = option in self._options_quete(personnage, gq, monde, inventaire)
@@ -484,6 +521,9 @@ class PNJ:
                     gq.activer_quete(cle_quete)
                     if cle_quete == "escorte_baye_ibou":
                         personnage._escorte_active = True       # Baye Mor te suit
+
+            case "epreuve":
+                self._epreuve(option, personnage, inventaire, journal, gq, monde)
 
             case "boutique":
                 _ouvrir_boutique(option, personnage, inventaire)

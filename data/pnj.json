@@ -539,6 +539,25 @@
             "faction_remise": "sans_nom"
           },
           {
+            "texte": "[CHR] Marchander une rumeur du marché.",
+            "effet": "epreuve",
+            "stat": "CHR",
+            "dd": 11,
+            "reussite": {
+              "effet": "info",
+              "info": "Pour toi, deux pièces de rumeur gratuites : des hommes sans livrée paient des gardes du port la nuit. On dit qu'ils cherchent un homme qui a vu trop de choses.",
+              "note": "La marchande du marché : des hommes sans livrée paient des gardes du port, la nuit, pour trouver un homme qui a trop vu."
+            },
+            "partiel": {
+              "effet": "info",
+              "info": "Je ne sais pas grand-chose… des inconnus ont posé des questions sur Ibou. C'est tout."
+            },
+            "echec": {
+              "effet": "info",
+              "narration": "La marchande plisse les yeux, vexée par ton ton, et se détourne vers ses calebasses."
+            }
+          },
+          {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
@@ -1061,6 +1080,25 @@
             "effet": "info",
             "info": "Tu peux lui parler — sa cellule est au fond. Mais il ne parlera pas sans manger. C'est ce qu'il répète depuis deux jours.",
             "note": "Ibou n'a pas mangé depuis deux jours — refuse de parler sans nourriture"
+          },
+          {
+            "texte": "[SAG] Lire dans le regard du gardien.",
+            "effet": "epreuve",
+            "stat": "SAG",
+            "dd": 12,
+            "reussite": {
+              "effet": "info",
+              "narration": "Oumar évite ton regard dès qu'on prononce le nom d'Ibou : quelqu'un lui a donné des ordres qu'il n'aime pas.",
+              "note": "Le gardien Oumar semble obéir à des ordres qu'il n'aime pas à propos d'Ibou."
+            },
+            "partiel": {
+              "effet": "info",
+              "narration": "Oumar serre la mâchoire. Tu sens qu'il cache quelque chose, sans savoir quoi."
+            },
+            "echec": {
+              "effet": "info",
+              "narration": "Oumar te fixe, méfiant : « Tu as quelque chose à me demander, soldat, ou tu me regardes pour le plaisir ? »"
+            }
           },
           {
             "texte": "\"Ma gui dem.\"",
