@@ -143,6 +143,9 @@ class Inventaire:
                     pass
                 soin = int(round(objet["valeur_effet"] * personnage.trait("potion", 1)))
                 personnage.soigner(soin)
+                if getattr(personnage, "blessure", False):
+                    personnage.blessure = False
+                    afficher_message("  La plaie se referme.", Fore.GREEN)
                 self.retirer(cle_effective)
                 afficher_message(f"  Tu utilises {objet['nom']} — +{soin} PV.", Fore.GREEN)
             elif effet in ("nourriture", "eau"):

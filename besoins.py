@@ -129,6 +129,12 @@ def _dormir(p, heures, recup_fatigue=1.0, recup_pv=1.0, gpnj=None):
     _signaler(p)
 
 
+def soigner_blessure(p, motif="auberge"):
+    if getattr(p, "blessure", False):
+        p.blessure = False
+        afficher_lent("  Ta plaie est enfin refermée.", Fore.GREEN, delai=0.03)
+
+
 def dormir_auberge(p, monde, inventaire, gpnj=None):
     """Commande DORMIR / REPOS à l'auberge : gratuit en Initié, payant ensuite."""
     from temps import texte_heure
@@ -163,6 +169,7 @@ def dormir_auberge(p, monde, inventaire, gpnj=None):
     if prix:
         p.or_pieces -= prix
     _dormir(p, h, gpnj=gpnj)
+    soigner_blessure(p)
     afficher_lent(f"  Tu te réveilles reposé. Il est {texte_heure(p)}. PV : {p.pv}/{p.pv_max}.", Fore.GREEN, delai=0.03)
     afficher_message("  (N'oublie pas SAUVEGARDER.)", Fore.YELLOW)
     return True

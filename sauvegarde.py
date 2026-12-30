@@ -58,6 +58,7 @@ def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, mond
             "escorte_active": getattr(personnage, '_escorte_active', False),
             "minutes":        getattr(personnage, 'minutes', 480),
             "fatigue":        getattr(personnage, 'fatigue', 0),
+            "blessure":       bool(getattr(personnage, "blessure", False)),
             "faim":           getattr(personnage, 'faim', 0),
             "soif":           getattr(personnage, 'soif', 0),
             "factions_refusees": sorted(getattr(personnage, 'factions_refusees', set())),
@@ -136,6 +137,7 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     else:                                     # ancienne sauvegarde (jours + pas)
         personnage.jour = p.get("jour", 1)
     personnage.fatigue = p.get("fatigue", 10.0)
+    personnage.blessure = bool(p.get("blessure", False))
     personnage.faim = p.get("faim", 15.0)
     personnage.soif = p.get("soif", 15.0)
     personnage._niveau_besoin = {"fatigue": 0, "faim": 0, "soif": 0}

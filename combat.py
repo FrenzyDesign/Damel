@@ -141,6 +141,10 @@ def calculer_degats_joueur(personnage, inventaire, type_monstre="humain", planch
             degats -= 1
     except Exception:
         pass
+    if getattr(personnage, "_peur", 0) > 0:                    # la peur serre le bras
+        degats -= 1
+    if getattr(personnage, "blessure", False):                 # plaie ouverte non soignée
+        degats -= 1
     if personnage.classe == "Gaïndé":                          # passive Jàmbaar
         degats += 1
         _passif(personnage, "jambaar")
@@ -994,11 +998,12 @@ def menu_combat(personnage, utilisations, fuite_impossible=False, duel=False, in
         segs.append(("   5. Fuir", Fore.GREEN))
         if fuite_impossible or duel:
             segs.append((tag_f, Fore.RED))
+        segs.append(("   6. Garde", Fore.GREEN))
         afficher_segments(segs, mode="zone")
         choix = demander_commande()
         if isinstance(choix, str) and choix.strip().isdigit():
             choix = str(int(choix.strip()))
-        if choix in ("1", "attaquer", "2", capacite.lower(), "3", capacite2.lower(), "4", "utiliser", "5", "fuir"):
+        if choix in ("1", "attaquer", "2", capacite.lower(), "3", capacite2.lower(), "4", "utiliser", "5", "fuir", "6", "garde"):
             return choix
         afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
 
@@ -1194,6 +1199,8 @@ def _alerte(annonce):
     impact(0.5)
 
 
+SAIGNENT = {"lion_foret", "bandit", "hyene", "chien_errant", "singe_agressif", "sbire_guilde", "homme_main_guilde",
+            "soldat_ronde", "garde_palais", "bandit_embuscade", "sbire_embuscade", "aigle_falaise"}
 SURVIE_DUMA_DEE = {"Initié": 0.20, "Guerrier": 0.35, "Damel": 0.50}
 TECHNIQUES_DEMBA = ("Jàpp", "Feyu", "Du la laal", "Bokk")
 ROTATION_DEMBA = ("Jàpp", "Feyu", "Du la laal")     # après Bokk (joué une fois, 4e technique)
@@ -1513,6 +1520,14 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 return 0
             afficher_lent("  → Tu tentes de te dérober… trop tard.", Fore.RED, delai=0.025, mode="reponse")
         avant = max(0, degats - reduction_defensive(personnage, inventaire))
+        if getattr(personnage, "_garde_tour", False) and avant > 0:
+            _eff = 0.25 if etat.get("suite_gardes", 0) >= 3 else 0.5
+            _abs = int(avant * _eff + 0.5)
+            if _abs > 0:
+                avant -= _abs
+                afficher_lent(f"  ✦ Ta garde absorbe {_abs} {_pl(_abs)}.", Fore.CYAN, delai=0.02)
+                if _eff >= 0.5:
+                    personnage._garde_bonus = 3
         degats = avant
         if degats > 0:
             degats = max(1, degats - personnage.trait("reduction", 0) - (1 if personnage.classe == "Tëgg" else 0))   # Dëgër
@@ -1638,6 +1653,15 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             degats = max(1, degats - 2)
             afficher_lent(f"  {m['nom']} est {_acc(m, 'humilié', 'humiliée')} : le coup perd de sa force.", Fore.YELLOW, delai=0.02)
 
+        if not special and not _est_boss(m) and m.get("type") in ("humain", "animal") and cle != "duel_demba":
+            if m.pop("lourd_annonce", False):                        # le coup annoncé tombe : plus fort, la garde le divise
+                degats = int(degats * 1.5) + 1
+                afficher_lent(f"  ✦ {m['nom']} frappe de toutes ses forces !", Fore.RED, delai=0.025)
+            elif t == 2 and not m.get("lourd_fait"):
+                m["lourd_fait"] = True
+                m["lourd_annonce"] = True
+                afficher_lent(f"  ⚠ {m['nom']} se prépare à un COUP LOURD au prochain tour. Garde ou esquive !", Fore.YELLOW, delai=0.025)
+
         if special:
             bruitage(_son_ouverture(m))                              # son d'ouverture rejoué
             if cle == "executeur_guilde":
@@ -1655,10 +1679,13 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 return
             elif cle == "gardien_coffre":
                 _carte_technique(m["nom"], "aar", Fore.YELLOW)
-                m["bouclier"] = BOUCLIER_AAR
+                _traine = etat.get("tour", 0) >= 8
+                m["bouclier"] = BOUCLIER_AAR + (6 if _traine else 0)
                 m["bouclier_tours"] = TOURS_BOUCLIER_AAR
+                if _traine:
+                    afficher_lent(f"  {m['nom']} sent que tu temporises : le voile est plus dense.", Fore.YELLOW, delai=0.03)
                 afficher_lent(f"  Un voile de lumière enveloppe {m['nom']}.", Fore.YELLOW, delai=0.03)
-                afficher_lent(f"  ◈ Voile : {BOUCLIER_AAR} PV, {TOURS_BOUCLIER_AAR} tours", Fore.YELLOW, delai=0.02)
+                afficher_lent(f"  ◈ Voile : {m['bouclier']} PV, {TOURS_BOUCLIER_AAR} tours", Fore.YELLOW, delai=0.02)
                 return                                               # lancer Aar prend son tour : pas d'attaque en plus
             elif cle == "rab_fleuve":
                 personnage._possede = 1
@@ -1696,6 +1723,12 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
             etat["suite_joueur"] = etat.get("suite_joueur", 0) + 1      # jamais 3 fois de suite sur toi
 
         degats_recus = _infliger_au_joueur(m, degats)
+        if degats_recus > 0 and cle in SAIGNENT and getattr(personnage, "_saigne", 0) <= 0 and random.random() < 0.22:
+            personnage._saigne = 3                                   # saignement : 1 PV par tour, et la blessure peut durer après le combat
+            afficher_lent("  Une entaille s'ouvre : tu saignes.", Fore.RED, delai=0.03)
+        if degats_recus > 0 and m.get("type") == "rab" and getattr(personnage, "_peur", 0) <= 0 and random.random() < 0.25:
+            personnage._peur = 3
+            afficher_lent("  Un froid t'envahit : la peur te serre le bras (−1 dégât).", Fore.MAGENTA, delai=0.03)
         if cle == "executeur_guilde" and degats_recus > 0 and random.random() < 0.25 and personnage._poison < 3:
             personnage._poison = 3                                   # Poson : lame empoisonnée
             _carte_technique(m["nom"], "poson", Fore.MAGENTA)
@@ -1770,6 +1803,15 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
 
     while personnage.est_vivant() and monstre["pv"] > 0 and resultat is None:
         etat["tour"] += 1
+        personnage._garde_tour = False
+        for _nom, _mx in UTILISATIONS_MAX.items():              # les techniques se rechargent : une utilisation revient après 3 tours
+            if _nom in utilisations and utilisations[_nom] < _mx:
+                _r = etat.setdefault("recharge", {})
+                _r[_nom] = _r.get(_nom, 0) + 1
+                if _r[_nom] >= 3:
+                    _r[_nom] = 0
+                    utilisations[_nom] += 1
+                    afficher_lent(f"  ✦ {_nom.upper()} est de nouveau prêt.", Fore.CYAN, delai=0.02)
         afficher_etat_combat(personnage, monstre, ennemis, allies)
         capacite, capacite2 = capacites_du_moment(personnage, inventaire)
         saute = getattr(personnage, "_possede", 0) > 0
@@ -1791,6 +1833,18 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         if choix in ("1", "attaquer"):
             _son_attaque(inventaire)
             degats = calculer_degats_joueur(personnage, inventaire, cible.get("type", "humain"))
+            if degats > 0:
+                _bg = getattr(personnage, "_garde_bonus", 0)
+                if _bg:
+                    degats += _bg
+                    personnage._garde_bonus = 0
+                    afficher_lent(f"  ✦ Ta garde t'ouvre la riposte : +{_bg} dégâts.", Fore.CYAN, delai=0.02)
+                if etat.get("derniere") in ("garde", "technique", "objet"):
+                    degats += 1
+                    afficher_lent("  ✦ Enchaînement : +1 dégât.", Fore.CYAN, delai=0.02)
+                if etat.get("suite_attaques", 0) >= 2:
+                    degats = max(1, degats - 1)
+                    afficher_lent("  ✦ Tes gestes se répètent, l'ennemi les lit : −1 dégât. Varie tes actions.", Fore.YELLOW, delai=0.02)
             if degats == 0:
                 afficher_lent(f"  → {decrire_attaque_joueur(0, cible['nom'], inefficace=True)}", Fore.RED, delai=0.025, mode="reponse")
                 afficher_lent("  ⚠  Il te faut une arme sacrée : 4. Utiliser / équiper un objet (ça prend ton tour).", Fore.RED, delai=0.025)
@@ -1838,6 +1892,17 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                     etat["dernier_degats"] = _appliquer_brut(cible, brut, ennemis)
                 if effet == "fuite":
                     resultat = "fuite"
+
+        elif choix in ("6", "garde"):
+            _suite_g = etat.get("suite_gardes", 0) + 1
+            etat["suite_gardes"] = _suite_g
+            personnage._garde_tour = True
+            personnage.fatigue = min(100, getattr(personnage, "fatigue", 0) + 2)
+            bruitage("equip")
+            if _suite_g >= 3:
+                afficher_lent("  Tu te recroquevilles derrière ta lame : mais à force d'attendre, ta garde faiblit.", Fore.YELLOW, delai=0.025)
+            else:
+                afficher_lent("  Tu serres ta garde, les pieds ancrés dans le sol.", Fore.CYAN, delai=0.025)
 
         elif choix in ("4", "utiliser"):
             if duel:
@@ -1984,6 +2049,16 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 else:
                     afficher_lent("  Tu tentes de fuir... mais l'ennemi te bloque !", Fore.RED, delai=0.025)
 
+        if choix in ("1", "attaquer"):                       # mémoire des dernières actions : enchaînements et lassitude
+            etat["suite_attaques"] = etat.get("suite_attaques", 0) + 1
+            etat["derniere"], etat["suite_gardes"] = "attaque", 0
+        elif choix in ("6", "garde"):
+            etat["derniere"], etat["suite_attaques"] = "garde", 0
+        elif choix in ("2", capacite.lower(), "3", capacite2.lower()):
+            etat["derniere"], etat["suite_attaques"], etat["suite_gardes"] = "technique", 0, 0
+        elif choix in ("4", "utiliser"):
+            etat["derniere"], etat["suite_attaques"], etat["suite_gardes"] = "objet", 0, 0
+
         # ── Victoire de l'ennemi principal : Duma dee, seconde vague ────────
         if resultat is None and monstre["pv"] <= 0:
             if _survie_boss(monstre, diff):
@@ -2028,6 +2103,18 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                     etat["foule_lead"] = None
             _ngor()
 
+        # ── Saignement et peur ──────────────────────────────────────────────
+        if resultat is None and getattr(personnage, "_saigne", 0) > 0:
+            personnage._saigne -= 1
+            if personnage.pv > 1:
+                personnage.pv -= 1
+                afficher_lent("  Tu saignes : −1 PV.", Fore.RED, delai=0.02)
+                personnage._rafraichir_hud()
+        if getattr(personnage, "_peur", 0) > 0:
+            personnage._peur -= 1
+            if personnage._peur == 0:
+                afficher_lent("  Ta peur retombe.", Fore.YELLOW, delai=0.02)
+
         # ── Poison ──────────────────────────────────────────────────────────
         if resultat is None and getattr(personnage, "_poison", 0) > 0:
             personnage._poison -= 1
@@ -2049,6 +2136,13 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
     personnage._possede = 0
     personnage._esquives = []
     personnage._passifs_actifs = False
+    personnage._garde_tour = False
+    personnage._garde_bonus = 0
+    personnage._peur = 0
+    if getattr(personnage, "_saigne", 0) > 0 and personnage.est_vivant():     # la plaie reste ouverte : à soigner
+        personnage._saigne = 0
+        personnage.blessure = True
+        afficher_lent("  Ta blessure continue de saigner. Soigne-la (potion ou auberge) avant qu'elle ne t'affaiblisse.", Fore.RED, delai=0.03)
     for a in allies:
         if a["tombe"]:
             afficher_lent(f"  {a['nom']} se relève, couvert de sang.", Fore.GREEN, delai=0.03)

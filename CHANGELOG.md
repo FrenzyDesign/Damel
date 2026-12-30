@@ -1,4 +1,12 @@
 
+## Combat : Garde, enchaînements, états
+- Nouvelle action **6. Garde** (+2 fatigue) : absorbe 50 % du prochain coup ; si elle absorbe, ta prochaine attaque gagne +3 dégâts. Trois gardes de suite : la garde faiblit (25 %).
+- Enchaînement : attaque après une garde, une technique ou un objet = +1 dégât. Trois attaques de suite : −1 dégât (lassitude).
+- Les techniques se rechargent : une utilisation revient toutes les 3 tours.
+- Ennemis humains et animaux : un COUP LOURD annoncé au tour 2 (×1,5), à parer par la garde.
+- Saignement (−1 PV par tour, plaie qui reste après le combat : −1 dégât jusqu'à potion ou auberge) et peur des Rab (−1 dégât).
+- Maodo Ka : si le combat traîne (8 tours), son voile Aar est plus dense.
+
 ## Session : cohérence et confort
 - Embuscade contre Ndéye Fatou réécrite : trois assaillants à la fois, texte narratif et dialogues au début, pendant le combat et à la fin, indice dans le journal, relation Allié.
 - Tutoriel : n'efface plus les états du joueur, la quête « Histoire du Cayor » revient. Carte : plus de « ? » sur une zone déjà découverte. Boutiques : boutons conservés après un achat.
