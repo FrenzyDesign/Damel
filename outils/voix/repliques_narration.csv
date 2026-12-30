@@ -62,8 +62,8 @@ NV_0f92e4dc;Narrateur;narrateur;0.5;0.5;Objectif accompli : Entrer dans le sanct
 NV_4b38fdfb;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Entrer dans le sanctuaire.
 NV_60bd3512;Narrateur;narrateur;0.5;0.5;Objectif : Vaincre celle qu'on ne nomme pas.
 NV_d5c63e6b;Narrateur;narrateur;0.5;0.5;Objectif : Vaincre Sokhna Diaw.
-NV_ce11f05c;Narrateur;narrateur;0.5;0.5;Objectif accompli : Vaincre celle qu'on ne nomme pas.
 NV_3a916196;Narrateur;narrateur;0.5;0.5;Objectif accompli : Vaincre Sokhna Diaw.
+NV_ce11f05c;Narrateur;narrateur;0.5;0.5;Objectif accompli : Vaincre celle qu'on ne nomme pas.
 NV_67f40707;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Vaincre Sokhna Diaw.
 NV_6e2a0e69;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Vaincre celle qu'on ne nomme pas.
 NV_5e33b2d0;Narrateur;narrateur;0.5;0.5;Nouvelle quête principale : La Voie de la Foi.
@@ -164,10 +164,10 @@ NV_3061b167;Narrateur;narrateur;0.5;0.5;Quête accomplie : La mémoire du Cayor 
 NV_2317e103;Narrateur;narrateur;0.5;0.5;Objectif : Interroger au moins un témoin sur le meurtre.
 NV_c605a173;Narrateur;narrateur;0.5;0.5;Objectif accompli : Interroger au moins un témoin sur le meurtre.
 NV_6c13b939;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Interroger au moins un témoin sur le meurtre.
-NV_df065dd1;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
 NV_1c553457;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
-NV_af7a0b0d;Narrateur;narrateur;0.5;0.5;Objectif accompli : Demander à Samba Laobé l'histoire de Sokhna Diaw.
+NV_df065dd1;Narrateur;narrateur;0.5;0.5;Objectif : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
 NV_7d2525af;Narrateur;narrateur;0.5;0.5;Objectif accompli : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
+NV_af7a0b0d;Narrateur;narrateur;0.5;0.5;Objectif accompli : Demander à Samba Laobé l'histoire de Sokhna Diaw.
 NV_285451a8;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Demander à Samba Laobé l'histoire de Sokhna Diaw.
 NV_9ac2ee4e;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Demander à Samba Laobé l'histoire de celle qu'on ne nomme pas.
 NV_0b259537;Narrateur;narrateur;0.5;0.5;Nouvelle quête secondaire : La mémoire du Cayor — III.
@@ -263,6 +263,9 @@ NV_21ad096a;Narrateur;narrateur;0.5;0.5;Quête accomplie : Remonter jusqu'à cel
 NV_f41dc145;Narrateur;narrateur;0.5;0.5;Objectif : Découvrir le nom du suspect principal.
 NV_c4c9824f;Narrateur;narrateur;0.5;0.5;Objectif accompli : Découvrir le nom du suspect principal.
 NV_9aba77c1;Narrateur;narrateur;0.5;0.5;Nouvel objectif : Découvrir le nom du suspect principal.
+NV_3e61b125;Narrateur;narrateur;0.5;0.5;Acte un. L'enquête. Tu as sept jours pour trouver le vrai coupable.
+NV_7b343ee4;Narrateur;narrateur;0.5;0.5;Acte deux. La vérité cachée. Tu connais le suspect. Maintenant, trouve les preuves.
+NV_f5292ba4;Narrateur;narrateur;0.5;0.5;Acte trois. La confrontation. Le moment de vérité approche. Marche sur le sanctuaire.
 NV_8dcb721a;Narrateur;narrateur;0.5;0.5;Étape 1 — se déplacer.
 NV_5268aded;Narrateur;narrateur;0.5;0.5;Dans DAMEL, tu te déplaces avec des lettres :
 NV_7f4abad5;Narrateur;narrateur;0.5;0.5;Les sorties disponibles sont affichées après 'Sorties :'.

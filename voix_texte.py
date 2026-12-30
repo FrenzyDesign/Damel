@@ -47,6 +47,19 @@ def phrase_quete_finie(nom):
     return f"Quête accomplie : {nom}."
 
 
+# ── Annonce des actes ──────────────────────────────────────────────────────────
+ACTES = {1: ("L'ENQUÊTE", "Tu as sept jours pour trouver le vrai coupable."),
+         2: ("LA VÉRITÉ CACHÉE", "Tu connais le suspect. Maintenant, trouve les preuves."),
+         3: ("LA CONFRONTATION", "Le moment de vérité approche. Marche sur le sanctuaire.")}
+_NOMBRES = {1: "un", 2: "deux", 3: "trois"}
+
+
+def phrase_acte(n):
+    """Texte dit pour l'annonce d'un acte : « Acte un. L'enquête. Tu as sept jours… »"""
+    titre, desc = ACTES.get(n, ACTES[1])
+    return f"Acte {_NOMBRES.get(n, n)}. {titre.capitalize()}. {desc}"
+
+
 # ── Tutoriel : ce qui est affiché -> ce qui est dit (None = pas de voix) ───────
 def parlable(affiche):
     """Texte à dire pour une ligne du tutoriel, ou None : on saute les erreurs (✗), les listes de commandes en retrait,

@@ -200,22 +200,62 @@ def verifier_evenements(personnage, monde, inventaire, journal, gq, gpnj):
         return
     h["sauvetage_traite"] = True
     ville = zone in VILLE
+    nom = personnage.nom
+    fac = getattr(personnage, "faction", None)
     afficher_message("", Fore.WHITE)
+    lent = lambda t, c=Fore.WHITE: afficher_lent("  " + t, c, delai=0.03, mode="lecture", cps=40)
     if ville:
-        afficher_lent("  Un cri étouffé dans une ruelle, derrière le marché. Une voix que tu connais : Ndéye Fatou.", Fore.RED, delai=0.04)
-        afficher_lent("  Des hommes de la Guilde l'ont acculée contre un mur.", Fore.RED, delai=0.04)
-        cle_m = "sbire_guilde"
+        lent("La nuit tombe sur Mbacké. Derrière le marché, dans une ruelle que les marchands ont désertée, un cri étouffé :", Fore.RED)
+        lent("une voix que tu connais.", Fore.RED)
+        lent("Ndéye Fatou est acculée contre un mur de banco. Trois hommes de la Guilde l'entourent, un couteau à la main. "
+             "Elle ne crie pas. Elle les regarde, très droite, comme on regarde des créanciers.")
+        afficher_lent("  Ndéye Fatou : « Ma mère n'a pas eu de sœur, mon père n'a pas eu d'armée. Vous croyez que ça m'effraie ? »",
+                      Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+        afficher_lent("  Sbire de la Guilde : « Taisez-vous, Linguère. On nous a payés pour qu'il n'y ait pas de couronne à poser sur vous. »",
+                      Fore.RED, delai=0.03, mode="lecture", cps=40)
+        cle_m, titre_indice = "sbire_embuscade", "quartier_nobles"
     else:
-        afficher_lent("  Sur le sentier, des cris de bêtes… et une voix de femme qui appelle : Ndéye Fatou, seule, son escorte dispersée.", Fore.RED, delai=0.04)
-        cle_m = "hyene"
+        lent("Sur le sentier, des branches craquent, des pas qui courent, puis un cri de femme que tu reconnais :", Fore.RED)
+        lent("Ndéye Fatou.", Fore.RED)
+        lent("Son escorte s'est dispersée dans les fourrés. Elle est adossée à un tronc, une branche cassée en guise d'arme. "
+             "Trois hommes en loques, la lame courte, avancent vers elle sans se presser.")
+        afficher_lent("  Ndéye Fatou : « Reculez. Mon père était le Damel du Cayor. »", Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+        afficher_lent("  Bandit : « Ton père est mort, petite. Et les morts ne paient pas leurs gardes. »",
+                      Fore.RED, delai=0.03, mode="lecture", cps=40)
+        cle_m, titre_indice = "bandit_embuscade", "foret_thies"
     afficher_lent("  Intervenir ? (O/N)", Fore.YELLOW, delai=0.03)
     if demander_commande().strip().lower() in ("o", "oui"):
         from combat import combat as lancer_combat
-        resultat = lancer_combat(personnage, cle_m, inventaire, compagnons=[cle_m])
+        resultat = lancer_combat(personnage, cle_m, inventaire, compagnons=[cle_m, cle_m])    # trois hommes en même temps
         if resultat == "victoire":
             h["sauvetage"] = True
-            afficher_lent("  Les agresseurs gisent ou fuient. Ndéye Fatou, le souffle court, saisit ton avant-bras.", Fore.GREEN, delai=0.03)
-            afficher_lent("  Ndéye Fatou : « Tu n'as pas hésité. Personne ne l'avait fait pour moi, depuis la mort de mon père. »", Fore.CYAN, delai=0.03)
+            afficher_message("", Fore.WHITE)
+            lent("Le dernier tombe. Le silence revient d'un coup, plus lourd que le bruit. Ndéye Fatou lâche sa branche et "
+                 "saisit ton avant-bras ; ses doigts tremblent, mais sa voix ne tremble pas.", Fore.GREEN)
+            afficher_lent("  Ndéye Fatou : « Tu n'as pas hésité. Personne ne l'avait fait pour moi, depuis la mort de mon père. »",
+                          Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+            afficher_lent(f"  {nom} : « Tu tenais debout sans moi. Je n'ai fait que gagner du temps. »",
+                          Fore.GREEN, delai=0.03, mode="lecture", cps=40)
+            afficher_lent("  Ndéye Fatou : « Tu te trompes. Je tenais debout parce que tu arrivais. »", Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+            if fac == "ceddos":
+                afficher_lent("  Ndéye Fatou : « Demba Watt dit que le Cayor appartient à ceux qui portent la lance. "
+                              "Ce soir, tu l'as portée pour moi, pas pour lui. Je m'en souviendrai. »",
+                              Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+            elif fac == "marabouts":
+                afficher_lent("  Ndéye Fatou : « Thierno Kounta dit que le Livre protège les faibles. Ce soir, c'est ton bras qui l'a fait. "
+                              "Je m'en souviendrai. »", Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+            else:
+                afficher_lent("  Ndéye Fatou : « Tu n'es d'aucun camp, et c'est toi qui es venu. Je m'en souviendrai. »",
+                              Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+            lent("Elle ramasse, sur le sol, la lame courte de l'un des hommes. Le manche est gravé du signe de la Guilde. "
+                 "Elle te la montre sans un mot, puis la jette à tes pieds.")
+            afficher_lent("  Ndéye Fatou : « Quelqu'un paie pour que je ne règne pas. Souviens-toi de ce signe : on finira par savoir qui. »",
+                          Fore.CYAN, delai=0.03, mode="lecture", cps=40)
+            try:
+                journal.ajouter_indice("Trois hommes ont attaqué Ndéye Fatou, armés de lames courtes de la Guilde — "
+                                       "quelqu'un veut l'écarter du trône", titre_indice)
+            except Exception:
+                pass
             if n.relation != "Allié":
                 n.ameliorer_relation()
             return

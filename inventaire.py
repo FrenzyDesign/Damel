@@ -258,7 +258,10 @@ class Inventaire:
                 if obj.get("objet_quete"):
                     tag = "[objet de quête]"
                 elif obj["type"] == "consommable":
-                    tag = f"(restaure {obj['valeur_effet']} PV)" if obj.get("effet") == "soin" else f"(protection +{obj.get('valeur_effet',0)})"
+                    _e, _v = obj.get("effet"), obj.get("valeur_effet", 0)
+                    tag = {"soin": f"(restaure {_v} PV)", "nourriture": f"(apaise la faim −{_v})", "eau": f"(étanche la soif −{_v})",
+                           "buff_force": f"(force +{_v} au prochain combat)",
+                           "buff_garde": f"(garde +{_v} au prochain combat)", "protection": f"(protection +{_v})"}.get(_e, f"(effet +{_v})")
                 elif obj["type"] == "arme":
                     tag = f"({obj.get('degats_min',1)}-{obj.get('degats_max',6)} dégâts + {obj.get('stat','FOR')})"
                 elif obj["type"] == "armure":

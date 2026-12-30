@@ -333,6 +333,8 @@ class GestionnaireQuetes:
             jouer_son("act")
         except Exception:
             pass
+        if acte in VT.ACTES:
+            VT.dire(VT.phrase_acte(acte))                    # voix du narrateur
         afficher_lent(msg, Fore.YELLOW, delai=0.04)
         afficher_separateur()
         afficher_message("", Fore.WHITE)

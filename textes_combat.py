@@ -98,6 +98,23 @@ APPEL_RAB = [
 # Un événement = liste de (qui, texte). qui = nom du locuteur ; None = narration.
 # Un événement peut être un dict de variantes : demba / marabouts / sans_nom / seul.
 DIALOGUES = {
+    "bandit_embuscade": {                              # embuscade contre Ndéye Fatou (forêt) : trois hommes à la fois
+        "debut": [("Bandit", "Un soldat, tout seul ! Vous avez entendu, les gars ? Il croit qu'il peut nous arrêter."),
+                  ("{nom}", "Je ne crois rien. Passez d'abord par moi."),
+                  (None, "Ndéye Fatou recule d'un pas, le dos contre le tronc, sa branche cassée serrée à deux mains. "
+                         "Elle ne te quitte pas des yeux.")],
+        "50":    [("Ndéye Fatou", "Sur ta gauche !"),
+                  ("Bandit", "Finissez-la d'abord ! Celle-là vaut plus que dix soldats !"),
+                  (None, "Les deux autres resserrent le cercle autour de vous. Personne ne fuit.")],
+    },
+    "sbire_embuscade": {                               # embuscade contre Ndéye Fatou (ville) : trois hommes de la Guilde
+        "debut": [("Sbire de la Guilde", "La Guilde a payé pour elle seule. Toi, tu n'étais pas prévu : tant pis pour toi."),
+                  ("{nom}", "Alors elle a payé trop peu. Passez d'abord par moi."),
+                  (None, "Ndéye Fatou, acculée au mur de la ruelle, reprend son souffle. Elle ne crie plus.")],
+        "50":    [("Ndéye Fatou", "Attention, il tient un couteau !"),
+                  ("Sbire de la Guilde", "Plus vite ! Si le guet arrive, on ne touchera rien !"),
+                  (None, "Le couteau siffle contre ton épaule. Ndéye plaque une main sur sa bouche, mais ne détourne pas le regard.")],
+    },
     "executeur_guilde": {
         "debut":  [("Malal", "La Guilde a un nom pour chaque homme. Le tien vient d'être gravé sur ma lame.")],
         "50":     [("Malal", "Tu te bats bien. Dommage : la Guilde paie pour des cadavres.")],

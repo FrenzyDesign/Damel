@@ -1448,7 +1448,7 @@ class InterfaceJeu:
             for k, n in noeuds.items():
                 on = k in montre
                 connue = n["etat"] != "inconnue"
-                if k == pos and en_route and u < .9:
+                if k == pos and en_route and u < .9 and k not in st["init"]:
                     connue = False                                   # le lieu d'arrivée se dévoile à la fin du pas
                 if connue and k not in st["init"]:
                     st["init"].add(k)

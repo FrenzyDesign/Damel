@@ -566,8 +566,11 @@ class PNJ:
                 afficher_lent("  Mariama : \"Mon carnet ! Ah merci, tu me sauves la mise. Tiens, prends ça.\"",
                               Fore.WHITE, 0.03)
                 inventaire.retirer("carnet_comptes")
+                if gq and not gq.est_active("objets_perdus") and not gq.est_terminee("objets_perdus"):
+                    gq.activer_quete("objets_perdus", silencieux=True)   # carnet trouvé avant d'avoir accepté : la quête se clôt d'un coup
                 if gq and gq.est_active("objets_perdus"):
-                    gq.completer_objectif("objets_perdus", 2)
+                    for _i in (0, 1, 2):
+                        gq.completer_objectif("objets_perdus", _i)
 
             case "rendre_objet":
                 info = option.get("info")
@@ -1501,8 +1504,9 @@ def _ouvrir_boutique(option, personnage, inventaire):
             disponibles.append((cle, obj, p))
     afficher_lent(f"  {len(disponibles)+1}. Quitter la boutique", Fore.WHITE, delai=0.02)
     afficher_message("", Fore.WHITE)
+    _boutons = [(str(i), f"{i}. {d[1]['nom']}") for i, d in enumerate(disponibles, 1)] + [(str(len(disponibles) + 1), "Quitter")]
     while True:
-        choix = demander_commande("Achat > ")
+        choix = demander_commande("Achat > ", choix=_boutons)
         if choix.isdigit():
             idx = int(choix) - 1
             if idx == len(disponibles):
@@ -1562,7 +1566,8 @@ def _ouvrir_boutique_thierno_gratuit(option, personnage, inventaire):
             disponibles.append((cle, obj))
     afficher_lent(f"  {len(disponibles)+1}. Quitter", Fore.WHITE, delai=0.02)
     while restants > 0:
-        choix = demander_commande("Choisir > ")
+        choix = demander_commande("Choisir > ", choix=[(str(i), f"{i}. {d[1]['nom']}") for i, d in enumerate(disponibles, 1)]
+                                  + [(str(len(disponibles) + 1), "Quitter")])
         if choix.isdigit():
             idx = int(choix) - 1
             if idx == len(disponibles):
@@ -1608,7 +1613,8 @@ def _ouvrir_vente(personnage, inventaire):
         afficher_lent(f"  {i}. {obj['nom']:<{largeur_vente}} → {val:>3} or", Fore.GREEN, delai=0.02)
     afficher_lent(f"  {len(vendables)+1}. Quitter", Fore.WHITE, delai=0.02)
     while True:
-        choix = demander_commande("Vendre > ")
+        choix = demander_commande("Vendre > ", choix=[(str(i), f"{i}. {v[1]['nom']}") for i, v in enumerate(vendables, 1)]
+                                  + [(str(len(vendables) + 1), "Quitter")])
         if choix.isdigit():
             idx = int(choix) - 1
             if idx == len(vendables):

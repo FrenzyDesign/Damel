@@ -141,6 +141,11 @@ def initialiser_jeu(personnage, silencieux=False):
                2: ("LA VÉRITÉ CACHÉE", "Tu connais le suspect. Maintenant, trouve les preuves."),
                3: ("LA CONFRONTATION", "Le moment de vérité approche. Marche sur le sanctuaire.")}
     _t, _d = _titres.get(_a, _titres[1])
+    try:
+        import voix_texte as _VT
+        _VT.dire(_VT.phrase_acte(_a))                         # voix du narrateur
+    except Exception:
+        pass
     afficher_lent(f"  ══ ACTE {_a} — {_t} ══", Fore.YELLOW, delai=0.04)
     afficher_lent(f"  {_d}", Fore.WHITE, delai=0.03)
     afficher_separateur()

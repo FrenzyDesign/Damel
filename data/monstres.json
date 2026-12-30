@@ -348,5 +348,38 @@
     "immunites": [],
     "butin": [],
     "compagnon": true
+  },
+  "bandit_embuscade": {
+    "nom": "Bandit de grand chemin",
+    "type": "humain",
+    "pv": 14,
+    "pv_max": 14,
+    "defense": 11,
+    "attaque": 5,
+    "degats": 4,
+    "xp": 45,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_8"
+    ],
+    "voleur": true
+  },
+  "sbire_embuscade": {
+    "nom": "Sbire de la Guilde",
+    "type": "humain",
+    "pv": 12,
+    "pv_max": 12,
+    "defense": 10,
+    "attaque": 4,
+    "degats": 3,
+    "xp": 50,
+    "paralyse": 0,
+    "maudit": 0,
+    "immunites": [],
+    "butin": [
+      "or_5"
+    ]
   }
 }

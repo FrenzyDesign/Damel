@@ -37,6 +37,8 @@ for cle, q in quetes.items():
         ajouter(VT.phrase_objectif(o["texte"]))
         ajouter(VT.phrase_accompli(o["texte"]))
         ajouter(VT.phrase_nouvel_objectif(o["texte"]))
+for _n in VT.ACTES:
+    ajouter(VT.phrase_acte(_n))
 n_quetes = len(lignes)
 
 # ── Tutoriel : chaînes constantes passées à afficher_lent / afficher_message / titre_etape ──

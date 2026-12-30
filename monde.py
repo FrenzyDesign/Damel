@@ -120,8 +120,10 @@ class Monde:
         # ── Ennemis fixes (première visite) ────────────────────────────────
         ennemis = destination.get("ennemis", [])
         ennemis_actifs = destination.get("ennemis_actifs", True)
+        a_combattu = False                     # un combat fixe vient d'avoir lieu : pas de seconde rencontre dans la foulée
         if ennemis and ennemis_actifs:
             from combat import combat as lancer_combat
+            a_combattu = True
             for cle_monstre in ennemis:
                 resultat = lancer_combat(personnage, cle_monstre, inventaire)
                 if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
@@ -131,7 +133,7 @@ class Monde:
 
         # ── Rencontre aléatoire (jour, ou nuit hors de la ville) ───────────
         cle_m = None
-        if getattr(personnage, "compte_actif", False):
+        if getattr(personnage, "compte_actif", False) and not a_combattu:
             import rencontres
             cle_m = rencontres.tirer_ennemi(personnage, destination)
         if cle_m:

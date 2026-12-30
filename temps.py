@@ -109,8 +109,9 @@ def en_ville(personnage):
 
 
 def jours_restants(personnage):
-    """Jours entiers (arrondis au supérieur) avant le couronnement."""
-    return max(0, math.ceil((FIN - minutes_de(personnage)) / 1440))
+    """Jours restants, comptés au calendrier : Jour 1 → 7, Jour 2 → 6… Jour 7 → 1 (« dernier jour »).
+    (Avant : arrondi au supérieur des 24 h, d'où « Jour 2 : il reste 7 jours » avant 8 h.)"""
+    return max(0, JOURS_TOTAL - jour_de(personnage) + 1)
 
 
 def temps_est_ecoule(personnage):

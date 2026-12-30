@@ -546,6 +546,13 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
     import copy
     avant = {"xp": personnage.xp, "or_pieces": personnage.or_pieces, "niveau": personnage.niveau,
              "pv_max": personnage.pv_max, "stats": copy.deepcopy(personnage.stats)}
+    attrs_avant = {}                                   # drapeaux « _xxx » posés par le tutoriel : à effacer ensuite
+    for _k, _v in list(personnage.__dict__.items()):
+        if _k.startswith("_"):
+            try:
+                attrs_avant[_k] = copy.deepcopy(_v)
+            except Exception:
+                attrs_avant[_k] = _v
 
     ETAPES = {
         "1": lambda: etape_deplacement(personnage, monde, inventaire, journal, gq, gpnj),
@@ -569,6 +576,10 @@ def lancer_tutoriel(personnage, monde, inventaire, journal, gq, gpnj):
 
     for champ, valeur in avant.items():
         setattr(personnage, champ, valeur)
+    for _k in [k for k in list(personnage.__dict__) if k.startswith("_") and k not in attrs_avant]:
+        delattr(personnage, _k)                            # ex. _tissu_demande : sinon l'« Histoire du Cayor » reste cachée
+    for _k, _v in attrs_avant.items():
+        setattr(personnage, _k, _v)
     personnage.pv = personnage.pv_max
 
     # ── Récapitulatif ─────────────────────────────────────────────────────

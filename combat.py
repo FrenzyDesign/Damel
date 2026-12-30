@@ -1384,11 +1384,11 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
         a.setdefault("soins", 0)
         a.setdefault("n_tech", 0)
         a["soins_max"] = 2 if type_monstre == "sokhna" else 1
-    for k in (compagnons or []):                  # ennemis supplémentaires dès le début du combat
+    for _i, k in enumerate(compagnons or [], 2):  # ennemis supplémentaires dès le début du combat : (2), (3)…
         neuf = charger_monstre(k)
         if neuf:
-            neuf["cle"] = k + "_2"
-            neuf["nom"] = neuf["nom"] + " (2)"
+            neuf["cle"] = f"{k}_{_i}"
+            neuf["nom"] = f"{neuf['nom']} ({_i})"
             ennemis.append(neuf)
     _intro_combat(monstre, son_debut, fuite_impossible)
     if allies:
@@ -1424,6 +1424,10 @@ def _combat(personnage, cle_monstre, inventaire, forcer_fuite_impossible=False, 
                 afficher_lent(f"  {texte}", Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
             elif qui == "Demba Watt":
                 _parole("Demba Watt", texte, Fore.GREEN)
+            elif qui == "Ndéye Fatou":
+                _parole("Ndéye Fatou", texte, Fore.CYAN)
+            elif qui == "{nom}":
+                _parole(personnage.nom, texte, Fore.GREEN, voix=False)
             elif qui == "Sokhna Diaw":
                 _parole("Sokhna Diaw", texte, Fore.RED, son=VOIX_EVENEMENT.get((m.get("cle"), evt)))
             else:
