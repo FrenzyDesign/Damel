@@ -599,12 +599,12 @@ class PNJ:
                 self.zone = "place_marche"                           # Baye repart au Marché
 
             case "message_kofi":
-                afficher_lent(f"  {self.nom} : \"Un message de Kofi ? Donne. Merci, soldat.\"", Fore.WHITE, 0.03)
+                afficher_lent(f"  {self.nom} : \"Un message de Pape Samb ? Donne. Merci, soldat.\"", Fore.WHITE, 0.03)
                 if gq and gq.est_active("courses_marche"):
                     gq.completer_objectif("courses_marche", 1)
 
             case "courses_confirme":
-                afficher_lent("  Kofi : \"Parfait ! Voilà ta paie. Reviens me voir si tu veux d'autre travail.\"",
+                afficher_lent("  Pape Samb : \"Parfait ! Voilà ta paie. Reviens me voir si tu veux d'autre travail.\"",
                               Fore.WHITE, 0.03)
                 if gq and gq.est_active("courses_marche"):
                     gq.completer_objectif("courses_marche", 2)

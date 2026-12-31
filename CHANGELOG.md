@@ -1,4 +1,8 @@
 
+## Renommage : Marchand Kofi devient Marchand Pape Samb
+- Kofi est un prénom akan ; le marché du Cayor wolof a maintenant **Pape Samb** (nom affiché, quête « Les courses de Pape Samb », carte, guide). Identifiants internes inchangés (`marchand_kofi`).
+- Voix à régénérer : 10 lignes dans `outils/voix/a_faire_pape_samb.txt` (8 du narrateur, 2 du joueur). D'ici là ces lignes sont muettes ; les anciens fichiers `NV_8a1e195d` etc. ne sont plus appelés.
+
 ## Confort et fin de partie
 - **3 emplacements de sauvegarde** (SAUVEGARDER 1/2/3) + **sauvegarde automatique avant chaque boss** (emplacement « A » au menu de départ).
 - **Bilan de fin** : jours, combats, événements vécus, niveau, faction, compagnon.

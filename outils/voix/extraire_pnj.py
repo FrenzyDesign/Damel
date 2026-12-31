@@ -18,7 +18,7 @@ VOIX_PNJ = {"commandant_ibrahima": ("Commandant Ibrahima", "ibrahima"),
             "gardien_oumar": ("Gardien Oumar", "oumar"), "vieux_temoin_abdou": ("Vieux Témoin Abdou", "abdou"),
             "guerisseuse_ndeye": ("Guérisseuse Coumba", "guerisseuse"), "pecheur_alioune": ("Pêcheur Alioune", "alioune"),
             "birane": ("Birane", "birane"), "mourtada": ("Mourtada", "mourtada"), "baye_ibou": ("Marchand Baye Mor", "baye"),
-            "marchand_kofi": ("Marchand Kofi", "kofi"), "serigne_modou": ("Serigne Modou", "serigne"),
+            "marchand_kofi": ("Marchand Pape Samb", "kofi"), "serigne_modou": ("Serigne Modou", "serigne"),
             "talibe_moussa": ("Talibé Ousmane", "talibe"), "capitaine_ngagne": ("Capitaine Ngagne Sarr", "ngagne"),
             "biram_seck": ("Meïssa Seck", "meissa"), "awa_gueye": ("Awa Gueye", "awa"), "khady_mbaye": ("Khady Mbaye", "khady")}
 # Répliques écrites dans le code (pnj.py) : (qui, texte)

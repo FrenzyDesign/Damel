@@ -50,7 +50,7 @@ Base : 1523 fichiers dans `voix/`. Généré à partir de `data/pnj.json`, des C
 - PNJ : Ordre direct du Commandant Ibrahima. Le lendemain du meurtre, à l'aube. Ibrahima a dit qu'Ibou savait des choses gênantes.
 - Joueur : Je veux voir le prisonnier Ibou.
 - PNJ : Tu peux lui parler — sa cellule est au fond. Mais il ne parlera pas sans manger. C'est ce qu'il répète depuis deux jours.
-- Joueur : J'ai un message de Kofi le marchand.
+- Joueur : J'ai un message de Pape Samb le marchand.
 ### vieux_temoin_abdou (3)
 - PNJ : Sokhna Diaw... je connais ce nom depuis trop longtemps.
 - Joueur : Qui est-elle vraiment ?
@@ -97,7 +97,7 @@ Base : 1523 fichiers dans `voix/`. Généré à partir de `data/pnj.json`, des C
 - Joueur : On continue la route ensemble.
 - PNJ : Je te suis. Montre le chemin, soldat.
 - Joueur : Nous sommes arrivés au fleuve.
-### marchand_kofi (5)
+### marchand_kofi, Pape Samb (5)
 - PNJ : Eh, soldat ! Tu cherches à gagner quelques pièces ?
 - Joueur : Qu'est-ce que tu proposes ?
 - PNJ : J'ai besoin que tu portes un message au Gardien Oumar à la prison. 20 pièces à la clé.

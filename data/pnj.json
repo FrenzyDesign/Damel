@@ -1109,7 +1109,7 @@
       "Quête": {
         "options": [
           {
-            "texte": "\"J'ai un message de Kofi le marchand.\"",
+            "texte": "\"J'ai un message de Pape Samb le marchand.\"",
             "effet": "message_kofi",
             "condition": "quete_active:courses_marche",
             "note": null
@@ -1599,13 +1599,13 @@
     ]
   },
   "marchand_kofi": {
-    "nom": "Marchand Kofi",
+    "nom": "Marchand Pape Samb",
     "zone": "place_marche",
     "relation": "Neutre",
     "faction": null,
     "dialogues": {
       "Neutre": {
-        "texte": "Kofi t'interpelle depuis son étal. \"Eh, soldat ! Tu cherches à gagner quelques pièces ?\"",
+        "texte": "Pape Samb t'interpelle depuis son étal. \"Eh, soldat ! Tu cherches à gagner quelques pièces ?\"",
         "options": [
           {
             "texte": "\"Qu'est-ce que tu proposes ?\"",

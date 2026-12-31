@@ -338,8 +338,8 @@ PN_gardien_oumar_f68a5f84;Gardien Oumar;oumar;0.5;0.5;Ordre direct du Commandant
 PN_J_597860fb_h;Joueur;joueur_h;0.5;0.5;Je veux voir le prisonnier Ibou.
 PN_J_597860fb_f;Joueur;joueur_f;0.5;0.5;Je veux voir le prisonnier Ibou.
 PN_gardien_oumar_5ca4eb0a;Gardien Oumar;oumar;0.5;0.5;Tu peux lui parler — sa cellule est au fond. Mais il ne parlera pas sans manger. C'est ce qu'il répète depuis deux jours.
-PN_J_65d3bd90_h;Joueur;joueur_h;0.5;0.5;J'ai un message de Kofi le marchand.
-PN_J_65d3bd90_f;Joueur;joueur_f;0.5;0.5;J'ai un message de Kofi le marchand.
+PN_J_1be312fd_h;Joueur;joueur_h;0.5;0.5;J'ai un message de Pape Samb le marchand.
+PN_J_1be312fd_f;Joueur;joueur_f;0.5;0.5;J'ai un message de Pape Samb le marchand.
 PN_vieux_temoin_abdou_d7ddd4fa;Vieux Témoin Abdou;abdou;0.5;0.5;Sokhna Diaw... je connais ce nom depuis trop longtemps.
 PN_vieux_temoin_abdou_25d7d2d4;Vieux Témoin Abdou;abdou;0.5;0.5;Celle qu'on ne nomme pas... je connais ce nom depuis trop longtemps.
 PN_J_565f1156_h;Joueur;joueur_h;0.5;0.5;Qui est-elle vraiment ?
@@ -407,10 +407,10 @@ PN_J_433b11c0_f;Joueur;joueur_f;0.5;0.5;On continue la route ensemble.
 PN_baye_ibou_ec052242;Marchand Baye Mor;baye;0.5;0.5;Je te suis. Montre le chemin, soldat.
 PN_J_00957823_h;Joueur;joueur_h;0.5;0.5;Nous sommes arrivés au fleuve.
 PN_J_00957823_f;Joueur;joueur_f;0.5;0.5;Nous sommes arrivés au fleuve.
-PN_marchand_kofi_77fbda8f;Marchand Kofi;kofi;0.5;0.5;Eh, soldat ! Tu cherches à gagner quelques pièces ?
+PN_marchand_kofi_77fbda8f;Marchand Pape Samb;kofi;0.5;0.5;Eh, soldat ! Tu cherches à gagner quelques pièces ?
 PN_J_6ede0478_h;Joueur;joueur_h;0.5;0.5;Qu'est-ce que tu proposes ?
 PN_J_6ede0478_f;Joueur;joueur_f;0.5;0.5;Qu'est-ce que tu proposes ?
-PN_marchand_kofi_8eec247e;Marchand Kofi;kofi;0.5;0.5;J'ai besoin que tu portes un message au Gardien Oumar à la prison. 20 pièces à la clé.
+PN_marchand_kofi_8eec247e;Marchand Pape Samb;kofi;0.5;0.5;J'ai besoin que tu portes un message au Gardien Oumar à la prison. 20 pièces à la clé.
 PN_J_8d7b85be_h;Joueur;joueur_h;0.5;0.5;J'accepte de porter le message.
 PN_J_8d7b85be_f;Joueur;joueur_f;0.5;0.5;J'accepte de porter le message.
 PN_J_03c2b297_h;Joueur;joueur_h;0.5;0.5;Message remis à Oumar.

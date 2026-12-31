@@ -392,12 +392,12 @@
     "lineaire": true
   },
   "courses_marche": {
-    "nom": "Les courses de Kofi",
+    "nom": "Les courses de Pape Samb",
     "description": "Mame Diarra a besoin de petits services. Simple et rapide.",
     "acte": 1,
     "objectifs": [
       {
-        "texte": "Accepter la course de Kofi (un message pour le Gardien Oumar)",
+        "texte": "Accepter la course de Pape Samb (un message pour le Gardien Oumar)",
         "complete": false
       },
       {
@@ -405,7 +405,7 @@
         "complete": false
       },
       {
-        "texte": "Retourner voir Kofi pour être payé",
+        "texte": "Retourner voir Pape Samb pour être payé",
         "complete": false
       }
     ],
