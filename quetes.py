@@ -14,6 +14,14 @@ ACTES_QUETES = {
     3: ["acte3_ceddo", "acte3_marabout", "acte3_samba", "acte3_reconciliation", "lore_cayor_3"],
 }
 
+# Ce que chaque acte ouvre sur la carte (zones.json : « acte_requis »). Tape CARTE pour la voir.
+CARTE_DEBLOQUEE = {
+    2: ["  ✦ La carte s'ouvre :",
+        "    • AU NORD DE LA MOSQUÉE : la route de Thiès, la forêt de Thiès, les Hautes Terres et les bords du fleuve.",
+        "    • AU SUD DES FORGES : le port de Dakar et le village Lébou."],
+    3: ["  ✦ La carte s'ouvre : les falaises de Dakar, au sud du port, et au bout le sanctuaire de Sokhna Diaw."],
+}
+
 def etape_objectif(quete, i):
     """Étape d'un objectif : champ « etape », sinon 1 (tout visible) ou son rang si la quête est « lineaire »."""
     o = quete["objectifs"][i]
@@ -339,6 +347,8 @@ class GestionnaireQuetes:
             VT.dire(VT.phrase_acte(acte))                    # voix du narrateur
         afficher_lent(msg, Fore.YELLOW, delai=0.04)
         afficher_separateur()
+        for ligne in CARTE_DEBLOQUEE.get(acte, []):          # ce que l'acte ouvre sur la carte
+            afficher_lent(ligne, Fore.CYAN, delai=0.03)
         afficher_message("", Fore.WHITE)
 
     def est_active(self, cle):
