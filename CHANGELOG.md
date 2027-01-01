@@ -1,3 +1,10 @@
+## Lot C : confort
+- **Menu de combat :** Garde passe en 2 (1 Attaquer, 2 Garde, 3 et 4 capacités, 5 Objet, 6 Fuir, 7 Rab). Tutoriel et aide mis à jour.
+- **État du joueur :** une ligne « États » sous les besoins (saignement, poison, blessure, recherché), en combat comme hors combat.
+- **Faim, soif, fatigue :** les messages disent la commande à taper et où/comment (aliment du sac, repas chez Mariama, points d'eau gratuits, DORMIR).
+- **MANGER / BOIRE + nom** fonctionnent (ex. `manger thieboudienne`, `boire calebasse`). À l'auberge, `manger` sert un repas directement à table (thiéboudienne 12 or, thiéré 3 or).
+- **Récupération en ville :** 1 PV toutes les 30 minutes (hors sommeil, hors faim ou soif critiques).
+
 ## Lot D : événements à la place des combats d'entrée
 - **Plus aucun combat à l'entrée d'un lieu.** Ennemis fixes et rencontres aléatoires deviennent des événements : une amorce narrée, une réplique, puis le choix de se battre ou de tenter l'évitement (DEX ; un échec te coûte 3 PV et le combat commence par surprise).
 - **Hautes Terres (Rab) et Falaises (Exécuteur)** restent des combats obligatoires, mais vécus comme un événement.

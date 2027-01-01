@@ -393,7 +393,7 @@ def afficher_aide():
     afficher_message("", Fore.WHITE)
     afficher_message("  Discussion   : PARLER [nom]         — parle à un personnage (3 lettres mini pour un texte libre)", Fore.GREEN)
     afficher_message("", Fore.WHITE)
-    afficher_message("  Combat       : 1 = Attaquer  2 = Capacité 1  3 = Capacité 2  4 = Objet  5 = Fuir  6 = Garde", Fore.GREEN)
+    afficher_message("  Combat       : 1 = Attaquer  2 = Garde  3 = Capacité 1  4 = Capacité 2  5 = Objet  6 = Fuir", Fore.GREEN)
     afficher_message("                 (ou tape le mot : ATTAQUER, FUIR, etc.)", Fore.GREEN)
     afficher_message("", Fore.WHITE)
     afficher_message("  Général      : SAUVEGARDER  AIDE  QUITTER", Fore.GREEN)

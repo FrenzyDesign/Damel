@@ -22,14 +22,14 @@ RECUP_SOMMEIL_HEURE = 14.0                         # fatigue récupérée par he
 GENE, CRITIQUE, MAXI = 50, 75, 100
 NOMS = {"fatigue": "Fatigue", "faim": "Faim", "soif": "Soif"}
 MSG_GENE = {
-    "fatigue": "  Tu commences à sentir la fatigue dans tes jambes.",
-    "faim": "  Ton ventre gronde : il serait temps de manger.",
-    "soif": "  Ta gorge est sèche : il serait temps de boire.",
+    "fatigue": "  Tu commences à sentir la fatigue dans tes jambes. Tape DORMIR : à l'auberge (lit de Mariama, gratuit en Initié, 5 ou 10 or ensuite) ou en camp dehors, plus risqué.",
+    "faim": "  Ton ventre gronde. Tape MANGER (ou MANGER + nom d'un aliment) : il faut un aliment dans ton sac ; à l'auberge, Mariama te sert un repas directement (thiéboudienne 12 or, thiéré 3 or).",
+    "soif": "  Ta gorge est sèche. Tape BOIRE : c'est gratuit en ville et aux points d'eau (marché, mosquée, forges, auberge, port, village Lébou, bords du fleuve) ; ailleurs, il te faut une calebasse d'eau dans ton sac.",
 }
 MSG_CRITIQUE = {
-    "fatigue": "  ⚠  FATIGUE CRITIQUE : tes gestes ralentissent (-1 dégât). Trouve un lit avant de t'effondrer !",
-    "faim": "  ⚠  FAIM CRITIQUE : tu t'affaiblis, tes PV baissent chaque heure. Mange !",
-    "soif": "  ⚠  SOIF CRITIQUE : tu t'affaiblis, tes PV baissent chaque heure. Bois !",
+    "fatigue": "  ⚠  FATIGUE CRITIQUE : tes gestes ralentissent (-1 dégât) et tu t'effondreras à 100. Tape DORMIR (auberge de préférence) avant qu'il soit trop tard !",
+    "faim": "  ⚠  FAIM CRITIQUE : tes PV baissent chaque heure. Tape MANGER (aliment du sac, ou repas chez Mariama à l'auberge) !",
+    "soif": "  ⚠  SOIF CRITIQUE : tes PV baissent chaque heure. Tape BOIRE (gratuit en ville et aux points d'eau, sinon une calebasse d'eau) !",
 }
 
 
@@ -69,6 +69,13 @@ def passer(p, minutes):
     if perte >= 0.5 and p.pv > 1:
         p.prendre_degats(min(int(round(perte)), p.pv - 1))
         afficher_message("  Tes forces déclinent (-PV : faim ou soif).", Fore.RED, mode="info")
+    # récupération lente en ville : 1 PV toutes les 30 minutes (pas si faim ou soif critiques, pas pendant le sommeil qui soigne déjà)
+    if en_ville(p) and not dort and perte == 0 and 0 < p.pv < p.pv_max:
+        p._regen_frac = getattr(p, "_regen_frac", 0.0) + h * 2.0
+        gain = int(p._regen_frac)
+        if gain >= 1:
+            p._regen_frac -= gain
+            p.pv = min(p.pv_max, p.pv + gain)
     if perte > 0 and p.pv <= 1:
         p.pv = 1
         p._effondrement = getattr(p, "_effondrement", None) or "faim"

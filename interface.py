@@ -420,6 +420,9 @@ class InterfaceJeu:
         self._besoins = tk.Canvas(pg_g, height=88, bg=C["fond_barre"], bd=0, highlightthickness=0)
         self._besoins.grid(row=r, column=0, sticky="ew", padx=16, pady=(12, 0)); r += 1
         self._besoins.bind("<Configure>", lambda e: self._dessiner_besoins())
+        self._lbl_etats = tk.Label(pg_g, text="États : aucun", anchor="w", justify="left", bd=0,
+                                   bg=C["fond_barre"], fg="#8FA08F", font=(POLICE, 9))
+        self._lbl_etats.grid(row=r, column=0, sticky="ew", padx=16, pady=(4, 0)); r += 1
         self._besoins_val = (0, 0, 0)
         r = self._orn(pg_g, r)
         r = self._titre_section(pg_g, "SAC", r)
@@ -1597,6 +1600,24 @@ class InterfaceJeu:
         except Exception:
             pass
 
+    def _maj_etats(self, personnage):
+        """Ligne d'états sous les besoins : saignement, poison, blessure, recherché (en combat comme hors combat)."""
+        try:
+            etats = []
+            if getattr(personnage, "_saigne", 0) > 0:
+                etats.append(f"Saignement ({personnage._saigne})")
+            if getattr(personnage, "_poison", 0) > 0:
+                etats.append(f"Poison ({personnage._poison})")
+            if getattr(personnage, "blessure", False):
+                etats.append("Blessé")
+            if int(getattr(personnage, "recherche", 0)) > 0:
+                etats.append(f"Recherché {int(personnage.recherche)}/3")
+            pal = self._couleurs()
+            self._lbl_etats.config(text="États : " + (" · ".join(etats) if etats else "aucun"),
+                                   bg=pal["panel"], fg="#E0604F" if etats else "#8FA08F")
+        except Exception:
+            pass
+
     def maj_charge(self, poids, maxi):
         """Appelée par l'inventaire à chaque changement de poids."""
         self._charge_val = (poids, maxi)
@@ -1793,6 +1814,7 @@ class InterfaceJeu:
             self._dessiner_barres()
             self._dessiner_charge()
             self._dessiner_besoins()
+            self._maj_etats(personnage)
             self._lbl_nom.config(text=personnage.nom)
             self._lbl_classe.config(text=f"{personnage.classe} {personnage.race} · Niv.{personnage.niveau}")
             if getattr(self, "_zone_vue", None) != personnage.zone_actuelle:

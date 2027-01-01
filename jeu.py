@@ -1099,8 +1099,25 @@ def _fen(titre, fonction):
     ui.dans_fenetre(titre, fonction)
 
 
-def _boire(personnage, inventaire, gpnj):
+def _chercher_porte(inventaire, effet, nom):
+    """Clé d'un aliment/boisson porté dont le nom contient ce qu'on a tapé, sinon None."""
+    n = _norm(nom)
+    for cle, o in inventaire.catalogue.items():
+        if o.get("effet") == effet and inventaire.possede(cle) and (n in _norm(o["nom"]) or n in _norm(cle)):
+            return cle
+    return None
+
+
+def _boire(personnage, inventaire, gpnj, nom=None):
     import besoins
+    if nom:                                              # BOIRE <objet> : l'objet du sac, sinon l'eau du lieu
+        cle = _chercher_porte(inventaire, "eau", nom)
+        if cle:
+            inventaire.utiliser(cle, personnage)
+            return
+        if not any(w in _norm(nom) for w in ("eau", "source", "puits", "fleuve")):
+            afficher_message(f"  Tu n'as rien qui s'appelle « {nom} » à boire dans ton sac.", Fore.RED)
+            return
     if personnage.zone_actuelle in POINTS_D_EAU:
         afficher_lent("  Tu bois longuement à l'eau fraîche.", Fore.GREEN, delai=0.03)
         besoins.boire(personnage, 60)
@@ -1110,15 +1127,83 @@ def _boire(personnage, inventaire, gpnj):
     if cle:
         inventaire.utiliser(cle, personnage)
         return
-    afficher_message("  Pas d'eau ici, et rien à boire dans ton sac.", Fore.RED)
+    afficher_message("  Pas d'eau ici, et rien à boire dans ton sac. (En ville et aux points d'eau, BOIRE est gratuit.)", Fore.RED)
 
 
-def _manger(personnage, inventaire, gpnj):
+def _menu_mariama(inventaire, gpnj):
+    """[(clé, nom, prix)] des aliments que Mariama sert à table."""
+    m = gpnj.pnj.get("aubergiste_mariama") if gpnj else None
+    res = []
+    if not m:
+        return res
+    for dial in m.dialogues.values():
+        for opt in dial.get("options", []):
+            if opt.get("effet") == "boutique":
+                for cle in opt.get("catalogue", []):
+                    o = inventaire.catalogue.get(cle, {})
+                    if o.get("effet") == "nourriture" and cle in opt.get("prix", {}):
+                        res.append((cle, o["nom"], opt["prix"][cle]))
+                return res
+    return res
+
+
+def _manger_a_table(personnage, inventaire, gpnj, nom=None):
+    """À l'auberge, Mariama sert un repas directement (payé au comptoir)."""
+    import besoins
+    menu = _menu_mariama(inventaire, gpnj)
+    if not menu:
+        return False
+    choix = None
+    if nom:
+        n = _norm(nom)
+        choix = next((x for x in menu if n in _norm(x[1]) or n in _norm(x[0])), None)
+        if not choix:
+            afficher_message(f"  Mariama n'a pas de « {nom} » à table.", Fore.RED)
+            return True
+    else:
+        afficher_message("  Mariama : \"Assieds-toi, je te sers ça tout de suite.\"", Fore.WHITE, mode="info")
+        for i, (_, n_, prix) in enumerate(menu, 1):
+            afficher_message(f"  {i}. {n_} : {personnage.prix_ajuste(prix)} or", Fore.GREEN, mode="liste")
+        afficher_message(f"  {len(menu) + 1}. Finalement non", Fore.WHITE, mode="liste")
+        while True:
+            c = demander_commande().strip().lower()
+            if c.isdigit() and 1 <= int(c) <= len(menu) + 1:
+                break
+            afficher_message("  Choix invalide.", Fore.RED)
+        if int(c) == len(menu) + 1:
+            afficher_message("  Tu renonces à manger.", Fore.WHITE)
+            return True
+        choix = menu[int(c) - 1]
+    cle, nom_o, prix = choix
+    prix = personnage.prix_ajuste(prix)
+    if personnage.or_pieces < prix:
+        afficher_message(f"  Mariama : \"Il me faut {prix} pièces.\" Tu n'as pas assez d'or.", Fore.RED)
+        return True
+    personnage.or_pieces -= prix
+    valeur = inventaire.catalogue[cle].get("valeur_effet", 40)
+    afficher_lent(f"  Tu t'installes et tu manges ton {nom_o.lower()}. (−{prix} or)", Fore.GREEN, delai=0.03)
+    besoins.manger(personnage, valeur)
+    _temps("objet", personnage, gpnj, 3)
+    return True
+
+
+def _manger(personnage, inventaire, gpnj, nom=None):
+    if nom:
+        cle = _chercher_porte(inventaire, "nourriture", nom)
+        if cle:
+            inventaire.utiliser(cle, personnage)
+            return
+        if personnage.zone_actuelle == "auberge" and _manger_a_table(personnage, inventaire, gpnj, nom):
+            return
+        afficher_message(f"  Tu n'as rien qui s'appelle « {nom} » à manger dans ton sac.", Fore.RED)
+        return
     cle = _meilleur_aliment(inventaire, "nourriture", getattr(personnage, "faim", 50))
     if cle:
         inventaire.utiliser(cle, personnage)
         return
-    afficher_message("  Tu n'as rien à manger. (Mariama, le Marché et le village Lébou vendent des vivres.)", Fore.RED)
+    if personnage.zone_actuelle == "auberge" and _manger_a_table(personnage, inventaire, gpnj):
+        return
+    afficher_message("  Tu n'as rien à manger. (Mariama, le Marché et le village Lébou vendent des vivres ; à l'auberge, tu peux manger à table.)", Fore.RED)
 
 
 def _temps(action, personnage, gpnj, n=1):
@@ -1133,6 +1218,10 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
     action = COMMANDES.get(commande, None)
 
     if action is None:
+        if commande.startswith(("manger ", "boire ")):
+            verbe, _, reste = commande.partition(" ")
+            (_manger if verbe == "manger" else _boire)(personnage, inventaire, gpnj, reste.strip())
+            return "ok"
         if commande.startswith("remettre "):
             import ndeye
             ndeye.remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj)

@@ -992,19 +992,19 @@ def menu_combat(personnage, utilisations, fuite_impossible=False, duel=False, in
         from ui import afficher_segments
         tag_o = " [INTERDIT EN DUEL]"
         tag_f = " [IMPOSSIBLE]"
-        segs = [(f"  1. Attaquer   2. {capacite}{suffix}   3. {capacite2}{suffix2}   4. Utiliser un objet", Fore.GREEN)]
+        segs = [(f"  1. Attaquer   2. Garde   3. {capacite}{suffix}   4. {capacite2}{suffix2}   5. Utiliser un objet", Fore.GREEN)]
         if duel:
             segs.append((tag_o, Fore.RED))
-        segs.append(("   5. Fuir", Fore.GREEN))
+        segs.append(("   6. Fuir", Fore.GREEN))
         if fuite_impossible or duel:
             segs.append((tag_f, Fore.RED))
-        segs.append(("   6. Garde", Fore.GREEN))
         if getattr(personnage, "faction", None) == "rab" and not getattr(personnage, "_rab_appele", False):
             segs.append(("   7. Appeler un Rab (−8 PV)", Fore.MAGENTA))
         afficher_segments(segs, mode="zone")
         choix = demander_commande()
         if isinstance(choix, str) and choix.strip().isdigit():
-            choix = str(int(choix.strip()))
+            # numéros affichés -> codes internes (l'ancien ordre reste utilisé partout dans le combat)
+            choix = {"1": "1", "2": "6", "3": "2", "4": "3", "5": "4", "6": "5", "7": "7"}.get(str(int(choix.strip())), "0")
         if choix in ("1", "attaquer", "2", capacite.lower(), "3", capacite2.lower(), "4", "utiliser", "5", "fuir", "6", "garde", "7"):
             if choix == "7" and not (getattr(personnage, "faction", None) == "rab" and not getattr(personnage, "_rab_appele", False)):
                 afficher_lent("Commande inconnue.", Fore.RED, delai=0.02)
