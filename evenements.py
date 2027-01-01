@@ -11,9 +11,64 @@ from ui import afficher_lent, afficher_message, demander_commande, afficher_sepa
 
 PROBA_EVENEMENT = 0.55
 PROBA_SUITE = 0.80
+PROBA_VILLE = 0.22          # événements en ville : plus rares, jamais de combat
 
 # effets : or, pv, xp, faim, soif, fatigue, item, blessure, pv_max, stat:(nom, +n), temps(min)
 EVENEMENTS = {
+    "place_marche": [
+        {"id": "pm_voleur", "type": "dilemme", "temps": 10,
+         "texte": "Un gamin file entre les étals, une calebasse volée sous le bras ; le marchand hurle derrière lui.",
+         "ligne": ("Le marchand", "Au voleur ! Arrêtez-le !"),
+         "choix": [
+             {"label": "Barrer la route au gamin", "texte": "Tu l'attrapes par le col. Le marchand te remercie d'une poignée de pièces, mais le gamin te mord la main.",
+              "effets": {"or": 4, "pv": -1}},
+             {"label": "Le laisser filer", "texte": "Tu t'écartes d'un pas. Il disparaît dans la foule, et te lance un sourire de gratitude.",
+              "effets": {"xp": 10, "soif": 8}}]},
+        {"id": "pm_griot", "type": "ambiance", "temps": 10,
+         "texte": "Un griot rassemble la foule autour de lui et chante les exploits de Lat Soukabé.",
+         "ligne": ("Le griot", "Ne demande pas ce que le Cayor t'a pris, demande ce que tu lui rendras."),
+         "effets": {"xp": 8, "fatigue": -5}},
+    ],
+    "quartier_forgerons": [
+        {"id": "qf_apprenti", "type": "dilemme", "temps": 15,
+         "texte": "Un jeune apprenti ploie sous un sac de charbon ; son maître crie depuis la forge.",
+         "ligne": ("L'apprenti", "Si j'arrive en retard, il me renvoie !"),
+         "choix": [
+             {"label": "Porter le sac avec lui", "texte": "Tu t'y mets ; le forgeron te glisse une pièce, mais tu as les bras noirs et les épaules lourdes.",
+              "effets": {"or": 5, "fatigue": 12}},
+             {"label": "Continuer ton chemin", "texte": "Tu ne t'attardes pas. Tu gagnes du temps, mais son regard te suit.",
+              "effets": {"xp": 8, "soif": 8}}]},
+    ],
+    "quartier_nobles": [
+        {"id": "qn_cortege", "type": "dilemme", "temps": 10,
+         "texte": "Le cortège d'une dame de la cour bloque la ruelle ; ses gens font ranger les passants.",
+         "ligne": ("Un serviteur", "Place ! Place pour la maison du Damel !"),
+         "choix": [
+             {"label": "Te ranger et saluer", "texte": "Tu t'inclines. Une main gantée laisse tomber une pièce, mais tu attends longtemps, debout au soleil.",
+              "effets": {"or": 3, "fatigue": 8}},
+             {"label": "Passer par une arrière-cour", "texte": "Tu coupes par les cuisines : tu entends des choses utiles, et un cuisinier te chasse à coups de louche.",
+              "effets": {"xp": 12, "pv": -1}}]},
+    ],
+    "mosquee": [
+        {"id": "mq_aumone", "type": "dilemme", "temps": 10,
+         "texte": "Sur les marches, un vieil homme tend une écuelle vide aux fidèles qui sortent.",
+         "ligne": ("Le vieil homme", "Que la paix soit sur toi, voyageur."),
+         "choix": [
+             {"label": "Donner 3 or", "texte": "Il pose la main sur ton épaule et murmure une bénédiction. Ta bourse est plus légère, ton pas aussi.",
+              "effets": {"or": -3, "xp": 12, "fatigue": -8}},
+             {"label": "T'asseoir un instant près de lui", "texte": "Tu partages son silence et l'ombre du mur. Le temps passe et la faim te rattrape.",
+              "effets": {"pv": 2, "faim": 10}}]},
+    ],
+    "auberge": [
+        {"id": "au_joueurs", "type": "dilemme", "temps": 15,
+         "texte": "Des joueurs d'awalé te font signe d'approcher : il manque un adversaire à leur table.",
+         "ligne": ("Le joueur", "Une partie, étranger ? Rien que pour l'honneur. Ou presque."),
+         "choix": [
+             {"label": "Jouer une partie", "texte": "Tu joues serré et tu gagnes quelques pièces, mais la soirée te coûte une bonne heure de sommeil.",
+              "effets": {"or": 6, "fatigue": 10}},
+             {"label": "Décliner et écouter les conversations", "texte": "Tu bois ton eau et tu écoutes : quelques rumeurs valent de l'or. Mais la gorge sèche.",
+              "effets": {"xp": 10, "soif": 10}}]},
+    ],
     "route_thies": [
         {"id": "rt_charrette", "type": "dilemme", "temps": 15,
          "texte": "Une charrette de mil est renversée au bord de la route ; son conducteur, un vieux paysan, appelle à l'aide.",
@@ -22,7 +77,7 @@ EVENEMENTS = {
              {"label": "L'aider à relever la charrette", "texte": "Tu y mets tes épaules. Il te glisse quelques pièces et un pain.",
               "effets": {"or": 5, "item": "pain", "fatigue": 12}},
              {"label": "Passer ton chemin, le temps presse", "texte": "Tu poursuis ta route, la conscience un peu lourde, mais les jambes fraîches.",
-              "effets": {"xp": 10}}]},
+              "effets": {"xp": 10, "soif": 12}}]},
         {"id": "rt_voyageur", "type": "ambiance", "temps": 10,
          "texte": "Un griot itinérant chante le nom de Lat Soukabé au bord du chemin. Plusieurs voyageurs s'arrêtent pour l'écouter.",
          "ligne": ("Le griot", "Le Damel est tombé, mais le Cayor ne tombera pas tant qu'un homme se souviendra de lui."),
@@ -58,7 +113,7 @@ EVENEMENTS = {
              {"label": "Prendre le sac et partir", "texte": "Tu empoches quelques pièces et un remède, mais la forêt te semble soudain plus hostile.",
               "effets": {"or": 8, "item": "potion_soin", "fatigue": 8}},
              {"label": "Tout laisser et appeler le propriétaire", "texte": "Un chasseur sort de l'ombre, méfiant puis reconnaissant. Il te donne de quoi manger.",
-              "effets": {"item": "pain", "xp": 25}}]},
+              "effets": {"item": "pain", "xp": 25, "fatigue": 10}}]},
         {"id": "ft_chasseur", "apres": "ft_camp", "type": "ambiance", "temps": 15,
          "texte": "Le chasseur t'a laissé une marque d'écorce : elle montre le sentier le plus sûr sous les arbres.",
          "ligne": ("Le chasseur", "Suis l'écorce marquée. Ce que tu verras ailleurs, ne le suis pas."), "effets": {"xp": 15, "fatigue": -6}},
@@ -93,7 +148,7 @@ EVENEMENTS = {
              {"label": "Aider à chercher la génisse", "texte": "Tu la retrouves derrière un rocher. Le chef te remercie d'une calebasse de lait caillé.",
               "effets": {"item": "calebasse_eau", "faim": -25, "fatigue": 10, "xp": 20}},
              {"label": "Refuser poliment et boire à la mare", "texte": "Tu bois et tu repars sans retard. Le chef te regarde partir, déçu.",
-              "effets": {"soif": -30}}]},
+              "effets": {"soif": -30, "fatigue": 8}}]},
         {"id": "ht_lion", "type": "combat", "temps": 10, "monstre": "lion_foret",
          "texte": "Un lion maigre, sorti d'un creux de rocher, te suit depuis un moment. Il va bondir.",
          "ligne": ("Toi", "Si je cours, il m'attrape."),
@@ -112,7 +167,7 @@ EVENEMENTS = {
          "texte": "Un orage éclate. Une grotte s'ouvre à ta droite, un petit sentier continue à gauche sous la pluie.",
          "ligne": ("Toi", "Tout à l'heure, il fera sec — mais quand ?"),
          "choix": [
-             {"label": "S'abriter dans la grotte", "texte": "Tu attends que l'orage passe : repos, mais du temps perdu.", "effets": {"fatigue": -15, "pv": 3}},
+             {"label": "S'abriter dans la grotte", "texte": "Tu attends que l'orage passe : repos, mais du temps perdu.", "effets": {"fatigue": -15, "pv": 3, "faim": 12}},
              {"label": "Marcher sous la pluie", "texte": "Trempé et glacé, tu gagnes du temps et de la détermination.", "effets": {"fatigue": 8, "xp": 15}}]},
     ],
     "bords_fleuve": [
@@ -155,7 +210,7 @@ EVENEMENTS = {
          "choix": [
              {"label": "Accepter", "texte": "Tu portes, tu transpires, tu empoches. Une des caisses sent le tabac et autre chose.",
               "effets": {"or": 8, "fatigue": 14}},
-             {"label": "Refuser", "texte": "Il hausse les épaules. Tu gardes tes forces.", "effets": {"xp": 8}}]},
+             {"label": "Refuser", "texte": "Il hausse les épaules. Tu gardes tes forces.", "effets": {"xp": 8, "fatigue": 6}}]},
         {"id": "pd_rumeur", "type": "epreuve", "temps": 15, "stat": "CHR", "dd": 12,
          "texte": "Un vieux marin tire sur sa pipe devant un cargo. Il observe le port depuis longtemps.",
          "ligne": ("Le marin", "Ici, tout ce qui compte se dit à voix basse. Si tu sais écouter."),
@@ -179,7 +234,7 @@ EVENEMENTS = {
          "texte": "Un garde du port refuse de te laisser passer sans « contribution ».",
          "ligne": ("Le garde", "Pour la sécurité du quai. Cinq pièces."),
          "choix": [
-             {"label": "Corrompre : payer 5 or", "texte": "Il te laisse passer sans un mot.", "effets": {"or": -5}},
+             {"label": "Corrompre : payer 5 or", "texte": "Il te laisse passer sans un mot.", "effets": {"or": -5, "fatigue": -5}},
              {"label": "Argumenter", "texte": "Tu lui fais honte devant ses camarades : il cède, grincheux.", "effets": {"xp": 15, "fatigue": 8}}]},
     ],
     "village_lebou": [
@@ -191,7 +246,7 @@ EVENEMENTS = {
          "ligne": ("Un lutteur", "Un tour, étranger ? La gloire ou la poussière !"),
          "choix": [
              {"label": "Lutter", "texte": "Un corps à corps brutal, mais tu t'en sors avec les honneurs.", "effets": {"pv": -4, "xp": 30, "fatigue": 15}},
-             {"label": "Observer et applaudir", "texte": "Tu te mêles à la foule, tu apprends de leur garde.", "effets": {"xp": 12}}]},
+             {"label": "Observer et applaudir", "texte": "Tu te mêles à la foule, tu apprends de leur garde.", "effets": {"xp": 12, "soif": 12}}]},
         {"id": "vl_tempete", "type": "epreuve", "temps": 20, "stat": "FOR", "dd": 11,
          "texte": "Une vague plus forte arrache une pirogue ; il faut la tirer sur le sable avant qu'elle ne se brise.",
          "ligne": ("Un homme", "Tire ! Tire !"),
@@ -205,8 +260,8 @@ EVENEMENTS = {
          "texte": "Un ancien du village t'offre de l'eau et un récit, mais ne veut rien d'autre qu'un peu de ton temps.",
          "ligne": ("L'ancien", "Reste, assieds-toi. Le Cayor a beaucoup de visages."),
          "choix": [
-             {"label": "L'écouter", "texte": "Son histoire te touche : tu repars l'esprit apaisé.", "effets": {"xp": 22, "soif": -20, "fatigue": -8}},
-             {"label": "Poursuivre ta route", "texte": "Tu t'excuses, il sourit tristement.", "effets": {"xp": 5}}]},
+             {"label": "L'écouter", "texte": "Son histoire te touche : tu repars l'esprit apaisé.", "effets": {"xp": 22, "soif": -20, "fatigue": -8, "faim": 10}},
+             {"label": "Poursuivre ta route", "texte": "Tu t'excuses, il sourit tristement.", "effets": {"xp": 5, "fatigue": 6}}]},
         {"id": "vl_gue", "type": "ambiance", "temps": 10,
          "texte": "Au bord de l'eau, une femme sérère offre des cauris à la mer pour un mort récent.",
          "ligne": ("La femme", "La mer prend, mais la mer rend."), "effets": {"xp": 8}},
@@ -227,7 +282,7 @@ EVENEMENTS = {
          "choix": [
              {"label": "Explorer la grotte", "texte": "Tu trouves la cache d'un contrebandier : des pièces et un remède, mais tu y laisses un peu de sang.",
               "effets": {"or": 12, "item": "potion_soin", "pv": -3, "fatigue": 10}},
-             {"label": "Passer sans entrer", "texte": "Tu poursuis ta route, prudent.", "effets": {"xp": 10}}]},
+             {"label": "Passer sans entrer", "texte": "Tu poursuis ta route, prudent.", "effets": {"xp": 10, "soif": 10}}]},
         {"id": "fd_epave", "type": "ambiance", "temps": 15,
          "texte": "En contrebas, l'épave d'un voilier échoué rouille parmi les écueils.",
          "ligne": ("Toi", "La mer garde ses secrets, et les falaises aussi."), "effets": {"xp": 10}},
@@ -236,7 +291,7 @@ EVENEMENTS = {
          "ligne": ("L'ermite", "Asseyons-nous. Le monde ira sans nous un moment."),
          "choix": [
              {"label": "Partager le silence", "texte": "L'horizon calme tes pensées. Il te donne de l'eau bénie.",
-              "effets": {"pv": 5, "fatigue": -12, "soif": -15}},
+              "effets": {"pv": 5, "fatigue": -12, "soif": -15, "or": -4}},
              {"label": "Lui demander une bénédiction contre un peu d'or", "texte": "Il sourit, accepte tes 5 pièces et trace un signe sur ton front.",
               "effets": {"or": -5, "stat": ("SAG", 1)}}]},
         {"id": "fd_pacte_rab", "type": "dilemme", "temps": 20, "cond": "rab",
@@ -244,8 +299,8 @@ EVENEMENTS = {
          "ligne": ("Une voix sans corps", "Les hommes oublient leurs morts. Nous, nous nous souvenons. Veux-tu marcher avec nous ?"),
          "choix": [
              {"label": "Accepter le pacte des Rab (tu devras rester seul : appel d'un Rab en combat)", "texte": "Tu tends la main vers le vide. L'ombre répond.",
-              "effets": {"faction": "rab", "pv_max": -2}},
-             {"label": "Refuser et garder ta solitude", "texte": "La voix se retire, sans colère. Elle sait attendre.", "effets": {"xp": 10}}]},
+              "effets": {"faction": "rab", "pv_max": -2, "xp": 25}},
+             {"label": "Refuser et garder ta solitude", "texte": "La voix se retire, sans colère. Elle sait attendre.", "effets": {"xp": 10, "fatigue": 10}}]},
         {"id": "fd_nuit", "type": "combat", "temps": 10, "monstre": "rab_mauvais", "nuit": True,
          "texte": "Dans la brume de la nuit, une silhouette d'ombre se détache de la falaise.",
          "ligne": ("L'ombre", "Tu n'aurais pas dû venir ici…"),
@@ -301,13 +356,9 @@ def _appliquer(personnage, inventaire, eff):
 
 
 def _jet(personnage, stat, dd):
+    """Test de compétence : le dé ne s'affiche plus, seule la narration du résultat compte."""
     mod = personnage.calculer_modificateur(stat)
-    de = random.randint(1, 20)
-    total = de + mod
-    ok = total >= dd
-    afficher_lent(f"  [{stat} : dé {de} {mod:+d} = {total} contre {dd}]  {'RÉUSSITE' if ok else 'ÉCHEC'}",
-                  Fore.GREEN if ok else Fore.RED, delai=0.02)
-    return ok
+    return random.randint(1, 20) + mod >= dd
 
 
 def _choisir(options):
@@ -339,15 +390,19 @@ def eligibles(personnage, zone_cle):
     return res
 
 
-def declencher(personnage, monde, inventaire, zone_cle, force=False):
+def declencher(personnage, monde, inventaire, zone_cle, force=False, sans_combat=False):
     """Appelé à l'arrivée dans une zone sauvage. Retourne 'defaite'-like (resultat de combat) ou None."""
     liste = eligibles(personnage, zone_cle)
+    if sans_combat:
+        liste = [e for e in liste if e["type"] != "combat"]
     if not liste:
         return None
+    import temps as _t
+    proba = PROBA_VILLE if zone_cle in _t.VILLE else PROBA_EVENEMENT
     suites = [e for e in liste if e.get("apres")]
     if suites and random.random() < PROBA_SUITE:
         e = random.choice(suites)
-    elif force or random.random() < PROBA_EVENEMENT:
+    elif force or random.random() < proba:
         base = [e for e in liste if not e.get("apres")] or liste
         e = random.choice(base)
     else:
@@ -396,3 +451,144 @@ def declencher(personnage, monde, inventaire, zone_cle, force=False):
     except Exception:
         pass
     return resultat
+
+
+# ── Rencontres : plus aucun combat à l'entrée d'un lieu, tout passe par un événement ──────────────
+AMORCES = {
+    "sbire_guilde": ("Un homme au regard froid se détache d'un bosquet : il te suit depuis un moment.", "Le sbire", "La Guilde te passe le bonjour."),
+    "homme_main_guilde": ("Une silhouette large d'épaules te coupe la route, une chaîne enroulée autour du poing.", "L'homme de main", "On m'a payé pour te ralentir."),
+    "bandit": ("Des branches craquent : un bandit sort du fourré, lame au poing.", "Le bandit", "Ta bourse, ou ta peau !"),
+    "hyene": ("Un rire sec monte des herbes : une hyène te tourne autour, babines retroussées.", None, None),
+    "chien_errant": ("Un chien errant, maigre et galeux, te barre le passage en grondant.", None, None),
+    "soldat_ronde": ("Un soldat de ronde, ivre de fatigue et de mauvaise humeur, t'interpelle.", "Le soldat", "Toi, là ! Montre tes mains !"),
+    "garde_palais": ("Un garde du palais, zélé, te toise et pose la main sur son arme.", "Le garde", "Tu n'as rien à faire ici, étranger."),
+    "lion_foret": ("Un grondement sourd fait vibrer le sol : un lion émerge des hautes herbes.", None, None),
+    "serpent_venimeux": ("Un froissement dans les feuilles mortes : un serpent se dresse à ta hauteur.", None, None),
+    "singe_agressif": ("Une bande de singes dégringole des branches en hurlant.", None, None),
+    "loup_garou": ("La lune accroche deux yeux jaunes entre les arbres : quelque chose marche sur deux jambes, et ce n'est pas un homme.", None, None),
+    "rab_mauvais": ("L'air se glace. Une forme sans visage se détache de l'ombre : un Rab t'a suivi jusqu'ici.", "Le Rab", "Tu as pris ce qui n'est pas à toi."),
+    "rab_fleuve": ("L'eau se fige : une silhouette de brume se dresse au milieu du courant.", None, None),
+    "cultiste": ("Un homme en robe sombre surgit d'une ruelle, un couteau rituel à la main.", "Le cultiste", "Le Maître demande ton sang."),
+    "aigle_falaise": ("Un cri déchire le vent : un aigle fond sur toi depuis la falaise.", None, None),
+    "executeur_guilde": ("Un homme en noir t'attend au bord du vide, immobile, comme s'il comptait tes pas depuis longtemps.", "L'Exécuteur", "La Guilde règle ses dettes. Même avec les vivants."),
+}
+AMORCE_DEFAUT = ("Quelque chose bouge devant toi : on ne te laissera pas passer sans te défier.", None, None)
+GARDES_EVT = ("soldat_ronde", "garde_palais")
+OBLIGATOIRES = ("rab_mauvais", "executeur_guilde")
+
+
+def _bonus_dd(personnage):
+    return {"Initié": 0, "Guerrier": 1, "Damel": 2}.get(getattr(personnage, "difficulte", "Guerrier"), 1)
+
+
+def _minutes(personnage, monde, n):
+    try:
+        import temps
+        temps.avancer_minutes(personnage, n, (getattr(monde, "session", None) or {}).get("gpnj"))
+    except Exception:
+        pass
+
+
+def rencontre_combat(personnage, monde, inventaire, cle, obligatoire=False):
+    """Un combat vécu comme un événement : amorce, parole, puis choix (éviter / se battre). Retourne le résultat du combat ou None."""
+    amorce, qui, phrase = AMORCES.get(cle, AMORCE_DEFAUT)
+    afficher_message("", Fore.WHITE)
+    afficher_lent("  ✦ " + amorce, Fore.YELLOW, delai=0.03, mode="lecture", cps=40)
+    if qui and phrase:
+        afficher_lent(f"  {qui} : « {phrase} »", Fore.WHITE, delai=0.03, mode="lecture", cps=40)
+    from combat import combat as lancer
+    if cle in GARDES_EVT:
+        return _patrouille(personnage, monde, inventaire, cle)
+    if obligatoire or cle in OBLIGATOIRES:
+        afficher_lent("  Aucune issue : il faut se battre.", Fore.RED, delai=0.03)
+        res = lancer(personnage, cle, inventaire)
+        _minutes(personnage, monde, 10)
+        return res
+    afficher_message("", Fore.WHITE)
+    choix = _choisir(["Se battre", "Tenter de l'éviter (DEX, au risque d'être pris par surprise)"])
+    if choix == 1:
+        if _jet(personnage, "DEX", 12 + _bonus_dd(personnage)):
+            afficher_lent("  Tu le vois avant lui : tu te glisses hors de portée et tu le sèmes. (+15 XP)", Fore.GREEN, delai=0.03)
+            personnage.gagner_xp(15)
+            _minutes(personnage, monde, 10)
+            return None
+        afficher_lent("  Un faux pas te trahit : il te tombe dessus avant que tu sois prêt. (−3 PV)", Fore.RED, delai=0.03)
+        personnage.pv = max(1, personnage.pv - 3)
+        try:
+            personnage._rafraichir_hud()
+        except Exception:
+            pass
+    res = lancer(personnage, cle, inventaire)
+    _minutes(personnage, monde, 10)
+    return res
+
+
+def _patrouille(personnage, monde, inventaire, cle):
+    """Un garde te cherche querelle sans raison : se défendre ne te rend jamais « recherché »."""
+    from combat import combat as lancer
+    afficher_message("", Fore.WHITE)
+    i = _choisir(["Payer 8 or pour qu'il passe son chemin", "Essayer de le calmer (CHR)", "Te battre (légitime défense)"])
+    if i == 0 and personnage.or_pieces >= 8:
+        personnage.or_pieces -= 8
+        afficher_lent("  Il empoche la pièce sans un mot. (−8 or)", Fore.YELLOW, delai=0.03)
+        _minutes(personnage, monde, 10)
+        return None
+    if i == 0:
+        afficher_lent("  Tu n'as pas assez d'or : il s'énerve.", Fore.RED, delai=0.03)
+    elif i == 1:
+        if _jet(personnage, "CHR", 12 + _bonus_dd(personnage)):
+            afficher_lent("  Tu parles posément, tu le flattes un peu : il grommelle et s'éloigne. (+10 XP)", Fore.GREEN, delai=0.03)
+            personnage.gagner_xp(10)
+            _minutes(personnage, monde, 10)
+            return None
+        afficher_lent("  Tes mots l'agacent encore davantage : il dégaine.", Fore.RED, delai=0.03)
+    personnage._defense_legitime = True
+    try:
+        res = lancer(personnage, cle, inventaire)
+    finally:
+        personnage._defense_legitime = False
+    _minutes(personnage, monde, 10)
+    return res
+
+
+def rencontre_zone(personnage, monde, inventaire, cle_zone, zone_data):
+    """Appelé à chaque arrivée : ennemis fixes, rencontre aléatoire, contrôle de la garde, puis événement de voyage.
+    Retourne un résultat de combat de défaite (à gérer par l'appelant) ou None."""
+    import temps as _t
+    import rencontres
+    combattu = False
+    echec = ("defaite", "sauvegarde", "mort_permanente", "evanoui")
+    fixes = zone_data.get("ennemis", [])
+    if fixes and zone_data.get("ennemis_actifs", True):
+        for cle in fixes:
+            combattu = True
+            res = rencontre_combat(personnage, monde, inventaire, cle, obligatoire=cle in OBLIGATOIRES)
+            if res in echec:
+                return res
+        zone_data["ennemis_actifs"] = False
+        try:
+            monde.zones[cle_zone]["ennemis_actifs"] = False
+        except Exception:
+            pass
+    if not combattu:
+        cle = rencontres.tirer_ennemi(personnage, zone_data)
+        if cle:
+            combattu = True
+            res = rencontre_combat(personnage, monde, inventaire, cle)
+            if res in echec:
+                return res
+    if not combattu:
+        try:
+            import garde
+            res = garde.controle(personnage, monde, inventaire, (getattr(monde, "session", None) or {}).get("gpnj"), cle_zone)
+            if res in echec:
+                return res
+            if getattr(personnage, "zone_actuelle", cle_zone) != cle_zone:
+                return None        # arrestation : on ne déclenche rien d'autre
+        except Exception:
+            import os
+            if os.environ.get("DAMEL_DEBUG"):
+                raise
+            from utils import journaliser_erreur
+            journaliser_erreur("controle de la garde")
+    return declencher(personnage, monde, inventaire, cle_zone, sans_combat=combattu)

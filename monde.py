@@ -117,65 +117,22 @@ class Monde:
         self._maj_fenetre(personnage, inventaire)           # titre du lieu, commandes du bas et carte : tout de suite, avant le texte du lieu
         self.afficher_zone(cle_destination, narratif=True)
 
-        # ── Ennemis fixes (première visite) ────────────────────────────────
-        ennemis = destination.get("ennemis", [])
-        ennemis_actifs = destination.get("ennemis_actifs", True)
-        a_combattu = False                     # un combat fixe vient d'avoir lieu : pas de seconde rencontre dans la foulée
-        if ennemis and ennemis_actifs:
-            from combat import combat as lancer_combat
-            a_combattu = True
-            for cle_monstre in ennemis:
-                resultat = lancer_combat(personnage, cle_monstre, inventaire)
+        # ── Rencontres et événements : plus aucun combat à l'entrée d'un lieu ─
+        # Ennemis fixes, rencontres aléatoires, contrôle de la garde et événements de voyage
+        # passent tous par evenements.rencontre_zone (amorce, choix, puis combat éventuel).
+        if getattr(personnage, "compte_actif", False):
+            try:
+                import evenements
+                resultat = evenements.rencontre_zone(personnage, self, inventaire, cle_destination, destination)
                 if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
                     self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
                     return False
-            self.zones[cle_destination]["ennemis_actifs"] = False
-
-        # ── Rencontre aléatoire (jour, ou nuit hors de la ville) ───────────
-        cle_m = None
-        if getattr(personnage, "compte_actif", False) and not a_combattu:
-            import rencontres
-            cle_m = rencontres.tirer_ennemi(personnage, destination)
-        if cle_m:
-            from ui import afficher_lent
-            afficher_lent(f"\n  ⚠  Un ennemi surgit !", Fore.RED, delai=0.03)
-            from combat import combat as lancer_combat
-            resultat = lancer_combat(personnage, cle_m, inventaire)
-            if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
-                self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
-                return False
-
-        # ── Contrôle de la garde (statut recherché) ────────────────────────
-        if getattr(personnage, "compte_actif", False) and not a_combattu and not cle_m:
-            try:
-                import garde
-                r_g = garde.controle(personnage, self, inventaire, (self.session or {}).get("gpnj"), cle_destination)
-                if r_g in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
-                    self._gerer_defaite_deplacement(personnage, zone, direction, r_g)
-                    return False
             except Exception:
                 import os
                 if os.environ.get("DAMEL_DEBUG"):
                     raise
                 from utils import journaliser_erreur
-                journaliser_erreur("controle de la garde")
-
-        # ── Événement de voyage (zones sauvages) ───────────────────────────
-        if getattr(personnage, "compte_actif", False) and not a_combattu and not cle_m:
-            try:
-                import temps as _t
-                if cle_destination not in _t.VILLE:
-                    import evenements
-                    resultat = evenements.declencher(personnage, self, inventaire, cle_destination)
-                    if resultat in ("defaite", "sauvegarde", "mort_permanente", "evanoui"):
-                        self._gerer_defaite_deplacement(personnage, zone, direction, resultat)
-                        return False
-            except Exception:
-                import os
-                if os.environ.get("DAMEL_DEBUG"):
-                    raise
-                from utils import journaliser_erreur
-                journaliser_erreur("evenement de voyage")
+                journaliser_erreur("rencontre ou evenement de voyage")
 
         # ── Cocher objectif accès appartements ─────────────────────────────
         if cle_destination == "appartements_damel":

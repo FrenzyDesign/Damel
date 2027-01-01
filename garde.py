@@ -58,7 +58,7 @@ def apres_combat(personnage, cle_monstre, resultat):
         suivi["fuites"] = suivi.get("fuites", 0) + 1
     elif resultat in ("defaite", "evanoui"):
         suivi["defaites"] = suivi.get("defaites", 0) + 1
-    if cle_monstre in GARDES and resultat in ("fuite", "victoire"):
+    if cle_monstre in GARDES and resultat in ("fuite", "victoire") and not getattr(personnage, "_defense_legitime", False):
         monter(personnage, "tu as fui la garde" if resultat == "fuite" else "tu as blessé des hommes du Damel")
 
 

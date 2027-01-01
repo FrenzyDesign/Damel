@@ -1,3 +1,12 @@
+## Lot D : événements à la place des combats d'entrée
+- **Plus aucun combat à l'entrée d'un lieu.** Ennemis fixes et rencontres aléatoires deviennent des événements : une amorce narrée, une réplique, puis le choix de se battre ou de tenter l'évitement (DEX ; un échec te coûte 3 PV et le combat commence par surprise).
+- **Hautes Terres (Rab) et Falaises (Exécuteur)** restent des combats obligatoires, mais vécus comme un événement.
+- **Garde :** une attaque de garde sans raison est un événement (payer 8 or, calmer par CHR, ou se battre). Se défendre ne te rend **jamais** « recherché ».
+- **Événements en ville** (marché, forges, quartier des nobles, mosquée, auberge) : rares (22 %), jamais de combat.
+- Les événements ne sont plus bloqués par un combat précédent (sauf les événements de combat).
+- **Dilemmes :** chaque choix a désormais un bonus ET un malus.
+- **Tests de compétence des événements :** le dé n'est plus affiché, seule la narration du résultat reste.
+
 ## Fenêtres de texte
 - **Journal, aide, lexique, inventaire, fiche, enquête, factions, besoins et « où j'en suis »** s'ouvrent dans une fenêtre séparée, comme la carte (Échap pour fermer). Une seule fenêtre par sujet : la relancer la met à jour. La zone de jeu reste lisible.
 
