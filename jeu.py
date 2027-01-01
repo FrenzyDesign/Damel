@@ -1093,6 +1093,12 @@ def _meilleur_aliment(inventaire, effet, manque):
     return cle
 
 
+def _fen(titre, fonction):
+    """Journal, inventaire, aide, lexique… : le texte s'ouvre dans une fenêtre, comme la carte (Échap pour fermer)."""
+    import ui
+    ui.dans_fenetre(titre, fonction)
+
+
 def _boire(personnage, inventaire, gpnj):
     import besoins
     if personnage.zone_actuelle in POINTS_D_EAU:
@@ -1339,20 +1345,22 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             monde.afficher_zone(personnage.zone_actuelle)
 
         case "inventaire":
-            inventaire.afficher(personnage.nom, personnage.or_pieces)
+            _fen("Inventaire", lambda: inventaire.afficher(personnage.nom, personnage.or_pieces))
 
         case "journal":
-            journal.afficher_indices()
-            gq.afficher_quetes_actives()
+            def _journal():
+                journal.afficher_indices()
+                gq.afficher_quetes_actives()
+            _fen("Journal", _journal)
 
         case "stats":
-            personnage.afficher_stats()
+            _fen("Fiche du personnage", personnage.afficher_stats)
 
         case "lexique":
-            journal.afficher_lexique()
+            _fen("Lexique", journal.afficher_lexique)
 
         case "factions":
-            _afficher_factions(personnage, gq)
+            _fen("Factions", lambda: _afficher_factions(personnage, gq))
 
         case "remettre":
             import ndeye
@@ -1398,7 +1406,7 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             _temps("forger", personnage, gpnj)
 
         case "besoins":
-            _afficher_besoins(personnage)
+            _fen("Besoins", lambda: _afficher_besoins(personnage))
 
         case "copier":
             from ui import get_interface, MODE_DEV
@@ -1409,17 +1417,17 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
                 afficher_message("  Commande inconnue. Tapez AIDE.", Fore.RED)
 
         case "aide":
-            afficher_aide()
+            _fen("Aide", afficher_aide)
 
         case "enquete":
             import enquete
-            enquete.afficher_tableau(personnage, gpnj)
+            _fen("Enquête", lambda: enquete.afficher_tableau(personnage, gpnj))
 
         case "accuser":
             afficher_message("  Accuser qui ? Exemple : ACCUSER SAMBA  (voir ENQUETE)", Fore.YELLOW)
 
         case "ouensuis":
-            _ou_en_suis(personnage, monde, inventaire, journal, gq, gpnj)
+            _fen("Où j'en suis", lambda: _ou_en_suis(personnage, monde, inventaire, journal, gq, gpnj))
 
         case "parler":
             afficher_message("  Parler à qui ? Exemple : PARLER SAMBA", Fore.YELLOW)

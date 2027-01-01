@@ -1,3 +1,6 @@
+## Fenêtres de texte
+- **Journal, aide, lexique, inventaire, fiche, enquête, factions, besoins et « où j'en suis »** s'ouvrent dans une fenêtre séparée, comme la carte (Échap pour fermer). Une seule fenêtre par sujet : la relancer la met à jour. La zone de jeu reste lisible.
+
 ## Lot A : cohérence des quêtes (retour de test du 31/12)
 - **Servante Rokhaya** : l'objectif « Interroger la Servante Rokhaya » ne se coche qu'après ses deux réponses (ordre libre).
 - **Noble Amadou et Ibou** : ils ont enfin une réplique au premier contact (plus de « rien de plus à te dire »). Ibou ouvre lui-même la quête « Un prisonnier affamé » dans la discussion.

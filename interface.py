@@ -246,6 +246,8 @@ class InterfaceJeu:
         self._attend = False                         # True quand le jeu attend une saisie
         self._skip = False                           # une touche a été pressée : finir le texte
         self._transcript = []                        # outil de développement : tout le texte de la partie
+        self._capture = None                         # liste (texte, tag) pendant qu'une commande écrit dans une fenêtre
+        self._fenetres_texte = {}                    # titre -> fenêtre déjà ouverte (journal, inventaire, aide…)
         self.etat_dev = None                         # fonction fournie par le jeu : résumé de l'état
         self._ferme = False
         self.historique = []
@@ -988,6 +990,9 @@ class InterfaceJeu:
         thread Tk attendait un événement qu'il devait lui-même déclencher).
         Appelée depuis le thread de jeu → planifiée puis attendue brièvement."""
         texte = masquer_nom(texte)
+        if self._capture is not None:                # la commande écrit dans une fenêtre : rien dans la zone principale
+            self._capture.append((texte, tag))
+            return
         # Ligne multicolore : « tag\x1ftexte » séparés par \x1e (voir ui.afficher_segments)
         morceaux = None
         if "\x1e" in texte or "\x1f" in texte:
@@ -1035,7 +1040,7 @@ class InterfaceJeu:
         if self._ferme:
             return
         texte = masquer_nom(texte)
-        if threading.current_thread() is threading.main_thread() or duree <= 0.02 or self._skip:
+        if self._capture is not None or threading.current_thread() is threading.main_thread() or duree <= 0.02 or self._skip:
             self._skip = False
             self._ecrire_sync(texte, tag)
             return
@@ -1821,6 +1826,84 @@ class InterfaceJeu:
             self.root.after(0, _maj)
         except Exception:
             pass
+
+    # ── Fenêtres de texte (journal, inventaire, aide, lexique…) ──────────────
+
+    def debut_capture(self):
+        """Tout ce que le jeu écrit à partir d'ici est mis de côté, pour une fenêtre (voir fin_capture)."""
+        self._capture = []
+
+    def fin_capture(self, titre):
+        """Ouvre (ou met à jour) la fenêtre « titre » avec ce qui a été écrit depuis debut_capture."""
+        lignes, self._capture = (self._capture or []), None
+        for t, _ in lignes:
+            self._noter(t)
+        if not lignes:
+            return
+        try:
+            self.root.after(0, lambda: self._afficher_fenetre_texte(titre, lignes))
+        except Exception:
+            pass
+
+    def _afficher_fenetre_texte(self, titre, lignes):
+        fen = self._fenetres_texte.get(titre)
+        try:
+            ok = fen is not None and fen.winfo_exists()
+        except Exception:
+            ok = False
+        if not ok:
+            fen = tk.Toplevel(self.root)
+            fen.title("DAMEL — " + titre)
+            fen.configure(bg=self.FOND)
+            fen.geometry("860x700")
+            fen.minsize(520, 360)
+            self._habiller_fenetre(fen)
+            cadre = tk.Frame(fen, bg=self.FOND)
+            cadre.pack(fill=tk.BOTH, expand=True, padx=8, pady=8)
+            ascenseur = tk.Scrollbar(cadre, width=9)
+            ascenseur.pack(side=tk.RIGHT, fill=tk.Y)
+            zone = tk.Text(cadre, bg=self.zone.cget("bg"), fg=self.zone.cget("fg"), wrap=tk.WORD, bd=0,
+                           highlightthickness=0, padx=14, pady=10, font=(POLICE, 10), cursor="arrow",
+                           yscrollcommand=ascenseur.set)
+            ascenseur.config(command=zone.yview)
+            zone.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+            for tg in self.zone.tag_names():             # mêmes couleurs que la zone principale
+                opts = {}
+                for o in ("foreground", "background", "font", "justify", "lmargin1", "lmargin2", "spacing1", "spacing3"):
+                    try:
+                        v = self.zone.tag_cget(tg, o)
+                    except Exception:
+                        v = ""
+                    if v not in ("", None):
+                        opts[o] = v
+                if opts:
+                    zone.tag_configure(tg, **opts)
+            fen._zone_texte = zone
+            self._fenetres_texte[titre] = fen
+            def _fermer(e=None, t=titre, f=fen):
+                self._fenetres_texte.pop(t, None)
+                try:
+                    f.destroy()
+                except Exception:
+                    pass
+                self.saisie.focus_set()
+            fen.protocol("WM_DELETE_WINDOW", _fermer)
+            fen.bind("<Escape>", _fermer)
+        zone = fen._zone_texte
+        zone.configure(state="normal")
+        zone.delete("1.0", tk.END)
+        for texte, tag in lignes:
+            if "\x1e" in texte or "\x1f" in texte:
+                for m in texte.split("\x1e"):
+                    tg, tx = m.split("\x1f", 1) if "\x1f" in m else (tag, m)
+                    zone.insert(tk.END, tx, tg)
+                zone.insert(tk.END, "\n", tag)
+            else:
+                zone.insert(tk.END, texte + "\n", tag)
+        zone.configure(state="disabled")
+        zone.yview_moveto(0.0)
+        fen.deiconify(); fen.lift()
+        self.saisie.focus_set()
 
     # ── Carte du Cayor (fenêtre séparée, mise à jour automatique) ───────────
 

@@ -182,7 +182,7 @@ def _pause_apres(mode, texte, couleur):
 def _presenter(texte, couleur, mode, cps=None):
     """Affichage dans la fenêtre selon le mode ; terminal : comportement historique."""
     tag = _TAGS.get(couleur, "or")
-    if FAST or VITESSE_TEXTE <= 0:
+    if FAST or VITESSE_TEXTE <= 0 or getattr(_interface, "_capture", None) is not None:      # capture : pas de pause ni de machine à écrire
         _interface.ecrire(texte, tag=tag)
         return
     if mode in ("lecture", "reponse") and hasattr(_interface, "ecrire_lent"):      # la réplique choisie par le joueur s'écrit aussi
@@ -236,7 +236,8 @@ def afficher_segments(segments, mode="liste"):
     if _interface:
         payload = "\x1e".join(f"{_TAGS.get(c, 'or')}\x1f{t}" for t, c in segments)
         _interface.ecrire(payload, tag="or")
-        _attendre(_pause_apres(mode, plain, segments[0][1]))
+        if getattr(_interface, "_capture", None) is None:
+            _attendre(_pause_apres(mode, plain, segments[0][1]))
     else:
         print("".join(f"{c or ''}{symboles_surs(t)}{Style.RESET_ALL}" for t, c in segments))
 
@@ -411,3 +412,17 @@ def entree_pour_continuer():
         demander_commande("")
     except Exception:
         pass
+
+
+def dans_fenetre(titre, fonction):
+    """Exécute `fonction` (une commande qui écrit du texte : journal, inventaire, aide…) et montre son texte dans une
+    fenêtre séparée, comme la carte. Sans interface graphique (terminal, tests) : la commande écrit comme avant."""
+    itf = _interface
+    if itf is None or not hasattr(itf, "debut_capture"):
+        fonction()
+        return
+    itf.debut_capture()
+    try:
+        fonction()
+    finally:
+        itf.fin_capture(titre)
