@@ -1573,8 +1573,9 @@ def _avant_dialogue(cle_pnj, personnage, gq, gpnj):
             ibou.ameliorer_relation()
 
 def _apres_dialogue(cle_pnj, personnage, gq, gpnj):
-    # Rencontre des chefs de faction (quête « Choisir ton camp »)
-    _cocher_faction_rencontree(cle_pnj, gq)
+    # Rencontre des chefs de faction (quête « Choisir ton camp ») : il faut avoir demandé « Parle-moi de ton camp »,
+    # ou avoir été chassé par un chef hostile à ta classe
+    _cocher_faction_rencontree(cle_pnj, gq, personnage, gpnj)
 
     pass
 
@@ -1602,13 +1603,16 @@ def _afficher_factions(personnage, gq):
     afficher_message("  Choisir ou refuser une faction est IRRÉVERSIBLE.", Fore.YELLOW)
 
 
-def _cocher_faction_rencontree(cle_pnj, gq):
+def _cocher_faction_rencontree(cle_pnj, gq, personnage=None, gpnj=None):
     mapping = {
         "demba_watt":     0,
         "thierno_kounta": 1,
         "ndeye_fatou":    2,
     }
-    if cle_pnj in mapping and gq.est_active("choisir_faction"):
+    chef = gpnj.pnj.get(cle_pnj) if gpnj else None
+    a_demande = f"camp_{cle_pnj}" in getattr(personnage, "_flags_dlg", set())
+    hostile = bool(chef and chef.est_hostile_a_classe(personnage))
+    if cle_pnj in mapping and gq.est_active("choisir_faction") and (a_demande or hostile):
         objs = gq.quetes_actives["choisir_faction"]["quete"]["objectifs"]
         avant = all(o.get("complete") for o in objs[:3])
         gq.completer_objectif("choisir_faction", mapping[cle_pnj])

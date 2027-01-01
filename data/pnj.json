@@ -240,6 +240,13 @@
             "note": null
           },
           {
+            "texte": "\"Parle-moi de ton camp, Ndéye.\"",
+            "effet": "info",
+            "info": "Les Sans-nom sont ceux que le palais a oubliés : servantes, forgerons, enfants de personne. Mon père m'a reconnue en secret. Si je prends ma place, ils auront enfin un nom.",
+            "pose_flag": "camp_ndeye_fatou",
+            "note": "Les Sans-nom de Ndéye Fatou : ceux que le palais a oubliés, autour de sa légitimité"
+          },
+          {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
@@ -287,6 +294,25 @@
             }
           },
           {
+            "texte": "\"J'ai trouvé la lettre de ton père, Ndéye. Elle est à toi.\"",
+            "effet": "remettre_lettre",
+            "condition": "lettre_portee"
+          },
+          {
+            "texte": "\"Je n'ai rien trouvé dans les appartements du Damel.\"",
+            "effet": "info",
+            "info": "Vraiment ? Alors continue de chercher. Si un écrit de mon père existe, il ne doit pas tomber dans les mauvaises mains.",
+            "pose_flag": "lettre_mensonge",
+            "note": "J'ai caché à Ndéye Fatou que je détenais la lettre du Damel",
+            "condition": "lettre_portee&faction_non:sans_nom&sans_flag:lettre_mensonge"
+          },
+          {
+            "texte": "\"Je ne suis pas encore allé aux appartements du Damel.\"",
+            "effet": "info",
+            "info": "Alors va. La garde n'ouvre pas sans raison, mais mon père rangeait ses secrets près de son lit. Cherche là où l'on ne regarde jamais.",
+            "condition": "lettre_inconnue&quete_active:trouver_document"
+          },
+          {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
@@ -308,6 +334,25 @@
             "note": null,
             "condition": "acte:3",
             "info": "Alors allons-y. Je veux la regarder en face, avec la lettre de mon père dans les mains. Conduis-moi aux falaises de Dakar : je marcherai derrière toi."
+          },
+          {
+            "texte": "\"J'ai trouvé la lettre de ton père, Ndéye. Elle est à toi.\"",
+            "effet": "remettre_lettre",
+            "condition": "lettre_portee"
+          },
+          {
+            "texte": "\"Je n'ai rien trouvé dans les appartements du Damel.\"",
+            "effet": "info",
+            "info": "Vraiment ? Alors continue de chercher. Si un écrit de mon père existe, il ne doit pas tomber dans les mauvaises mains.",
+            "pose_flag": "lettre_mensonge",
+            "note": "J'ai caché à Ndéye Fatou que je détenais la lettre du Damel",
+            "condition": "lettre_portee&faction_non:sans_nom&sans_flag:lettre_mensonge"
+          },
+          {
+            "texte": "\"Je ne suis pas encore allé aux appartements du Damel.\"",
+            "effet": "info",
+            "info": "Alors va. La garde n'ouvre pas sans raison, mais mon père rangeait ses secrets près de son lit. Cherche là où l'on ne regarde jamais.",
+            "condition": "lettre_inconnue&quete_active:trouver_document"
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -346,22 +391,10 @@
           {
             "texte": "(Rester près de lui et l'écouter sans rien demander.)",
             "effet": "relation+",
+            "duree": 30,
+            "narration": "Tu t'assois à côté de lui, sans un mot. Le vent tourne autour des murs, les passants vont et viennent. Longtemps, vous restez ainsi, lui qui murmure à moitié pour lui-même, toi qui écoutes.",
             "note": null,
             "reaction": "Tu sais te taire et écouter. C'est rare, chez un soldat."
-          },
-          {
-            "texte": "\"On parle d'une femme que personne ne nomme. Tu sais quelque chose ?\"",
-            "effet": "relation+",
-            "note": null,
-            "condition": "sans_indice:sokhna",
-            "reaction": "Chut… pas si fort, sur cette place. Les gens qui prononcent ce genre de choses ne dorment pas longtemps. Mais tu as eu le front de le demander. Approche."
-          },
-          {
-            "texte": "\"Je cherche des informations sur celle qu'on ne nomme pas.\"",
-            "effet": "relation+",
-            "note": null,
-            "condition": "indice:sokhna",
-            "reaction": "Tu sais déjà de qui l'on ne parle pas… Alors tu es plus loin que je ne le croyais. Approche."
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -425,6 +458,20 @@
             "apres_options": [
               "(Lui montrer l'amulette d'os trouvée chez le Damel.)"
             ]
+          },
+          {
+            "texte": "\"On parle d'une femme que personne ne nomme. Tu sais quelque chose ?\"",
+            "effet": "info",
+            "note": null,
+            "condition": "sans_indice:sokhna",
+            "info": "Chut… pas si fort, sur cette place. Les gens qui prononcent ce genre de choses ne dorment pas longtemps. Mais tu as eu le front de le demander. Approche."
+          },
+          {
+            "texte": "\"Je cherche des informations sur celle qu'on ne nomme pas.\"",
+            "effet": "info",
+            "note": null,
+            "condition": "indice:sokhna",
+            "info": "Tu sais déjà de qui l'on ne parle pas… Alors tu es plus loin que je ne le croyais. Approche."
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -547,6 +594,7 @@
           {
             "texte": "[CHR] Marchander une rumeur du marché.",
             "effet": "epreuve",
+            "tentative": "Tu souris, tu t'attardes devant les étals et tu laisses entendre que tu sais payer une rumeur à son juste prix.",
             "stat": "CHR",
             "dd": 11,
             "reussite": {
@@ -693,6 +741,12 @@
     "dialogues": {
       "Neutre": {
         "texte": "Demba Watt t'examine de la tête aux pieds. \"Fils de Ceddo. Bien. Au moins tu n'es pas un de ces marabouts.\"",
+        "textes_alt": [
+          {
+            "condition": "flag:duel_demba_perdu&sans_duel_gagne",
+            "texte": "Demba Watt te regarde revenir, les bras croisés. \"Tu as repris ton souffle ? Le Ngor t'attend, si ton cœur est prêt.\""
+          }
+        ],
         "options": [
           {
             "texte": "\"Où étiez-vous la nuit du meurtre ?\"",
@@ -705,6 +759,13 @@
             "effet": "relation+",
             "note": null,
             "condition": "classe_non:Ceddo"
+          },
+          {
+            "texte": "\"Parle-moi de ton camp, Demba.\"",
+            "effet": "info",
+            "info": "Les Ceddos ne s'agenouillent devant aucun trône. Nous sommes les lances du Cayor : le Damel mort, nous ne servirons pas un étranger. Montre ta force, et tu marcheras avec nous.",
+            "pose_flag": "camp_demba_watt",
+            "note": "Les Ceddos de Demba Watt : la force avant tout, pas de maître étranger"
           },
           {
             "texte": "\"Ma gui dem.\"",
@@ -965,6 +1026,13 @@
             "note": null
           },
           {
+            "texte": "\"Parle-moi de ton ordre, Thierno.\"",
+            "effet": "info",
+            "info": "L'Ordre garde la parole, la prière et la mémoire du Cayor. Nous ne cherchons ni le trône ni la vengeance, mais la justice. Celui qui écoute avant de frapper trouve sa place parmi nous.",
+            "pose_flag": "camp_thierno_kounta",
+            "note": "Les Marabouts de Thierno Kounta : la parole, la mémoire et la justice"
+          },
+          {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
@@ -1080,6 +1148,12 @@
     "dialogues": {
       "Neutre": {
         "texte": "Le Gardien Oumar bâille et te regarde. \"Le prisonnier ne veut parler qu'à quelqu'un qui lui apporte de quoi manger. C'est tout ce que je sais.\"",
+        "textes_alt": [
+          {
+            "condition": "flag:message_livre",
+            "texte": "Le Gardien Oumar te reconnaît et se redresse. \"Ah, le soldat de Pape Samb. Le message est arrivé, merci. Que veux-tu, cette fois ?\""
+          }
+        ],
         "options": [
           {
             "texte": "\"Qui a ordonné son emprisonnement ?\"",
@@ -1102,6 +1176,7 @@
           {
             "texte": "[SAG] Lire dans le regard du gardien.",
             "effet": "epreuve",
+            "tentative": "Tu laisses le nom d'Ibou flotter entre vous et tu observes le gardien sans ciller.",
             "stat": "SAG",
             "dd": 12,
             "reussite": {
@@ -1126,6 +1201,13 @@
       },
       "Quête": {
         "options": [
+          {
+            "texte": "\"Ces ordres qui te pèsent, Oumar… qui te les a donnés ?\"",
+            "effet": "info",
+            "info": "Tais-toi, soldat… Un homme sans livrée, de nuit, avec un sceau du palais. Il a dit qu'Ibou devait rester affamé jusqu'à ce qu'il se taise pour de bon. Je n'ai pas aimé ça. Je n'ai rien dit.",
+            "note": "Oumar : un homme sans livrée, de nuit, avec un sceau du palais, a ordonné qu'Ibou soit affamé.",
+            "condition": "flag:reussi_gardien_oumar"
+          },
           {
             "texte": "\"J'ai un message de Pape Samb le marchand.\"",
             "effet": "message_kofi",
@@ -1630,6 +1712,12 @@
     "dialogues": {
       "Neutre": {
         "texte": "Pape Samb t'interpelle depuis son étal. \"Eh, soldat ! Tu cherches à gagner quelques pièces ?\"",
+        "textes_alt": [
+          {
+            "condition": "flag:message_livre&quete_active:courses_marche",
+            "texte": "Pape Samb t'interpelle, un sourire en coin. \"Alors, Oumar a eu mon message ? Viens, ta paie t'attend.\""
+          }
+        ],
         "options": [
           {
             "texte": "\"Qu'est-ce que tu proposes ?\"",

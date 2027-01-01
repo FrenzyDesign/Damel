@@ -1,3 +1,12 @@
+## Lot B : dialogues
+- **Tests de compétence (Oumar SAG, Mame Diarra CHR) :** la narration de la tentative vient d'abord, le résultat ensuite, **plus de dé affiché**. Une réussite débloque une suite utile (Oumar : « Ces ordres qui te pèsent… », avec indice au journal). L'épreuve reste proposée tant qu'elle n'a pas réussi (un échec dure jusqu'à demain).
+- **Chefs de faction :** nouvelle option « Parle-moi de ton camp » (Demba, Thierno, Ndéye) ; « Rencontrer » ne se coche plus au simple contact, sauf pour un chef qui te chasse (classe hostile).
+- **Lettre de Ndéye :** trois options (« J'ai trouvé la lettre » = remise, « Je n'ai rien trouvé » = mensonge, possible hors Sans-nom, « Pas encore allé aux appartements » = piste). Remettre la lettre après avoir menti a sa propre réplique.
+- **Demba :** réplique d'accueil différente après un duel perdu.
+- **Samba :** « (Rester près de lui…) » est narré et prend 30 minutes ; les questions sur la femme sans nom passent au palier suivant.
+- **Oumar et Pape Samb :** nouvelles salutations après la livraison du message.
+- Voix : 25 nouvelles lignes listées dans `outils/voix/a_faire_lotB.txt` (et ajoutées à `repliques_pnj.csv`). Les narrations n'ont pas encore de voix.
+
 ## Lot C : confort
 - **Menu de combat :** Garde passe en 2 (1 Attaquer, 2 Garde, 3 et 4 capacités, 5 Objet, 6 Fuir, 7 Rab). Tutoriel et aide mis à jour.
 - **État du joueur :** une ligne « États » sous les besoins (saignement, poison, blessure, recherché), en combat comme hors combat.

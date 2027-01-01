@@ -110,6 +110,7 @@ def sauvegarder(personnage, inventaire, journal, gestionnaire_quetes, gpnj, mond
             "suivi":          dict(getattr(personnage, "suivi", {}) or {}),
             "solitaire":      bool(getattr(personnage, "solitaire", False)),
             "evts":           sorted(getattr(personnage, "_evts", set()) or []),
+            "flags_dlg":      sorted(getattr(personnage, "_flags_dlg", set()) or []),
             "recherche":      int(getattr(personnage, "recherche", 0)),
             "epreuves":       dict(getattr(personnage, "_epreuves", {}) or {}),
             "accuses":        list(getattr(personnage, "_accuse", []) or []),
@@ -196,6 +197,7 @@ def appliquer_sauvegarde(save, personnage, monde, inventaire, journal, gq, gpnj)
     personnage.suivi = dict(p.get("suivi", {}))
     personnage.solitaire = bool(p.get("solitaire", False))
     personnage._evts = set(p.get("evts", []))
+    personnage._flags_dlg = set(p.get("flags_dlg", []))
     personnage.recherche = int(p.get("recherche", 0))
     personnage._epreuves = dict(p.get("epreuves", {}))
     personnage._accuse = list(p.get("accuses", []))

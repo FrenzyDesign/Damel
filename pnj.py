@@ -170,6 +170,20 @@ class PNJ:
             return False
         if cond.startswith("classe_non:"):
             return personnage.classe != cond.split(":", 1)[1]
+        if cond.startswith("flag:"):
+            return cond[5:] in getattr(personnage, "_flags_dlg", set())
+        if cond.startswith("sans_flag:") and cond != "sans_flag:tissu_achete":
+            return cond[10:] not in getattr(personnage, "_flags_dlg", set())
+        if cond.startswith("faction_non:"):
+            return getattr(personnage, "faction", None) != cond[len("faction_non:"):]
+        if cond == "sans_duel_gagne":
+            return not getattr(personnage, "_duel_demba", False)
+        if cond in ("lettre_portee", "lettre_inconnue"):
+            import ndeye
+            remise = bool(ndeye.H(personnage).get("lettre_remise"))
+            if cond == "lettre_portee":
+                return bool(inventaire and inventaire.possede("lettre_scellee")) and not remise
+            return bool(inventaire) and not remise and not ndeye.lettre_lue_ou_prise(personnage, inventaire)
         if cond == "duel_gagne":
             return bool(getattr(personnage, "_duel_demba", False))
         if cond.startswith("offre_faction:"):
@@ -294,7 +308,12 @@ class PNJ:
                 "boutique", "vendre", "boutique_thierno", "boutique_thierno_gratuit",
                 "donner_repas", "acheter_ingredient"
             )
-            if not est_permanent and not est_boutique:
+            if o.get("effet") == "epreuve":
+                # une épreuve reste proposée tant qu'elle n'a pas réussi (l'échec dure jusqu'à demain)
+                vu = (getattr(personnage, "_epreuves", None) or {}).get(f"{self.cle}:{o.get('texte', '')[:30]}", {})
+                if vu.get("issue") in ("reussite", "partiel") and o.get("une_fois", True):
+                    continue
+            elif not est_permanent and not est_boutique:
                 if o["texte"] in utilisees:
                     continue
             if o.get("apres_options"):
@@ -380,6 +399,10 @@ class PNJ:
 
     def _reaction(self, option):
         """Réplique du PNJ qui répond à ce que tu viens de dire, avant que la relation ne change."""
+        n = option.get("narration")
+        if n and option.get("effet", "").startswith("relation"):      # geste muet : on raconte avant la réplique
+            afficher_lent("  " + n, Fore.YELLOW, 0.03)
+            afficher_message("", Fore.WHITE)
         r = option.get("reaction")
         if r:
             afficher_lent(f"  {self.nom} : \"{r}\"", Fore.WHITE, 0.03)
@@ -406,6 +429,13 @@ class PNJ:
         stat = option.get("stat", "CHR")
         dd = int(option.get("dd", 12))
         mod = personnage.calculer_modificateur(stat)
+        tentative = option.get("tentative") or {
+            "CHR": "Tu choisis tes mots avec soin et tu souris.",
+            "SAG": "Tu observes, tu écoutes ce qui n'est pas dit.",
+            "DEX": "Tu agis vite, sans bruit.",
+            "FOR": "Tu te fais plus imposant et tu bombes le torse.",
+        }.get(stat, "Tu tentes ta chance.")
+        afficher_lent("  " + tentative, Fore.YELLOW, 0.03)        # d'abord la narration de la tentative
         jet = random.randint(1, 20)
         total = jet + mod
         if total >= dd:
@@ -414,10 +444,11 @@ class PNJ:
             issue = "partiel"
         else:
             issue = "echec"
-        couleur = {"reussite": Fore.GREEN, "partiel": Fore.YELLOW, "echec": Fore.RED}[issue]
-        mot = {"reussite": "RÉUSSITE", "partiel": "À MOITIÉ", "echec": "ÉCHEC"}[issue]
-        afficher_lent(f"  [{stat} : dé {jet} {mod:+d} = {total} contre {dd}]  {mot}", couleur, 0.02)
-        vus[cle] = {"jour": jour, "issue": issue}
+        vus[cle] = {"jour": jour, "issue": issue}          # le dé ne s'affiche plus : le résultat se lit dans la narration
+        if issue == "reussite":
+            if getattr(personnage, "_flags_dlg", None) is None:
+                personnage._flags_dlg = set()
+            personnage._flags_dlg.add(f"reussi_{self.cle}")     # une réussite débloque une suite utile
         suite = option.get(issue)
         if suite:
             self.appliquer_effet(suite, personnage, inventaire, journal, gq, monde)
@@ -447,6 +478,10 @@ class PNJ:
                         inventaire.catalogue["gris_gris_1"]["nom"] = "Gris-gris — Premier"
                 info = option.get("info", "")
                 note = option.get("note")
+                if option.get("pose_flag"):
+                    if getattr(personnage, "_flags_dlg", None) is None:
+                        personnage._flags_dlg = set()
+                    personnage._flags_dlg.add(option["pose_flag"])
                 if option.get("narration"):                  # le PNJ se tait : texte narratif, sans guillemets ni voix
                     afficher_lent("  " + option["narration"], Fore.YELLOW, 0.03)
                 else:
@@ -512,6 +547,13 @@ class PNJ:
                         self.ameliorer_relation()
                 elif res == "duel_perdu":
                     afficher_lent("  Demba Watt : \"Reviens quand tu auras plus de souffle. Le Ngor ne s'offre pas.\"", Fore.WHITE, 0.03)
+                    if getattr(personnage, "_flags_dlg", None) is None:
+                        personnage._flags_dlg = set()
+                    personnage._flags_dlg.add("duel_demba_perdu")
+
+            case "remettre_lettre":
+                import ndeye
+                ndeye.remise_en_dialogue(self, personnage, inventaire, journal, gq)
 
             case "refus_faction":
                 _refuser_faction(option, personnage, journal, gq)
@@ -607,6 +649,9 @@ class PNJ:
 
             case "message_kofi":
                 afficher_lent(f"  {self.nom} : \"Un message de Pape Samb ? Donne. Merci, soldat.\"", Fore.WHITE, 0.03)
+                if getattr(personnage, "_flags_dlg", None) is None:
+                    personnage._flags_dlg = set()
+                personnage._flags_dlg.add("message_livre")
                 if gq and gq.est_active("courses_marche"):
                     gq.completer_objectif("courses_marche", 1)
 

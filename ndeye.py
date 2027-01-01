@@ -62,8 +62,37 @@ def signaux_lettre(p, inv):
         afficher_lent("  (Ndéye Fatou cherche aussi cette lettre. Ce qui n'est pas pris peut être perdu.)", Fore.YELLOW, delai=0.02)
 
 
-def remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj):
+def _remise(ndeye, personnage, inventaire, journal, gq, confession=False):
+    """La lettre passe des mains du joueur à celles de Ndéye Fatou."""
     h = H(personnage)
+    inventaire.retirer("lettre_scellee")
+    h["lettre_remise"] = True
+    afficher_lent("  Tu remets la lettre scellée à Ndéye Fatou. Elle la lit, longuement, puis la glisse contre sa poitrine.", Fore.WHITE, delai=0.03)
+    if confession and h.get("lettre_mensonge"):
+        afficher_lent("  Ndéye Fatou : « Tu l'avais, depuis le début… Je le savais, je crois. Mais tu es revenu : cela compte. »", Fore.CYAN, delai=0.03)
+    else:
+        afficher_lent("  Ndéye Fatou : « Mon père m'a reconnue. Il l'a écrit… et personne ne l'a su. Merci. »", Fore.CYAN, delai=0.03)
+    if ndeye.relation != "Allié":
+        ndeye.ameliorer_relation()
+    try:
+        journal.ajouter_indice("Ndéye Fatou détient maintenant la lettre scellée du Damel", "palais_royal")
+    except Exception:
+        pass
+    try:
+        gq.synchroniser()
+    except Exception:
+        pass
+
+
+def remise_en_dialogue(ndeye, personnage, inventaire, journal, gq):
+    """Option de dialogue « J'ai trouvé la lettre » : pas de confirmation, la parole suffit."""
+    if not inventaire.possede("lettre_scellee"):
+        afficher_message("  Tu n'as pas la lettre scellée sur toi.", Fore.RED)
+        return
+    _remise(ndeye, personnage, inventaire, journal, gq, confession=True)
+
+
+def remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj):
     ndeye = gpnj.pnj.get("ndeye_fatou")
     if not inventaire.possede("lettre_scellee"):
         afficher_message("  Tu n'as pas la lettre scellée.", Fore.RED)
@@ -76,20 +105,7 @@ def remettre_lettre(personnage, monde, inventaire, journal, gq, gpnj):
         if demander_commande().strip().lower() not in ("o", "oui"):
             afficher_message("  Tu gardes la lettre.", Fore.WHITE)
             return
-    inventaire.retirer("lettre_scellee")
-    h["lettre_remise"] = True
-    afficher_lent("  Tu remets la lettre scellée à Ndéye Fatou. Elle la lit, longuement, puis la glisse contre sa poitrine.", Fore.WHITE, delai=0.03)
-    afficher_lent("  Ndéye Fatou : « Mon père m'a reconnue. Il l'a écrit… et personne ne l'a su. Merci. »", Fore.CYAN, delai=0.03)
-    if ndeye.relation != "Allié":
-        ndeye.ameliorer_relation()
-    try:
-        journal.ajouter_indice("Ndéye Fatou détient maintenant la lettre scellée du Damel", "palais_royal")
-    except Exception:
-        pass
-    try:
-        gq.synchroniser()
-    except Exception:
-        pass
+    _remise(ndeye, personnage, inventaire, journal, gq, confession=True)
 
 
 def lettre_prise_par_ndeye(personnage, monde):
