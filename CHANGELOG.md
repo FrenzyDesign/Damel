@@ -1,3 +1,10 @@
+## Lot A : cohérence des quêtes (retour de test du 31/12)
+- **Servante Rokhaya** : l'objectif « Interroger la Servante Rokhaya » ne se coche qu'après ses deux réponses (ordre libre).
+- **Noble Amadou et Ibou** : ils ont enfin une réplique au premier contact (plus de « rien de plus à te dire »). Ibou ouvre lui-même la quête « Un prisonnier affamé » dans la discussion.
+- **Appréhender le suspect** : Birane ne peut être confronté qu'après avoir interrogé Tëgg Moussa (l'objectif « Interroger Moussa » ne se coche plus tout seul) ; rappel des horaires de Moussa (8h-18h) à l'arrivée aux forges ; la réplique d'accusation cite Moussa.
+- **La mémoire du Cayor II** : la quête ne s'ouvre qu'à la révélation du nom de Sokhna (avant, son objectif était impossible).
+- Voix à générer : 9 lignes dans `outils/voix/a_faire_lotA.txt` (muettes d'ici là).
+
 
 ## Renommage : Marchand Kofi devient Marchand Pape Samb
 - Kofi est un prénom akan ; le marché du Cayor wolof a maintenant **Pape Samb** (nom affiché, quête « Les courses de Pape Samb », carte, guide). Identifiants internes inchangés (`marchand_kofi`).

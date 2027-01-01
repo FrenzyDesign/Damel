@@ -1321,6 +1321,11 @@ def _executer(commande, personnage, monde, inventaire, journal, gq, gpnj):
             if deplace:
                 if personnage.zone_actuelle == "quartier_forgerons" and gq.est_active("apprehender_suspect"):
                     gq.completer_objectif("apprehender_suspect", 0)
+                    if not getattr(personnage, "_indice_moussa", False):
+                        personnage._indice_moussa = True
+                        afficher_lent("  (Un agitateur qui paie pour faire parler, ça laisse des traces chez l'artisan du quartier. "
+                                      "Tëgg Moussa travaille de 8h à 18h : interroge-le avant de t'en prendre à qui que ce soit.)",
+                                      Fore.YELLOW, delai=0.025)
                 if personnage.zone_actuelle == "appartements_damel" and gq.est_active("trouver_document"):
                     gq.completer_objectif("trouver_document", 0)
                 if personnage.zone_actuelle != "sanctuaire_sokhna":

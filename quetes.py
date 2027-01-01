@@ -318,6 +318,8 @@ class GestionnaireQuetes:
                              "Cayor")
         if self.est_active("remonter_a_sokhna"):
             self.completer_objectif("remonter_a_sokhna", 0)
+        if self.est_terminee("lore_cayor_1") and not self.est_active("lore_cayor_2") and not self.est_terminee("lore_cayor_2"):
+            self.activer_quete("lore_cayor_2")          # Samba peut enfin raconter Sokhna : la quête s'ouvre maintenant
 
     def _afficher_debut_acte(self, acte):
         from ui import afficher_separateur

@@ -164,14 +164,20 @@
             "note": "Description de Sokhna Diaw — boubou indigo — cauris — odeur mer",
             "coche_objectif": {
               "quete": "enquete_meurtre",
-              "index": 1
+              "index": 1,
+              "apres": ["\"À quoi ressemblait-elle ?\"", "\"À quelle heure ?\""]
             }
           },
           {
             "texte": "\"À quelle heure ?\"",
             "effet": "info",
             "info": "Peu après minuit. Elle chantait tout bas. Je n'ai pas osé m'approcher.",
-            "note": "Femme chantante — minuit — appartements — Rokhaya témoin"
+            "note": "Femme chantante — minuit — appartements — Rokhaya témoin",
+            "coche_objectif": {
+              "quete": "enquete_meurtre",
+              "index": 1,
+              "apres": ["\"À quoi ressemblait-elle ?\"", "\"À quelle heure ?\""]
+            }
           },
           {
             "texte": "(Donner 10 pièces d'or à Rokhaya pour sa famille.)",
@@ -803,6 +809,18 @@
         "texte": "Noble Amadou te toise avec dédain. \"Un soldat de basse extraction qui pose des questions. Va voir ailleurs.\"",
         "options": [
           {
+            "texte": "\"Où étiez-vous la nuit du meurtre ?\"",
+            "effet": "info",
+            "info": "Chez des parents, hors des murs. Je n'ai pas à me justifier devant un garde, mais soit : demande-leur.",
+            "note": "Noble Amadou — nuit du meurtre chez des parents hors des murs — non confirmé"
+          },
+          {
+            "texte": "\"Vous convoitiez les terres du Damel, dit-on.\"",
+            "effet": "info",
+            "info": "On dit beaucoup de choses sur ceux qui ont des terres. Regarde plutôt du côté de ceux qui n'en ont pas.",
+            "note": "Amadou esquive la question des terres du Damel"
+          },
+          {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
           }
@@ -1128,6 +1146,12 @@
       "Méfiant": {
         "texte": "Ibou se recroqueville dans sa cellule. \"Je n'ai rien fait. Je ne dirai rien. Pas sans manger. J'ai faim depuis deux jours.\"",
         "options": [
+          {
+            "texte": "\"On dit que tu as vu quelque chose la nuit du meurtre.\"",
+            "effet": "quete",
+            "quete": "nourrir_ibou",
+            "info": "On dit beaucoup de choses. Je ne parlerai pas le ventre vide : apporte-moi un vrai repas chaud, et peut-être que ma mémoire reviendra."
+          },
           {
             "texte": "\"Ma gui dem.\"",
             "effet": "quitter"
@@ -1477,9 +1501,9 @@
       "Quête": {
         "options": [
           {
-            "texte": "\"On dit que les rumeurs sur le palais ont commencé dans ce quartier.\"",
+            "texte": "\"Moussa m'a parlé d'une lame courte commandée par un nerveux qui traîne par ici. Toi, Birane.\"",
             "effet": "birane_combat",
-            "condition": "quete_active:apprehender_suspect"
+            "condition": "quete_active:apprehender_suspect&objectif_complete:apprehender_suspect:1"
           }
         ]
       }

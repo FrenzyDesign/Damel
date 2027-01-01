@@ -99,6 +99,9 @@ OBJECTIFS_ENQUETE_AUTO = {
     "servante_rokhaya":    1,
 }
 
+# Objectifs cochés par le JSON (coche_objectif.apres) une fois toutes les questions posées, pas à la première.
+OBJECTIFS_PAR_APRES = {"servante_rokhaya"}
+
 RESTRICTIONS_FACTION = {
     "ceddos":    ["Marabout"],
     "marabouts": ["Ceddo"],
@@ -454,8 +457,12 @@ class PNJ:
                 if gq:
                     co = option.get("coche_objectif")
                     if co:
-                        gq.completer_objectif(co["quete"], co["index"])
-                    if self.cle in OBJECTIFS_ENQUETE_AUTO and gq.est_active("enquete_meurtre"):
+                        # « apres » : l'objectif n'est coché qu'une fois TOUTES ces questions posées (ordre libre)
+                        deja = set().union(*self.options_utilisees.values()) if self.options_utilisees else set()
+                        deja.add(option.get("texte"))
+                        if all(x in deja for x in co.get("apres", [])):
+                            gq.completer_objectif(co["quete"], co["index"])
+                    if self.cle in OBJECTIFS_ENQUETE_AUTO and self.cle not in OBJECTIFS_PAR_APRES and gq.est_active("enquete_meurtre"):
                         idx = OBJECTIFS_ENQUETE_AUTO[self.cle]
                         data = gq.quetes_actives["enquete_meurtre"]
                         objs = data["quete"]["objectifs"]
@@ -1120,7 +1127,8 @@ def _samba_lore_1(personnage, inventaire, journal, gq, pnj_samba):
     if gq:
         if gq.est_active("lore_cayor_1"):
             gq.completer_objectif("lore_cayor_1", 1)
-        if not gq.est_active("lore_cayor_2") and not gq.est_terminee("lore_cayor_2"):
+        import utils as _u2      # la suite du récit (Sokhna) n'est demandable qu'une fois son nom connu : pas de quête impossible avant
+        if _u2.NOM_SOKHNA_CONNU and not gq.est_active("lore_cayor_2") and not gq.est_terminee("lore_cayor_2"):
             gq.activer_quete("lore_cayor_2")
             
 
@@ -1354,7 +1362,6 @@ def _birane_combat(personnage, inventaire, journal, gq, pnj_birane):
             )
         if gq:
             if gq.est_active("apprehender_suspect"):
-                gq.completer_objectif("apprehender_suspect", 1)
                 gq.completer_objectif("apprehender_suspect", 2)
 
 def _cocher_ibou_enquete(gq):
